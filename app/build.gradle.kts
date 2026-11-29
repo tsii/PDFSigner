@@ -51,6 +51,17 @@ android {
         // Derive the per-app language list (locale_config) from res/values-* folders.
         generateLocaleConfig = true
     }
+
+    testOptions {
+        unitTests {
+            // T3R Robolectric note: app resources stay OFF for the JVM tests — the merged
+            // unit-test manifest carries minSdk 37, which Robolectric's sandbox (max 36,
+            // Java-21-gated; 34 otherwise) refuses to parse with resources included.
+            // The UI-level tests construct DocumentSurface directly and need no app
+            // resources; resource-dependent checks run on the emulator/instrumentation.
+            isIncludeAndroidResources = false
+        }
+    }
 }
 
 kotlin {
@@ -60,6 +71,9 @@ kotlin {
 }
 
 dependencies {
+    // T3R: cross-lane contract (DocState, TileSource, Geometry — PDF user space).
+    implementation(project(":core"))
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
 
@@ -70,4 +84,10 @@ dependencies {
     implementation(libs.androidx.compose.material3)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // T3R witnesses: JUnit4 for the pure-JVM surface math tests; Robolectric 4.17
+    // (resolved via Maven coordinates — no local jar hunting) for the UI-level
+    // fling/page-jump witness on the fake page provider.
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.17")
 }
