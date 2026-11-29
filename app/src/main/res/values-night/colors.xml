@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PDF Signer — dark-theme overrides of the non-Compose colour resources. -->
+<resources>
+    <!-- Matches the Material 3 dark scheme surface. -->
+    <color name="window_background">#FF141218</color>
+
+    <!-- Placeholder background of the empty document surface (dark). -->
+    <color name="document_surface_background">#FF101010</color>
+</resources>
