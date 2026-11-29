@@ -1,0 +1,7 @@
+# Build artifacts
+.gradle/
+build/
+out/*
+# Committed test fixtures are tracked on purpose (task T0a)
+!out/*.pdf
+!out/sha256sum
