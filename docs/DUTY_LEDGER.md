@@ -29,7 +29,7 @@ verify against the ledger duty, not the brief's restatement of it. A FAIL-2 re-i
 
 ## Status log
 
-- 2026-11-30: Ledger created at kickoff.
-- 2026-11-30: Lanes filled from `docs/PLAN_CONSOLIDATED.md` (planner seat sa-9810c9f4);
+- 2026-11-29: Ledger created at kickoff.
+- 2026-11-29: Lanes filled from `docs/PLAN_CONSOLIDATED.md` (planner seat sa-9810c9f4);
   target-file column to be filled by each lane brief (briefs must quote their ledger duties
   verbatim).

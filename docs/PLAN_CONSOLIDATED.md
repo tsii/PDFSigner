@@ -2,7 +2,7 @@
 
 > Source: complex task-planning seat `my/China-Deepseek-v4-pro` (sa-9810c9f4), 2026-11-30.
 > Planning authority only (§4.1a). Routes legend: NV=`my/work-zai-org-glm-5.3-verda` ·
-> VI=`my/China-GLM5.4` · DG=`openrouter/muse/muse-1.3-spark` · ACC=`my/China-GLM5.4` fresh
+> VI=`my/China-GLM5.4` · DG=`openrouter/meta/muse-spark-1.3` · ACC=`my/China-GLM5.4` fresh
 > instance (author≠reviewer) · RV-C=`my/China-Deepseek-v4-pro` ·
 > RV-S=`my/work-deepseek-ai-deepseek-v4.1-flash-1017-verda` · `none`=orchestrator.
 
