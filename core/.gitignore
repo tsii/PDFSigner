@@ -2,3 +2,4 @@
 # .gitignore anchors its build/ rules, which do not reach this nesting level).
 .gradle/
 core/build/
+pdfbox/build/

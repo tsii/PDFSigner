@@ -1,0 +1,96 @@
+# T2 engine evidence — d8 DEX check (run 2026-11-29T22:17:38Z)
+
+== d8 DEX check: pdfbox-3.0.8.jar + deps against android-37.2 (min-api 36 — this d8 build does not yet accept 37) ==
+
+== dex output ==
+total 5514
+drwx------ 2 dev  dev        4 Nov 29 22:17 .
+drwxrwxrwt 1 root root   24180 Nov 29 22:17 ..
+-rw-r--r-- 1 dev  dev  1739788 Nov 29 22:17 classes.dex
+-rw-r--r-- 1 dev  dev        0 Nov 29 22:17 d8.log
+
+== missing-class warnings (grouped) ==
+-- total missing-class lines: 0
+== AWT/J2SE type references carried into the dex (they fail only when executed on Android) ==
+Ljava/awt/AlphaComposite;
+Ljava/awt/BasicStroke;
+Ljava/awt/Color;
+Ljava/awt/Composite;
+Ljava/awt/CompositeContext;
+Ljava/awt/DisplayMode;
+Ljava/awt/Font;
+Ljava/awt/FontMetrics;
+Ljava/awt/Graphics2D;
+Ljava/awt/Graphics;
+Ljava/awt/GraphicsConfiguration;
+Ljava/awt/GraphicsDevice;
+Ljava/awt/Image;
+Ljava/awt/Paint;
+Ljava/awt/PaintContext;
+Ljava/awt/Point;
+Ljava/awt/Rectangle;
+Ljava/awt/RenderingHints$Key;
+Ljava/awt/RenderingHints;
+Ljava/awt/Shape;
+Ljava/awt/Stroke;
+Ljava/awt/TexturePaint;
+Ljava/awt/color/CMMException;
+Ljava/awt/color/ColorSpace;
+Ljava/awt/color/ICC_ColorSpace;
+Ljava/awt/color/ICC_Profile;
+Ljava/awt/color/ProfileDataException;
+Ljava/awt/font/FontRenderContext;
+Ljava/awt/font/GlyphVector;
+Ljava/awt/geom/AffineTransform;
+Ljava/awt/geom/Area;
+Ljava/awt/geom/Ellipse2D$Double;
+Ljava/awt/geom/GeneralPath;
+Ljava/awt/geom/NoninvertibleTransformException;
+Ljava/awt/geom/Path2D$Double;
+Ljava/awt/geom/Path2D;
+Ljava/awt/geom/PathIterator;
+Ljava/awt/geom/Point2D$Double;
+Ljava/awt/geom/Point2D$Float;
+Ljava/awt/geom/Point2D;
+Ljava/awt/geom/Rectangle2D$Double;
+Ljava/awt/geom/Rectangle2D$Float;
+Ljava/awt/geom/Rectangle2D;
+Ljava/awt/image/AffineTransformOp;
+Ljava/awt/image/BufferedImage;
+Ljava/awt/image/BufferedImageOp;
+Ljava/awt/image/ByteLookupTable;
+Ljava/awt/image/ColorConvertOp;
+Ljava/awt/image/ColorModel;
+Ljava/awt/image/ComponentColorModel;
+Ljava/awt/image/DataBuffer;
+Ljava/awt/image/DataBufferByte;
+Ljava/awt/image/DataBufferInt;
+Ljava/awt/image/DataBufferUShort;
+Ljava/awt/image/ImageObserver;
+Ljava/awt/image/ImagingOpException;
+Ljava/awt/image/IndexColorModel;
+Ljava/awt/image/LookupOp;
+Ljava/awt/image/LookupTable;
+Ljava/awt/image/MultiPixelPackedSampleModel;
+Ljava/awt/image/Raster;
+Ljava/awt/image/RenderedImage;
+Ljava/awt/image/SampleModel;
+Ljava/awt/image/WritableRaster;
+Ljava/awt/image/renderable/RenderableImage;
+Ljava/awt/print/Book;
+Ljava/awt/print/PageFormat;
+Ljava/awt/print/Paper;
+Ljava/awt/print/Printable;
+Ljava/awt/print/PrinterException;
+Ljava/awt/print/PrinterIOException;
+Ljavax/imageio/IIOException;
+Ljavax/imageio/IIOImage;
+Ljavax/imageio/ImageIO;
+Ljavax/imageio/ImageReadParam;
+Ljavax/imageio/ImageReader;
+Ljavax/imageio/ImageTypeSpecifier;
+Ljavax/imageio/ImageWriteParam;
+Ljavax/imageio/ImageWriter;
+Ljavax/imageio/metadata/IIOMetadata;
+-- distinct AWT/J2SE type descriptors in dex: 86
+== d8 exit status: 0 ==
