@@ -15,8 +15,25 @@ object StrokeBuilder {
 
     /** Build a full stroke from an unordered batch of samples. */
     fun build(samples: List<TouchSample>, p: InkParameters): StrokeGeometry {
+        val centre = centreline(samples, p)
+        if (centre.isEmpty()) return emptyGeometry(p)
+        if (centre.size == 1) return dotGeometry(centre[0].x, centre[0].y, centre[0].width, p)
+        return stripGeometry(centre, p)
+    }
+
+    /**
+     * The same pipeline [build] renders, exposed as its intermediate product: the
+     * sanitized -> velocity-filtered -> width-mapped -> quadratic-Bézier-smoothed
+     * **centreline with per-point widths** (view-space px). Additive accessor (T4b):
+     * the document surface commits contract-shaped stroke data (per-point width) from
+     * this and must not re-derive velocities or parse [StrokeGeometry].
+     *
+     * Stationary press -> single point carrying the zero-speed width;
+     * empty input -> empty list. Behaviour-identical to [build].
+     */
+    fun centreline(samples: List<TouchSample>, p: InkParameters): List<StrokePoint> {
         val clean = sanitize(samples)
-        if (clean.isEmpty()) return emptyGeometry(p)
+        if (clean.isEmpty()) return emptyList()
 
         val filter = VelocityFilter(p.speedSmoothing)
         val profile = WidthProfile(p)
@@ -27,15 +44,10 @@ object StrokeBuilder {
             centres.add(StrokePoint(s.x, s.y, profile.widthAt(speed)))
         }
 
-        // Stationary press (tap): emit a round dot with the zero-speed width.
-        if (!hasMovement(clean)) {
-            val c = clean[0]
-            val w = centres[0].width
-            return dotGeometry(c.x, c.y, w, p)
-        }
+        // Stationary press (tap): single point with the zero-speed width.
+        if (!hasMovement(clean)) return listOf(centres[0])
 
-        val smoothed = QuadSmoother.smooth(centres, p.curveStepPx)
-        return stripGeometry(smoothed, p)
+        return QuadSmoother.smooth(centres, p.curveStepPx)
     }
 
     /** Sort by time, drop non-finite coordinates, drop duplicate timestamps. */

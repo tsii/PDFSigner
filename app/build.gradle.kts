@@ -25,6 +25,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -84,6 +86,17 @@ dependencies {
     implementation(libs.androidx.compose.material3)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // T4b: the T4a stroke math (`ink/`) via the composite build (see settings.gradle.kts
+    // includeBuild("ink")); substituted on the `de.pdfsigner:ink` coordinate. The
+    // T0b DocState contract is NOT a composite coordinate here — T3R hoisted it into
+    // the root build as `project(":core")` (see the implementation dep above).
+    implementation("de.pdfsigner:ink")
+
+    // T4b connected tests: androidx.test runner/ext-junit/core.
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.core)
 
     // T3R witnesses: JUnit4 for the pure-JVM surface math tests; Robolectric 4.17
     // (resolved via Maven coordinates — no local jar hunting) for the UI-level

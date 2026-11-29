@@ -7,6 +7,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import android.os.Handler
 import android.os.Looper
@@ -17,34 +19,53 @@ import android.view.ScaleGestureDetector
 import android.view.View
 import android.widget.OverScroller
 import de.ii.pdfsigner.R
+import de.ii.pdfsigner.core.InkStroke
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
+import de.ii.pdfsigner.core.StrokePoint as ContractStrokePoint
+import de.ii.pdfsigner.core.SurfaceLayer
 import de.ii.pdfsigner.ui.document.surface.PageLayout
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 import de.ii.pdfsigner.ui.document.surface.TileCache
 import de.ii.pdfsigner.ui.document.surface.TileGrid
+import ink.InkParameters
+import ink.StrokeBuilder
+import ink.StrokeGeometry
+import ink.TouchSample
 import kotlin.math.roundToInt
 
 /** A cached tile in drawable form: the delivery converted to a Bitmap (pixel bytes counted once). */
 private class CachedTile(val request: TileRequest, val bitmap: Bitmap)
 
 /**
- * The document surface (T3R): ONE custom View subtree (OW-4) hosting tiled multi-page
- * rendering with pan/zoom/fling (D-F1-multipage).
+ * The document surface: ONE custom View subtree (OW-4) hosting tiled multi-page
+ * rendering with pan/zoom/fling (T3R, D-F1-multipage) **and** the low-latency
+ * freehand-ink path (T4b, D-F3-pen / D-F3-styles / D-N1-latency).
  *
- * **Coordinate ownership (OW-9):** all user-space ↔ screen conversion lives in
- * [SurfaceTransform]; this view keeps exactly ONE canvas [Matrix] that is derived
- * from the transform's (scale, scrollX, scrollY) — there is no second conversion
- * path anywhere.
+ * **Input regimes — the pen/pan seam (T4b-MERGE):** exactly one flag, [penActive],
+ * selects how touch input is interpreted. Pen active → the ink input path (T4b):
+ * every event's historical samples are read, event times converted ms → ns exactly
+ * once at this boundary (OW-8), fed synchronously into `StrokeBuilder`, and only the
+ * dirty region is invalidated. Pen inactive → T3R's pan/zoom/fling (OverScroller).
+ * The flag is the seam where T13 later wires the pen-sheet toggle; the two regimes
+ * share no gesture state.
+ *
+ * **Coordinate ownership (OW-9):** with a document attached, [SurfaceTransform] is
+ * the ONE view→user-space conversion — ink commit goes through it
+ * ([SurfaceTransform.screenToUserOnPage]); all user-space ↔ screen conversion for
+ * tiles likewise lives in [SurfaceTransform], and this view keeps exactly ONE
+ * canvas [Matrix] derived from it. While NO document is attached (tests,
+ * pre-attach), [inkTransform] is the only mapping object — see its KDoc. There is
+ * never a second conversion path competing with the surface transform.
  *
  * Rendering: the visible viewport is covered by tiles requested asynchronously from
- * the attached [TileSource] (fake provider until T2R's engine lands); delivered
- * tiles land in a bounded LRU cache ([TileCache], 64 MiB — bound recorded in
- * reports/T3R.md). The view draws placeholders for tiles still in flight.
+ * the attached [TileSource]; delivered tiles land in a bounded LRU cache
+ * ([TileCache], 64 MiB — bound recorded in reports/T3R.md). Ink geometries are
+ * captured and drawn in **view space** (never re-transformed); commit is the only
+ * place that converts them, once, into contract shape.
  *
- * Page-jump API (T3R item 3, extends plan-T3): [scrollToPage] plus the
- * [onPageChanged] consumer hook that the page indicator subscribes to.
+ * Page-jump API (T3R): [scrollToPage] plus the [onPageChanged] consumer hook.
  *
  * The class stays free of Compose dependencies — a plain Android View embedded
  * through `AndroidView` (T1 host unchanged).
@@ -53,7 +74,7 @@ class DocumentSurface @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : View(context, attrs, defStyleAttr) {
+) : View(context, attrs, defStyleAttr), SurfaceLayer {
 
     /** Bounded LRU tile cache (N2) over drawable tiles — bound + rationale: reports/T3R.md. */
     private val tileCache = TileCache<CachedTile>(
@@ -95,7 +116,96 @@ class DocumentSurface @JvmOverloads constructor(
     /** Page-indicator consumer hook (page, pageCount). Fired on attach and on every change. */
     var onPageChanged: ((page: Int, pageCount: Int) -> Unit)? = null
 
-    // ------------------------------------------------------------------ public API
+    // ------------------------------------------------------------------ pen state (T4b)
+
+    /** Pen colour, packed ARGB (contract expects opaque alpha, A=255). */
+    private var penColorArgb: Int = 0xFF1A1A1A.toInt()
+
+    /** Base thickness in view pixels; the user-space base width is derived at commit. */
+    private var penBaseWidthPx: Float = 10f
+
+    /**
+     * THE pen/pan seam (T4b-MERGE): pen active → touch runs the ink input path;
+     * pen inactive → touch runs T3R's pan/zoom/fling. T13 wires the pen-sheet
+     * toggle to [activatePen]/[deactivatePen]; this flag is the only regime switch.
+     */
+    var penActive: Boolean = false
+        private set
+
+    private var inkParams: InkParameters = penInkParameters()
+
+    /** Base thickness + colour (D-F3-styles) for strokes started after this call. */
+    fun setPen(baseWidthPx: Float, colorArgb: Int) {
+        require(baseWidthPx > 0f) { "baseWidthPx must be > 0" }
+        penBaseWidthPx = baseWidthPx
+        penColorArgb = colorArgb
+        inkParams = penInkParameters()
+        invalidate()
+    }
+
+    /** SurfaceLayer (D-F2-sigfield, wired by the forms lane in T5): open the pen. */
+    override fun activatePen() {
+        penActive = true
+    }
+
+    /** Closes the pen tool; in-flight strokes finish normally. */
+    fun deactivatePen() {
+        penActive = false
+    }
+
+    /**
+     * View→user-space mapping for ink on a surface with NO document attached (OW-9):
+     * tests pin it to verify the commit conversion (T4b connected battery); before a
+     * document attaches it is the only mapping object there is. Uniform scale +
+     * translation, view-like y-down convention. Once a document IS attached it is
+     * IGNORED — commit then goes through the surface's single transform
+     * ([SurfaceTransform.screenToUserOnPage], y-up PDF semantics), so no second
+     * conversion path can ever disagree with the tiles underneath.
+     */
+    var inkTransform: InkSurfaceTransform = InkSurfaceTransform.IDENTITY
+
+    // ------------------------------------------------------------------ committed strokes (T4b)
+
+    /** Contract-shaped strokes (PDF user space), one per completed pen gesture. */
+    private val committedStrokes = ArrayList<InkStroke>()
+
+    val strokes: List<InkStroke> get() = committedStrokes
+
+    /** View-space geometries of committed strokes — the data this view redraws. */
+    private val committedGeometries = ArrayList<StrokeGeometry>()
+
+    /** Fired on the UI thread when a stroke is committed in contract shape (user space). */
+    var onStrokeCommitted: ((InkStroke) -> Unit)? = null
+
+    // ------------------------------------------------------------------ active stroke hot path (T4b)
+
+    private val activeSamples = ArrayList<TouchSample>(256)
+    private var activeGeometry: StrokeGeometry? = null
+    private var activePointerId = -1
+
+    // Input diagnostics of the in-flight / last stroke (D-N1-latency evidence).
+    private var statsSampleCount = 0
+    private var statsMinPressure = Float.MAX_VALUE
+    private var statsMaxPressure = -1f
+    private var statsMoveEvents = 0
+    private var statsRebuildNanosSum = 0L
+    private var statsRebuildNanosMax = 0L
+
+    /** Input + timing diagnostics of the last completed stroke (D-N1-latency witness). */
+    var lastStrokeInput: StrokeInputStats? = null
+        private set
+
+    private val dirty = RectF()
+
+    private val inkPaint = Paint().apply {
+        style = Paint.Style.FILL
+        isAntiAlias = true
+    }
+
+    /** Reused path buffer; only ever touched inside [onDraw] (single-threaded UI). */
+    private val path = Path()
+
+    // ------------------------------------------------------------------ public API (T3R)
 
     /**
      * Attaches a document: tiles come from [source], geometry from [mediaBoxes]
@@ -189,20 +299,24 @@ class DocumentSurface @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val t = transform ?: run {
-            canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), backgroundPaint)
-            return
-        }
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), backgroundPaint)
-
-        // OW-9: the single matrix, derived from SurfaceTransform — no other path converts.
-        docToScreen.setScale(t.scale, t.scale)
-        docToScreen.postTranslate(-t.scrollX * t.scale, -t.scrollY * t.scale)
-        val saved = canvas.saveCount
-        canvas.save()
-        canvas.concat(docToScreen)
-        drawPages(canvas, t)
-        canvas.restoreToCount(saved)
+        val t = transform
+        if (t != null) {
+            // OW-9: the single matrix, derived from SurfaceTransform — no other path converts.
+            docToScreen.setScale(t.scale, t.scale)
+            docToScreen.postTranslate(-t.scrollX * t.scale, -t.scrollY * t.scale)
+            val saved = canvas.saveCount
+            canvas.save()
+            canvas.concat(docToScreen)
+            drawPages(canvas, t)
+            canvas.restoreToCount(saved)
+        }
+        // Ink layer (T4b) on top, always in view space — geometries are captured in
+        // view space and never re-transformed; commit is the only conversion (OW-9).
+        for (geometry in committedGeometries) {
+            drawGeometry(canvas, geometry)
+        }
+        activeGeometry?.let { drawGeometry(canvas, it) }
     }
 
     private fun drawPages(canvas: Canvas, t: SurfaceTransform) {
@@ -255,10 +369,21 @@ class DocumentSurface @JvmOverloads constructor(
         return RectF(left, top, right, bottom)
     }
 
-    // ------------------------------------------------------------------ touch
+    // ------------------------------------------------------------------ touch: the pen/pan seam
+
+    /**
+     * The pen/pan seam (T4b-MERGE): [penActive] selects the input regime —
+     * ink (T4b) or pan/zoom/fling (T3R). The regimes share no state; the flag is
+     * the seam where T13 wires the pen-sheet toggle.
+     */
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        return if (penActive) handleInkTouch(event) else handleSurfaceTouch(event)
+    }
+
+    // ------------------------------------------------------------------ touch: surface regime (T3R)
 
     @Suppress("ReturnCount")
-    override fun onTouchEvent(event: MotionEvent): Boolean {
+    private fun handleSurfaceTouch(event: MotionEvent): Boolean {
         if (transform == null || !initialized) return false
         scaleDetector.onTouchEvent(event)
         gestureDetector.onTouchEvent(event)
@@ -315,7 +440,252 @@ class DocumentSurface @JvmOverloads constructor(
         if (stepAnimation()) postInvalidateOnAnimation()
     }
 
-    // ------------------------------------------------------------------ tiles + pages
+    // ------------------------------------------------------------------ touch: ink regime (T4b)
+
+    private fun handleInkTouch(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                activePointerId = event.getPointerId(0)
+                beginStroke()
+                harvest(event)
+                rebuildAndInvalidate()
+            }
+            MotionEvent.ACTION_MOVE -> {
+                if (activePointerId >= 0) {
+                    statsMoveEvents++
+                    harvest(event)
+                    rebuildAndInvalidate()
+                }
+            }
+            MotionEvent.ACTION_UP -> {
+                if (activePointerId >= 0) {
+                    harvest(event)
+                    rebuildAndInvalidate()
+                    commitStroke()
+                }
+                activePointerId = -1
+                performClick()
+            }
+            MotionEvent.ACTION_CANCEL -> {
+                if (activePointerId >= 0) {
+                    activePointerId = -1
+                    // OW-28: drop the in-flight stroke AND its pixels — invalidate the
+                    // region it occupied so no ghost ink survives the cancel.
+                    val region = activeGeometry
+                    resetActiveStroke()
+                    invalidateStrokeRegion(region, null)
+                }
+            }
+            else -> return false
+        }
+        return true
+    }
+
+    /** Drop any in-flight stroke state (no commit). */
+    private fun resetActiveStroke() {
+        activeSamples.clear()
+        activeGeometry = null
+        activePointerId = -1
+    }
+
+    private fun beginStroke() {
+        activeSamples.clear()
+        activeGeometry = null
+        statsSampleCount = 0
+        statsMinPressure = Float.MAX_VALUE
+        statsMaxPressure = -1f
+        statsMoveEvents = 0
+        statsRebuildNanosSum = 0
+        statsRebuildNanosMax = 0
+    }
+
+    /**
+     * Feed one MotionEvent into the active stroke, including **all historical samples**
+     * (coalesced batch): position, pressure and event time of every historical entry,
+     * in dispatch order (history before the current sample).
+     *
+     * OW-8 (RV-C, T4a PASS_WITH_CHANGES): MotionEvent event times are uptime
+     * **milliseconds**, the ink pipeline's [TouchSample.t] is **nanoseconds** —
+     * converted explicitly here, exactly once per sample at this input boundary,
+     * so the velocity filter sees correct dt.
+     */
+    private fun harvest(event: MotionEvent) {
+        val pointerIndex = event.findPointerIndex(activePointerId)
+        if (pointerIndex < 0) return
+        for (i in 0 until event.historySize) {
+            addSample(
+                x = event.getHistoricalX(pointerIndex, i),
+                y = event.getHistoricalY(pointerIndex, i),
+                pressure = event.getHistoricalPressure(pointerIndex, i),
+                eventTimeMillis = event.getHistoricalEventTime(i),
+            )
+        }
+        addSample(
+            x = event.getX(pointerIndex),
+            y = event.getY(pointerIndex),
+            pressure = event.getPressure(pointerIndex),
+            eventTimeMillis = event.eventTime,
+        )
+    }
+
+    private fun addSample(x: Float, y: Float, pressure: Float, eventTimeMillis: Long) {
+        // Pressure is captured per sample (incl. historical) as required input for
+        // future modulation work; the F3 contract is velocity-sensitive only, so the
+        // pipeline consumes x/y/t and pressure is recorded in the diagnostics range.
+        if (pressure < statsMinPressure) statsMinPressure = pressure
+        if (pressure > statsMaxPressure) statsMaxPressure = pressure
+        statsSampleCount++
+        activeSamples.add(TouchSample(x, y, eventTimeMillis * MILLIS_TO_NANOS))
+    }
+
+    /**
+     * Synchronous pipeline feed + dirty-region invalidation. The geometry is final the
+     * moment the touch dispatch returns — nothing is deferred to a worker or a second
+     * buffer; the next vsync frame only has to fill the invalidated region.
+     */
+    private fun rebuildAndInvalidate() {
+        val previous = activeGeometry
+        val rebuilt = rebuildActiveGeometry()
+        activeGeometry = rebuilt
+        invalidateStrokeRegion(previous, rebuilt)
+    }
+
+    private fun rebuildActiveGeometry(): StrokeGeometry {
+        val t0 = System.nanoTime()
+        val geometry = StrokeBuilder.build(activeSamples, inkParams)
+        val cost = System.nanoTime() - t0
+        if (statsMoveEvents > 0) {
+            statsRebuildNanosSum += cost
+            if (cost > statsRebuildNanosMax) statsRebuildNanosMax = cost
+        }
+        return geometry
+    }
+
+    /** Invalidate exactly the union of the previous and current stroke extents. */
+    private fun invalidateStrokeRegion(previous: StrokeGeometry?, current: StrokeGeometry?) {
+        dirty.setEmpty()
+        if (previous != null && !previous.isEmpty) {
+            dirty.union(previous.minX, previous.minY, previous.maxX, previous.maxY)
+        }
+        if (current != null && !current.isEmpty) {
+            dirty.union(current.minX, current.minY, current.maxX, current.maxY)
+        }
+        if (dirty.isEmpty) {
+            invalidate()
+            return
+        }
+        // Margin for antialiasing and cap sampling.
+        dirty.inset(-2f, -2f)
+        val rect = Rect()
+        dirty.roundOut(rect)
+        invalidate(rect)
+    }
+
+    /**
+     * Finish the gesture: commit contract-shaped data and keep the geometry for redraw.
+     *
+     * OW-9 (T4b-MERGE): with a document attached, the conversion goes through the
+     * surface's ONE transform — [SurfaceTransform.screenToUserOnPage] (view px →
+     * document space → PDF user space, y-up) — and [inkTransform] is not consulted.
+     * The stroke commits onto ONE page (the page under its first point, falling back
+     * to the viewport-center page), so a gesture that crossed an inter-page gap still
+     * yields a single coherent contract stroke. With NO document attached, the
+     * externally pinnable [inkTransform] is the only mapping object (test seam).
+     */
+    private fun commitStroke() {
+        val t0 = System.nanoTime()
+        val centre = StrokeBuilder.centreline(activeSamples, inkParams)
+        if (centre.isEmpty()) {
+            resetActiveStroke()
+            lastStrokeInput = makeInputStats(t0)
+            return
+        }
+        val surfaceTransform = transform
+        val stroke: InkStroke = if (surfaceTransform != null) {
+            // THE single conversion (OW-9): the surface transform resolves the page
+            // and maps every point + width into PDF user space.
+            val page = surfaceTransform.screenToUser(centre[0].x, centre[0].y)?.page
+                ?: surfaceTransform.currentPage()
+            val points = ArrayList<ContractStrokePoint>(centre.size)
+            for (p in centre) {
+                val user = surfaceTransform.screenToUserOnPage(page, p.x, p.y)
+                points.add(
+                    ContractStrokePoint(
+                        x = user.x,
+                        y = user.y,
+                        width = surfaceTransform.viewLengthToUser(p.width),
+                    ),
+                )
+            }
+            InkStroke(
+                page = page,
+                points = points,
+                colorArgb = penColorArgb,
+                baseWidth = surfaceTransform.viewLengthToUser(penBaseWidthPx),
+            )
+        } else {
+            // Detached-surface seam: inkTransform is the one mapping object here.
+            val inkT = inkTransform
+            val points = ArrayList<ContractStrokePoint>(centre.size)
+            for (p in centre) {
+                points.add(
+                    ContractStrokePoint(
+                        x = inkT.viewToUserX(p.x),
+                        y = inkT.viewToUserY(p.y),
+                        width = inkT.lengthToUser(p.width),
+                    ),
+                )
+            }
+            InkStroke(
+                page = currentPage,
+                points = points,
+                colorArgb = penColorArgb,
+                baseWidth = inkT.lengthToUser(penBaseWidthPx),
+            )
+        }
+        activeGeometry?.let { committedGeometries.add(it) }
+        committedStrokes.add(stroke)
+        lastStrokeInput = makeInputStats(t0)
+        onStrokeCommitted?.invoke(stroke)
+        resetActiveStroke()
+    }
+
+    private fun makeInputStats(commitStartNanos: Long): StrokeInputStats {
+        val pressureMin = if (statsMinPressure <= statsMaxPressure) statsMinPressure else 1f
+        val pressureMax = if (statsMinPressure <= statsMaxPressure) statsMaxPressure else 1f
+        val meanRebuild =
+            if (statsMoveEvents > 0) statsRebuildNanosSum / statsMoveEvents else 0L
+        return StrokeInputStats(
+            sampleCount = statsSampleCount,
+            moveEventCount = statsMoveEvents,
+            meanRebuildNanos = meanRebuild,
+            maxRebuildNanos = statsRebuildNanosMax,
+            minPressure = pressureMin,
+            maxPressure = pressureMax,
+            totalNanos = System.nanoTime() - commitStartNanos,
+        )
+    }
+
+    private fun penInkParameters(): InkParameters = InkParameters(
+        baseThickness = penBaseWidthPx,
+        color = penColorArgb,
+    )
+
+    /** View-space ink draw (T4b): polygon fill; no transform is ever applied here. */
+    private fun drawGeometry(canvas: Canvas, geometry: StrokeGeometry) {
+        if (geometry.isEmpty) return
+        val pts = geometry.polygon
+        path.reset()
+        path.moveTo(pts[0], pts[1])
+        for (i in 2 until pts.size step 2) {
+            path.lineTo(pts[i], pts[i + 1])
+        }
+        path.close()
+        inkPaint.color = geometry.color
+        canvas.drawPath(path, inkPaint)
+    }
+
+    // ------------------------------------------------------------------ tiles + pages (T3R)
 
     private fun initialize() {
         val t = transform ?: return
@@ -386,5 +756,24 @@ class DocumentSurface @JvmOverloads constructor(
 
     companion object {
         private const val PAGE_JUMP_MS = 250
+        private const val MILLIS_TO_NANOS = 1_000_000L
     }
 }
+
+/** Input + timing diagnostics of one completed stroke (D-N1-latency evidence). */
+class StrokeInputStats(
+    /** Samples consumed, including every historical (coalesced) sample. */
+    val sampleCount: Int,
+    /** ACTION_MOVE events consumed (each may have carried a historical batch). */
+    val moveEventCount: Int,
+    /** Mean over MOVE events of the synchronous pipeline rebuild time. */
+    val meanRebuildNanos: Long,
+    /** Worst MOVE-event pipeline rebuild time. */
+    val maxRebuildNanos: Long,
+    /** Smallest observed pressure value (incl. historical), 0..1. */
+    val minPressure: Float,
+    /** Largest observed pressure value (incl. historical), 0..1. */
+    val maxPressure: Float,
+    /** Wall time of the UP-event commit pass (centreline + transform + hand-off). */
+    val totalNanos: Long,
+)
