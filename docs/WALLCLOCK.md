@@ -1,11 +1,32 @@
 # Wallclock Instructions — PDF Signer
 
-> Seat: `openrouter/moonshotai/kimi-k3.1-pro` (primary route; key verified by live probe
-> 2026-11-29). OpenRouter outage fallback: `cortecs/kimi-k3.1-pro` (client directive
-> 2026-11-29); case-by-case `my/claude-opus-5-5`.
->
-> **Pass 1 (Opus substitute, 2026-11-29) was voided and deleted by client order 2026-11-29:**
-> the pre-consult and the in-flight plan consult from the OpenRouter outage window were run on
-> the substitute seat and are **not in force**. No wallclock output from that window survives.
-> The plan-attached consult on Kimi is the authoritative pass for this wave; its output lands
-> here when it returns.
+> Seat: `openrouter/moonshotai/kimi-k3.1-pro` (primary; outage fallback `cortecs/kimi-k3.1-pro`).
+> Pass 1 (Opus substitute) was voided by client order 2026-11-29; no outage-window output is in
+> force. **Pass 2 below (Kimi, plan-attached, sa-b22d3ca1, 2026-11-29) is the authoritative
+> wallclock pass for this wave.**
+
+## Pass 2 — plan-attached consult (authoritative)
+
+1. **Dispatch now, parallel with T1:** T0a fixtures script (NV, wt/fixtures); T0b DocState
+   contract freeze (NV, wt/contract); T4a JVM stroke math (NV, wt/ink); T12 screen masters
+   (DG=Muse, schedule ACC immediately on delivery); T15a SMTP delivery script (orchestrator,
+   dry-run only, no real send before T15). Warm one emulator, preload fixtures.
+2. **When T1 lands:** merge T1 → main; rebase T0a/T0b/T4a; dispatch T2 + T2R (PDFBox-vs-Android-
+   port race), T4b AndroidView ink integration, T3R fake-provider surface. After T2: promote
+   T3, start T6. After T4: start T5. T7 at T3+T6, T8 at T3+T4. T11 against T0b/T5 during
+   export work; then T9 → T10 → T13 wiring → T14 → T15.
+3. **Numbering gaps closed:** T0a/T0b inserted before T1 as inputs to T2–T11/T14; T3 extended
+   with page-jump API + ≥5-page jump witness (T13 restyles); T11 extended with saved-WIP
+   re-open after cold start; T15a inserted before T15.
+4. **Speculative races (expected gains):** T2R PDFBox-vs-port (60–120 min), T3R fake-provider
+   surface (30–60 min), T9R flatten/export spike on fixtures + stub DocState (45–90 min),
+   T13a VI builds M3 chrome against approved masters before T4/T10 wiring (30–60 min).
+5. **Review/design overlap:** RV-C booked immediately for T2/T4/T5/T6/T9, RV-S for
+   T7/T8/T10/T11; dependents stacked on candidate branches, rebased after findings. T14
+   harness built incrementally beside each lane; only the final merged-tree execution deferred.
+   T12/ACC during T2/T4; T13a during core/forms work; final ACC beside T11/T14 prep.
+6. **Watchdog cadence:** wake every 5 min through T2/T4 and T9/T10, otherwise 10 min, 2 min
+   during T14/T15; progress check after 12 min without commit/test/log output; intervene after
+   25 min stalled. Gradle per tree: 20-min renewable lease, recycle after 10 min without
+   output. Emulator: keep one warm, 120-s boot timeout, 20-min renewable shard lease, recycle
+   after 5 min without adb/test output.

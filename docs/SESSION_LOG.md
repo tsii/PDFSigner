@@ -1,0 +1,35 @@
+# Session Log — toolchain installs and environment changes
+
+Project language: English. Every tool install / environment change is logged here (AGENTS.md convention).
+Times are UTC. Container is disposable; nothing outside the container is changed.
+
+## Environment found (pre-existing, not installed in this session)
+
+| Item | Value | Evidence |
+|---|---|---|
+| JDK | OpenJDK 17.0.20.1 (`/usr/bin/java`, Debian `17.0.20.1+1-1-deb12u1`); JDK 21 also present under `/usr/lib/jvm` | `java -version` 2026-11-29 21:27 |
+| Gradle (system) | 8.10.2 at `/usr/local/bin/gradle` | `gradle --version` |
+| Gradle wrapper distributions cached | 8.10.2, 9.5.1, 9.9.1 (`~/.gradle/wrapper/dists`) | directory listing |
+| Gradle dependency cache | AGP 8.5.2–8.13.2, Kotlin GP 1.9.24–2.4.21, Compose BOMs 2024.10.01/2025.12.01/2026.09.00 (cache listing; not scanned further — Rule 14) | `~/.gradle/caches/modules-2` |
+| Android SDK | `/opt/android-sdk` (owned by `dev`, writable); platforms android-35, android-36; build-tools 34.0.0, 35.0.0; cmdline-tools `latest`; platform-tools 37.0.1; licenses accepted | `sdkmanager --list_installed` |
+| `ANDROID_HOME` | not set globally → `local.properties` (`sdk.dir=/opt/android-sdk`, git-ignored) is required for a clean checkout build, or export `ANDROID_HOME=/opt/android-sdk` | `env` |
+
+## 2026-11-29 — T1 scaffold (lane/t1-scaffold)
+
+| Time | Action | Details / verification |
+|---|---|---|
+| 21:27 | Toolchain inventory | See "Environment found". Network to `dl.google.com` and `services.gradle.org` reachable (HTTP 200). |
+| 21:27 | Evidence: current stable Android API | Parsed `https://dl.google.com/android/repository/repository2-3.xml`: `platforms;android-37.2` rev 2, `channel=stable`, not obsolete ("Android SDK Platform 37.2"); `build-tools;37.0.0` stable (repository2-1.xml). Beta packages 37.2-beta1..3 are listed under the stable channel too but carry "beta" in their display names — not used. |
+| 21:28 | **Installed** Android SDK Platform 37.2 | `sdkmanager --sdk_root=/opt/android-sdk --channel=0 "platforms;android-37.2"` → `/opt/android-sdk/platforms/android-37.2` (14 MB; `AndroidVersion.ApiLevel=37.2`, `ExtensionLevel=24`, `IsBaseSdk=true`, Pkg.Revision=2). |
+| 21:28 | **Installed** Android SDK Build-Tools 37.0.0 | same sdkmanager call → `/opt/android-sdk/build-tools/37.0.0` (130 MB). Pinned via `buildToolsVersion = "37.0.0"` in `app/build.gradle.kts`. |
+| 21:28 | Observation | cmdline-tools `latest` prints "This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered" — harmless for the install; AGP 8.13.2 parsed the platform fine (build green). |
+| 21:35 | **Generated** Gradle wrapper | `gradle wrapper --gradle-version 9.5.1 --distribution-type bin` run from the project root with the cached 9.5.1 distribution (system Gradle 8.10.2 cannot evaluate AGP 8.13.2 scripts). `gradle-wrapper.jar` sha256 `497c8c2a…a9c7` == official `gradle/gradle` v9.5.1 tag artifact. No wrapper search performed. |
+| 21:36–21:41 | Build attempt 1 (failed, kept as evidence) | BOM 2026.09.00 → `:app:checkDebugAarMetadata`: Compose 1.12.1 artifacts "require Android Gradle plugin 9.1.0 or higher". Side effect: Compose 1.12.1 artifacts were downloaded into the Gradle cache (remain cached, unused). |
+| 21:41–21:43 | Build attempt 2 (failed) | BOM 2025.12.01; `:app:extractDebugSupportedLocales`: `generateLocaleConfig = true` needs `res/resources.properties` → added (`unqualifiedResLocale=en`). |
+| 21:43–21:48 | Build attempt 3 — **`./gradlew assembleDebug` GREEN** | 39 tasks, 5m15s. Warnings (documented, not errors): AGP 8.13.2 "tested up to compileSdk 36" (suppressible via `android.suppressUnsupportedCompileSdk=37.2`, deliberately not suppressed); D8 "API level of 37 is not supported by this compiler" ×17; AGP uses Gradle features deprecated for Gradle 10. |
+| 21:49 | Verification | Merged manifest `app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml`: no `android.permission.INTERNET`, no dangerous permissions; `aapt2 dump permissions` confirms. See `reports/T1.md`. |
+| 21:53–21:55 | Commit + hand-back hygiene | "T1: scaffold" committed; scratch-repo test (git blocks merges over untracked / locally modified files of the same path, even byte-identical). `main` already tracked `reports/T1.md` (the 21:26 stub was swept into the orchestrator's bookkeeping commits), so the branch carries the final report and this log stays **untracked in root only** (merge-safe). Root checkout handed back to `main` at 22:02. |
+| 21:55–21:57 | **Clean-checkout build GREEN** | `git clone --branch lane/t1-scaffold` → `/tmp/t1-clean`; `ANDROID_HOME=/opt/android-sdk ./gradlew assembleDebug` (no `local.properties`) → BUILD SUCCESSFUL in 2m16s; APK sha256 identical to the root build (`5d14d801…f1c04`) → reproducible. Pinned copy moved out of root to `/tmp/t1-clean/artifacts/t1/app-debug.apk(.sha256)` (no `.gitignore` on `main` yet). |
+| — | Rule 14 note | The harness observed and killed a stray `find / -name gradle-wrapper.jar` during this session. No filesystem/cache/build-directory scans are performed for the remainder of the task; only targeted reads of known paths. |
+
+Not done in T1 (out of scope): no emulator, no system image, no PDF library.
