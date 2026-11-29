@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- T4b: host activity for the emulator draw test. Debug variant only — never in release. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="de.ii.pdfsigner.inktest.InkTestActivity"
+            android:theme="@style/Theme.T4bInkTest"
+            android:exported="true" />
+    </application>
+</manifest>

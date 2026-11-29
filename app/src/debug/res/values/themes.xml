@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  T4b test host theme (debug variant only).
+
+  API-37 emulator defect workarounds (T13a finding, same system image):
+  - Opt out of enforced edge-to-edge (API 35+) and use OPAQUE system bars:
+    SurfaceFlinger's RegionSamplingThread crashes roughly every 5 s while an
+    edge-to-edge window is visible; opaque bars produce 0 crashes.
+  - Kept out of the main themes: the production app is supposed to be
+    edge-to-edge; only the emulator test host needs the opt-out.
+-->
+<resources>
+    <style name="Theme.T4bInkTest" parent="Theme.PDFSigner">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

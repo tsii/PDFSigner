@@ -131,6 +131,21 @@ class SurfaceTransform(val layout: PageLayout) {
         return PageHit(page, layout.docToUser(page, docX, docY))
     }
 
+    /**
+     * PDF user-space point for a screen pixel resolved on a FIXED [page] — the ink
+     * commit path (T4b-MERGE): one stroke commits onto ONE page (the page under its
+     * first point), so a gesture that crossed an inter-page gap still yields a single
+     * coherent contract stroke instead of tearing. Same single conversion model as
+     * [screenToUser] (OW-9) — y-up PDF semantics via [PageLayout.docToUser].
+     */
+    fun screenToUserOnPage(page: Int, sx: Float, sy: Float): PdfPoint {
+        require(page in 0 until layout.pageCount) { "page $page out of range" }
+        return layout.docToUser(page, scrollX + sx / scale, scrollY + sy / scale)
+    }
+
+    /** View-pixel length (e.g. a stroke width) in user-space units — the OW-9 length conversion. */
+    fun viewLengthToUser(px: Float): Float = px / scale
+
     // ---------------------------------------------------------------- page observation
 
     /** Page occupying the viewport center — the surface's current page (quick jump D-F1). */
