@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PDF Signer — non-Compose colour resources (window background, View placeholder, launcher). -->
+<resources>
+    <!-- Window background until Compose draws (matches the Material 3 light scheme surface). -->
+    <color name="window_background">#FFFEF7FF</color>
+
+    <!-- Placeholder background of the empty document surface (light). -->
+    <color name="document_surface_background">#FFEEEEEE</color>
+
+    <!-- Adaptive launcher icon background (placeholder brand colour until the design masters land). -->
+    <color name="ic_launcher_background">#FF6750A4</color>
+</resources>

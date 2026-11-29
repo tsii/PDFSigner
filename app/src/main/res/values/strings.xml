@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PDF Signer — user-visible strings (English, the default locale).
+  All UI text lives here so translations can be added as values-<lang>/strings.xml
+  without touching code. Keep string names feature-scoped, not layout-scoped.
+-->
+<resources>
+    <!-- App name shown under the launcher icon and in recents. -->
+    <string name="app_name">PDF Signer</string>
+
+    <!-- Accessibility description of the document surface (the custom View host). -->
+    <string name="document_surface_description">Document surface</string>
+</resources>
