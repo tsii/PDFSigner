@@ -1,33 +1,35 @@
 # Duty Ledger — PDF Signer
 
 Traceability per client ruling R31: every duty in a plan is enumerated here — duty, owning
-lane, target file, the test that witnesses it, and the user-facing state that makes it visible.
-A lane may be dispatched only if its brief quotes each of its ledger duties; reviews verify
-against the ledger duty, not the brief's restatement of it. A FAIL-2 re-issue inherits **all**
-surviving duties of the retired chain.
+lane, target file(s), the test that witnesses it, and the user-facing state that makes it
+visible. A lane may be dispatched only if its brief quotes each of its ledger duties; reviews
+verify against the ledger duty, not the brief's restatement of it. A FAIL-2 re-issue inherits
+**all** surviving duties of the retired chain.
 
 ## Duties
 
-| Duty ID | Duty | Owning lane | Target file(s) | Witnessing test | User-facing state |
+| Duty ID | Duty | Owning task (lane) | Target file(s) | Witnessing test | User-facing state |
 |---|---|---|---|---|---|
-| D-F1-import | Open PDFs via system picker and receive `application/pdf` share intents | TBD (planner) | TBD | Emulator UI test: picker open + share-in loads document | Document opens from both entry points |
-| D-F1-multipage | Multi-page documents: fluid page turning, quick page jump | TBD | TBD | Emulator test on ≥5-page fixture scrolls/jumps | User can leaf through and jump pages |
-| D-F2-fields | All AcroForm types: text, checkbox, radio, dropdown; tap to fill/select | TBD | TBD | Emulator test per field type on fixture | Each field type fills correctly |
-| D-F2-sigfield | Tapping a signature field opens the pen directly | TBD | TBD | Emulator test: tap sig field → pen active | Pen opens from sig field |
-| D-F2-font | 3-stage font resolution: field declaration → surrounding text runs → heuristic fallback | TBD | TBD | Unit test with fixture PDFs (declared, undeclared, curved-text) | Filled text blends into the page |
-| D-F3-pen | Velocity-sensitive freehand pen (finger), stroke width follows speed | TBD | TBD | Ink prototype benchmark + emulator draw test | Natural pen-like line |
-| D-F3-styles | Pen colour and base thickness selectable | TBD | TBD | Emulator test on pen controls | User-chosen line appearance |
-| D-F3-store | Save one signature; insert later by tap; move/rescale before finalizing | TBD | TBD | Emulator test: save → new doc → tap insert → drag/pinch | Saved signature placed anywhere |
-| D-F4-freetext | Free text anywhere on page; default size from surrounding text; user-adjustable | TBD | TBD | Emulator test: place, type, resize default vs adjusted | Typed text sits on the page |
-| D-F5-export-flat | Export as flattened final PDF | TBD | TBD | Automated check: output has no editable fields, content baked | Final PDF opens anywhere |
-| D-F5-export-form | Export as PDF with editable form fields (ink + free text as annotations) | TBD | TBD | Automated check: fields editable in a PDF reader | Prefilled editable PDF |
-| D-F5-share | Save to storage and share out via system share sheet | TBD | TBD | Emulator test: save + share out | Document leaves the app |
-| D-F6-session | No state loss through navigation or app suspension | TBD | TBD | Emulator test: suspend/resume preserves inputs | Work in progress survives |
-| D-N1-latency | Responsiveness: immediate-feeling interactions; frame drops/input lag are defects | TBD | TBD | Ink prototype benchmark + frame pacing measurements | Snappy feel |
-| D-N7-permissions | Minimal permission set, **no network permission at all** | TBD | TBD | Build check: merged manifest contains no INTERNET | App asks for (almost) nothing |
-| D-DELIVERY | First validated candidate delivered by direct SMTP to ts@ii.de (MIME attachment, ≤3 attempts, response codes logged) | TBD | TBD | Delivery report with SMTP codes | Client receives the APK |
+| D-F1-import | Open PDFs via system picker and receive `application/pdf` share intents | T2 (Lane A · core-pdf) | TBD by lane | Emulator UI test: picker open + share-in loads document; page count read | Document opens from both entry points |
+| D-F1-multipage | Multi-page documents: fluid page turning, quick page jump | T3 (Lane A · core-pdf) | TBD | Emulator test on ≥5-page fixture scrolls/jumps | User can leaf through and jump pages |
+| D-F2-fields | All AcroForm types: text, checkbox, radio, dropdown; tap to fill/select | T5 (Lane C · forms) | TBD | Emulator test per field type on fixture | Each field type fills correctly |
+| D-F2-sigfield | Tapping a signature field opens the pen directly | T5 (Lane C · forms) | TBD | Emulator test: tap sig field → pen active | Pen opens from sig field |
+| D-F2-font | 3-stage font resolution: field declaration → surrounding text runs → heuristic fallback | T6 (Lane A · core-pdf) | TBD | Unit test with fixture PDFs (declared, undeclared, curved-text) | Filled text blends into the page |
+| D-F3-pen | Velocity-sensitive freehand pen (finger), stroke width follows speed | T4 (Lane B · ink) | TBD | Ink prototype benchmark + emulator draw test | Natural pen-like line |
+| D-F3-styles | Pen colour and base thickness selectable | T4 (Lane B · ink) | TBD | Emulator test on pen controls | User-chosen line appearance |
+| D-F3-store | Save one signature; insert later by tap; move/rescale before finalizing | T8 (Lane C · forms) | TBD | Emulator test: save → new doc → tap insert → drag/pinch | Saved signature placed anywhere |
+| D-F4-freetext | Free text anywhere on page; default size from surrounding text; user-adjustable | T7 (Lane C · forms) | TBD | Emulator test: place, type, resize default vs adjusted | Typed text sits on the page |
+| D-F5-export-flat | Export as flattened final PDF | T9 (Lane D · export) | TBD | Automated check: output has no editable fields, content baked | Final PDF opens anywhere |
+| D-F5-export-form | Export as PDF with editable form fields (ink + free text as annotations) | T9 (Lane D · export) | TBD | Automated check: fields editable in a PDF reader | Prefilled editable PDF |
+| D-F5-share | Save to storage and share out via system share sheet | T10 (Lane D · export) | TBD | Emulator test: save + share out | Document leaves the app |
+| D-F6-session | No state loss through navigation or app suspension | T11 (Lane F · integration) | TBD | Emulator test: suspend/resume preserves inputs | Work in progress survives |
+| D-N1-latency | Responsiveness: immediate-feeling interactions; frame drops/input lag are defects | T4 (benchmark) + T14 (suite) | TBD | Ink prototype benchmark + frame pacing measurements | Snappy feel |
+| D-N7-permissions | Minimal permission set, **no network permission at all** | T1 (seed) + T14 (verify) | TBD | Build check: merged manifest contains no INTERNET | App asks for (almost) nothing |
+| D-DELIVERY | First validated candidate delivered by direct SMTP to ts@ii.de (MIME attachment, ≤3 attempts, response codes logged) | Orchestrator, after T15 | TBD | Delivery report with SMTP codes | Client receives the APK |
 
 ## Status log
 
-- 2026-11-30: Ledger created at kickoff; lanes to be filled in by the orchestrator once the
-  planner returns chain decisions.
+- 2026-11-30: Ledger created at kickoff.
+- 2026-11-30: Lanes filled from `docs/PLAN_CONSOLIDATED.md` (planner seat sa-9810c9f4);
+  target-file column to be filled by each lane brief (briefs must quote their ledger duties
+  verbatim).
