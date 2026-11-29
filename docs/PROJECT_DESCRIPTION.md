@@ -47,7 +47,10 @@ the result either as a finished, flattened PDF or as a PDF with filled form fiel
 ### F3 — Freehand signing
 - The user signs **with a finger on the display** using a pen tool.
 - The stroke is **velocity-sensitive**: the stroke width varies with the speed of the finger
-  movement (faster = thinner, slower = wider), producing a natural, pen-like line.
+  movement, with the exact direction fixed by client clarification 2026-11-29: **the line
+  becomes THIN when the finger moves fast, and it STAYS THICK when the finger moves slowly**
+  (faster = thinner, slower = wider; stationary = widest). Implemented as a strictly
+  monotonically decreasing width-in-speed mapping — see `ink/WidthProfile.kt`.
 - The user can choose the **pen colour** and the **pen thickness** (base width; the
   velocity-dependent modulation applies on top).
 - The user can save **one** signature and **insert it later by tapping** a position on the
