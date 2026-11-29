@@ -129,7 +129,7 @@ object TestPdfs {
             obj(5, "<< /Fields [6 0 R 7 0 R 8 0 R 9 0 R 10 0 R] /DA (/Helv 10 Tf 0 g) /DR << /Font << /Helv 4 0 R /ZaDb 13 0 R >> >> >>")
             obj(6, "<< /T (FullName) /FT /Tx /V () /DA (/Helv 10 Tf 0 g) /Rect [72 700 400 720] /Subtype /Widget /P 3 0 R >>")
             obj(7, "<< /T (Agreed) /FT /Btn /V /Off /DA (/ZaDb 10 Tf 0 g) /MK << /BC [0 0 0] /BG [1 1 1] /CA (4) >> /Rect [72 650 86 664] /Subtype /Widget /P 3 0 R >>")
-            obj(8, "<< /T (Color) /FT /Btn /Ff 32768 /V /Red /DA (/Helv 10 Tf 0 g) /Rect [72 600 84 612] /AP << /D << /Red 11 0 R /Off 12 0 R >> >> /Subtype /Widget /P 3 0 R >>")
+            obj(8, "<< /T (Color) /FT /Btn /Ff 32768 /V /Red /AS /Red /DA (/Helv 10 Tf 0 g) /Rect [72 600 84 612] /AP << /N << /Red 11 0 R /Off 12 0 R >> >> /Subtype /Widget /P 3 0 R >>")
             obj(9, "<< /T (Salutation) /FT /Ch /Ff 131072 /V (Mrs) /DA (/Helv 10 Tf 0 g) /Opt [(Mr) (Mrs) (Other)] /Rect [72 550 200 570] /Subtype /Widget /P 3 0 R >>")
             obj(10, "<< /T (SigField) /FT /Sig /Rect [72 450 300 520] /Subtype /Widget /P 3 0 R >>")
             objStream(11, "<< /Type /XObject /Subtype /Form /BBox [0 0 5 5] /Resources << >> /Length ${ON_DOT.length} >>", ON_DOT)

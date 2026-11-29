@@ -10,6 +10,13 @@ package android.graphics
 
 class Path() {
 
+    /** Copy constructor — the port's PDGraphicsState.intersectClippingPath(Path) calls
+     *  `new Path(existing)` when a text-extraction clip is intersected (T9R finding). */
+    constructor(path: Path) : this() {
+        path.points.forEach { points.add(it.copyOf()) }
+        started = path.started
+    }
+
     /** Segment endpoints/control points in order; each entry is [x, y] pairs. */
     private val points = ArrayList<FloatArray>()
     private var started = false
