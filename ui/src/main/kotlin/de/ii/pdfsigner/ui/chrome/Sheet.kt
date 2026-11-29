@@ -1,0 +1,117 @@
+package de.ii.pdfsigner.ui.chrome
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
+import de.ii.pdfsigner.ui.theme.PdfSignerScrimColor
+import de.ii.pdfsigner.ui.theme.PdfSignerShape
+
+/**
+ * Full-viewport scrim `rgba(0,0,0,0.32)` drawn on S03–S07 only (over the status
+ * band and top bar too, as in the masters). Absent on S01, S02 and S04b.
+ * With [onDismissRequest] the scrim swallows touches and reports taps.
+ */
+@Composable
+fun Scrim(modifier: Modifier = Modifier, onDismissRequest: (() -> Unit)? = null) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(PdfSignerScrimColor)
+            .then(
+                if (onDismissRequest != null) {
+                    Modifier.clickable(
+                        interactionSource = null,
+                        indication = null,
+                        onClick = onDismissRequest,
+                    )
+                } else {
+                    Modifier
+                },
+            ),
+    )
+}
+
+/**
+ * Standard bottom-sheet container of the masters: `surfaceContainerLow`, 28 dp
+ * top corners with square bottom corners (the sheet runs edge-to-edge behind the
+ * gesture inset), 32×4 dp drag handle 12 dp below the top edge in
+ * `outlineVariant`. Content is top-aligned; [minHeight] reproduces the master's
+ * sheet height on a 916 dp viewport (slack falls to the bottom), [bottomPadding]
+ * is the measured space under the last control (before the gesture inset, which
+ * [navigationBarInset] adds unless an IME covers it).
+ *
+ * In-tree (not a window): the scrim is a sibling drawn by [SheetOverlay], so
+ * everything stays in one Compose hierarchy above the document surface.
+ */
+@Composable
+fun PdfSignerSheet(
+    modifier: Modifier = Modifier,
+    minHeight: Dp = 0.dp,
+    bottomPadding: Dp = 0.dp,
+    navigationBarInset: Boolean = true,
+    paneTitle: String? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = minHeight)
+            .background(colors.surfaceContainerLow, PdfSignerShape.sheet)
+            .then(if (paneTitle != null) Modifier.semantics { this.paneTitle = paneTitle } else Modifier)
+            .then(if (navigationBarInset) Modifier.navigationBarsPadding() else Modifier),
+    ) {
+        Box(
+            Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(top = PdfSignerDimensions.SheetHandleTop)
+                .size(PdfSignerDimensions.SheetHandleWidth, PdfSignerDimensions.SheetHandleHeight)
+                .background(colors.outlineVariant, PdfSignerShape.pill),
+        )
+        content()
+        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(bottomPadding))
+    }
+}
+
+/**
+ * Scrim + bottom-anchored sheet (S03–S06), full viewport. [belowSheet] hosts
+ * what bounds the sheet from below in a matching state (S05: the system IME
+ * area); it is empty in production where `imePadding` resizes the window.
+ * S04b uses [scrim] = false: the placed signature stays directly draggable.
+ */
+@Composable
+fun SheetOverlay(
+    modifier: Modifier = Modifier,
+    onDismissRequest: (() -> Unit)? = null,
+    scrim: Boolean = true,
+    belowSheet: @Composable () -> Unit = {},
+    sheet: @Composable () -> Unit,
+) {
+    Box(modifier.fillMaxSize()) {
+        if (scrim) Scrim(onDismissRequest = onDismissRequest)
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+            sheet()
+            belowSheet()
+        }
+    }
+}

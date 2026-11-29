@@ -1,0 +1,66 @@
+package de.ii.pdfsigner.ui.screens
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import de.ii.pdfsigner.ui.chrome.ExportMode
+import de.ii.pdfsigner.ui.chrome.ExportShareDialog
+import de.ii.pdfsigner.ui.chrome.OverflowMenuItem
+import de.ii.pdfsigner.ui.chrome.PdfSignerTopBarChrome
+import de.ii.pdfsigner.ui.placeholder.SampleData
+
+/**
+ * S07 — Export / share dialog. Matching state: document open (page 3) with the
+ * dialog: top bar with back + overflow (NO share action), "Page 3 of 12" band dimmed
+ * under the full-viewport scrim, NO bottom bar (plain surface below the dialog);
+ * "Flattened final PDF" selected, file name `contract-signed.pdf` with the trailing
+ * edit icon, Cancel / Share..., single save-and-share caption.
+ */
+@Composable
+fun ExportShareScreen(
+    onCancel: () -> Unit = {},
+    onShare: () -> Unit = {},
+    onBack: () -> Unit = {},
+    onOpenPdf: () -> Unit = {},
+    onExportShare: () -> Unit = {},
+    onAbout: () -> Unit = {},
+    onModeChange: (ExportMode) -> Unit = {},
+    onExportFileNameChange: (String) -> Unit = {},
+    modifier: Modifier = Modifier,
+    fileName: String = SampleData.ContractPdf,
+    page: Int = SampleData.SamplePage,
+    pageCount: Int = SampleData.SamplePageCount,
+    mode: ExportMode = ExportMode.Flattened,
+    exportFileName: String = SampleData.SignedPdf,
+    onDismissRequest: (() -> Unit)? = onCancel,
+    onBandClick: (() -> Unit)? = null,
+) {
+    DocumentScreenScaffold(
+        fileName = fileName,
+        chrome = PdfSignerTopBarChrome.BackOverflow,
+        showBand = true,
+        page = page,
+        pageCount = pageCount,
+        onBack = onBack,
+        onShare = onExportShare, // not reachable on S07: the chrome has no share action
+        onMenuItem = { item ->
+            when (item) {
+                OverflowMenuItem.OpenPdf -> onOpenPdf()
+                OverflowMenuItem.ExportShare -> onExportShare()
+                OverflowMenuItem.About -> onAbout()
+            }
+        },
+        modifier = modifier,
+        onBandClick = onBandClick,
+        overlay = {
+            ExportShareDialog(
+                mode = mode,
+                onModeChange = onModeChange,
+                fileName = exportFileName,
+                onFileNameChange = onExportFileNameChange,
+                onCancel = onCancel,
+                onShare = onShare,
+                onDismissRequest = onDismissRequest,
+            )
+        },
+    )
+}

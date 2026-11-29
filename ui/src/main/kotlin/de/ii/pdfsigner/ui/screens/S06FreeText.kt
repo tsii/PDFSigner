@@ -1,0 +1,168 @@
+package de.ii.pdfsigner.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import de.ii.pdfsigner.ui.R
+import de.ii.pdfsigner.ui.chrome.FreeTextItemFrame
+import de.ii.pdfsigner.ui.chrome.OverflowMenuItem
+import de.ii.pdfsigner.ui.chrome.PdfSignerButton
+import de.ii.pdfsigner.ui.chrome.PdfSignerSheet
+import de.ii.pdfsigner.ui.chrome.PdfSignerTextField
+import de.ii.pdfsigner.ui.chrome.PdfSignerTopBarChrome
+import de.ii.pdfsigner.ui.chrome.SheetOverlay
+import de.ii.pdfsigner.ui.placeholder.SampleData
+import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
+import de.ii.pdfsigner.ui.theme.PdfSignerShape
+import de.ii.pdfsigner.ui.theme.caption
+import de.ii.pdfsigner.ui.theme.fieldText
+import de.ii.pdfsigner.ui.theme.sheetTitle
+import de.ii.pdfsigner.ui.theme.stepperLabel
+
+/**
+ * S06 — Free-text item. Matching state: `notes.pdf` with one item "Received, thanks!"
+ * placed and selected (dashed frame, one handle; 220×64 at page offset (54, 160));
+ * sheet with the unfocused field (no caret, no IME), A− / 18 pt / A+ stepper and
+ * Done; back + share + overflow, "Page 3 of 12" band, NO bottom bar, scrim.
+ * Sheet top 640 (276 dp): handle 652, "Free text" 690, field 704–756, "Size" 786, stepper 796–844.
+ */
+@Composable
+fun FreeTextScreen(
+    onDone: () -> Unit = {},
+    onBack: () -> Unit = {},
+    onShare: () -> Unit = {},
+    onOpenPdf: () -> Unit = {},
+    onExportShare: () -> Unit = {},
+    onAbout: () -> Unit = {},
+    onTextChange: (String) -> Unit = {},
+    onSizeChange: (Int) -> Unit = {},
+    modifier: Modifier = Modifier,
+    fileName: String = SampleData.NotesPdf,
+    page: Int = SampleData.SamplePage,
+    pageCount: Int = SampleData.SamplePageCount,
+    text: String = SampleData.ReceivedThanks,
+    sizePt: Int = SampleData.SampleTextSizePt,
+    sizeRange: ClosedRange<Int> = FreeTextSizeRange,
+    onBandClick: (() -> Unit)? = null,
+    onDismissRequest: (() -> Unit)? = null,
+) {
+    val colors = MaterialTheme.colorScheme
+    val title = stringResource(R.string.ps_sheet_freetext_title)
+    DocumentScreenScaffold(
+        fileName = fileName,
+        chrome = PdfSignerTopBarChrome.BackShareOverflow,
+        showBand = true,
+        page = page,
+        pageCount = pageCount,
+        onBack = onBack,
+        onShare = onShare,
+        onMenuItem = { item ->
+            when (item) {
+                OverflowMenuItem.OpenPdf -> onOpenPdf()
+                OverflowMenuItem.ExportShare -> onExportShare()
+                OverflowMenuItem.About -> onAbout()
+            }
+        },
+        modifier = modifier,
+        onBandClick = onBandClick,
+        pageOverlay = {
+            Box(Modifier.offset(54.dp, 160.dp).size(220.dp, 64.dp)) {
+                FreeTextItemFrame(text = text, sizePt = sizePt)
+            }
+        },
+        overlay = {
+            SheetOverlay(onDismissRequest = onDismissRequest) {
+                PdfSignerSheet(
+                    minHeight = PdfSignerDimensions.FreeTextSheetHeight,
+                    bottomPadding = PdfSignerDimensions.FreeTextSheetBottomSlack,
+                    paneTitle = title,
+                ) {
+                    Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
+                        Spacer(Modifier.height(PdfSignerDimensions.SheetTitleGap))
+                        Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
+                        Spacer(Modifier.height(9.dp))
+                        PdfSignerTextField(
+                            value = text,
+                            onValueChange = onTextChange,
+                            modifier = Modifier.fillMaxWidth(),
+                            height = PdfSignerDimensions.FieldEditorHeight,
+                            contentDescription = title,
+                        )
+                        Spacer(Modifier.height(18.dp))
+                        Text(stringResource(R.string.ps_sheet_freetext_size), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
+                        Spacer(Modifier.height(7.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            StepperPill(
+                                label = "A-",
+                                contentDescription = stringResource(R.string.ps_action_smaller_text),
+                                enabled = sizePt > sizeRange.start,
+                                onClick = { onSizeChange((sizePt - 1).coerceIn(sizeRange.start, sizeRange.endInclusive)) },
+                            )
+                            Spacer(Modifier.width(16.dp))
+                            Box(Modifier.width(68.dp), contentAlignment = Alignment.Center) {
+                                Text(stringResource(R.string.ps_size_pt, sizePt), style = MaterialTheme.typography.fieldText, color = colors.onSurface)
+                            }
+                            StepperPill(
+                                label = "A+",
+                                contentDescription = stringResource(R.string.ps_action_larger_text),
+                                enabled = sizePt < sizeRange.endInclusive,
+                                onClick = { onSizeChange((sizePt + 1).coerceIn(sizeRange.start, sizeRange.endInclusive)) },
+                            )
+                            Spacer(Modifier.width(24.dp))
+                            PdfSignerButton(
+                                text = stringResource(R.string.ps_action_done),
+                                onClick = onDone,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+            }
+        },
+    )
+}
+
+/** Default free-text size range in points (the master shows 18 pt; not specified by the masters — open question in reports/T13a.md). */
+val FreeTextSizeRange: ClosedRange<Int> = 6..72
+
+/** Stepper pill of S06: 52×48 `surfaceContainerHighest` full pill, 16 sp `onSurface` label. */
+@Composable
+private fun StepperPill(label: String, contentDescription: String, enabled: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val alpha = if (enabled) 1f else 0.38f
+    Box(
+        Modifier
+            .size(52.dp, PdfSignerDimensions.ButtonHeight)
+            .clip(PdfSignerShape.pill)
+            .background(colors.surfaceContainerHighest.copy(alpha = alpha), PdfSignerShape.pill)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = contentDescription },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.stepperLabel,
+            color = colors.onSurface.copy(alpha = alpha),
+        )
+    }
+}

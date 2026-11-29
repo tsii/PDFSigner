@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PDF Signer — :ui chrome strings (T13a).
+
+  English first, i18n-ready (N6): every user-visible chrome string of the M3
+  chrome lives here; composables never hard-code UI text. Labels are verbatim
+  from the approved screen masters (docs/design). Prefix `ps_` keeps these
+  collision-free with the app module's resources. Sample content carried by the
+  screen skeletons (file names, form values) is data, not UI text, and lives in
+  code (SampleData).
+-->
+<resources>
+    <!-- App -->
+    <string name="ps_app_name">PDF Signer</string>
+
+    <!-- Actions -->
+    <string name="ps_action_open_pdf">Open PDF</string>
+    <string name="ps_action_share">Share</string>
+    <string name="ps_action_share_ellipsis">Share...</string>
+    <string name="ps_action_cancel">Cancel</string>
+    <string name="ps_action_done">Done</string>
+    <string name="ps_action_delete">Delete</string>
+    <string name="ps_action_clear">Clear</string>
+    <string name="ps_action_place_on_page">Place on page</string>
+    <string name="ps_action_go">Go</string>
+    <string name="ps_action_back">Back</string>
+    <string name="ps_action_more">More options</string>
+    <string name="ps_action_edit">Edit</string>
+    <string name="ps_action_previous_page">Previous page</string>
+    <string name="ps_action_next_page">Next page</string>
+    <string name="ps_action_smaller_text">Smaller text</string>
+    <string name="ps_action_larger_text">Larger text</string>
+
+    <!-- Overflow menu: strictly Open PDF · Export / Share… · About -->
+    <string name="ps_menu_export_share">Export / Share…</string>
+    <string name="ps_menu_about">About</string>
+
+    <!-- Page band and pager -->
+    <string name="ps_page_of">Page %1$d of %2$d</string>
+    <string name="ps_go_to_page">Go to page:</string>
+    <string name="ps_page_slider">Page slider</string>
+
+    <!-- Document tools -->
+    <string name="ps_tool_pen">Pen</string>
+    <string name="ps_tool_text">Text</string>
+    <string name="ps_tool_sign">Sign</string>
+
+    <!-- Pen sheet (S03) -->
+    <string name="ps_sheet_pen_title">Pen</string>
+    <string name="ps_sheet_pen_colour">Colour</string>
+    <string name="ps_sheet_pen_thickness">Thickness</string>
+    <string name="ps_sheet_pen_velocity_hint">Velocity pen: faster = thinner, slower = wider</string>
+    <string name="ps_thickness_pt">%1$.1f pt</string>
+    <string name="ps_cd_pen_colour">Pen colour %1$s</string>
+
+    <!-- Signature capture sheet (S04) -->
+    <string name="ps_sheet_signature_title">Draw signature</string>
+    <string name="ps_sheet_signature_hint">Sign with your finger inside the box.</string>
+    <string name="ps_sheet_signature_note">A saved signature can be placed later from Sign.</string>
+
+    <!-- Placed signature sheet (S04b) -->
+    <string name="ps_sheet_placed_title">Placed signature</string>
+    <string name="ps_sheet_placed_hint">Drag to move, pinch a corner handle to rescale.</string>
+
+    <!-- Field editors sheet (S05) -->
+    <string name="ps_sheet_fields_country">Country</string>
+    <string name="ps_sheet_fields_delivery">Delivery preference</string>
+
+    <!-- Free text sheet (S06) -->
+    <string name="ps_sheet_freetext_title">Free text</string>
+    <string name="ps_sheet_freetext_size">Size</string>
+    <string name="ps_size_pt">%1$d pt</string>
+    <string name="ps_freetext_item_hint">%1$d pt — drag to move</string>
+
+    <!-- Export / share dialog (S07) -->
+    <string name="ps_dialog_export_title">Export</string>
+    <string name="ps_export_mode_flattened">Flattened final PDF</string>
+    <string name="ps_export_mode_flattened_caption">Fill baked into pages. Not editable.</string>
+    <string name="ps_export_mode_prefilled">Prefilled editable fields</string>
+    <string name="ps_export_mode_prefilled_caption">Fields stay editable; ink as annotation.</string>
+    <string name="ps_dialog_export_caption">Saves to device and opens the system share sheet.</string>
+    <string name="ps_export_file_name">Export file name</string>
+
+    <!-- Empty state (S01) -->
+    <string name="ps_empty_title">No document open</string>
+    <string name="ps_empty_body_1">Open a PDF from your files</string>
+    <string name="ps_empty_body_2">or share one into the app.</string>
+    <string name="ps_empty_illustration">Document illustration</string>
+
+    <!-- Matching-state placeholders (page content and system surfaces the masters label as reference only) -->
+    <string name="ps_placeholder_page">PDF page</string>
+    <string name="ps_placeholder_ime">System IME — reference only</string>
+</resources>

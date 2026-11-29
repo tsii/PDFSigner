@@ -1,0 +1,32 @@
+# PDF Signer — .gitignore (T1 scaffold; T13a adds the ui modules)
+
+# Gradle
+.gradle/
+/build/
+/app/build/
+/ui/build/
+/ui-preview/build/
+/local.properties
+
+# IDE
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reproducible artifacts are kept locally and pinned by sha256 in reports (project convention).
+/artifacts/
+
+# Android Studio / APK outputs copied outside build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.log
