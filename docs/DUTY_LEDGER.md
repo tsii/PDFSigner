@@ -33,3 +33,6 @@ verify against the ledger duty, not the brief's restatement of it. A FAIL-2 re-i
 - 2026-11-29: Lanes filled from `docs/PLAN_CONSOLIDATED.md` (planner seat sa-9810c9f4);
   target-file column to be filled by each lane brief (briefs must quote their ledger duties
   verbatim).
+- 2026-11-29: CD-25-64 deputy decision for T0a: the five explicitly enumerated fixture PDFs
+  are authoritative; `done_when`'s "6 PDFs" is a counting slip. Deliver five PDFs plus the
+  sha256 list and note the discrepancy in the T0a report (advisory option A).
