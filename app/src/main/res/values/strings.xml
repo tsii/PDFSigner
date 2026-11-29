@@ -10,4 +10,7 @@
 
     <!-- Accessibility description of the document surface (the custom View host). -->
     <string name="document_surface_description">Document surface</string>
+
+    <!-- Page indicator fed by the surface's page-change hook (D-F1-multipage). -->
+    <string name="page_indicator">Page %1$d of %2$d</string>
 </resources>
