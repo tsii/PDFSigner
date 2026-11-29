@@ -30,3 +30,9 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-19 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-6: `Token.Keyword` declared but never produced — dead subtype | P3 | T6 stage 2 (cleanup) |
 | OW-20 | REVIEW_T2R_port.md (`3d51301`) | T2R.md says "Only dep: BouncyCastle 1.72" but the POM declares three artifacts (bcprov/bcpkix/bcutil) — wording | P3 | T2R report polish at next engine touch |
 | OW-21 | REVIEW_T2R_port.md (`3d51301`) | The T3 caveat forbids the AWT PDFRenderer but never names the positive alternative — the T3 brief must explicitly steer to the platform `android.graphics.pdf.PdfRenderer` behind `TileSource` | P3 | **T3 brief** (binding when dispatching T3) |
+| OW-22 | REVIEW_T0a_fixtures.md (`843a84e`) | **P2-1: form.pdf checkbox + radio are state-less** (no /V name, no /AS, no /AP, no /NeedAppearances) — filling silently no-ops, plain viewers render blank; checkForm() only counts types so nothing catches it | P2 | **T0a-fix lane (dispatched immediately in the free slot)**: add /AP + /AS + /V + NeedAppearances handling, regenerate, re-witness, amend sha256sum — must land before T5/T9 witnesses rely on it |
+| OW-23 | REVIEW_T0a_fixtures.md (`843a84e`) | Missing /SigFlags in form.pdf | P3 | T0a-fix lane |
+| OW-24 | REVIEW_T0a_fixtures.md (`843a84e`) | checkCurvedText() witness is compression-brittle | P3 | T0a-fix lane (robust witness) |
+| OW-25 | REVIEW_T0a_fixtures.md (`843a84e`) | "6 PDFs" KDoc leftover (ruling A: 5) | P3 | T0a-fix lane |
+| OW-26 | REVIEW_T0a_fixtures.md (`843a84e`) | Slight run/rect overlap in font-undeclared.pdf | P3 | T0a-fix lane |
+| OW-27 | REVIEW_T0a_fixtures.md (`843a84e`) | No persisted cross-JVM hash log | P3 | T0a-fix lane (persist the hash log to reports/) |
