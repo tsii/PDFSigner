@@ -39,3 +39,8 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-28 | REVIEW_T4b_inkview.md (`7ae1482`) | `ACTION_CANCEL` clears the in-flight stroke without `invalidate()` — ghost pixels until next unrelated redraw | P3 | Surface owner lane (T3 or integration) — one-line fix + test |
 | OW-29 | REVIEW_T4b_inkview.md (`7ae1482`) | Stale KDoc in the capture helper still says "PixelCopy" (software capture is the actual path) | P3 | T3/surface polish |
 | OW-30 | REVIEW_T4b_inkview.md (`7ae1482`) | Frame-pacing witness is software-vsync (every delta exactly 16.67 ms on swiftshader_indirect), not a hardware lock; the sound hot-path evidence is per-move cost (190 µs). Real-device 60 Hz feel remains the client's post-handover step | P3 | **T14 suite**: record the witness quality per duty D-N1-latency; real-device stays client-side per AGENTS release gate |
+| OW-31 | REVIEW_T0a-fix.md (`b49fab4`) | Stale hash reference in reports/T0a.md (points at pre-fix hashes; needs the merge pointer) | P3 | T0a report polish at next fixture touch |
+| OW-32 | REVIEW_T0a-fix.md (`b49fab4`) | Hash log uses a CWD-relative path (not repo-anchored) | P3 | Next fixture touch |
+| OW-33 | REVIEW_T0a-fix.md (`b49fab4`) | Report wording on OW-24 slightly off vs. implementation | P3 | Next fixture touch |
+| OW-34 | REVIEW_T0a-fix.md (`b49fab4`) | Fill round-trip witness covers only unCheck + radio→red (not the full type set) | P3 | T5/T9 witnesses extend the round-trip coverage |
+| OW-35 | REVIEW_T0a-fix.md (`b49fab4`) | Staged deletion of a watchdog_log row found in the fixtures worktree — NOT committed; restored by the orchestrator (verified: main log intact, 63 rows) | P3 (closed) | Closed by restoration; log-integrity check noted |
