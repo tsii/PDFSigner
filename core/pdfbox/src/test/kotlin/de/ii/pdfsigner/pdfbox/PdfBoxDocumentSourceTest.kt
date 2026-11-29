@@ -3,10 +3,9 @@ package de.ii.pdfsigner.pdfbox
 import de.ii.pdfsigner.core.DocumentOpenException
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.Uri
-import org.apache.pdfbox.Loader
-import org.apache.pdfbox.pdmodel.PDDocument
-import org.apache.pdfbox.pdmodel.PDPage
-import org.apache.pdfbox.pdmodel.common.PDRectangle
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
@@ -20,11 +19,12 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 /**
- * T2 unit tests (JVM) for the document load path (D-F1-import): open from a content-stream
- * [Uri] (the same path a SAF `content://` Uri and a share-intent Uri take on Android),
- * page count, per-page MediaBox in contract user space, ownership/replacement, and
- * failure modes. What remains for the emulator UI test (picker + real share intent,
- * booked T14) is documented in reports/T2.md.
+ * T2 unit tests (JVM), ported by T2R to the pdfbox-android engine: open from a
+ * content-stream [Uri] (the same path a SAF `content://` Uri and a share-intent Uri take
+ * on Android), page count, per-page MediaBox in contract user space (incl. OW-13:
+ * inheritance from the /Pages parent), ownership/replacement, and failure modes. What
+ * remains for the emulator UI test (picker + real share intent, booked T14) is
+ * documented in reports/T2.md and reports/T2R.md.
  */
 class PdfBoxDocumentSourceTest {
 
@@ -36,10 +36,7 @@ class PdfBoxDocumentSourceTest {
     }
 
     private fun sourceWith(vararg docs: Pair<String, ByteArray>): PdfBoxDocumentSource =
-        PdfBoxDocumentSource(MapOpers(docs))
-
-    private fun MapOpers(docs: Array<out Pair<String, ByteArray>>) =
-        MapOpener(mutableMapOf(*docs))
+        PdfBoxDocumentSource(MapOpener(mutableMapOf(*docs)))
 
     private val uri = Uri("content://test.provider/documents/doc.pdf")
 
@@ -57,6 +54,23 @@ class PdfBoxDocumentSourceTest {
         // User-space contract: 1/72", origin bottom-left, y-up — MediaBox maps directly.
         assertEquals(PdfRect(left = 0f, bottom = 0f, top = 200f, right = 300f), document.mediaBox(0))
         assertEquals(PdfRect(left = 20f, bottom = 30f, top = 430f, right = 320f), document.mediaBox(1))
+    }
+
+    /**
+     * OW-13 (RV-C on T2): a page without its own /MediaBox must resolve the box from the
+     * /Pages parent (the engine's `PDPageTree.getInheritableAttribute` path) — non-zero
+     * origin, so a fallback default cannot masquerade as a pass. A page WITH its own box
+     * overrides the parent.
+     */
+    @Test
+    fun `mediaBox is inherited from the pages parent and overridden per page`() {
+        val source = sourceWith(uri.value to TestPdfs.inheritedMediaBox())
+
+        val document = source.openDocument(uri)
+
+        assertEquals(2, document.pageCount)
+        assertEquals(PdfRect(left = 20f, bottom = 30f, top = 430f, right = 320f), document.mediaBox(0))
+        assertEquals(PdfRect(left = 0f, bottom = 0f, top = 50f, right = 100f), document.mediaBox(1))
     }
 
     @Test
@@ -91,7 +105,7 @@ class PdfBoxDocumentSourceTest {
             "content://t/b.pdf" to TestPdfs.blankPages(
                 floatArrayOf(0f, 0f, 10f, 10f), floatArrayOf(0f, 0f, 10f, 10f)),
         )
-        val source = PdfBoxDocumentSource(MapOpener(store))
+        val source = PdfBoxDocumentSource { u -> ByteArrayInputStream(store[u.value]!!) }
         source.openDocument(Uri("content://t/a.pdf"))
         val second = source.openDocument(Uri("content://t/b.pdf"))
         assertEquals(2, second.pageCount)
@@ -123,12 +137,13 @@ class PdfBoxDocumentSourceTest {
     }
 
     /**
-     * Cross-authoring evidence: a PDF **written by PDFBox** (as export lanes T9 will do)
-     * round-trips through the file-backed opener variant — page count and MediaBox survive.
+     * Cross-authoring evidence: a PDF **written by the engine** (as export lanes T9 will
+     * do) round-trips through the file-backed opener variant — page count and MediaBox
+     * survive.
      */
     @Test
-    fun `pdfbox-authored pdf round-trips via file-backed opener`() {
-        val temp = File.createTempFile("t2-fixture", ".pdf").apply { deleteOnExit() }
+    fun `engine-authored pdf round-trips via file-backed opener`() {
+        val temp = File.createTempFile("t2r-fixture", ".pdf").apply { deleteOnExit() }
         PDDocument().use { doc ->
             listOf(
                 PDRectangle(200f, 100f),
@@ -142,7 +157,7 @@ class PdfBoxDocumentSourceTest {
             doc.save(temp)
         }
         // Sanity: the file really is what we wrote.
-        assertEquals(3, Loader.loadPDF(temp).numberOfPages)
+        assertEquals(3, PDDocument.load(temp).numberOfPages)
 
         val fileUri = Uri(temp.toURI().toString()) // file:// — legal Uri form per contract KDoc
         val source = PdfBoxDocumentSource { u -> FileInputStream(File(u.value.removePrefix("file:"))) }

@@ -1,32 +1,36 @@
 package de.ii.pdfsigner.pdfbox.isolated
 
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
+import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
+import com.tom_roush.pdfbox.pdmodel.font.PDType0Font
+import com.tom_roush.pdfbox.pdmodel.interactive.form.PDCheckBox
+import com.tom_roush.pdfbox.pdmodel.interactive.form.PDTextField
 import de.ii.pdfsigner.core.Uri
-import org.apache.pdfbox.Loader
-import org.apache.pdfbox.pdmodel.PDDocument
-import org.apache.pdfbox.pdmodel.PDPage
-import org.apache.pdfbox.pdmodel.PDPageContentStream
-import org.apache.pdfbox.pdmodel.common.PDRectangle
-import org.apache.pdfbox.pdmodel.font.PDType0Font
-import org.apache.pdfbox.pdmodel.interactive.form.PDCheckBox
-import org.apache.pdfbox.pdmodel.interactive.form.PDTextField
+import de.ii.pdfsigner.pdfboxshims.PortShims
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 
 /**
- * T2 evidence runner — executed by [de.ii.pdfsigner.pdfbox.NoAwtSmokeTest] inside a
- * URLClassLoader where `java.awt`/`javax.imageio` classes are unreachable, simulating the
- * one hard API difference between desktop JVM and Android/ART (Android ships no `java.awt`).
+ * T2R evidence runner — executed by [de.ii.pdfsigner.pdfbox.NoAwtSmokeTest] inside a
+ * URLClassLoader where `java.awt`/`javax.imageio`/`javax.swing` classes are unreachable,
+ * simulating the one hard API difference between desktop JVM and Android/ART (Android
+ * ships no `java.awt`).
  *
- * **Evidence outcome (PDFBox 3.0.8, pinned 2026-11-29):** the run does NOT complete. It
- * dies with `NoClassDefFoundError: java/awt/Point` from `PDDocument.<clinit>` (bytecode
- * offset 41, `new java/awt/Point`) — an OS X JDK-8 workaround whose catch table covers
- * only `IOException` and `UnsatisfiedLinkError`, so the `NoClassDefFoundError`/`LinkageError`
- * Android throws escapes the static initializer. Plain PDFBox 3.0.8 therefore cannot even
- * load a PDF on Android; see reports/T2.md (engine evidence) and the orchestrator consult.
+ * **Flipped by T2R (OW-12, RV-C on T2):** with the adopted pdfbox-android port this run
+ * now COMPLETES the full engine path — load → AcroForm read/fill (appearance generation
+ * via standard-14 fonts) → export round-trip → Type0 subsetting — proving the entire
+ * path is java.awt-free. The port replaces AWT internally with its own shims (bytecode:
+ * 0 java.awt references across all 902 classes). Plain PDFBox 3.0.8 died here at
+ * `PDDocument.<clinit>` with `NoClassDefFoundError: java/awt/Point` (T2's pinned blocker).
  *
- * If the engine is later patched or swapped such that this path becomes AWT-free, this
- * runner completes and NoAwtSmokeTest re-flips from "pins the blocker" to "proves the path".
+ * Because the port logs via android.util.Log and loads font resources via
+ * PDFBoxResourceLoader/AssetManager, this runner bootstraps the test-only android.*
+ * shims (:pdfbox-shims, also loaded by the isolated loader) from the
+ * `t2r.portAssets` system property (the port's extracted AAR assets).
  *
  * Self-contained on purpose: no JUnit/kotlin-test (which the isolated loader does not
  * carry); plain `check()` and a summary String result.
@@ -34,12 +38,17 @@ import java.io.File
 object SmokeRunner {
 
     /**
-     * Runs the engine smoke path without AWT. Returns `OK <summary>` on success (engine
-     * patched/ported); throws `NoClassDefFoundError: java/awt/Point` from
-     * `PDDocument.<clinit>` on plain PDFBox 3.0.8 — which is itself the recorded evidence.
+     * Runs the full engine smoke path without AWT. Returns `OK <summary>` on success —
+     * the T2R path-proof that the adopted port's engine path never touches java.awt.
      */
     @JvmStatic
     fun run(): String {
+        // Bootstrap the android.* shims for the port (Log + AssetManager over the port's
+        // own extracted AAR assets), then init the port's resource loader.
+        val assetsDir = File(System.getProperty("t2r.portAssets") ?: error("t2r.portAssets not set"))
+        check(assetsDir.isDirectory) { "no port assets at $assetsDir — run tools/pdfbox_port_assets.sh" }
+        PDFBoxResourceLoader.init(PortShims.context(assetsDir))
+
         val uri = Uri("content://isolated/form.pdf")
         val fixture = de.ii.pdfsigner.pdfbox.TestPdfs.acroForm()
         val source = de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource { u ->
@@ -65,7 +74,7 @@ object SmokeRunner {
         var fields = 0
         var nameOk = false
         var checkOk = false
-        Loader.loadPDF(filled).use { reloaded ->
+        PDDocument.load(filled).use { reloaded ->
             fields = reloaded.documentCatalog.acroForm.fields.size
             nameOk = reloaded.documentCatalog.acroForm.getField("FullName").valueAsString == "Ada Lovelace"
             checkOk = reloaded.documentCatalog.acroForm.getField("Agreed").valueAsString == onValue
@@ -84,7 +93,7 @@ object SmokeRunner {
                 cs.showText("Subset without AWT"); cs.endText()
             }
             val out = ByteArrayOutputStream().also { doc.save(it) }.toByteArray()
-            Loader.loadPDF(out).use { reloaded ->
+            PDDocument.load(out).use { reloaded ->
                 val page = reloaded.getPage(0)
                 val fontName = page.resources.fontNames.first()
                 val rereadFont = page.resources.getFont(fontName) as PDType0Font

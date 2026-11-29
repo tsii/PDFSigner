@@ -3,3 +3,4 @@
 .gradle/
 core/build/
 pdfbox/build/
+pdfbox-shims/build/

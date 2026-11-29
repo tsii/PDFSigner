@@ -1,52 +1,51 @@
 package de.ii.pdfsigner.pdfbox
 
 import de.ii.pdfsigner.core.Uri
-import org.apache.pdfbox.Loader
-import org.apache.pdfbox.pdmodel.PDDocument
-import org.apache.pdfbox.pdmodel.PDPage
-import org.apache.pdfbox.pdmodel.PDPageContentStream
-import org.apache.pdfbox.pdmodel.common.PDRectangle
-import org.apache.pdfbox.pdmodel.font.PDType0Font
-import org.apache.pdfbox.pdmodel.interactive.form.PDCheckBox
-import org.apache.pdfbox.pdmodel.interactive.form.PDTextField
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
+import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
+import com.tom_roush.pdfbox.pdmodel.font.PDType0Font
+import com.tom_roush.pdfbox.pdmodel.interactive.form.PDCheckBox
+import com.tom_roush.pdfbox.pdmodel.interactive.form.PDTextField
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.InputStream
-import kotlin.io.path.createTempFile
-import kotlin.io.path.outputStream
-import kotlin.io.path.writeBytes
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * T2 **engine evidence** (OPEN_QUESTIONS: plain Apache PDFBox vs. Android port).
+ * T2 **engine evidence**, ported by T2R to the pdfbox-android port (PDFBox 2.0.27 lineage).
  *
- * Not a functional test of T2 features — a repeatable proof of the capabilities the later
- * lanes need from the engine, all on plain PDFBox 3.0.8, no Android port:
+ * Repeatable proof of the capabilities the later lanes need from the engine:
  *  - **load** (parse a hand-written, spec-shaped PDF),
  *  - **AcroForm read + fill** (text field appearance generation, checkbox on-state) — T5,
  *  - **export** (save filled doc to bytes and re-read it) — T9,
  *  - **Type0/TrueType subsetting** (embedded subset far smaller than the source font) — T6/T9.
  *
- * The AWT-independence of exactly this path is proven separately by [NoAwtSmokeTest]
- * (Android has no `java.awt`); DEX feasibility against android-37.2 by
- * tools/pdfbox_android_dex_check.sh. Evidence summary: reports/T2.md.
+ * AWT independence of exactly this path is proven by [NoAwtSmokeTest] (isolated loader,
+ * java.awt unreachable); the same battery runs on ART in src/androidTest. Evidence
+ * summary: reports/T2R.md.
  */
 class EngineCapabilitySmokeTest {
 
     private val uri = Uri("content://test.provider/documents/form.pdf")
 
+    @BeforeTest
+    fun initPort() = PortTestInit.init()
+
     private fun sourceWith(fixture: ByteArray): PdfBoxDocumentSource {
         val store = mutableMapOf(uri.value to fixture)
         return PdfBoxDocumentSource { u ->
             val bytes = store[u.value] ?: throw java.io.FileNotFoundException(u.value)
-            java.io.ByteArrayInputStream(bytes)
+            ByteArrayInputStream(bytes)
         }
     }
 
     @Test
-    fun `acroForm read fill and export round-trip on plain pdfbox`() {
+    fun `acroForm read fill and export round-trip on the port`() {
         val source = sourceWith(TestPdfs.acroForm())
         val document = source.openDocument(uri)
 
@@ -62,14 +61,14 @@ class EngineCapabilitySmokeTest {
         nameField.setValue("Ada Lovelace")
         agreedField.check()
         val onValue = agreedField.onValue
-        assertEquals(true, agreedField.isChecked, "checkbox value must be on (${onValue})")
+        assertEquals(true, agreedField.isChecked, "checkbox value must be on ($onValue)")
 
         // EXPORT: save the filled document to bytes (export-lane precursor).
         val filled = ByteArrayOutputStream().also { document.pdf.save(it) }.toByteArray()
         source.close()
 
         // Round-trip: re-load the exported bytes as a fresh reader would.
-        Loader.loadPDF(filled).use { reloaded ->
+        PDDocument.load(filled).use { reloaded ->
             assertEquals(1, reloaded.numberOfPages)
             val rereadForm = reloaded.documentCatalog.acroForm
             assertEquals("Ada Lovelace", rereadForm.getField("FullName").valueAsString)
@@ -100,7 +99,7 @@ class EngineCapabilitySmokeTest {
             val out = ByteArrayOutputStream().also { doc.save(it) }.toByteArray()
 
             // Re-read the saved document: the embedded font must be present and a true subset.
-            Loader.loadPDF(out).use { reloaded ->
+            PDDocument.load(out).use { reloaded ->
                 val rereadFont = reloaded.getPage(0).resources.fontNames
                     .map { reloaded.getPage(0).resources.getFont(it) }
                     .filterIsInstance<PDType0Font>()
@@ -108,7 +107,7 @@ class EngineCapabilitySmokeTest {
                 val embedded = rereadFont.fontDescriptor.fontFile2.toByteArray().size
                 assertTrue(embedded in 1 until originalTtfSize.toInt(),
                     "embedded subset must be non-empty and smaller than the $originalTtfSize-byte source (was $embedded)")
-                println("T2 evidence: Type0 subset embedded = $embedded bytes (source TTF = $originalTtfSize bytes)")
+                println("T2R evidence: Type0 subset embedded = $embedded bytes (source TTF = $originalTtfSize bytes)")
             }
         }
     }

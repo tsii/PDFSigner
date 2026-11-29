@@ -4,12 +4,13 @@ import de.ii.pdfsigner.core.DocState
 import de.ii.pdfsigner.core.OpenedDocument
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.Uri
-import org.apache.pdfbox.pdmodel.PDDocument
-import org.apache.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPage
 
 /**
- * Engine handle for one opened document: the PDFBox [PDDocument] attached out-of-band to
+ * Engine handle for one opened document: the port's [PDDocument] attached out-of-band to
  * the contract's [OpenedDocument] (see the contract KDoc in `core/DocumentSource.kt`).
+ * Engine: pdfbox-android port 2.0.27.0 (PDFBox 2.0.27 lineage) — see reports/T2R.md.
  *
  * **Minimal load API for the surface lanes (T2 scope, per plan):** [pageCount] and
  * [mediaBox] — nothing else. Tiles are T3, forms are T5, export is T9.
@@ -22,7 +23,7 @@ class PdfBoxDocument internal constructor(
 ) {
     /** Total page count of the open document. */
     val pageCount: Int
-        get() = pdf.numberOfPages
+        get() = pdf.getNumberOfPages()
 
     /**
      * The raw `MediaBox` of the 0-based page [pageIndex], expressed in **PDF user-space

@@ -7,8 +7,9 @@ import java.io.InputStream
 /**
  * Opens a readable byte stream for a document [Uri] (D-F1-import).
  *
- * Core and this engine module are JVM-only, so the Android side (app module) supplies the
- * only implementation needed in production: `ContentResolver.openInputStream(...)` wrapped
+ * Core is JVM-only and the engine module (:pdfbox, an android library since the T2R port
+ * swap) consumes this interface, so the Android side (app module) supplies the only
+ * implementation needed in production: `ContentResolver.openInputStream(...)` wrapped
  * for both entry points of the duty —
  *  - **system file picker (SAF)**: `ActivityResultContracts.OpenDocument` returns a
  *    `content://` Uri;

@@ -1,0 +1,6 @@
+# T2R lane worktree ignores. At merge into the scaffolded tree this file is deleted with
+# the other harness files; the repo-root .gitignore (T1) plus core/.gitignore cover the
+# hoisted layout (see OWED_ITEMS OW-3 for the hoist-time adjustment).
+local.properties
+artifacts/
+core/build/

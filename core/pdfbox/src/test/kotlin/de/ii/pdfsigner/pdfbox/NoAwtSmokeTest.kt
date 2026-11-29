@@ -1,5 +1,6 @@
 package de.ii.pdfsigner.pdfbox
 
+import de.ii.pdfsigner.pdfbox.isolated.SmokeRunner
 import java.io.File
 import java.net.URL
 import java.net.URLClassLoader
@@ -8,36 +9,35 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 /**
- * T2 evidence — **pins the Android blocker of plain Apache PDFBox 3.0.8** (OPEN_QUESTIONS:
- * plain PDFBox vs. Android port).
+ * T2R evidence — **path-proof smoke: the full engine path on the adopted pdfbox-android
+ * port is java.awt-free** (OPEN_QUESTIONS resolution; OW-12 flip, RV-C on T2).
  *
- * Mechanism: [SmokeRunner] runs the full engine path (load → AcroForm read/fill → export
- * → Type0 subsetting) inside a parent-less [URLClassLoader] whose `loadClass` refuses
- * `java.awt.*`/`javax.imageio`/`javax.swing` — the one hard API difference to Android
- * (which ships no `java.awt` at all).
+ * Mechanism: [SmokeRunner] runs the full engine path (load → AcroForm read/fill with
+ * generated appearances → export round-trip → Type0 subsetting) inside a parent-less
+ * [URLClassLoader] whose `loadClass` refuses `java.awt.*`/`javax.imageio`/`javax.swing` —
+ * the one hard API difference to Android (which ships no `java.awt` at all). The runner
+ * bootstraps the port's android requirements (Log, AssetManager) from the test-only
+ * :pdfbox-shims classes, which the same isolated loader loads.
  *
- * Recorded outcome (PDFBox 3.0.8, 2026-11-29): the run fails with
- * `NoClassDefFoundError: java/awt/Point` raised in `PDDocument.<clinit>` — an OS X
- * JDK-8 workaround (`Raster.createBandedRaster` probe) whose catch table covers only
- * `IOException` and `UnsatisfiedLinkError`. On Android/ART the missing-class error is a
- * `LinkageError` and escapes the static initializer: **plain PDFBox 3.0.8 cannot load a
- * PDF on Android**. Full evidence: reports/T2.md; engine swap decision: orchestrator.
- *
- * If a patched or ported engine is adopted, flip this test back: run [SmokeRunner] to
- * completion and assert its `OK ...` summary — then it proves AWT independence instead.
+ * Recorded history: with plain Apache PDFBox 3.0.8 this run died with
+ * `NoClassDefFoundError: java/awt/Point` raised in `PDDocument.<clinit>` (T2's pinned
+ * blocker; the static initializer executes `new java/awt/Point` unconditionally). With
+ * the adopted port (bytecode: 0 java.awt references across all 902 classes) the run
+ * completes — the assertion below now PROVES the AWT-free path instead of pinning the
+ * blocker.
  */
 class NoAwtSmokeTest {
 
     @Test
-    fun `pins the android blocker - plain pdfbox needs java_awt at PDDocument clinit`() {
+    fun `full engine path completes with java awt unreachable - port needs no AWT`() {
         val classpath = listOf(
             codeSourceOf("de.ii.pdfsigner.pdfbox.isolated.SmokeRunner"), // test classes dir
             codeSourceOf("de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource"),  // engine module classes
             codeSourceOf("de.ii.pdfsigner.core.Uri"),                     // contract module
-            codeSourceOf("org.apache.pdfbox.Loader"),                      // pdfbox
-            codeSourceOf("org.apache.pdfbox.io.IOUtils"),                  // pdfbox-io
-            codeSourceOf("org.apache.fontbox.ttf.TrueTypeFont"),           // fontbox
-            codeSourceOf("org.apache.commons.logging.LogFactory"),        // commons-logging
+            codeSourceOf("com.tom_roush.pdfbox.pdmodel.PDDocument"),      // pdfbox-android port
+            codeSourceOf("com.tom_roush.fontbox.ttf.TrueTypeFont"),        // port fontbox
+            codeSourceOf("com.tom_roush.pdfbox.android.PDFBoxResourceLoader"), // port android glue
+            codeSourceOf("de.ii.pdfsigner.pdfboxshims.PortShims"),         // :pdfbox-shims jar (android.* shims)
             codeSourceOf("kotlin.KotlinVersion"),                         // kotlin-stdlib
         ).map(::toUrl).toTypedArray()
 
@@ -62,22 +62,21 @@ class NoAwtSmokeTest {
             loader.loadClass("java.awt.image.BufferedImage")
         }
 
-        // The pinned blocker: the engine path dies at PDDocument.<clinit> on missing
-        // java/awt/Point. Reflective call wraps it in InvocationTargetException.
-        val invocation = assertFailsWith<java.lang.reflect.InvocationTargetException> {
-            runnerClass.getMethod("run").invoke(null)
-        }
-        val cause = generateSequence<Throwable>(invocation) { it.cause }
-            .firstOrNull { it is NoClassDefFoundError || it is ExceptionInInitializerError }
-        assertTrue(
-            cause is NoClassDefFoundError && (cause.message ?: "").contains("java/awt/Point"),
-            "expected NoClassDefFoundError java/awt/Point from PDDocument.<clinit>, got: " +
-                (cause?.let { "${it::class.java.name}: ${it.message}" } ?: "no linkage error: $invocation"),
-        )
-        // And it really is the PDDocument static initializer that raised it.
-        val frame = invocation.stackTrace.firstOrNull { it.className.endsWith("PDDocument") && it.methodName == "<clinit>" }
-            ?: cause?.stackTrace?.firstOrNull { it.className.endsWith("PDDocument") && it.methodName == "<clinit>" }
-        assertTrue(frame != null, "expected PDDocument.<clinit> in the failure stack, got: $invocation")
+        // Sanity: the isolated loader resolves the android.* surface from the shims jar
+        // (constructible Context with an asset dir — the framework stub is not in play),
+        // and it is NOT the mockable android.jar.
+        val shimContextClass = loader.loadClass("android.content.Context")
+        check(shimContextClass.classLoader === loader)
+        shimContextClass.getConstructor(java.io.File::class.java)
+
+        // The path proof: the FULL engine path (load → fill → export → Type0 subset)
+        // completes with java.awt unreachable. Any linkage error fails the test.
+        System.setProperty("t2r.portAssets", PortTestInit.assetsDir.absolutePath)
+        @Suppress("UNCHECKED_CAST")
+        val result = runnerClass.getMethod("run").invoke(null) as String
+        assertTrue(result.startsWith("OK "),
+            "expected 'OK <summary>' from the AWT-free full engine path, got: '$result'")
+        println("T2R path-proof: $result")
     }
 
     private fun codeSourceOf(className: String): URL =
