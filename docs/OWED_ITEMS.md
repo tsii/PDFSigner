@@ -28,3 +28,5 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-17 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-4: `family` is the raw /DA resource name (F1, Helv); no /DR→face mapping — stage 2/3/export must map names to faces | P3 | **T6 stages 2-3 + T9 export** (load-bearing for F2) |
 | OW-18 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-5: hand-off test asserts `partialFamily` only; no context-equality test; no test that the stage-3 stub throws | P3 | T6 stage 2 (test gaps) |
 | OW-19 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-6: `Token.Keyword` declared but never produced — dead subtype | P3 | T6 stage 2 (cleanup) |
+| OW-20 | REVIEW_T2R_port.md (`3d51301`) | T2R.md says "Only dep: BouncyCastle 1.72" but the POM declares three artifacts (bcprov/bcpkix/bcutil) — wording | P3 | T2R report polish at next engine touch |
+| OW-21 | REVIEW_T2R_port.md (`3d51301`) | The T3 caveat forbids the AWT PDFRenderer but never names the positive alternative — the T3 brief must explicitly steer to the platform `android.graphics.pdf.PdfRenderer` behind `TileSource` | P3 | **T3 brief** (binding when dispatching T3) |
