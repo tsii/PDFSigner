@@ -22,3 +22,9 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-11 | REVIEW_T2_engine.md (`1992867`) | Swap-surface wording: "3 files" omits the build dependency + tests in the swap surface | P3 | T2R wording when adopting the port; keep the seam description complete |
 | OW-12 | REVIEW_T2_engine.md (`1992867`) | `NoAwtSmokeTest` flip is manual — the test goes RED on the port; it must be flipped to the full path-proof (`SmokeRunner` already encodes it) | P3 | **T2R at adoption**: flip the smoke test to the full path-proof |
 | OW-13 | REVIEW_T2_engine.md (`1992867`) | The MediaBox-inheritance claim (`PDPage.getMediaBox()` resolves inheritance) is untested by any fixture | P3 | T2R or T3: add an inherited-MediaBox fixture (crop/media inheritance case) |
+| OW-14 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-1: report per-class counts transposed (15+8 vs XML 16+7, total 31) | P3 | T6 report polish at next font touch |
+| OW-15 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-2: `DeclaredFontStage` RESOLVED path does not guard `name!=null` (unreachable via parser, direct callers can hit it) | P3 | T6 stage 2: add the guard |
+| OW-16 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-3: later malformed `Tf` clobbers earlier valid size with null | P3 | T6 stage 2 (parser edge) |
+| OW-17 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-4: `family` is the raw /DA resource name (F1, Helv); no /DR→face mapping — stage 2/3/export must map names to faces | P3 | **T6 stages 2-3 + T9 export** (load-bearing for F2) |
+| OW-18 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-5: hand-off test asserts `partialFamily` only; no context-equality test; no test that the stage-3 stub throws | P3 | T6 stage 2 (test gaps) |
+| OW-19 | REVIEW_T6_stage1.md (`5ed35ad`) | P3-6: `Token.Keyword` declared but never produced — dead subtype | P3 | T6 stage 2 (cleanup) |
