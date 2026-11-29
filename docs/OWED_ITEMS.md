@@ -19,3 +19,6 @@ the next seam touch). Each item names the owner lane and when it must close.
 Design polish debts (from ESCALATION_T12.md, tracked separately): R2 before S06 acceptance;
 R4 (S04/S04b rebalance) before their comparisons; R5 before velocity-preview comparisons;
 R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
+| OW-11 | REVIEW_T2_engine.md (`1992867`) | Swap-surface wording: "3 files" omits the build dependency + tests in the swap surface | P3 | T2R wording when adopting the port; keep the seam description complete |
+| OW-12 | REVIEW_T2_engine.md (`1992867`) | `NoAwtSmokeTest` flip is manual — the test goes RED on the port; it must be flipped to the full path-proof (`SmokeRunner` already encodes it) | P3 | **T2R at adoption**: flip the smoke test to the full path-proof |
+| OW-13 | REVIEW_T2_engine.md (`1992867`) | The MediaBox-inheritance claim (`PDPage.getMediaBox()` resolves inheritance) is untested by any fixture | P3 | T2R or T3: add an inherited-MediaBox fixture (crop/media inheritance case) |
