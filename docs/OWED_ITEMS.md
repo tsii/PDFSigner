@@ -36,3 +36,6 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-25 | REVIEW_T0a_fixtures.md (`843a84e`) | "6 PDFs" KDoc leftover (ruling A: 5) | P3 | T0a-fix lane |
 | OW-26 | REVIEW_T0a_fixtures.md (`843a84e`) | Slight run/rect overlap in font-undeclared.pdf | P3 | T0a-fix lane |
 | OW-27 | REVIEW_T0a_fixtures.md (`843a84e`) | No persisted cross-JVM hash log | P3 | T0a-fix lane (persist the hash log to reports/) |
+| OW-28 | REVIEW_T4b_inkview.md (`7ae1482`) | `ACTION_CANCEL` clears the in-flight stroke without `invalidate()` — ghost pixels until next unrelated redraw | P3 | Surface owner lane (T3 or integration) — one-line fix + test |
+| OW-29 | REVIEW_T4b_inkview.md (`7ae1482`) | Stale KDoc in the capture helper still says "PixelCopy" (software capture is the actual path) | P3 | T3/surface polish |
+| OW-30 | REVIEW_T4b_inkview.md (`7ae1482`) | Frame-pacing witness is software-vsync (every delta exactly 16.67 ms on swiftshader_indirect), not a hardware lock; the sound hot-path evidence is per-move cost (190 µs). Real-device 60 Hz feel remains the client's post-handover step | P3 | **T14 suite**: record the witness quality per duty D-N1-latency; real-device stays client-side per AGENTS release gate |
