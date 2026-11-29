@@ -33,3 +33,4 @@ Times are UTC. Container is disposable; nothing outside the container is changed
 | — | Rule 14 note | The harness observed and killed a stray `find / -name gradle-wrapper.jar` during this session. No filesystem/cache/build-directory scans are performed for the remainder of the task; only targeted reads of known paths. |
 
 Not done in T1 (out of scope): no emulator, no system image, no PDF library.
+- 2026-11-29 ~23:55 UTC — Installed `fonts-roboto` via apt (installed by the ACC pass seat so master rasters use the specified font; logged here per project convention by the orchestrator).
