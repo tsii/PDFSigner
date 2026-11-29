@@ -10,7 +10,7 @@ verify against the ledger duty, not the brief's restatement of it. A FAIL-2 re-i
 
 | Duty ID | Duty | Owning task (lane) | Target file(s) | Witnessing test | User-facing state |
 |---|---|---|---|---|---|
-| D-F1-import | Open PDFs via system picker and receive `application/pdf` share intents | T2 (Lane A · core-pdf) | TBD by lane | Emulator UI test: picker open + share-in loads document; page count read | Document opens from both entry points |
+| D-F1-import | Open PDFs via system picker and receive `application/pdf` share intents | T2 (Lane A · core-pdf) | `core/` (engine), `app/` (intent wiring at T13) | Emulator UI test: picker open + share-in loads document; page count read | Document opens from both entry points |
 | D-F1-multipage | Multi-page documents: fluid page turning, quick page jump | T3 (Lane A · core-pdf) | TBD | Emulator test on ≥5-page fixture scrolls/jumps | User can leaf through and jump pages |
 | D-F2-fields | All AcroForm types: text, checkbox, radio, dropdown; tap to fill/select | T5 (Lane C · forms) | TBD | Emulator test per field type on fixture | Each field type fills correctly |
 | D-F2-sigfield | Tapping a signature field opens the pen directly | T5 (Lane C · forms) | TBD | Emulator test: tap sig field → pen active | Pen opens from sig field |
@@ -24,7 +24,7 @@ verify against the ledger duty, not the brief's restatement of it. A FAIL-2 re-i
 | D-F5-share | Save to storage and share out via system share sheet | T10 (Lane D · export) | TBD | Emulator test: save + share out | Document leaves the app |
 | D-F6-session | No state loss through navigation or app suspension | T11 (Lane F · integration) | TBD | Emulator test: suspend/resume preserves inputs | Work in progress survives |
 | D-N1-latency | Responsiveness: immediate-feeling interactions; frame drops/input lag are defects | T4 (benchmark) + T14 (suite) | TBD | Ink prototype benchmark + frame pacing measurements | Snappy feel |
-| D-N7-permissions | Minimal permission set, **no network permission at all** | T1 (seed) + T14 (verify) | TBD | Build check: merged manifest contains no INTERNET | App asks for (almost) nothing |
+| D-N7-permissions | Minimal permission set, **no network permission at all** | T1 (seed, ✅ witnessed: merged manifest has no INTERNET, no dangerous permissions — only app-private signature-protected DYNAMIC_RECEIVER from androidx core) + T14 (verify) | `app/src/main/AndroidManifest.xml` | Build check: merged manifest contains no INTERNET | App asks for (almost) nothing |
 | D-DELIVERY | First validated candidate delivered by direct SMTP to ts@ii.de (MIME attachment, ≤3 attempts, response codes logged) | Orchestrator, after T15 | TBD | Delivery report with SMTP codes | Client receives the APK |
 
 ## Status log

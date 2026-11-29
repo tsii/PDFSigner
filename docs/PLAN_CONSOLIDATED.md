@@ -47,3 +47,7 @@
 
 - Whether plain Apache PDFBox compiles cleanly on Android (font subsetting/Type0 CJK) or needs
   a maintained Android port — resolve in T2 with evidence before T6/T9 build on it.
+- **(from T1, non-blocking)** AGP 8.13.2 warns "tested up to compileSdk 36" and D8 "API level 37
+  not supported" although the build is green and reproducible — an AGP-9.1+ upgrade is a
+  build-wide decision (would also unlock Compose 1.12.x); defer until a lane actually hits an
+  AGP limit, then a planner consult decides.
