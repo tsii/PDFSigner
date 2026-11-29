@@ -19,3 +19,10 @@ dependencyResolutionManagement {
 
 rootProject.name = "PDFSigner"
 include(":app")
+
+// The T4a stroke math (`ink/`) and the T0b DocState contract (`core/`) are standalone
+// Gradle builds; consume both through composite builds (dependency substitution on
+// coordinates) without touching their internal layout. The T0b integration note
+// (hoist core to `include(":core")`) stays reserved for the integration lane (OW-3).
+includeBuild("core")
+includeBuild("ink")

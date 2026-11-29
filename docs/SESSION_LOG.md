@@ -33,3 +33,14 @@ Times are UTC. Container is disposable; nothing outside the container is changed
 | — | Rule 14 note | The harness observed and killed a stray `find / -name gradle-wrapper.jar` during this session. No filesystem/cache/build-directory scans are performed for the remainder of the task; only targeted reads of known paths. |
 
 Not done in T1 (out of scope): no emulator, no system image, no PDF library.
+
+## T4b session (2026-11-29 22:11–23:15 UTC, lane/t4b-ink-view)
+
+| Time (UTC) | Item | Evidence |
+|---|---|---|
+| 22:13 | **Installed** Android system image `system-images;android-37.0;default;x86_64` (rev 6) | `sdkmanager --channel=0` → `/opt/android-sdk/system-images/android-37.0/default/x86_64`; first API-37 image on this host (app minSdk 37 needs it). Cold AVD data-partition creation made the very first boot exceed the R15 gate (168 s); warm boots: 297 s under multi-emulator host contention (2 GB), **72 s compliant** after raising `hw.ramSize` to 4096. |
+| 22:14 | Created AVD `t4b_ink_a37` (pixel_7 profile, 4096 MB) | `avdmanager create avd`; emulator flags: `-no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot`; one AVD only, shut down when idle. |
+| 22:25–23:14 | **One heavy build** `./gradlew connectedDebugAndroidTest` (first green compile 3m30s; later runs incremental, 38s–2m34s) | Composite builds `includeBuild("core")` + `includeBuild("ink")` resolve cleanly; ink Kotlin bumped 2.0.21 → 2.3.21 (metadata compatibility with the app compiler; no ink source/math change). |
+| 23:11–23:14 | **Both instrumented tests GREEN** | draw test: passed in 2 connected runs (XML) + solo `am instrument` "OK (1 test)"; frame test: passed in 1 connected run (XML) + solo "OK (1 test)". |
+| 23:12 | Environment defect documented (not app code): API-37 emulator `system_server` SIGABRT in `TaskSnapshotPer` thread → `GoldfishMapper::readFromHost` (gralloc readback at activity-close snapshots) — flaky, kills combined invocations at teardown; reproduced with 2 GB and 4 GB RAM; crash trace captured in logcat (`-b crash`). | Workarounds tried: `FLAG_SECURE` (ineffective), 4 GB guest RAM (no fix), method ordering (mitigates). Per-method runs are clean. |
+

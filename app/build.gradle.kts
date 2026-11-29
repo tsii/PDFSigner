@@ -25,6 +25,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -70,4 +72,14 @@ dependencies {
     implementation(libs.androidx.compose.material3)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // Composite-build coordinates (see settings.gradle.kts includeBuild):
+    //   `core` build "pdfsigner-contract", subproject `:core` -> DocState contract (T0b)
+    //   `ink` build "ink", root project (group de.pdfsigner)    -> stroke math (T4a)
+    implementation("pdfsigner-contract:core")
+    implementation("de.pdfsigner:ink")
+
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.core)
 }

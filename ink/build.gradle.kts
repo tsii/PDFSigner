@@ -1,5 +1,9 @@
 plugins {
-    kotlin("jvm") version "2.0.21"
+    // Kotlin pinned to the project-wide 2.3.21 (T1 version rationale): the app consumes
+    // this module through a composite build, and Kotlin compilers only read metadata
+    // one minor version back — 2.0.21-produced classes would be rejected by the app's
+    // 2.3.21 compiler. Toolchain pin change only (T4b); no ink source change.
+    kotlin("jvm") version "2.3.21"
     application
 }
 
