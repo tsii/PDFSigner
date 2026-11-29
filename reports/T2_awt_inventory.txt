@@ -1,0 +1,107 @@
+# T2 engine evidence — classes executed/loaded on the load->AcroForm->export->Type0-subset path
+# (-verbose:class, Gradle task :pdfbox:verboseClassSmoke, JVM, 2026-11-29T22:17:38Z)
+
+## org.apache.* classes loaded (distinct): 373
+
+## java.awt / javax.imageio classes actually LOADED during the run (executed references):
+[class,load] java.awt.GraphicsEnvironment
+[class,load] java.awt.GraphicsEnvironment$$Lambda$441/0x00007fd58c0a3988
+[class,load] java.awt.Image
+[class,load] java.awt.Image$1
+[class,load] java.awt.ImageCapabilities
+[class,load] java.awt.Point
+[class,load] java.awt.Rectangle
+[class,load] java.awt.Shape
+[class,load] java.awt.Toolkit
+[class,load] java.awt.Toolkit$1
+[class,load] java.awt.Toolkit$2
+[class,load] java.awt.Toolkit$3
+[class,load] java.awt.Toolkit$4
+[class,load] java.awt.Transparency
+[class,load] java.awt.color.CMMException
+[class,load] java.awt.color.ColorSpace
+[class,load] java.awt.color.ColorSpace$BuiltInSpace
+[class,load] java.awt.color.ICC_ColorSpace
+[class,load] java.awt.color.ICC_Profile
+[class,load] java.awt.color.ICC_Profile$BuiltInProfile
+[class,load] java.awt.color.ICC_ProfileGray
+[class,load] java.awt.color.ICC_ProfileRGB
+[class,load] java.awt.geom.AffineTransform
+[class,load] java.awt.geom.GeneralPath
+[class,load] java.awt.geom.Path2D
+[class,load] java.awt.geom.Path2D$Float
+[class,load] java.awt.geom.Point2D
+[class,load] java.awt.geom.Point2D$Float
+[class,load] java.awt.geom.Rectangle2D
+[class,load] java.awt.geom.Rectangle2D$Float
+[class,load] java.awt.geom.RectangularShape
+[class,load] java.awt.image.BandedSampleModel
+[class,load] java.awt.image.BufferedImage
+[class,load] java.awt.image.BufferedImageOp
+[class,load] java.awt.image.ColorConvertOp
+[class,load] java.awt.image.ColorModel
+[class,load] java.awt.image.ColorModel$1
+[class,load] java.awt.image.ComponentColorModel
+[class,load] java.awt.image.ComponentSampleModel
+[class,load] java.awt.image.DataBuffer
+[class,load] java.awt.image.DataBuffer$1
+[class,load] java.awt.image.DataBufferByte
+[class,load] java.awt.image.DataBufferInt
+[class,load] java.awt.image.DirectColorModel
+[class,load] java.awt.image.PackedColorModel
+[class,load] java.awt.image.Raster
+[class,load] java.awt.image.RasterOp
+[class,load] java.awt.image.RenderedImage
+[class,load] java.awt.image.SampleModel
+[class,load] java.awt.image.SinglePixelPackedSampleModel
+[class,load] java.awt.image.WritableRaster
+[class,load] java.awt.image.WritableRenderedImage
+
+## org.apache classes on the path whose constant pool references java.awt / javax.imageio:
+AWT-REF org/apache/fontbox/FontBoxFont :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/fontbox/ttf/GlyphData :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/fontbox/ttf/GlyphRenderer :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/fontbox/ttf/OpenTypeFont :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/fontbox/ttf/TrueTypeFont :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/pdfbox/filter/DCTFilter :: java/awt/Rectangle java/awt/color/CMMException java/awt/image/BufferedImage java/awt/image/ColorModel java/awt/image/DataBuffer java/awt/image/DataBufferByte java/awt/image/Raster java/awt/image/WritableRaster javax/imageio/IIOException javax/imageio/ImageIO javax/imageio/ImageReadParam javax/imageio/ImageReader javax/imageio/metadata/IIOMetadata javax/imageio/metadata/IIOMetadataNode javax/imageio/stream/ImageInputStream 
+AWT-REF org/apache/pdfbox/filter/DecodeOptions :: java/awt/Rectangle 
+AWT-REF org/apache/pdfbox/filter/DecodeOptions$FinalDecodeOptions :: java/awt/Rectangle 
+AWT-REF org/apache/pdfbox/filter/DecodeResult :: java/awt/image/BufferedImage 
+AWT-REF org/apache/pdfbox/filter/Filter :: javax/imageio/ImageIO javax/imageio/ImageReader 
+AWT-REF org/apache/pdfbox/filter/JBIG2Filter :: java/awt/Graphics java/awt/Image java/awt/Rectangle java/awt/image/BufferedImage java/awt/image/ColorModel java/awt/image/DataBuffer java/awt/image/DataBufferByte java/awt/image/ImageObserver java/awt/image/Raster javax/imageio/ImageIO javax/imageio/ImageReadParam javax/imageio/ImageReader javax/imageio/stream/ImageInputStream 
+AWT-REF org/apache/pdfbox/filter/JPXFilter :: java/awt/Graphics java/awt/Graphics2D java/awt/Image java/awt/Rectangle java/awt/Transparency java/awt/color/ColorSpace java/awt/image/BufferedImage java/awt/image/ColorModel java/awt/image/DataBuffer java/awt/image/DataBufferByte java/awt/image/DataBufferUShort java/awt/image/ImageObserver java/awt/image/IndexColorModel java/awt/image/MultiPixelPackedSampleModel java/awt/image/Raster java/awt/image/SampleModel java/awt/image/WritableRaster javax/imageio/ImageReadParam javax/imageio/ImageReader javax/imageio/stream/ImageInputStream javax/imageio/stream/MemoryCacheImageInputStream 
+AWT-REF org/apache/pdfbox/filter/LZWFilter :: javax/imageio/stream/MemoryCacheImageInputStream javax/imageio/stream/MemoryCacheImageOutputStream 
+AWT-REF org/apache/pdfbox/pdmodel/PDAbstractContentStream :: java/awt/Color java/awt/geom/AffineTransform 
+AWT-REF org/apache/pdfbox/pdmodel/PDAppearanceContentStream :: java/awt/Color 
+AWT-REF org/apache/pdfbox/pdmodel/PDDocument :: java/awt/Point java/awt/image/BufferedImage java/awt/image/DataBuffer java/awt/image/Raster java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/PDPageContentStream :: java/awt/Color 
+AWT-REF org/apache/pdfbox/pdmodel/common/PDRectangle :: java/awt/geom/GeneralPath java/awt/geom/Point2D java/awt/geom/Point2D$Float 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDCIDFontType0 :: java/awt/geom/AffineTransform java/awt/geom/GeneralPath java/awt/geom/Point2D java/awt/geom/Point2D$Float java/awt/geom/Rectangle2D 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDCIDFontType2 :: java/awt/geom/AffineTransform java/awt/geom/GeneralPath 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDSimpleFont :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDTrueTypeFont :: java/awt/geom/AffineTransform java/awt/geom/GeneralPath 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDType0Font :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDType1CFont :: java/awt/geom/AffineTransform java/awt/geom/GeneralPath java/awt/geom/Point2D java/awt/geom/Point2D$Float java/awt/geom/Rectangle2D 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDType1Font :: java/awt/Rectangle java/awt/geom/AffineTransform java/awt/geom/GeneralPath java/awt/geom/Point2D java/awt/geom/Point2D$Float 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDType3Font :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/pdfbox/pdmodel/font/PDVectorFont :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/pdfbox/pdmodel/font/Standard14Fonts :: java/awt/geom/GeneralPath 
+AWT-REF org/apache/pdfbox/pdmodel/font/TrueTypeEmbedder :: java/awt/geom/GeneralPath java/awt/geom/Rectangle2D 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDCIEBasedColorSpace :: java/awt/image/BufferedImage java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDCIEDictionaryBasedColorSpace :: java/awt/color/ColorSpace 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDColorSpace :: java/awt/Graphics java/awt/Image java/awt/RenderingHints java/awt/Transparency java/awt/color/ColorSpace java/awt/image/BufferedImage java/awt/image/ColorConvertOp java/awt/image/ColorModel java/awt/image/ComponentColorModel java/awt/image/DataBuffer java/awt/image/ImageObserver java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDDeviceCMYK :: java/awt/color/ColorSpace java/awt/color/ICC java/awt/image/BufferedImage java/awt/image/ColorModel java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDDeviceGray :: java/awt/image/BufferedImage java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDDeviceN :: java/awt/Color java/awt/Graphics2D java/awt/Point java/awt/image/BufferedImage java/awt/image/DataBuffer java/awt/image/Raster java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDDeviceRGB :: java/awt/image/BufferedImage java/awt/image/Raster java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDICCBased :: java/awt/Transparency java/awt/color/CMMException java/awt/color/ColorSpace java/awt/color/ICC java/awt/color/ProfileDataException java/awt/image/BufferedImage java/awt/image/ComponentColorModel java/awt/image/DataBuffer java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDIndexed :: java/awt/Point java/awt/image/BufferedImage java/awt/image/ColorModel java/awt/image/DataBuffer java/awt/image/IndexColorModel java/awt/image/Raster java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDLab :: java/awt/image/BufferedImage java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDPattern :: java/awt/image/BufferedImage java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/color/PDSeparation :: java/awt/Point java/awt/color/ColorSpace java/awt/image/BufferedImage java/awt/image/DataBuffer java/awt/image/Raster java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/form/PDFormXObject :: java/awt/geom/AffineTransform 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/image/PDImage :: java/awt/Paint java/awt/Rectangle java/awt/image/BufferedImage java/awt/image/WritableRaster 
+AWT-REF org/apache/pdfbox/pdmodel/graphics/image/PDImageXObject :: java/awt/Graphics2D java/awt/Image java/awt/Paint java/awt/Rectangle java/awt/RenderingHints java/awt/RenderingHints$Key java/awt/geom/AffineTransform java/awt/image/AffineTransformOp java/awt/image/BufferedImage java/awt/image/DataBuffer java/awt/image/ImageObserver java/awt/image/ImagingOpException java/awt/image/WritableRaster javax/imageio/ImageIO 
+AWT-REF org/apache/pdfbox/pdmodel/interactive/form/AppearanceGeneratorHelper :: java/awt/geom/AffineTransform java/awt/geom/GeneralPath java/awt/geom/Point2D java/awt/geom/Point2D$Float java/awt/geom/Rectangle2D 
+AWT-REF org/apache/pdfbox/pdmodel/interactive/form/PDAcroForm :: java/awt/geom/GeneralPath java/awt/geom/Rectangle2D 
+AWT-REF org/apache/pdfbox/util/Matrix :: java/awt/geom/AffineTransform java/awt/geom/Point2D java/awt/geom/Point2D$Float 

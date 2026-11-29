@@ -3,3 +3,5 @@
 .gradle/
 core/build/
 font/build/
+pdfbox/build/
+pdfbox-shims/build/

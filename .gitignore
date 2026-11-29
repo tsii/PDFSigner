@@ -1,9 +1,10 @@
-# PDF Signer — .gitignore (T1 scaffold)
+# PDF Signer — .gitignore (T1 scaffold; union-merged with the T2R lane ignores at engine merge)
 
 # Gradle
 .gradle/
 /build/
 /app/build/
+core/build/
 /local.properties
 
 # IDE
