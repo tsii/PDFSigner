@@ -1,0 +1,4 @@
+# T0b — standalone harness build outputs (lane-local .gitignore; the repo-root
+# .gitignore anchors its build/ rules, which do not reach this nesting level).
+.gradle/
+core/build/
