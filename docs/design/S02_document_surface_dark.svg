@@ -1,0 +1,35 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='412' height='916' viewBox='0 0 412 916'>
+<rect width='412' height='916' fill='#141218'/>
+<rect x='0' y='0' width='412' height='24' fill='#1D1B20'/>
+<text x='16' y='17' font-size='12' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>09:30</text>
+<text x='360' y='17' font-size='12' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>5G 100%</text>
+<rect x='0' y='0' width='412' height='64' fill='#1D1B20'/>
+<text x='56' y='40' font-size='20' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>contract.pdf</text>
+<text x='16' y='42' font-size='22' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>&#8592;</text>
+<text x='384' y='42' font-size='22' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>&#8942;</text>
+<text x='396' y='40' font-size='13' text-anchor='end' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'></text>
+<rect x='0' y='64' width='412' height='36' fill='#1D1B20'/>
+<text x='206' y='88' font-size='13' text-anchor='middle' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>Page 3 of 12</text>
+<rect x='36' y='116' width='340' height='560' rx='4' fill='#2B2930' stroke='#49454F'/>
+<text x='206.0' y='140' font-size='11' text-anchor='middle' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>PDF page</text>
+<rect x='60' y='164' width='292' height='8' rx='4' fill='#49454F'/>
+<rect x='60' y='180' width='260' height='8' rx='4' fill='#49454F'/>
+<rect x='60' y='196' width='276' height='8' rx='4' fill='#49454F'/>
+<rect x='70' y='300' width='180' height='36' rx='4' fill='#4F378B' stroke='#D0BCFF' stroke-width='2'/>
+<text x='80' y='324' font-size='14' fill='#EADDFF' font-family='Roboto,system-ui,sans-serif'>Jane Appleseed</text>
+<rect x='70' y='360' width='22' height='22' rx='4' fill='#D0BCFF'/>
+<path d='M75 371 l5 5 l8 -10' stroke='#381E72' stroke-width='2.5' fill='none'/>
+<rect x='0' y='700' width='412' height='216' fill='#1D1B20'/>
+<text x='40' y='740' font-size='22' text-anchor='middle' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>&#9664;</text>
+<text x='372' y='740' font-size='22' text-anchor='middle' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>&#9654;</text>
+<rect x='80' y='716' width='252' height='10' rx='5' fill='#49454F'/>
+<circle cx='160' cy='721' r='11' fill='#D0BCFF'/>
+<rect x='80' y='744' width='252' height='40' rx='8' fill='#2B2930'/>
+<text x='206' y='770' font-size='14' text-anchor='middle' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>Go to page: [ 3 ]   Go</text>
+<rect x='36' y='796' width='100' height='44' rx='22' fill='#4F378B'/>
+<text x='86' y='824' font-size='14' text-anchor='middle' fill='#EADDFF' font-family='Roboto,system-ui,sans-serif'>Pen</text>
+<rect x='146' y='796' width='100' height='44' rx='22' fill='#2B2930'/>
+<text x='196' y='824' font-size='14' text-anchor='middle' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>Text</text>
+<rect x='256' y='796' width='120' height='44' rx='22' fill='#2B2930'/>
+<text x='316' y='824' font-size='14' text-anchor='middle' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>Sign</text>
+</svg>

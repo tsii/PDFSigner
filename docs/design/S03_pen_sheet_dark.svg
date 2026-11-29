@@ -1,0 +1,36 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='412' height='916' viewBox='0 0 412 916'>
+<rect width='412' height='916' fill='#141218'/>
+<rect x='0' y='0' width='412' height='24' fill='#1D1B20'/>
+<text x='16' y='17' font-size='12' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>09:30</text>
+<text x='360' y='17' font-size='12' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>5G 100%</text>
+<rect x='0' y='0' width='412' height='64' fill='#1D1B20'/>
+<text x='56' y='40' font-size='20' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>contract.pdf</text>
+<text x='16' y='42' font-size='22' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>&#8592;</text>
+<text x='384' y='42' font-size='22' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>&#8942;</text>
+<rect x='36' y='110' width='340' height='420' rx='4' fill='#2B2930' stroke='#49454F'/>
+<text x='206.0' y='134' font-size='11' text-anchor='middle' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>PDF page</text>
+<rect x='60' y='158' width='292' height='8' rx='4' fill='#49454F'/>
+<rect x='60' y='174' width='260' height='8' rx='4' fill='#49454F'/>
+<rect x='60' y='190' width='276' height='8' rx='4' fill='#49454F'/>
+<rect x='0' y='0' width='412' height='916' fill='rgba(0,0,0,0.55)'/>
+<rect x='0' y='480' width='412' height='436' rx='28' fill='#1D1B20'/>
+<rect x='186' y='492' width='40' height='4' rx='2' fill='#49454F'/>
+<text x='24' y='530' font-size='18' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>Pen</text>
+<text x='24' y='560' font-size='13' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>Colour</text>
+<circle cx='44' cy='592' r='20' fill='#FFFFFF' stroke='#D0BCFF' stroke-width='3'/>
+<circle cx='96' cy='592' r='20' fill='#1D4ED8' stroke='#49454F'/>
+<circle cx='148' cy='592' r='20' fill='#DC2626' stroke='#49454F'/>
+<circle cx='200' cy='592' r='20' fill='#047857' stroke='#49454F'/>
+<circle cx='252' cy='592' r='20' fill='#7C3AED' stroke='#49454F'/>
+<text x='24' y='636' font-size='13' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>Thickness</text>
+<rect x='24' y='648' width='260' height='8' rx='4' fill='#49454F'/>
+<circle cx='160' cy='652' r='12' fill='#D0BCFF'/>
+<text x='300' y='658' font-size='13' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>3.0 pt</text>
+<path d='M40 700 C 110 660, 200 740, 372 682' stroke='#E6E0E9' stroke-width='5' fill='none' stroke-linecap='round'/>
+<text x='24' y='736' font-size='12' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>Velocity pen: faster = thinner, slower = wider</text>
+<rect x='24' y='760' width='176' height='48' rx='24' fill='none' stroke='#938F99'/>
+<text x='112' y='790' font-size='15' text-anchor='middle' fill='#D0BCFF' font-family='Roboto,system-ui,sans-serif'>Cancel</text>
+<rect x='212' y='760' width='176' height='48' rx='24' fill='#D0BCFF'/>
+<text x='300' y='790' font-size='15' text-anchor='middle' fill='#381E72' font-family='Roboto,system-ui,sans-serif'>Done</text>
+<rect x='0' y='828' width='412' height='88' fill='#1D1B20'/>
+</svg>
