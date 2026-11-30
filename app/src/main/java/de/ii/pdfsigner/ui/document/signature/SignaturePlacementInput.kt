@@ -1,0 +1,101 @@
+package de.ii.pdfsigner.ui.document.signature
+
+import android.content.Context
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import de.ii.pdfsigner.core.PdfPoint
+import de.ii.pdfsigner.ui.document.surface.PageHit
+import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
+
+/**
+ * Gesture glue of the placement interaction model (D-F3-store): converts raw
+ * [MotionEvent]s into controller state-machine calls, with **every** screen → user-space
+ * conversion going through the single surface transform ([SurfaceTransform] — OW-9;
+ * there is no second conversion path).
+ *
+ *  - **Tap** ([GestureDetector.onSingleTapUp]; a scroll cancels the tap) →
+ *    [SurfaceTransform.screenToUser] hit-test → [SignaturePlacementController.insertAt]
+ *    (page from the hit, position = hit point, scale 1.0 — insert by tap).
+ *  - **Drag** (single pointer scroll; the detector reports the negated finger delta —
+ *    same convention the surface's own pan path documents) → user-space delta via
+ *    `scale` → [SignaturePlacementController.moveBy].
+ *  - **Pinch** (two pointers) → incremental [ScaleGestureDetector] factor, anchored at
+ *    the focus (ink under the focus stays fixed) → [SignaturePlacementController.rescaleBy].
+ *
+ * T13 wires this driver's touch dispatch and the S04b visual handles into the chrome;
+ * the handles drive [SignaturePlacementController.beginRescale]/[rescaleBy] directly.
+ */
+class SignaturePlacementInput(
+    context: Context,
+    private val transform: SurfaceTransform,
+    private val controller: SignaturePlacementController,
+) {
+
+    private val gestureDetector = GestureDetector(context, PlacementGestureListener())
+    private val scaleDetector = ScaleGestureDetector(context, PlacementScaleListener())
+
+    /** Feed one touch event; true when a placement gesture consumed it. */
+    fun onTouchEvent(event: MotionEvent): Boolean {
+        val scaleConsumed = scaleDetector.onTouchEvent(event)
+        val gestureConsumed = gestureDetector.onTouchEvent(event)
+        return scaleConsumed || gestureConsumed
+    }
+
+    /** The pinch focus as a hit on the placement's page, or null (gap / other page). */
+    private fun pinchFocus(): PdfPoint? {
+        val placement = controller.activePlacement ?: return null
+        val hit: PageHit = transform.screenToUser(
+            scaleDetector.focusX,
+            scaleDetector.focusY,
+        ) ?: return null
+        return if (hit.page == placement.page) hit.user else null
+    }
+
+    private inner class PlacementGestureListener : GestureDetector.SimpleOnGestureListener() {
+        override fun onDown(e: MotionEvent): Boolean = true
+
+        /** Insert by tap (D-F3-store): position via the single transform, page from the hit. */
+        override fun onSingleTapUp(e: MotionEvent): Boolean {
+            // The UP of a pinch's last finger is no insert tap — only an idle machine
+            // starts a placement.
+            if (controller.phase !is SignaturePlacementController.Phase.Idle) return false
+            val hit = transform.screenToUser(e.x, e.y) ?: return false
+            controller.insertAt(hit)
+            return true
+        }
+
+        override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
+            if (controller.activePlacement == null) return false
+            if (scaleDetector.isInProgress) return false
+            // A second finger makes this a pinch, not a drag — never move on it.
+            if (e2.pointerCount > 1) return false
+            // GestureDetector reports the CONTENT distance (negated finger delta —
+            // same convention DocumentSurface's pan path documents): finger Δ =
+            // (−dx, −dy) screen px. User space is y-up: Δy flips again.
+            val userDx = -dx / transform.scale
+            val userDy = dy / transform.scale
+            controller.moveBy(userDx, userDy)
+            return true
+        }
+    }
+
+    private inner class PlacementScaleListener :
+        ScaleGestureDetector.SimpleOnScaleGestureListener() {
+
+        override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
+            controller.beginRescale(pinchFocus())
+            return true
+        }
+
+        override fun onScale(detector: ScaleGestureDetector): Boolean {
+            if (controller.activePlacement == null) return false
+            controller.rescaleBy(detector.scaleFactor)
+            return true
+        }
+
+        override fun onScaleEnd(detector: ScaleGestureDetector) {
+            controller.endRescale()
+        }
+    }
+}
