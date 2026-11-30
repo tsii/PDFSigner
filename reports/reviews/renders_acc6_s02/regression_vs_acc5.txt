@@ -1,0 +1,10 @@
+S01   vs S01_light                [3-button] 9414 px differ; explained: nav-mode band y>=2604 (48 dp 3-button inset)=9414; RESIDUAL 0 px
+S03   vs S03_light_gnav                      0 px differ; RESIDUAL 0 px
+S04   vs S04_light_empty          [3-button] 9394 px differ; explained: nav-mode band y>=2604 (48 dp 3-button inset)=9394; RESIDUAL 0 px
+S04b  vs S04b_light               [3-button] 43321 px differ; explained: nav-mode band y>=2604 (48 dp 3-button inset)=9394, the repaired value boxes=17976, own signature strokes + the placement frame sized by them=15951; RESIDUAL 0 px
+S05   vs S05_light_ime_open_gnav             318 px differ; explained: caret blink state=318; RESIDUAL 0 px
+S06   vs S06_light_typed_ime      [3-button] 11803 px differ; explained: nav-mode band y>=2604 (48 dp 3-button inset)=5771, the repaired value boxes=6032; RESIDUAL 0 px
+S07   vs S07_light                [3-button] 177763 px differ; explained: nav-mode band y>=2604 (48 dp 3-button inset)=177763; RESIDUAL 0 px
+S02   vs S02_light_fresh_open_gnav            17976 px differ; explained: the repaired value boxes=17976; RESIDUAL 0 px
+
+REGRESSION: PASS — every compared screen is pixel-stable vs ACC #5 outside the explained regions

@@ -99,7 +99,10 @@ fun PenSheet(
             Text(stringResource(R.string.ps_sheet_pen_thickness), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
             Spacer(Modifier.height(3.dp))
             ThicknessSliderRow(thicknessPt = thicknessPt, onThicknessChange = onThicknessChange, range = thicknessRange)
-            VelocityPreview(polygon = velocityInkPolygon, strokeColour = selectedColour.colour)
+            // ACC3 F3: the velocity hint is an ILLUSTRATION of the pipeline, not ink —
+            // it renders in `onSurface` (the master's colour), never the pen colour
+            // (the black pen was invisible on the dark sheet).
+            VelocityPreview(polygon = velocityInkPolygon)
             Spacer(Modifier.height(9.dp))
             Text(stringResource(R.string.ps_sheet_pen_velocity_hint), style = MaterialTheme.typography.hint, color = colors.onSurfaceVariant)
             Spacer(Modifier.height(17.dp))

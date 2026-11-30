@@ -90,6 +90,11 @@ fun FreeTextItemFrame(
     text: String,
     sizePt: Int,
     modifier: Modifier = Modifier,
+    /**
+     * ACC3 F8: the item text at its REAL on-screen size (the wired app passes the
+     * zoom-scaled text style; default = the master's 17 sp matching state).
+     */
+    textStyle: TextStyle = FreeTextItemTextStyle,
 ) {
     val colors = MaterialTheme.colorScheme
     Box(
@@ -102,7 +107,7 @@ fun FreeTextItemFrame(
             },
     ) {
         Column(Modifier.padding(start = 20.dp, top = 14.dp)) {
-            Text(text, style = FreeTextItemTextStyle, color = colors.onPrimaryContainer, maxLines = 1)
+            Text(text, style = textStyle, color = colors.onPrimaryContainer, maxLines = 1)
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.ps_freetext_item_hint, sizePt),

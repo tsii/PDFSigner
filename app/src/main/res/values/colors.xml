@@ -7,6 +7,10 @@
     <!-- Placeholder background of the empty document surface (light). -->
     <color name="document_surface_background">#FFEEEEEE</color>
 
+    <!-- ACC3 F5: the S04 capture surface paints the masters' `page` colour (light:
+         PdfSignerLightPalette.page), not the document-surface grey. -->
+    <color name="capture_surface_background">#FFFFFFFF</color>
+
     <!-- Adaptive launcher icon background (placeholder brand colour until the design masters land). -->
     <color name="ic_launcher_background">#FF6750A4</color>
 </resources>

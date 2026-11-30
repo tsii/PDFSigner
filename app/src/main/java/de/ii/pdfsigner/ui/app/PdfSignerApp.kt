@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -26,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -34,6 +36,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -65,6 +68,10 @@ import kotlin.math.sin
  * Modes (Phase B): S02 browse + pen-armed, S03 pen sheet, S04 signature capture,
  * S04b placement, S05 field editors, S06 free text; S07 export/share joins with
  * Phase D. One input regime at a time (the graph's penActive discipline).
+ *
+ * ACC3 F11: the "PDF page" label is a master spec annotation (the same class as
+ * "System IME — reference only") — production never draws it on the user's
+ * document ([LocalPageAnnotationVisible] provided false here).
  */
 @Composable
 fun PdfSignerApp(graph: AppGraph) {
@@ -79,7 +86,10 @@ fun PdfSignerApp(graph: AppGraph) {
             BackHandler { graph.exitToBrowse() }
         }
 
-        when (graph.openState) {
+        androidx.compose.runtime.CompositionLocalProvider(
+            de.ii.pdfsigner.ui.placeholder.LocalPageAnnotationVisible provides false,
+        ) {
+            when (graph.openState) {
             OpenState.Empty -> OpenEmptyScreen(onOpenPdf = openPdf)
 
             OpenState.Loading -> Box(Modifier.fillMaxSize()) {
@@ -96,14 +106,15 @@ fun PdfSignerApp(graph: AppGraph) {
             }
 
             OpenState.Opened -> OpenedHost(graph, openPdf)
-        }
+            }
 
-        // T13-R1 (review P2-2): the UnreadableVersion notice surfaces at the APP ROOT —
-        // a cold start over a newer-schema session shows the dialog over S01 (and over
-        // any other open state/mode), not only inside the S07 export host. Refuse holds
-        // (bytes untouched); inform holds at the point of refusal — right at launch,
-        // per the masters' dialog idiom (same AlertDialog shape as the open errors).
-        SessionNoticeDialog(graph)
+            // T13-R1 (review P2-2): the UnreadableVersion notice surfaces at the APP ROOT —
+            // a cold start over a newer-schema session shows the dialog over S01 (and over
+            // any other open state/mode), not only inside the S07 export host. Refuse holds
+            // (bytes untouched); inform holds at the point of refusal — right at launch,
+            // per the masters' dialog idiom (same AlertDialog shape as the open errors).
+            SessionNoticeDialog(graph)
+        }
     }
 }
 
@@ -212,7 +223,17 @@ private fun SessionNoticeDialog(graph: AppGraph) {
     val notice = graph.sessionNotice ?: return
     AlertDialog(
         onDismissRequest = graph::dismissSessionNotice,
-        title = { Text(stringResource(R.string.session_notice_title)) },
+        // ACC3 N1: the masters' dialog inset is 36 dp (container x 36..376, width 340 —
+        // DialogInset). The M3 platform-default dialog width sat at 46..366;
+        // usePlatformDefaultWidth=false + the explicit 340 dp container restores the
+        // master geometry (M3's built-in 24 dp content inset then matches the masters'
+        // DialogContentInset inside it); everything else (scrim, centre placement,
+        // text button) stays the accepted idiom.
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.width(340.dp),
+        title = {
+            Text(stringResource(R.string.session_notice_title))
+        },
         text = {
             Text(
                 if (notice.startsWith("app_session_newer_version:")) {
@@ -237,7 +258,7 @@ private fun SurfaceHostScreen(graph: AppGraph, openPdf: () -> Unit) {
     var showAbout by remember { mutableStateOf(false) }
     DocumentSurfaceScreen(
         onOpenPdf = openPdf,
-        onExportShare = { graph.enterMode(AppMode.ExportShare) },
+        onExportShare = { graph.enterExportShare() },
         onAbout = { showAbout = true },
         fileName = graph.fileName,
         page = graph.page + 1, // the chrome reports 1-based pages (S02: 3 of 12)
@@ -273,33 +294,84 @@ private fun SurfaceHost(graph: AppGraph) {
 @Composable
 private fun DocumentStateOverlay(graph: AppGraph) {
     val density = LocalDensity.current
-    // Consume the frame counter so pan/zoom recomposes the overlay positions.
+    // Consume the frame counter so pan/zoom/fit recomposes the overlay positions.
     @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
     val transform = graph.surface.surfaceTransform ?: return
+    // ACC R2: the transform settles (initial fit) only after the view measured —
+    // `setViewport` runs in onSizeChanged. Until then the numbers below are garbage;
+    // skip that first frame instead of composing children with stale offsets that
+    // never re-evaluate (the fit's afterScrollChanged bumps surfaceFrame → this
+    // overlay recomposes and re-derives every number below).
+    if (transform.viewportW <= 0f || transform.viewportH <= 0f) return
 
     Box(Modifier.fillMaxSize()) {
-        // Filled field widgets (values only — the page tiles show the empty forms).
+        /*
+         * Filled field widgets (ACC4 R1/R2):
+         * - TEXT/DROPDOWN: PdfRendererTileSource renders the file AS OPENED AT SESSION
+         *   START via the platform PdfRenderer — the in-session pdfbox fills NEVER reach
+         *   the tiles, so the page keeps the file's stale baked appearance ("Jane Doe"/
+         *   "Germany"). Every COMMITTED value therefore gets an on-page visual in the
+         *   masters' idiom: the primaryContainer filled-field box with the 2 dp primary
+         *   stroke (master bbox 71–249 × 301–335 dp), drawn OVER the widget rect (the
+         *   opaque box covers the stale baked appearance — no visible double-draw).
+         *   Export still applies the real pdfbox values; this overlay is what the user
+         *   sees while working (the original file itself is never modified — WIP view).
+         * - CHECKBOX: the master's check visual over the widget (kept as accepted).
+         * - RADIO: the selected option as the master's M3 disc at the SELECTED kid's
+         *   rect — option index == widget index; a mismatch falls back to no overlay.
+         *
+         * ACC R2: every position/size number is DERIVED HERE (in the composition that
+         * reads surfaceFrame) and passed as a VALUE — child composables with stable
+         * unchanged parameters (the transform instance mutates in place) are skipped by
+         * Compose and would otherwise freeze their first, pre-fit offsets at fresh
+         * open and cold restore (displaced −47.6/−41 dp, ACC #4 R2).
+         */
         graph.fields.forEach { field ->
             val value = graph.fieldValues[field.qualifiedName] ?: return@forEach
-            field.widgets.forEach { widget ->
-                val (x, y) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
-                val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
-                val (_, right) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.top))
-                val wDp = abs(right - x) / density.density
-                val hDp = abs(y - bottom) / density.density
-                val text = when (value) {
-                    is FieldValue.Text -> value.text
-                    is FieldValue.Checkbox -> if (value.checked) "✓" else ""
-                    is FieldValue.Radio -> value.onValue
-                    is FieldValue.Dropdown -> value.option
+            when (value) {
+                is FieldValue.Checkbox -> if (value.checked) {
+                    field.widgets.forEach { widget ->
+                        val (x, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+                        val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
+                        CheckboxMark(
+                            offsetXDp = x / density.density,
+                            offsetYDp = minOf(top, bottom) / density.density,
+                            sizeDp = max(abs(top - bottom) / density.density, 18f),
+                        )
+                    }
                 }
-                FieldValueBox(
-                    text = text,
-                    checked = (value as? FieldValue.Checkbox)?.checked == true,
-                    offsetDp = Offset(x / density.density, minOf(y, bottom) / density.density),
-                    widthDp = max(wDp, 8f),
-                    heightDp = max(hDp, 8f),
-                )
+                is FieldValue.Radio -> {
+                    val widget = field.widgets.getOrNull(field.options.indexOf(value.onValue))
+                    if (widget != null) {
+                        val (x, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+                        val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
+                        RadioDisc(
+                            offsetXDp = x / density.density,
+                            offsetYDp = minOf(top, bottom) / density.density,
+                            sizeDp = (abs(top - bottom) / density.density).coerceAtLeast(20f),
+                        )
+                    }
+                }
+                is FieldValue.Text -> field.widgets.forEach { widget ->
+                    val box = committedValueBoxGeometry(transform, widget, density.density)
+                    CommittedValueBox(
+                        text = value.text,
+                        offsetXDp = box.offsetXDp,
+                        offsetYDp = box.offsetYDp,
+                        widthDp = box.widthDp,
+                        heightDp = box.heightDp,
+                    )
+                }
+                is FieldValue.Dropdown -> field.widgets.forEach { widget ->
+                    val box = committedValueBoxGeometry(transform, widget, density.density)
+                    CommittedValueBox(
+                        text = value.option,
+                        offsetXDp = box.offsetXDp,
+                        offsetYDp = box.offsetYDp,
+                        widthDp = box.widthDp,
+                        heightDp = box.heightDp,
+                    )
+                }
             }
         }
 
@@ -333,51 +405,162 @@ private fun DocumentStateOverlay(graph: AppGraph) {
     }
 }
 
-/** A filled field widget visual (the masters' primaryContainer/primary style). */
+/**
+ * The master's check over a checked checkbox widget (ACC3 F2: kept as accepted —
+ * the synthesized on-appearance renders on the tiles; this overlay is the visible
+ * mark in the widget rect). ACC4 R2: the offset/size are VALUES derived by
+ * [DocumentStateOverlay] (which reads `surfaceFrame`), so the mark re-positions on
+ * every fit/pan/zoom — it never freezes its first, pre-fit position.
+ */
 @Composable
-private fun BoxScope.FieldValueBox(
+private fun BoxScope.CheckboxMark(offsetXDp: Float, offsetYDp: Float, sizeDp: Float) {
+    val colors = MaterialTheme.colorScheme
+    Canvas(
+        Modifier
+            .offset(offsetXDp.dp, offsetYDp.dp)
+            .size(sizeDp.dp, sizeDp.dp),
+    ) {
+        val radius = 2.dp.toPx()
+        drawRoundRect(colors.primary, cornerRadius = androidx.compose.ui.geometry.CornerRadius(radius, radius))
+        val check = androidx.compose.ui.graphics.Path().apply {
+            moveTo(4.dp.toPx(), 9.dp.toPx())
+            lineTo(8.dp.toPx(), 13.dp.toPx())
+            lineTo(15.dp.toPx(), 4.dp.toPx())
+        }
+        drawPath(check, colors.onPrimary, style = Stroke(2.5.dp.toPx()))
+    }
+}
+
+/**
+ * The master's M3 radio selection disc over the SELECTED kid's widget rect (ACC3 F2):
+ * `primary` disc with the `onPrimary` inner dot (the S05 radio row's selected visual,
+ * r 10 + r 4.5) — never the option's word. ACC4 R2: offset/size as VALUES from
+ * [DocumentStateOverlay] (re-positions on every fit/pan/zoom).
+ */
+@Composable
+private fun BoxScope.RadioDisc(offsetXDp: Float, offsetYDp: Float, sizeDp: Float) {
+    val colors = MaterialTheme.colorScheme
+    Canvas(
+        Modifier
+            .offset(offsetXDp.dp, offsetYDp.dp)
+            .size(sizeDp.dp, sizeDp.dp),
+    ) {
+        val r = size.minDimension / 2f
+        drawCircle(colors.primary, r, center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height / 2f))
+        drawCircle(
+            colors.onPrimary,
+            4.5.dp.toPx(),
+            center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height / 2f),
+        )
+    }
+}
+
+/**
+ * The committed TEXT/DROPDOWN value in the masters' filled-field idiom (ACC4 R1):
+ * the primaryContainer box with the 2 dp primary stroke (master bbox 71–249 × 301–335
+ * dp + 2 dp stroke) drawn OVER the widget rect — the page tiles render the file as
+ * opened at session start and never show in-session pdfbox fills, so without this
+ * box a committed value is invisible on the page (the opaque fill also covers the
+ * stale baked appearance — no visible double-draw). Empty values draw nothing (the
+ * widget's own empty state stays visible). Position/size are VALUES derived by
+ * [DocumentStateOverlay] (ACC4 R2 — re-positions on every fit/pan/zoom; a child
+ * that received the transform instance would be skipped and freeze its pre-fit
+ * offset). ACC3-R3 (ACC#5 R1′): the geometry comes from [committedValueBoxGeometry]
+ * (ONE source for both branches — the right-edge probe binds the screen X component,
+ * so the box spans the WIDGET's width: 136.3/90.8 dp per field at the fit, not
+ * |screenY − screenX|), and the value's size comes from [committedValueFontSizeSp]
+ * with [TextOverflow.Ellipsis] — the drawn value always fits the box.
+ */
+@Composable
+private fun BoxScope.CommittedValueBox(
     text: String,
-    checked: Boolean,
-    offsetDp: Offset,
+    offsetXDp: Float,
+    offsetYDp: Float,
     widthDp: Float,
     heightDp: Float,
 ) {
+    if (text.isEmpty()) return
     val colors = MaterialTheme.colorScheme
-    if (checked) {
-        Canvas(
-            Modifier
-                .offset(offsetDp.x.dp, offsetDp.y.dp)
-                .size(max(widthDp, 18f).dp, max(heightDp, 18f).dp),
-        ) {
-            val radius = 2.dp.toPx()
-                drawRoundRect(colors.primary, cornerRadius = androidx.compose.ui.geometry.CornerRadius(radius, radius))
-                val check = androidx.compose.ui.graphics.Path().apply {
-                    moveTo(4.dp.toPx(), 9.dp.toPx())
-                    lineTo(8.dp.toPx(), 13.dp.toPx())
-                    lineTo(15.dp.toPx(), 4.dp.toPx())
-                }
-                drawPath(check, colors.onPrimary, style = Stroke(2.5.dp.toPx()))
-        }
-    } else if (text.isNotEmpty()) {
-        Box(
-            Modifier
-                .offset(offsetDp.x.dp, offsetDp.y.dp)
-                .size(widthDp.dp, heightDp.dp)
-                .clip(RoundedCornerShape(4.dp))
-                .padding(0.dp),
-        ) {
-            Text(
-                text = text,
-                fontSize = 14.sp,
-                color = colors.onPrimaryContainer,
-                maxLines = 1,
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .padding(start = 4.dp, end = 4.dp),
-            )
-        }
+    val shape = RoundedCornerShape(4.dp)
+    Box(
+        Modifier
+            .offset(offsetXDp.dp, offsetYDp.dp)
+            .size(widthDp.dp, heightDp.dp)
+            .background(colors.primaryContainer, shape)
+            .border(2.dp, colors.primary, shape),
+    ) {
+        Text(
+            text = text,
+            // ACC3-R3 text-fit: the size derives from the box height (master ink
+            // ratio, see committedValueFontSizeSp) — it tracks the zoom exactly like
+            // the widget's baked content instead of fitting only at one zoom.
+            fontSize = committedValueFontSizeSp(heightDp).sp,
+            color = colors.onPrimaryContainer,
+            maxLines = 1,
+            // ACC3-R3: a value longer than the box ellipsizes INSIDE it (never
+            // bleeds over the neighbouring widgets); the fixture values stay
+            // untruncated — the on-device witnesses measure the real ink.
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = 4.dp, end = 4.dp),
+        )
     }
 }
+
+/** Screen-space geometry of the committed-value box over [widget] (dp; ACC3-R3 one source). */
+internal data class CommittedValueBoxGeometry(
+    val offsetXDp: Float,
+    val offsetYDp: Float,
+    val widthDp: Float,
+    val heightDp: Float,
+)
+
+/**
+ * ACC3-R3 (ACC#5 R1′): the committed-value box spans the WIDGET's screen extents.
+ * `userToScreen` returns `(x, y)` — the right-edge probe must bind the FIRST
+ * component (screen X); the pre-repair code bound screen Y ("`val (_, right)`"),
+ * producing width = |screenY(top) − screenX(left)| (a position-dependent value that
+ * covered 34 %/50 % of the fields and clipped every value to a prefix). Width from
+ * the X extents, height from the Y extents; `minOf`/`abs` keep it orientation-safe.
+ * Internal: the Robolectric witnesses (Acc3R3WitnessTest) pin this against the real
+ * fixture geometry so the ACC #3/#4 blind spot cannot recur silently.
+ */
+internal fun committedValueBoxGeometry(
+    transform: de.ii.pdfsigner.ui.document.surface.SurfaceTransform,
+    widget: de.ii.pdfsigner.forms.FormWidget,
+    density: Float,
+): CommittedValueBoxGeometry {
+    val (left, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+    val (right, _) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.top))
+    val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
+    return CommittedValueBoxGeometry(
+        offsetXDp = left / density,
+        offsetYDp = minOf(top, bottom) / density,
+        widthDp = max(abs(right - left) / density, 8f),
+        heightDp = max(abs(top - bottom) / density, 8f),
+    )
+}
+
+/**
+ * ACC3-R3 text-fit (ACC#5 R1′): the drawn value must fit the box. Rule (masters'
+ * idiom, documented choice): the master's filled field draws its value ink at
+ * ~38 % of the box height (13.0 dp ink in the 34 dp master box) — that ink is the
+ * value's cap-to-baseline extent (the master's value string has no descenders,
+ * same glyph class as ours), and a cap measures ≈ 0.711 em — so the size is the box
+ * height × 13/34 / 0.711 (≈ 0.54 × height in sp ≈ 6.7 sp at the 12.5 dp fit): the
+ * value sits in the box at the master's proportion and tracks the zoom exactly
+ * like the widget's baked content (NOT the pre-repair fixed 14 sp, which clipped
+ * at one zoom and overflowed the fill at others; and NOT a scale derived from the
+ * ACC#5 ink measurement — that 7.3 dp was itself vertically clipped by the old
+ * 12.5 dp box, so it never was a clean font metric). [TextOverflow.Ellipsis] is the
+ * absolute backstop for values longer than the box.
+ */
+private const val COMMITTED_INK_PER_BOX_HEIGHT = 13f / 34f
+private const val COMMITTED_CAP_PER_SP = 0.711f
+
+internal fun committedValueFontSizeSp(heightDp: Float): Float =
+    (heightDp * COMMITTED_INK_PER_BOX_HEIGHT / COMMITTED_CAP_PER_SP).coerceAtLeast(1f)
 
 /** Placed signature ink drawn through the single transform (centreline with widths). */
 @Composable
@@ -421,7 +604,7 @@ private fun PenSheetHost(graph: AppGraph, openPdf: () -> Unit) {
         onCancel = graph::exitToBrowse,
         onDone = { graph.enterMode(AppMode.PenArmed) },
         onOpenPdf = openPdf,
-        onExportShare = { graph.enterMode(AppMode.ExportShare) },
+        onExportShare = { graph.enterExportShare() },
         onBack = graph::exitToBrowse,
         fileName = graph.fileName,
         page = graph.page + 1,
@@ -445,7 +628,7 @@ private fun SignCaptureHost(graph: AppGraph, openPdf: () -> Unit) {
         onPlaceOnPage = graph::placeCapturedSignature,
         onBack = graph::exitToBrowse,
         onOpenPdf = openPdf,
-        onExportShare = { graph.enterMode(AppMode.ExportShare) },
+        onExportShare = { graph.enterExportShare() },
         fileName = graph.fileName,
         page = graph.page + 1,
         pageCount = graph.pageCount,
@@ -468,9 +651,9 @@ private fun SignPlaceHost(graph: AppGraph, openPdf: () -> Unit) {
         onDelete = graph::deleteActivePlacement,
         onDone = graph::finalizePlacement,
         onBack = graph::exitToBrowse,
-        onShare = { graph.enterMode(AppMode.ExportShare) },
+        onShare = { graph.enterExportShare() },
         onOpenPdf = openPdf,
-        onExportShare = { graph.enterMode(AppMode.ExportShare) },
+        onExportShare = { graph.enterExportShare() },
         fileName = graph.fileName,
         page = graph.page + 1,
         pageCount = graph.pageCount,
@@ -518,48 +701,60 @@ private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
         onDone = graph::commitFieldEditor,
         onBack = graph::exitToBrowse,
         onOpenPdf = openPdf,
-        onExportShare = { graph.enterMode(AppMode.ExportShare) },
+        onExportShare = { graph.enterExportShare() },
         fileName = graph.fileName,
         page = graph.page + 1,
         pageCount = graph.pageCount,
         imeVisible = false,
         onDismissRequest = graph::commitFieldEditor,
-        editors = fieldEditors(graph, field),
+        // ACC3 F6 (deputy ruling, Option A — binding): the UNIFIED editor — one sheet
+        // with EVERY editable form-field group (text → dropdown → radio, the master's
+        // group order), not the tapped field alone.
+        editors = unifiedFieldEditors(graph),
+        // ACC3 F7: the master's S05 state is the focused field with the IME open —
+        // focus the first text editor on entry (the caret shows, the IME opens and
+        // the sheet lifts above it via the overlay's imePadding).
+        requestFieldFocus = true,
         pageContent = { SurfaceHost(graph) },
     )
 }
 
-/** Maps the tapped [de.ii.pdfsigner.forms.FormField] onto the S05 editors it needs. */
+/**
+ * ACC3 F6: every editable field group of the opened form, in the S05 master's group
+ * order (text first — its label is the sheet title; then dropdowns; then radios).
+ * The master's matching state ("Address line 2" + Country + delivery radios) is this
+ * list for the sample form; production renders the SAME structure over the real
+ * form's fields.
+ */
 @Composable
-private fun fieldEditors(graph: AppGraph, field: de.ii.pdfsigner.forms.FormField): List<FieldEditor> {
-    val label = field.qualifiedName.substringAfterLast('.')
-    return when (field.type) {
-        de.ii.pdfsigner.forms.FormFieldType.TEXT -> listOf(
-            FieldEditor.Text(
-                label = label,
-                value = graph.editingText,
-                onValueChange = { graph.editingText = it },
-                focused = true,
-            ),
+private fun unifiedFieldEditors(graph: AppGraph): List<FieldEditor> {
+    val label = { field: de.ii.pdfsigner.forms.FormField -> field.qualifiedName.substringAfterLast('.') }
+    val fields = graph.fields
+    val textEditors = fields.filter { it.type == de.ii.pdfsigner.forms.FormFieldType.TEXT }.mapIndexed { index, field ->
+        FieldEditor.Text(
+            label = label(field),
+            value = graph.fieldEditorText(field),
+            onValueChange = { graph.setFieldEditorText(field, it) },
+            focused = index == 0, // the master's focused "Address line 2" state
         )
-        de.ii.pdfsigner.forms.FormFieldType.DROPDOWN -> listOf(
-            FieldEditor.Dropdown(
-                label = label,
-                value = (graph.fieldValues[field.qualifiedName] as? FieldValue.Dropdown)?.option ?: "",
-                options = field.options,
-                onOptionSelect = { graph.applyFieldFill(field.qualifiedName, FieldValue.Dropdown(it)) },
-            ),
-        )
-        de.ii.pdfsigner.forms.FormFieldType.RADIO -> listOf(
-            FieldEditor.Radio(
-                label = label,
-                options = field.options,
-                selected = (graph.fieldValues[field.qualifiedName] as? FieldValue.Radio)?.onValue,
-                onOptionSelect = { graph.applyFieldFill(field.qualifiedName, FieldValue.Radio(it)) },
-            ),
-        )
-        else -> emptyList()
     }
+    val dropdowns = fields.filter { it.type == de.ii.pdfsigner.forms.FormFieldType.DROPDOWN }.map { field ->
+        FieldEditor.Dropdown(
+            label = label(field),
+            value = (graph.fieldValues[field.qualifiedName] as? FieldValue.Dropdown)?.option ?: "",
+            options = field.options,
+            onOptionSelect = { graph.applyFieldFill(field.qualifiedName, FieldValue.Dropdown(it)) },
+        )
+    }
+    val radios = fields.filter { it.type == de.ii.pdfsigner.forms.FormFieldType.RADIO }.map { field ->
+        FieldEditor.Radio(
+            label = label(field),
+            options = field.options,
+            selected = (graph.fieldValues[field.qualifiedName] as? FieldValue.Radio)?.onValue,
+            onOptionSelect = { graph.applyFieldFill(field.qualifiedName, FieldValue.Radio(it)) },
+        )
+    }
+    return textEditors + dropdowns + radios
 }
 
 // ------------------------------------------------------------------ S06 (free text)
@@ -575,9 +770,9 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
     FreeTextScreen(
         onDone = graph::commitFreeText,
         onBack = graph::exitToBrowse,
-        onShare = { graph.enterMode(AppMode.ExportShare) },
+        onShare = { graph.enterExportShare() },
         onOpenPdf = openPdf,
-        onExportShare = { graph.enterMode(AppMode.ExportShare) },
+        onExportShare = { graph.enterExportShare() },
         fileName = graph.fileName,
         page = graph.page + 1,
         pageCount = graph.pageCount,
@@ -598,33 +793,47 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
     )
 }
 
-/** The selected free-text item's frame at its REAL anchor (S06 master). */
+/**
+ * The selected free-text item's frame (ACC3 F8/OW-84): the box is the CONTENT-MEASURED
+ * geometry from the ONE source ([AppGraph.freeTextFrameRectFor] —
+ * [de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry]): text + caption + the
+ * master's 20/14 paddings. While a drag runs, the LIVE preview (screen-space offset
+ * only — no conversion, no engine call mid-drag, FTMOVE §7) carries the frame with
+ * the finger; the engine move happens once, at release.
+ */
 @Composable
 private fun BoxScope.FreeTextFrameOverlay(graph: AppGraph) {
     val density = LocalDensity.current
-    @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
-    val transform = graph.surface.surfaceTransform ?: return
+    @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame // recompose on scroll/zoom
     val selected = graph.selectedFreeText ?: return
-    val item = selected.item
-
-    // Anchor = left edge of the first line's baseline → top-left of the frame sits
-    // one line-height above it. Visual only (the engine owns placement truth).
-    // While a drag runs, the LIVE preview (screen-space offset only — no conversion,
-    // no engine call mid-drag, FTMOVE §7) carries the frame with the finger; the
-    // engine move happens once, at release.
+    val base = graph.freeTextFrameRectFor(selected) ?: return
     val preview = graph.freeTextDragPreview ?: Offset.Zero
-    val (x, baselineY) = transform.userToScreen(item.page, PdfPoint(item.position.x, item.position.y))
-    val linePx = item.fontSizePt * transform.scale
-    val xDp = (x + preview.x) / density.density
-    val yDp = (baselineY + preview.y - linePx) / density.density
-    val wDp = (item.text.length * item.fontSizePt * 0.55f * transform.scale + 16f).coerceAtLeast(24f) / density.density
-    val hDp = (linePx * 1.9f).coerceAtLeast(20f) / density.density
+    val item = selected.item
+    val textPx = graph.freeTextItemTextPx(selected)
+    val textSp = (textPx ?: 0f) / density.density
+    val textStyle = de.ii.pdfsigner.ui.chrome.FreeTextItemTextStyle.copy(
+        fontSize = textSp.sp,
+        lineHeight = (textSp * de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry.MASTER_TEXT_LINE_RATIO).sp,
+    )
 
-    Box(Modifier.offset(xDp.dp, yDp.dp).size(wDp.dp, hDp.dp)) {
+    Box(
+        Modifier
+            .offset {
+                androidx.compose.ui.unit.IntOffset(
+                    (base.left + preview.x).toInt(),
+                    (base.top + preview.y).toInt(),
+                )
+            }
+            .size(
+                with(density) { base.width().toDp() },
+                with(density) { base.height().toDp() },
+            ),
+    ) {
         de.ii.pdfsigner.ui.chrome.FreeTextItemFrame(
             text = item.text,
             sizePt = item.fontSizePt.toInt(),
             modifier = Modifier.fillMaxSize(),
+            textStyle = textStyle,
         )
     }
 }

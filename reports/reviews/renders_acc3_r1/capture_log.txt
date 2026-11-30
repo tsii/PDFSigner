@@ -1,0 +1,27 @@
+ACC3-R1 witness capture run — 2026-11-30 07:57–08:31 UTC — private AVD acc3_a37 (1236x2748@480, gesture nav)
+Boot: emulator -avd acc3_a37 -port 5582 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader
+      (stale *.pid files in the AVD runtime dir removed before boot)
+Platform: adb root; setprop debug.sf.luma_sampling 0; lossless console captures only
+      (adb emu screenrecord screenshot — screencap/PixelCopy stay broken on the API-37 image).
+APK: app-debug.apk sha256 6f99d53f053cfcfba758132378ffb1af4739b3e4c8f4114495300787f8c71621 (install -r, verified Success).
+Known image quirk honoured: system_server restarts after force-stop/kill/crash — every process restart was
+followed by a >=20 s settle wait (two mid-run restarts occurred; affected captures were redone).
+Interaction log (real touches only):
+ 08:00 launcher start -> S01; ACTION_VIEW file:///data/local/tmp/form.pdf into the RUNNING instance
+      (X1 repro: same pid, no crash, doc opens) -> S02
+ 08:21 form.pdf reopened (WIP restore); tap full_name -> S05 (unified sheet, focused field, IME open,
+      lifted); typed "Apt 5"; Done -> S02 (baked value, no double render)
+ 08:22 tap signature field -> S03 (pen sheet); Done -> S02 pen armed (F1); Sign pill -> S04 (capture
+      sheet, empty); drew a stroke; "Place on page" -> S04b; tap page -> placed; Done -> S02
+ 08:23 Text pill; tap page (74,190dp) -> S06; typed "Received, thanks!"; A+ x7 -> 18 pt; Done -> S02;
+      tap the placed item -> RE-SELECTED (OW-88); swipe +60dp -> drag moved the frame 1:1; Done -> S02
+ 08:25 overflow -> "Export and share" -> S07 (filename prefilled); Cancel -> S02
+ 08:27 night mode yes: S02_dark; signature field -> S03_dark (velocity hint visible); Done -> pen armed;
+      Sign pill -> S04b (saved signature exists) — S04 dark captured after removing the store file:
+ 08:29 killed the app process, rm files/signature.sig, ACTION_VIEW reopen (WIP restored) -> Sign pill
+      -> S04_dark (capture sheet, empty)
+ 08:30 staged the schema-9999 session (sha e6980497…), killed the process, cold start (no intent) ->
+      S01 + session notice (N1 inset witness; refuse+inform: session bytes unchanged); dismiss -> S01
+ 08:31 restored the real session file (backup at /data/local/tmp/session_backup.pss)
+uiautomator dump NOT used (NPE on this image, per the ACC #3 process notes).
+Shutdown: emulator killed at the end of the run (no qemu left); app data left as-is for the fresh ACC run.

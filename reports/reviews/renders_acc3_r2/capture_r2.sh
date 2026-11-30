@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# ACC3-R2 (repair round 3/3) capture helper — evidence companion, not project tooling.
+# Environment = ACC #3/#4's: private AVD acc3_a37, emulator-5582, 1236x2748 @480 (412x916 dp @3x),
+# adb root + debug.sf.luma_sampling 0, lossless console screenshots (screencap/PixelCopy and
+# uiautomator dump are broken on this API-37 image). ≥20 s settle after every process restart
+# (system_server task-snapshot quirk). APK: clean gate build bbf8bead… (ACC3-R2 tree).
+export ANDROID_SERIAL=emulator-5582
+A=/opt/android-sdk/platform-tools/adb
+WT=/home/dev/PDFSigner/wt/wiring
+R=$WT/reports/reviews/renders_acc3_r2
+PKG=de.ii.pdfsigner
+LOG=$R/capture_log.txt
+mkdir -p "$R/raw" "$R/masters" "$R/tmp"
+
+log() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$LOG"; }
+settle() { sleep "${1:-20}"; }
+shot() { # lossless console screenshot → raw/render_<name>.png
+  local name="$1" f="" i
+  rm -rf "$R/tmp/shot"; mkdir -p "$R/tmp/shot"
+  "$A" emu screenrecord screenshot "$R/tmp/shot" >/dev/null 2>&1
+  for i in $(seq 1 40); do f=$(ls "$R/tmp/shot"/Screenshot_*.png 2>/dev/null | head -1); [ -n "$f" ] && break; sleep 0.25; done
+  [ -n "$f" ] || { log "SHOT FAILED $name"; return 1; }
+  sleep 0.4
+  mv "$f" "$R/raw/render_${name}.png"
+  log "$name $(python3 -c "from PIL import Image; print('%dx%d' % Image.open('$R/raw/render_${name}.png').size)")"
+}
+tap() { "$A" shell input tap "$1" "$2"; sleep "${3:-1.0}"; }
+key() { "$A" shell input keyevent "$1"; sleep "${2:-1.0}"; };
+type() { "$A" shell input text "$1"; sleep "${2:-0.8}"; }
+pid() { "$A" shell pidof $PKG | tr -d '\r'; }
+side() { # side <S> <theme> [renderName]: master (left) | render (right), whole-screen, 50%
+  local s="$1" t="$2" rn="${3:-${1}_${2}}"
+  local m="$R/masters/master_${s}_${t}.png"
+  [ -f "$m" ] || cp "$WT/reports/reviews/renders_acc4/masters/master_${s}_${t}.png" "$m"
+  convert "$m" "$R/raw/render_${rn}.png" +append -resize 50% "$R/side_${s}_${t}.png" && log "side_${s}_${t}.png = master | render_${rn}.png"
+}

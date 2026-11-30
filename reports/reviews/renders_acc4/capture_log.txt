@@ -1,0 +1,243 @@
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:11:37 LIGHT pass start: cmd uimode night no; pm clear (fresh install state); settle 25 s
+09:12:12 S01_light 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:12:19 ACTION_VIEW file:///data/local/tmp/form.pdf (cold, after S01) → S02
+09:12:27 S02_light_form_p1 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:12:55 retry: ACTION_VIEW -t application/pdf file:///data/local/tmp/form.pdf into the RUNNING S01 instance (pid 13704)
+09:13:03 S02_light_form_p1 1236x2748
+09:13:03 pid after: 13704
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:13:27 tap signature field (673,1058)px → S03
+09:13:30 S03_light 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:13:41 S03 Done (922,2366) → S02 PenArmed
+09:13:44 S02_light_pen_armed 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:13:57 tap Sign pill (980,2362) → S04
+09:14:00 S04_light_empty 1236x2748
+09:14:00 stroke via input motionevent DOWN/MOVE…/UP
+09:14:02 S04_light 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:14:12 Place on page (900,1828) → S04b; tap page (570,1020)
+09:14:15 S04b_light_initial 1236x2748
+09:14:18 S04b_light 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:14:34 S04b Done (900,2277) → S02; tap full_name (450,643) → S05 unified (IME opens, field focused)
+09:14:37 S02_light_after_sig_done 1236x2748
+09:14:42 S05_light_ime_open 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:14:54 tap full_name text centre (520,645) → S05
+09:14:59 S05_light_ime_open 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:15:38 Back → IME hidden (N2 check: caret without IME?)
+09:15:41 S05_light_ime_closed 1236x2748
+09:15:41 tap the field (300,957) → IME again; type 'Apt 5 ' (caret at index 0) → Done
+09:15:45 S05_light_ime_typed 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:16:14 tap full_name (520,645) → S05 + IME; type 'Apt 5 ' at the caret
+09:16:20 S05_light_ime_typed 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:16:33 S05 Done (618,1591) → S02; witness: committed draft baked once
+09:16:37 S02_light_after_s05_done 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:17:03 S02_light_after_s05_done_b 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:19:17 DROPDOWN witness: tap full_name (520,645) → S05; tap dropdown (618,1325) → menu
+09:19:23 S05_light_dropdown_menu 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:19:36 tap full_name (520,645) → S05?
+09:19:41 S05_light_reopened 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:19:54 tap dropdown (618,1205)
+09:19:56 S05_light_dropdown_menu 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:20:08 dropdown now 'France'; Done (618,1590) → S02; page check
+09:20:12 S02_light_after_dropdown_done 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:20:49 Text pill (616,2363); tap page (245,650) → S06 (place); type 'Received, thanks!'
+09:20:55 S06_light_typed_ime 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:21:26 Text pill (612,2363) → capture
+09:21:28 S02_light_text_armed 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:22:25 tap page (245,650) with Text armed → S06; type 'Received, thanks!'
+09:22:30 S06_light_typed_ime 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:23:20 Text pill (612,2363); tap page (245,650); capture after 1.2 s (no typing)
+09:23:23 S06_light_placed_t0 1236x2748
+09:23:25 S06_light_placed_t1 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:23:51 S06 open (unfocused field). Hypothesis: keystroke without focus closes it. Send one letter 'R'
+09:23:53 S06_light_after_key_R 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:24:15 send 'eceived,%sthanks!' (rest of the earlier string)
+09:24:17 S06_light_after_full_string 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:24:34 pid now: 13704 (was 13704)
+09:24:34 crash buffer → raw/crash_buffer_keystroke_unfocused.log (436 lines; FATAL EXCEPTION count: 5)
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:25:41 OW-88 #1: Text pill armed, tap ON the (invisible, empty) item at (300,660)px → expect re-select, not a new item
+09:25:46 S06_light_reselected_text_armed 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:26:00 tap S06 field (618,2190) → IME; type 'Received, thanks!'
+09:26:05 S06_light_typed_ime 1236x2748
+09:26:05 Back → IME hidden; A+ x7 → 18 pt
+09:26:07 S06_light_typed_ime_closed 1236x2748
+09:26:13 S06_light_18pt 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:26:33 drag the frame: swipe (478,658)→(658,658) 400 ms (+60 dp)
+09:26:36 S06_light_after_drag 1236x2748
+09:26:36 Done (894,2450) → S02
+09:26:39 S02_light_freetext_done 1236x2748
+09:26:39 OW-88 #2: Browse tap ON the placed item (560,700)px → re-select
+09:26:42 S06_light_reselected 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:27:11 DEAD-AREA test: S06 open; tap the sheet TITLE row (300,2050)px
+09:27:13 S06_light_after_title_tap 1236x2748
+09:27:13 tap the GAP between field and 'Size' caption (618,2280)px
+09:27:16 S06_light_after_gap_tap 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:27:55 S06 Done (894,2450) → S02
+09:27:57 DEAD-AREA #2: tap full_name (520,645) → S05 (IME open); capture
+09:28:02 S05_light_reopened_b 1236x2748
+09:28:02 tap 12 dp BELOW the dropdown, inside the sheet surface: (206,442)dp = (618,1325)px
+09:28:05 S05_light_after_gap_tap 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:29:17 probe_a 1236x2748
+09:29:21 probe_b 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:30:33 RECOVERY attempt: HOME then re-open the task (app window should redraw)
+09:30:35 probe_home 1236x2748
+09:30:40 probe_return 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:31:55 SYSTEM_SERVER WEDGE 09:27:13–09:30:39 (image quirk): lock sample system_server/ActivityManager 09:29:05, restart 09:30:39, app killed with it; app threads idle (raw/thread_dump_frozen_0927.log). Captures 09:27:13–09:30:40 moved to raw/superseded/ (stale frames; not evidence). Also superseded: S05_light_dropdown_menu (a menu never showed — the tap cycled the value).
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:32:27 cold start (no intent) after the system_server restart → WIP restore
+09:32:27 live: frames=NO_GFXINFO wm=Service window: found
+09:32:35 S02_light_restored_cold 1236x2748
+09:32:35 live: frames=6 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:33:21 pan the page +33 dp down (swipe 600,1300→600,1400) — do the field overlays follow?
+09:33:24 S02_light_after_pan 1236x2748
+09:33:24 live: frames=22 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:34:49 X1: ACTION_VIEW form.pdf into the RUNNING instance (pid 15997, form.pdf already open with WIP)
+09:34:57 X1: pid after = 15997 (same: yes)
+09:34:58 S02_light_after_actionview_running 1236x2748
+09:34:58 live: frames=26 wm=Service window: found
+09:34:58 crash buffer → raw/crash_buffer_x1_actionview_running.log (532 lines; FATAL EXCEPTION count: 5)
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:35:14 overflow (1200,166)
+09:35:17 S02_light_overflow_menu 1236x2748
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:35:30 menu 'Export / Share…' (1016,466) → S07
+09:35:34 S07_light 1236x2748
+09:35:34 live: frames=36 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:36:00 Cancel (390,1552) → S02; ACTION_VIEW multipage.pdf into the running instance; next-page ×2
+09:36:13 S02_light_multipage_p3 1236x2748
+09:36:13 live: frames=70 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:36:31 ACTION_VIEW form.pdf (running) → S02; tap full_name (520,645) → S05
+09:36:42 S05_light_reopened 1236x2748
+09:36:42 tap INSIDE the sheet surface, 12 dp below the dropdown box: (618,1325)px = (206,442)dp
+09:36:45 S05_light_after_gap_tap 1236x2748
+09:36:45 frames before tap 89 → after 92 (display live: yes)
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:37:04 N1: backup session, stage schema-9999 session (sha d6740a53ca268a2f…), force-stop, settle 25 s, cold start
+09:37:37 S01_light_session_notice 1236x2748
+09:37:37 live: frames=2 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:37:54 refuse check: staged session sha after launch = d6740a53ca268a2f1cd4a669990c74b2952316b29878cfa4490fe8233a1d345d (staged: d6740a53ca268a2f1cd4a669990c74b2952316b29878cfa4490fe8233a1d345d)
+09:37:54 session bytes identical (refuse holds)
+09:37:54 OK (967,1580) → S01
+09:37:57 S01_light_after_notice_dismiss 1236x2748
+09:37:57 restore the real session
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:38:13 DARK pass start: cmd uimode night yes; pm clear; settle 25 s; launcher start
+09:38:49 S01_dark 1236x2748
+09:38:49 live: frames=1 wm=Service window: found
+09:38:49 ACTION_VIEW form.pdf into the RUNNING S01 instance → S02_dark
+09:38:56 S02_dark_form_p1 1236x2748
+09:38:56 live: frames=6 wm=Service window: found
+09:38:56 tap signature field (673,1058) → S03_dark
+09:39:00 S03_dark 1236x2748
+09:39:00 live: frames=7 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:39:26 S03 Done (976,2368) → S02_dark pen armed
+09:39:29 S02_dark_pen_armed 1236x2748
+09:39:29 Sign pill (980,2362) → S04; stroke
+09:39:32 S04_dark_empty 1236x2748
+09:39:34 S04_dark 1236x2748
+09:39:34 live: frames=17 wm=Service window: found
+09:39:34 DEAD-AREA probe on S04: tap (618,2250)px = (206,750)dp — inside the sheet, below the helper text
+09:39:37 S04_dark_after_deadarea_tap 1236x2748
+09:39:37 live: frames=17 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:43:01 Place on page (900,1828) → S04b; tap page (570,1020)
+09:43:06 S04b_dark 1236x2748
+09:43:06 live: frames=19 wm=Service window: found
+09:43:06 S04b Done (900,2277) → S02; tap full_name (520,645) → S05_dark (IME open, focused)
+09:43:14 S05_dark_ime_open 1236x2748
+09:43:14 live: frames=38 wm=Service window: found
+09:43:14 Back → IME hidden
+09:43:16 S05_dark_ime_closed 1236x2748
+09:43:16 live: frames=47 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:43:35 S05 Done (732,2548) → S02; Text pill; tap page (245,650) → S06; tap field (618,2190); type; Back; A+ x7
+09:43:47 S06_dark_typed_ime 1236x2748
+09:43:54 S06_dark_18pt 1236x2748
+09:43:55 live: frames=163 wm=Service window: found
+09:43:55 S06 Done (894,2450) → S02_dark; tap the placed item (478,658) → re-select (OW-88 dark)
+09:43:57 S02_dark_freetext_done 1236x2748
+09:44:00 S06_dark_reselected 1236x2748
+09:44:00 live: frames=167 wm=Service window: found
+09:44:00 Done
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:44:19 overflow → Export / Share… → S07_dark; Cancel
+09:44:25 S07_dark 1236x2748
+09:44:28 live: frames=180 wm=Service window: found
+09:44:28 ACTION_VIEW multipage.pdf; next ×2 → S02_dark_multipage_p3
+09:44:39 S02_dark_multipage_p3 1236x2748
+09:44:39 live: frames=217 wm=Service window: found
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:45:00 N1 dark: backup session, stage schema-9999, force-stop, settle 25 s, cold start
+09:45:35 S01_dark_session_notice 1236x2748
+09:45:35 live: frames=2 wm=Service window: found
+09:45:35 session bytes identical after launch (refuse holds, dark)
+09:45:38 S01_dark_after_notice_dismiss 1236x2748
+09:45:38 session restored (sha 0a3d4ff1ed79cc83…); set night mode back to no at the end of the run
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+09:57:46 side_S01_light.png = master | render_S01_light.png 1236x1374
+09:57:47 side_S02_light.png = master | render_S02_light_multipage_p3.png 1236x1374
+09:57:47 side_S03_light.png = master | render_S03_light.png 1236x1374
+09:57:47 side_S04_light.png = master | render_S04_light.png 1236x1374
+09:57:48 side_S04b_light.png = master | render_S04b_light.png 1236x1374
+09:57:48 side_S05_light.png = master | render_S05_light_ime_open.png 1236x1374
+09:57:48 side_S06_light.png = master | render_S06_light_18pt.png 1236x1374
+09:57:48 side_S07_light.png = master | render_S07_light.png 1236x1374
+09:57:49 side_S01_dark.png = master | render_S01_dark.png 1236x1374
+09:57:49 side_S02_dark.png = master | render_S02_dark_multipage_p3.png 1236x1374
+09:57:49 side_S03_dark.png = master | render_S03_dark.png 1236x1374
+09:57:49 side_S04_dark.png = master | render_S04_dark.png 1236x1374
+09:57:49 side_S04b_dark.png = master | render_S04b_dark.png 1236x1374
+09:57:50 side_S05_dark.png = master | render_S05_dark_ime_open.png 1236x1374
+09:57:50 side_S06_dark.png = master | render_S06_dark_18pt.png 1236x1374
+09:57:50 side_S07_dark.png = master | render_S07_dark.png 1236x1374
+# ACC #4 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 115c9093… (clean gate at a72d574), console screenshots 1236x2748
+# Flow (real touches only; uiautomator dump unusable on this image): LIGHT: pm clear → launcher start (S01) → ACTION_VIEW form.pdf (-t application/pdf) into the
+# running instance → S02 → signature field → S03 → Done (pen armed, F1) → Sign → S04 (empty, stroke) → Place on page → tap page → S04b → Done → full_name → S05
+# (unified sheet, IME open/lifted; Back = IME closed; draft typed; Done) → dropdown → Done → Text pill → tap page → S06 (tap field, type, Back, A+×7 = 18 pt) → drag
+# +60 dp → Done → Browse tap on the item (OW-88) → Text-armed tap on the item (OW-88) → overflow → Export / Share… (S07) → Cancel → multipage.pdf p3 (S02 master state)
+# → cold start (WIP restore) → ACTION_VIEW into the running instance (X1) → S05 dead-area tap → schema-9999 notice (N1, refuse verified) → restore session.
+# DARK: night yes, pm clear, same flow (plus an S04 dead-area probe), multipage p3, notice dark.
+# Harness notes: (1) `am start -a VIEW -d file://…pdf` WITHOUT `-t application/pdf` resolves to nothing on this image (START result -91) — not an app defect.
+# (2) With no field focused, a hardware key moves Compose focus onto the Back button and a following SPACE (`input text … %s …`) activates it → S06 closed and the
+# empty item looked "gone": test-harness artefact (soft-keyboard users cannot trigger it); the item was re-selected by a tap (OW-88 #1).
+# (3) system_server wedge 09:27:13–09:30:39 (image quirk; see line below) — captures in that window are in raw/superseded/ and not used.
+# (4) CONTROL render: preview APK de.ii.pdfsigner.uipreview (installed 05:01:53 = the T13 WIRING tree, not the 03:06 T13a-R1 capture build): S05 matching top 420.7.
+09:59:48 shutdown: cmd uimode night no (AVD left light); adb emu kill (own instance, PID 2256448 started by the aborted ACC4-a1 seat at 08:34)

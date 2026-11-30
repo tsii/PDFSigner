@@ -106,7 +106,9 @@ fun FieldEditorsScreen(
     /**
      * OW-60 (T13 preview harness): focus the first text editor after composition so
      * the CARET renders as the S05 master shows it — used by the :ui-preview capture
-     * harness (capture within 500 ms of focus); production leaves it false.
+     * harness (capture within 500 ms of focus). ACC3 F7: production passes `true` as
+     * well — the master's S05 state is the focused field with the IME OPEN (the
+     * sheet lifts above it via the overlay's `imePadding`; the user never types blind).
      */
     requestFieldFocus: Boolean = false,
 ) {
@@ -146,7 +148,22 @@ fun FieldEditorsScreen(
                         Text(paneTitle, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
                         Spacer(Modifier.height(9.dp))
                         resolved.forEachIndexed { index, editor ->
-                            if (index > 0) Spacer(Modifier.height(22.dp))
+                            if (index > 0) {
+                                // ACC4 R3: the master's inter-group gaps are NOT uniform —
+                                // 22 dp after the text field (field→"Country" ≈ 24 dp), but
+                                // only ≈16 dp after the dropdown ("Germany"→"Delivery
+                                // preference"); the old flat 22 dp made the sheet 7–9 dp too
+                                // tall (master content 346 dp, IME-normalised top 430).
+                                Spacer(
+                                    Modifier.height(
+                                        if (resolved[index - 1] is FieldEditor.Dropdown) {
+                                            PdfSignerDimensions.FieldGroupGapAfterDropdown
+                                        } else {
+                                            PdfSignerDimensions.FieldGroupGap
+                                        },
+                                    ),
+                                )
+                            }
                             EditorSlot(editor, requestFocus = requestFieldFocus && index == 0)
                         }
                         Spacer(Modifier.height(10.dp))

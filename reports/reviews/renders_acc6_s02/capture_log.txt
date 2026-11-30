@@ -1,0 +1,99 @@
+# ACC #6 capture log (UTC) — restarted seat; private AVD acc3_a37, emulator-5582, APK d51ae5ba… (own gate build on pin 97acfe9; lane's af42c224… not reproduced), console screenshots 1236x2748
+13:03:16 LIGHT pass start (process dead since pm clear 13:01:52Z + 25 s settle; night=no, gesture nav [x], luma_sampling 0, ime_hw=1): ACTION_VIEW form.pdf -> S02 fresh open (file values); settle 20 s before the frame
+13:03:40 pid after fresh open: 7600
+13:03:42 S02_light_fresh_open 1236x2748 pid 7600
+13:03:42 SESSION light_fresh_open: sha256 1f7908377b03f038… 158 B; mtime(device) 13:03:18; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Doe|	subscribe|colour|blue|country|Germany|
+13:03:42 form.pdf sha (device) before any commit: 64b1b1c296a6c2b6…
+13:15:10 COMMIT (light): tap full_name box centre (656,644) -> S05
+13:15:17 S05_light_entry 1236x2748 pid 7600
+13:15:32 S05 field focused with IME; clear pre-filled 'Jane Doe': MOVE_END (122) + 8x DEL (67); type 'Jane%sAppleseed'
+13:16:29 helper key() fixed (write-tool had dropped 'input'; 9 keyevents void -> field read 'Jane AppleseedJane Doe'; redone): MOVE_END + 22x DEL -> verify empty -> type
+13:16:48 field verified 'Jane Appleseed'; tap the country dropdown row (618,1237)
+13:16:50 S05_light_dropdown 1236x2748 pid 7600
+13:17:31 field is 'Jane AppleseedJane AppleseedJane Doe' (MOVE_END is a no-op in this Compose field -> caret stayed at 0; both typings prepended). Clear: tap right of the text end (1000,950), Ctrl+A (keycombination 113 29), DEL
+13:17:49 field verified via text node; shot S05_light_typed
+13:17:50 S05_light_typed 1236x2748 pid 7600
+13:17:56 tap Done (618,1592) -> S02
+13:18:03 pid 7600 — after Done
+13:18:03 S02_light_after_done 1236x2748 pid 7600
+13:18:04 SESSION light_after_done: sha256 eea968313586ab53… 163 B; mtime(device) 13:17:55; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Appleseed|	subscribe|colour|blue|country|France|
+13:18:14 COLD RESTORE (light): force-stop own process; settle 22 s; ACTION_VIEW form.pdf (WIP rehydrate); settle 20 s
+13:18:15 force-stop de.ii.pdfsigner: process dead
+13:18:15 SESSION light_cold_restore_pre: sha256 eea968313586ab53… 163 B; mtime(device) 13:17:55; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Appleseed|	subscribe|colour|blue|country|France|
+13:19:01 pid after relaunch: 9615 (was 7600)
+13:19:02 S02_light_cold_restore 1236x2748 pid 9615
+13:19:02 SESSION light_cold_restore: sha256 eea968313586ab53… 163 B; mtime(device) 13:18:41; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Appleseed|	subscribe|colour|blue|country|France|
+13:19:10 THEME SWITCH (process DEAD, per brief): force-stop -> cmd uimode night yes -> settle 25 s
+13:19:12 force-stop de.ii.pdfsigner: process dead
+13:19:12 night=yes set with process dead: Night mode: yes; pid now []
+13:19:37 pid after 25 s (must still be dead): []
+13:19:37 SESSION dark_cold_restore_pre: sha256 eea968313586ab53… 163 B; mtime(device) 13:18:41; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Appleseed|	subscribe|colour|blue|country|France|
+13:19:37 DARK COLD RESTORE: ACTION_VIEW form.pdf; settle 20 s
+13:20:01 pid: 11298 (was 9615)
+13:20:01 S02_dark_cold_restore 1236x2748 pid 11298
+13:20:01 SESSION dark_cold_restore: sha256 eea968313586ab53… 163 B; mtime(device) 13:19:40; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Appleseed|	subscribe|colour|blue|country|France|
+13:21:24 DARK after-Done: tap full_name box (656,644) -> S05 (dark)
+13:21:33 S05_dark_entry 1236x2748 pid 11298
+13:21:42 S05 dark: tap right of text (1000,950); Ctrl+A; DEL -> verify empty EditText; type Jane%sAppleseed; verify
+13:21:50 tap Done (618,1592) -> S02 dark
+13:21:58 S02_dark_after_done 1236x2748 pid 11298
+13:21:58 SESSION dark_after_done: sha256 eea968313586ab53… 163 B; mtime(device) 13:19:40; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Appleseed|	subscribe|colour|blue|country|France|
+13:22:07 DARK FRESH OPEN: force-stop; pm clear (wipes session.pss); settle 25 s; ACTION_VIEW; settle 20 s
+13:22:09 force-stop de.ii.pdfsigner: process dead
+13:22:34 pid before relaunch: []
+13:22:57 pid: 13123 (was 11298)
+13:22:58 S02_dark_fresh_open 1236x2748 pid 13123
+13:22:58 SESSION dark_fresh_open: sha256 1f7908377b03f038… 158 B; mtime(device) 13:22:36; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Doe|	subscribe|colour|blue|country|Germany|
+13:23:22 OVERFLOW PROBE (dark, scratch session): tap full_name (656,644) -> S05; Ctrl+A+DEL; type a 74-char value; Done
+13:23:45 S02_dark_long_value_probe 1236x2748 pid 13123
+13:23:45 SESSION dark_long_probe: sha256 945993a6d5fa80a7… 223 B; mtime(device) 13:23:37; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|IMaximilian Alexandrique Ferdinandinho van der Bergenheim-Strassenburg III|	subscribe|colour|blue|country|Germany|
+13:24:33 RESTORE LIGHT (process dead): force-stop; pm clear (drop the scratch long-value session); cmd uimode night no; settle 25 s
+13:24:35 force-stop de.ii.pdfsigner: process dead
+13:24:36 night now: Night mode: no; pid []
+13:25:01 REGRESSION PASS (light, one pass) start — launcher start -> S01
+13:25:26 S01_light 1236x2748 pid 
+13:25:27 side_S01_light.png = master | render_S01_light.png
+13:25:42 void: monkey LAUNCHER launch was a no-op (launcher3 in focus; render_S01_light of 13:25:26 = launcher, overwritten); am start -n de.ii.pdfsigner/.MainActivity -> S01
+13:26:06 pid 15025
+13:26:07 S01_light 1236x2748 pid 15025
+13:26:07 side_S01_light.png = master | render_S01_light.png
+13:26:17 ACTION_VIEW form.pdf (into the running S01 instance) -> S02
+13:26:23 S02_light_regression_entry 1236x2748 pid 15025
+13:26:23 tap signature field centre (673,1057) -> S03
+13:26:28 S03_light 1236x2748 pid 15025
+13:26:29 side_S03_light.png = master | render_S03_light.png
+13:26:42 S03 Done (900,2368) -> S02 pen armed
+13:26:54 tap Sign pill (960,2364) -> S04 (no saved signature after pm clear)
+13:26:58 S04_light_empty 1236x2748 pid 15025
+13:27:10 draw two strokes in the S04 box: swipe (330,1380)->(620,1200) 500 ms; swipe (520,1450)->(880,1300) 450 ms
+13:27:14 S04_light 1236x2748 pid 15025
+13:27:14 side_S04_light.png = master | render_S04_light.png
+13:27:14 Place on page (900,1832) -> placement; tap page (570,1020) -> S04b
+13:27:20 S04b_light 1236x2748 pid 15025
+13:27:21 side_S04b_light.png = master | render_S04b_light.png
+13:27:35 S04b Done (900,2280) -> S02; tap full_name (656,644) -> S05 (regression render)
+13:27:44 S05_light 1236x2748 pid 15025
+13:27:44 side_S05_light.png = master | render_S05_light.png
+13:28:00 S05 Done (618,1592) -> S02; Text pill (612,2364); tap page (245,650) -> S06
+13:28:08 S06_light_entry 1236x2748 pid 15025
+13:28:37 S06: tap the sheet field (618,2192) -> IME; type 'Received, thanks!'; render (typed, IME open)
+13:28:43 S06_light 1236x2748 pid 15025
+13:28:44 side_S06_light.png = master | render_S06_light.png
+13:28:45 Back (closes the IME) -> dump Done
+13:29:00 S06 Done (936,2463) -> S02; More options (1140,156) -> overflow menu
+13:29:04 S02_light_overflow_menu 1236x2748 pid 15025
+13:29:12 tap 'Export / Share…' (1016,468) -> S07
+13:29:16 S07_light 1236x2748 pid 15025
+13:29:16 side_S07_light.png = master | render_S07_light.png
+13:29:28 S07 Cancel (390,1553) -> S02
+13:29:31 pid after regression pass: 15025
+13:29:31 form.pdf sha (device) after ALL rounds: 64b1b1c296a6c2b6ebbd26560be2206ba39b994c5e6e924244e9a3acfe2a4656  /data/local/tmp/form.pdf
+13:29:31 repo fixture: 64b1b1c296a6c2b6ebbd26560be2206ba39b994c5e6e924244e9a3acfe2a4656
+13:29:31 final env: night=[Night mode: no] nav_mode=[2] gestural=[[x] ] ime_hw=[1]
+13:29:31 SESSION final_state: sha256 59f181e5c628991d… 229 B; mtime(device) 13:28:39; strings: PSSE|PSVF|file:///data/local/tmp/form.pdf|	full_name|Jane Doe|	subscribe|colour|blue|country|Germany|Received, thanks!A0|JD0|	Helvetica|
+13:29:31 crash buffer: app FATAL count=0; all FATAL lines:
+13:29:31 shutdown: adb emu kill (own instance qemu PID 2295864)
+13:29:38 own qemu after kill: [2295864 2303458 2303555 ] (empty = gone)
+13:33:22 side_S02_light.png = master | render_S02_light_after_done.png
+13:33:22 side_S02_dark.png = master | render_S02_dark_cold_restore.png
+13:35:00 END: regression pass done; AVD left light + gesture nav + ime_hw=1; form.pdf sha unchanged; own emulator shut down (qemu 2295864 gone); 0 app FATAL. Evidence: raw/ (frames + session_*.pss pulls), masters/ (sha-identical to renders_acc4), side_*.png, detail_*.png, measurements_acc6.txt (104 PASS / 0 FAIL), regression_vs_acc5.txt (residual 0 px per screen), gate*.log, apk_sha256.txt
