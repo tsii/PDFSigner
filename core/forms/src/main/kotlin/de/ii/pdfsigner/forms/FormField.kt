@@ -99,6 +99,21 @@ data class FillReceipt(
     val value: FieldValue,
     /** Text fills only; `null` for checkbox/radio/dropdown. */
     val fontResolution: FontResolutionEvidence?,
+    /**
+     * True only for a text fill that hit the **Tf-less-DA raw-/V fallback**: the
+     * port's appearance generator rejected the field's /DA (no `Tf` font operator,
+     * "font is null"), so the value was recorded raw as /V at COS level and
+     * NeedAppearances(true) was set for viewers to regenerate the appearance
+     * (reports/OW38.md, OW-38 / REVIEW_T5_forms finding 3). The T9 exporter treats
+     * such fills as **nothing bakeable** in flatten mode — this flag is the seam
+     * that distinguishes them.
+     *
+     * False (the default) = a normal applied fill, including normal font-resolution
+     * deferrals ([FontResolutionEvidence.DeferredToStages23] concerns font evidence
+     * only and says nothing about value application). Additive with a default, so
+     * existing callers keep their current meaning unchanged.
+     */
+    val rawValueFallback: Boolean = false,
 )
 
 /**
