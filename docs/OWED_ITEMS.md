@@ -85,7 +85,6 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-74 | REVIEW_T10_saveshare.md (`b6f1bb76`) | Permissions witness is source-manifest-level; the merged baseline should be pinned | P3 | **T13/T14** — pin merged-manifest audit in the emulator suite |
 | OW-75 | REVIEW_T10_saveshare.md (`b6f1bb76`) | Re-save truncation is provider-emulated ("wt" contract itself genuinely measured) | P3 | **T14** — real SAF truncation on emulator |
 | OW-76 | REVIEW_T10_saveshare.md (`b6f1bb76`) | Report's "11/11 Robolectric" is really 6 Robolectric + 5 JVM | P3 | Report polish — T13 touch |
-<<<<<<< HEAD
 | OW-77 | REVIEW_T10_saveshare.md (`b6f1bb76`) | savedTarget lost on cold start (re-save overwrite needs the picker again after process death) | P3 | **CLOSED — T13**: `SafSave.savedTargetString()/restoreSavedTarget` + `files/save_target.txt` persisted with the session (AppGraph.saveSession/onOpened); unit + on-device witness (`content://…downloads…/91` restored after cold start) |
 | OW-78 | REVIEW_FTMOVE.md (`e330742`) | Wrapper `family` remains a writable second face field (inert — no consumer reads it) | P3 | Next :freetext touch — derive, drop, or init-require equality |
 | OW-79 | REVIEW_FTMOVE.md (`e330742`) | FTMOVE.md redacted timestamps + ambiguous witness count | P3 | Report polish at next touch |
