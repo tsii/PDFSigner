@@ -64,6 +64,12 @@ project(":forms").projectDir = file("core/forms")
 include(":session")
 project(":session").projectDir = file("core/session")
 
+// T9 (D-F5-export): the export engine (:export — both §F5 modes on the :pdfbox port)
+// joins the root build the same T3R hoist way (consumes :core/:pdfbox/:forms via their
+// seams; project dir stays in core/export).
+include(":export")
+project(":export").projectDir = file("core/export")
+
 // T13a (ACC ACCEPTED, iteration 2/3): the UI chrome modules join the root build —
 // the design-standard M3 chrome the app seam consumes (T13 wires it).
 include(":ui", ":ui-preview")
