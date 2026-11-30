@@ -1,0 +1,9 @@
+lane APK     6f99d53f053cfcfba758132378ffb1af4739b3e4c8f4114495300787f8c71621  44,563,818 B
+clean APK    115c9093cedd2d6b20132925f25c9f831859395d19974bc053c224895b7e32d0  44,072,913 B
+entries 269 / 269; only-lane []; only-clean []
+byte-identical entries: 265; differing: ['classes18.dex', 'classes3.dex', 'classes5.dex', 'classes6.dex']
+  classes18.dex: lane 250,404 B / clean 250,232 B (Δ -172 B)
+  classes3.dex: lane 282,692 B / clean 282,692 B (Δ +0 B)
+  classes5.dex: lane 269,176 B / clean 269,172 B (Δ -4 B)
+  classes6.dex: lane 52,968 B / clean 52,968 B (Δ +0 B)
+inter-entry gaps: lane 47,230,173 B / clean 24,481 B

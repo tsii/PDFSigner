@@ -1,0 +1,15 @@
+ACC #4 — APK provenance check (2026-11-30)
+Claimed (lane witness, pulled from AVD acc3_a37 /data/app/.../base.apk, lastUpdateTime 07:58:26):
+  6f99d53f053cfcfba758132378ffb1af4739b3e4c8f4114495300787f8c71621  44,563,818 B
+This seat, clean gate `:app:assembleDebug --rerun-tasks` at a72d574 (gate.log):
+  115c9093cedd2d6b20132925f25c9f831859395d19974bc053c224895b7e32d0  44,072,913 B   <- PINNED for this review
+Comparison of the two archives (unzipped; sha256 per entry):
+  entries 269 / 269, none missing on either side; 265 byte-identical
+  differing: classes3.dex (PenSheetKt.PenSheet: registers 31->30, insns 452->450 — Compose $changed-mask
+              const 0 -> 6 on a Spacer call: incremental-compile codegen), classes5.dex (-4 B),
+              classes6.dex (same size), classes18.dex (-172 B): dexdump -f class/method/access/registers
+              structure identical (0 diff lines) except the one register line
+  zip container: entry order differs; inter-entry gaps 515,209 B (lane) vs 24,481 B (this seat) =
+              incremental packaging slack -> the 490,905 B size gap
+Reading: the claimed sha is an incremental-build artifact and is NOT byte-reproducible from the tree;
+the clean build is structurally the same program. All ACC #4 renders below use the pinned clean APK.
