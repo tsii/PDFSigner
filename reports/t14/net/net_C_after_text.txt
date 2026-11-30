@@ -1,0 +1,3 @@
+# app uid=10156  15:38:18
+== /proc/net/tcp (rows with uid=10156) ==
+== /proc/net/tcp6 (rows with uid=10156) ==

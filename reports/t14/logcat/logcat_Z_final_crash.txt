@@ -1,0 +1,590 @@
+--------- beginning of crash
+11-30 15:10:18.896   479   610 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 610 (RegionSampling), pid 479 (surfaceflinger)
+11-30 15:10:19.702  1354  1354 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:10:19.702  1354  1354 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:10:19.702  1354  1354 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:10:19.702  1354  1354 F DEBUG   : Revision: '0'
+11-30 15:10:19.702  1354  1354 F DEBUG   : ABI: 'x86_64'
+11-30 15:10:19.702  1354  1354 F DEBUG   : Timestamp: 2026-11-30 15:10:19.008047263+0000
+11-30 15:10:19.702  1354  1354 F DEBUG   : Process uptime: 23s
+11-30 15:10:19.702  1354  1354 F DEBUG   : Executable: /system/bin/surfaceflinger
+11-30 15:10:19.702  1354  1354 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+11-30 15:10:19.702  1354  1354 F DEBUG   : pid: 479, ppid: 1, tid: 610, name: RegionSampling  >>> /system/bin/surfaceflinger <<<
+11-30 15:10:19.702  1354  1354 F DEBUG   : uid: 1000
+11-30 15:10:19.702  1354  1354 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-30 15:10:19.702  1354  1354 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+11-30 15:10:19.702  1354  1354 F DEBUG   :     rax 0000000000000000  rbx 00000000000001df  rcx 00007104cd518add  rdx 0000000000000006
+11-30 15:10:19.702  1354  1354 F DEBUG   :     r8  0000710233bbc940  r9  0000710233bbc940  r10 0000710233bbc8e0  r11 0000000000000207
+11-30 15:10:19.702  1354  1354 F DEBUG   :     r12 0000000000000000  r13 000071023481e010  r14 0000000000000262  r15 0000710233bbc8e0
+11-30 15:10:19.702  1354  1354 F DEBUG   :     rdi 00000000000001df  rsi 0000000000000262
+11-30 15:10:19.702  1354  1354 F DEBUG   :     rbp 0000710233bbc990  rsp 0000710233bbc8e0  rip 00007104cd518add  err 0000000000000000
+11-30 15:10:19.702  1354  1354 F DEBUG   : 13 total frames
+11-30 15:10:19.702  1354  1354 F DEBUG   : backtrace:
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #01 pc 000000000000cb7d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #02 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #09 pc 000000000042059b  /system/bin/surfaceflinger (android::RegionSamplingThread::threadMain()+2571) (BuildId: 25d13f27c4a5b6e198dbf71cb2b70894)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #10 pc 00000000004c9727  /system/bin/surfaceflinger (void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, android::RegionSamplingThread::RegionSamplingThread(android::SurfaceFlinger&, android::RegionSamplingThread::TimingTunables const&)::$_2>>(void*) (.__uniq.22835156453571511455795338659787558893)+39) (BuildId: 25d13f27c4a5b6e198dbf71cb2b70894)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #11 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:10:19.702  1354  1354 F DEBUG   :       #12 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:10:19.703  1354  1354 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:10:19.703  1354  1354 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-30 15:10:28.032  1437  1469 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1469 (RegionSampling), pid 1437 (surfaceflinger)
+11-30 15:10:29.633  2549  2549 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:10:29.633  2549  2549 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:10:29.633  2549  2549 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:10:29.633  2549  2549 F DEBUG   : Revision: '0'
+11-30 15:10:29.633  2549  2549 F DEBUG   : ABI: 'x86_64'
+11-30 15:10:29.633  2549  2549 F DEBUG   : Timestamp: 2026-11-30 15:10:28.094627070+0000
+11-30 15:10:29.633  2549  2549 F DEBUG   : Process uptime: 10s
+11-30 15:10:29.633  2549  2549 F DEBUG   : Executable: /system/bin/surfaceflinger
+11-30 15:10:29.633  2549  2549 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+11-30 15:10:29.633  2549  2549 F DEBUG   : pid: 1437, ppid: 1, tid: 1469, name: RegionSampling  >>> /system/bin/surfaceflinger <<<
+11-30 15:10:29.633  2549  2549 F DEBUG   : uid: 1000
+11-30 15:10:29.633  2549  2549 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-30 15:10:29.633  2549  2549 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+11-30 15:10:29.633  2549  2549 F DEBUG   :     rax 0000000000000000  rbx 000000000000059d  rcx 00007abe81a8eadd  rdx 0000000000000006
+11-30 15:10:29.633  2549  2549 F DEBUG   :     r8  00007abbe57f9940  r9  00007abbe57f9940  r10 00007abbe57f98e0  r11 0000000000000207
+11-30 15:10:29.633  2549  2549 F DEBUG   :     r12 0000000000000000  r13 00007abbe6537010  r14 00000000000005bd  r15 00007abbe57f98e0
+11-30 15:10:29.633  2549  2549 F DEBUG   :     rdi 000000000000059d  rsi 00000000000005bd
+11-30 15:10:29.633  2549  2549 F DEBUG   :     rbp 00007abbe57f9990  rsp 00007abbe57f98e0  rip 00007abe81a8eadd  err 0000000000000000
+11-30 15:10:29.633  2549  2549 F DEBUG   : 13 total frames
+11-30 15:10:29.633  2549  2549 F DEBUG   : backtrace:
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #01 pc 000000000000cb7d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #02 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #09 pc 000000000042059b  /system/bin/surfaceflinger (android::RegionSamplingThread::threadMain()+2571) (BuildId: 25d13f27c4a5b6e198dbf71cb2b70894)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #10 pc 00000000004c9727  /system/bin/surfaceflinger (void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, android::RegionSamplingThread::RegionSamplingThread(android::SurfaceFlinger&, android::RegionSamplingThread::TimingTunables const&)::$_2>>(void*) (.__uniq.22835156453571511455795338659787558893)+39) (BuildId: 25d13f27c4a5b6e198dbf71cb2b70894)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #11 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:10:29.633  2549  2549 F DEBUG   :       #12 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:10:29.633  2549  2549 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:10:29.633  2549  2549 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-30 15:36:13.648  2707  2978 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2978 (TaskSnapshotPer), pid 2707 (system_server)
+11-30 15:36:16.702  5832  5832 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:36:16.702  5832  5832 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:36:16.702  5832  5832 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:36:16.702  5832  5832 F DEBUG   : Revision: '0'
+11-30 15:36:16.702  5832  5832 F DEBUG   : ABI: 'x86_64'
+11-30 15:36:16.702  5832  5832 F DEBUG   : Timestamp: 2026-11-30 15:36:13.827705148+0000
+11-30 15:36:16.702  5832  5832 F DEBUG   : Process uptime: 1540s
+11-30 15:36:16.702  5832  5832 F DEBUG   : Executable: /system/bin/app_process64
+11-30 15:36:16.702  5832  5832 F DEBUG   : Cmdline: system_server
+11-30 15:36:16.702  5832  5832 F DEBUG   : pid: 2707, ppid: 2601, tid: 2978, name: TaskSnapshotPer  >>> system_server <<<
+11-30 15:36:16.702  5832  5832 F DEBUG   : uid: 1000
+11-30 15:36:16.702  5832  5832 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-30 15:36:16.702  5832  5832 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+11-30 15:36:16.702  5832  5832 F DEBUG   :     rax 0000000000000000  rbx 0000000000000a93  rcx 000078c1b90b1add  rdx 0000000000000006
+11-30 15:36:16.702  5832  5832 F DEBUG   :     r8  001a000000000029  r9  001a000000000029  r10 000078bdef96a980  r11 0000000000000207
+11-30 15:36:16.702  5832  5832 F DEBUG   :     r12 0000000000000000  r13 000078bdc55d4010  r14 0000000000000ba2  r15 000078bdef96a980
+11-30 15:36:16.702  5832  5832 F DEBUG   :     rdi 0000000000000a93  rsi 0000000000000ba2
+11-30 15:36:16.702  5832  5832 F DEBUG   :     rbp 000078bdef96aa30  rsp 000078bdef96a980  rip 000078c1b90b1add  err 0000000000000004
+11-30 15:36:16.702  5832  5832 F DEBUG   : 39 total frames
+11-30 15:36:16.702  5832  5832 F DEBUG   : backtrace:
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #01 pc 00000000008ea8f7  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+1607) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #02 pc 00000000000165be  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+62) (BuildId: 2ecca23d34d49b8e847226a61f55ed7d)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #03 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #04 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #05 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #06 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #07 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #08 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #09 pc 000000000002d4cd  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned int, android::Rect const&, void**, int, int*, int*)+29) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #10 pc 000000000017e926  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::sp<android::GraphicBuffer>, unsigned int, android::Rect const&, int, android::CpuConsumer::LockedBuffer*)+374) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #11 pc 000000000017e6f1  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::BufferItem*, unsigned int, int, android::CpuConsumer::LockedBuffer*)+113) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #12 pc 00000000001000ee  /system/lib64/libandroid_runtime.so (Image_createSurfacePlanes(_JNIEnv*, _jobject*, int, int, unsigned long) (.__uniq.88697204270599846072908047188773788973)+302) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #13 pc 000000000083825e  /system/framework/x86_64/boot-framework.oat (art_jni_trampoline+142) (BuildId: 352c2c5738847a4a02974ce476488c8b226cafc1)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #14 pc 0000000000209f97  /apex/com.android.art/lib64/libart.so (nterp_helper+5643) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #15 pc 00000000004b4afa  /system/framework/framework.jar (offset 0x96b000) (android.media.ImageReader$SurfaceImage.getPlanes+50)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #16 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #17 pc 000000000027ecc0  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copyToSwBitmapDirect+56)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #18 pc 00000000002125d6  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #19 pc 0000000000476428  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+264) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #20 pc 000000000061c02c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2300) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #21 pc 00000000002351f7  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+16615) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #22 pc 0000000000210c55  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #23 pc 000000000027ec40  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copySWBitmap+0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #24 pc 0000000000613361  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238)+513) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #25 pc 0000000000a09149  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+777) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #26 pc 000000000022ce3c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #27 pc 0000000000208a31  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #28 pc 0000000000266c42  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.writeBuffer+66)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #29 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #30 pc 00000000002671a8  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.write+140)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #31 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #32 pc 000000000026641e  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$1.run+186)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #33 pc 0000000000212274  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #34 pc 00000000004763e1  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+193) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #35 pc 000000000093bf03  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1603) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #36 pc 000000000093b8b8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #37 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:36:16.702  5832  5832 F DEBUG   :       #38 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:36:16.702  5832  5832 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:36:16.702  5832  5832 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: PID: 5835
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.unregisterUiTestAutomationService(android.accessibilityservice.IAccessibilityServiceClient)' on a null object reference
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.UiAutomationConnection.unregisterUiTestAutomationServiceLocked(UiAutomationConnection.java:703)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.UiAutomationConnection.disconnect(UiAutomationConnection.java:132)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:458)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.disconnect(UiAutomationShellWrapper.java:70)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:118)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: Couldn't report crash. Here's the crash:
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.unregisterUiTestAutomationService(android.accessibilityservice.IAccessibilityServiceClient)' on a null object reference
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.UiAutomationConnection.unregisterUiTestAutomationServiceLocked(UiAutomationConnection.java:703)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.UiAutomationConnection.disconnect(UiAutomationConnection.java:132)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:458)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.disconnect(UiAutomationShellWrapper.java:70)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:118)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: Error reporting crash. Here's the error:
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService2(IServiceManager.java:589)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.os.ServiceManagerProxy.checkService2(ServiceManagerNative.java:81)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService2(ServiceManagerNative.java:70)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:394)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:156)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6118)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6115)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.util.Singleton.maybeCreate(Singleton.java:55)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:46)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:6106)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+11-30 15:36:17.459  5835  5835 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3387)
+11-30 15:36:25.018   446  1191 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x8c in tid 1191 (android.hardwar), pid 446 (android.hardwar)
+11-30 15:36:25.213  6597  6597 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:36:25.213  6597  6597 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:36:25.213  6597  6597 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:36:25.213  6597  6597 F DEBUG   : Revision: '0'
+11-30 15:36:25.213  6597  6597 F DEBUG   : ABI: 'x86_64'
+11-30 15:36:25.213  6597  6597 F DEBUG   : Timestamp: 2026-11-30 15:36:25.165107686+0000
+11-30 15:36:25.213  6597  6597 F DEBUG   : Process uptime: 1590s
+11-30 15:36:25.213  6597  6597 F DEBUG   : Executable: /vendor/bin/hw/android.hardware.radio-service.ranchu
+11-30 15:36:25.213  6597  6597 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.radio-service.ranchu
+11-30 15:36:25.213  6597  6597 F DEBUG   : pid: 446, ppid: 1, tid: 1191, name: android.hardwar  >>> /vendor/bin/hw/android.hardware.radio-service.ranchu <<<
+11-30 15:36:25.213  6597  6597 F DEBUG   : uid: 1001
+11-30 15:36:25.213  6597  6597 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x000000000000008c (read)
+11-30 15:36:25.213  6597  6597 F DEBUG   : Cause: null pointer dereference
+11-30 15:36:25.213  6597  6597 F DEBUG   :     rax c5e74518cdbbc755  rbx 00007000d5dee6a0  rcx 00007000d5dee2e8  rdx 00007000d5dee2f0
+11-30 15:36:25.213  6597  6597 F DEBUG   :     r8  0000000010000001  r9  0000000000000000  r10 0000000000000000  r11 00007002f620a018
+11-30 15:36:25.213  6597  6597 F DEBUG   :     r12 00007000d5dee2f0  r13 00007000d5dee2e8  r14 00007002f6206960  r15 00007000d5dee390
+11-30 15:36:25.213  6597  6597 F DEBUG   :     rdi 0000000000000084  rsi 0000000000000003
+11-30 15:36:25.213  6597  6597 F DEBUG   :     rbp 00007000d5dee2d0  rsp 00007000d5dee1e0  rip 000070036a4191d5  err 0000000000000004
+11-30 15:36:25.213  6597  6597 F DEBUG   : 9 total frames
+11-30 15:36:25.213  6597  6597 F DEBUG   : backtrace:
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #00 pc 00000000000181d5  /system/lib64/libbinder_ndk.so (AIBinder_transact+69) (BuildId: 413893b65614097302648c3b48b9876c)
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #01 pc 000000000002f92c  /vendor/lib64/android.hardware.radio.network-V5-ndk.so (aidl::android::hardware::radio::network::BpRadioNetworkIndication::cellInfoList(aidl::android::hardware::radio::RadioIndicationType, std::__1::vector<aidl::android::hardware::radio::network::CellInfo, std::__1::allocator<aidl::android::hardware::radio::network::CellInfo>> const&)+156) (BuildId: 67535256ff1daf93e1e680b0b0f1fa5a)
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #02 pc 00000000000638ae  /vendor/bin/hw/android.hardware.radio-service.ranchu (decltype(auto) std::__1::__variant_detail::__visitation::__base::__dispatcher<12ul>::__dispatch[abi:nn220000]<std::__1::__variant_detail::__visitation::__variant::__value_visitor<aidl::android::hardware::radio::implementation::RadioNetwork::atResponseSink(std::__1::shared_ptr<aidl::android::hardware::radio::implementation::AtResponse const> const&)::$_0 const&>&&, std::__1::__variant_detail::__base<(std::__1::__variant_detail::_Trait)1, aidl::android::hardware::radio::implementation::AtResponse::OK, aidl::android::hardware::radio::implementation::AtResponse::ParseError, aidl::android::hardware::radio::implementation::AtResponse::ERROR, aidl::android::hardware::radio::implementation::AtResponse::RING, aidl::android::hardware::radio::implementation::AtResponse::SmsPrompt, aidl::android::hardware::radio::implementation::AtResponse::NoCarrier, aidl::android::hardware::radio::implementation::AtResponse::CmeError, aidl::android::hardware::radio::implementation::AtResponse::CmsError, aidl::android::hardware::radio::implementation::AtResponse::CPIN, aidl::android::hardware::radio::implementation::AtResponse::CPINR, aidl::android::hardware::radio::implementation::AtResponse::CRSM, aidl::android::hardware::radio::implementation::AtResponse::CFUN, aidl::android::hardware::radio::implementation::AtResponse::CREG, aidl::android::hardware::radio::implementation::AtResponse::CEREG, aidl::android::hardware::radio::implementation::AtResponse::CGREG, aidl::android::hardware::radio::implementation::AtResponse::CTEC, aidl::android::hardware::radio::implementation::AtResponse::COPS, aidl::android::hardware::radio::implementation::AtResponse::WRMP, aidl::android::hardware::radio::implementation::AtResponse::CCSS, aidl::android::hardware::radio::implementation::AtResponse::CSQ, aidl::android::hardware::radio::implementation::AtResponse::CLCC, aidl::android::hardware::radio::implementation::AtResponse::CCFCU, aidl::android::hardware::radio::implementation::AtResponse::CCWA, aidl::android::hardware::radio::implementation::AtResponse::CGDCONT, aidl::android::hardware::radio::implementation::AtResponse::CGCONTRDP, aidl::android::hardware::radio::implementation::AtResponse::CGFPCCFG, aidl::android::hardware::radio::implementation::AtResponse::CUSATD, aidl::android::hardware::radio::implementation::AtResponse::CUSATP, aidl::android::hardware::radio::implementation::AtResponse::CUSATE, aidl::android::hardware::radio::implementation::AtResponse::CUSATT, aidl::android::hardware::radio::implementation::AtResponse::CUSATEND, aidl::android::hardware::radio::implementation::AtResponse::CLCK, aidl::android::hardware::radio::implementation::AtResponse::CSIM, aidl::android::hardware::radio::implementation::AtResponse::CGLA, aidl::android::hardware::radio::implementation::AtResponse::CCHC, aidl::android::hardware::radio::implementation::AtResponse::CLIP, aidl::android::hardware::radio::implementation::AtResponse::CLIR, aidl::android::hardware::radio::implementation::AtResponse::CMUT, aidl::android::hardware::radio::implementation::AtResponse::WSOS, aidl::android::hardware::radio::implementation::AtResponse::CSCA, aidl::android::hardware::radio::implementation::AtResponse::CSCB, aidl::android::hardware::radio::implementation::AtResponse::CMGS, aidl::android::hardware::radio::implementation::AtResponse::CMGW, aidl::android::hardware::radio::implementation::AtResponse::CMT, aidl::android::hardware::radio::implementation::AtResponse::CDS, aidl::android::hardware::radio::implementation::AtResponse::MBAU, aidl::android::hardware::radio::implementation::AtResponse::CTZV, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>> const&>(std::__1::__variant_detail::__visitation::__variant::__value_visitor<aidl::android::hardware::radio::implementation::RadioNetwork::atResponseSink(std::__1::shared_ptr<aidl::android::hardware::radio::implementation::AtResponse const> const&)::$_0 const&>&&, s
+11-30 15:36:25.213  6597  6597 F DEBUG   : 
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #03 pc 000000000005592a  /vendor/bin/hw/android.hardware.radio-service.ranchu (aidl::android::hardware::radio::implementation::RadioNetwork::atResponseSink(std::__1::shared_ptr<aidl::android::hardware::radio::implementation::AtResponse const> const&)+74) (BuildId: a475f45490a4af8930c211b5e753852e)
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #04 pc 000000000003ff6b  /vendor/bin/hw/android.hardware.radio-service.ranchu (std::__1::__function::__func<void (anonymous namespace)::addResponseSink<aidl::android::hardware::radio::implementation::Sap>(aidl::android::hardware::radio::implementation::AtChannel&, std::__1::shared_ptr<aidl::android::hardware::radio::implementation::Sap> const&, void (aidl::android::hardware::radio::implementation::Sap::*)(std::__1::shared_ptr<aidl::android::hardware::radio::implementation::AtResponse const> const&))::'lambda'(std::__1::shared_ptr<aidl::android::hardware::radio::implementation::AtResponse const> const&), bool (std::__1::shared_ptr<aidl::android::hardware::radio::implementation::AtResponse const> const&)>::operator()(std::__1::shared_ptr<aidl::android::hardware::radio::implementation::AtResponse const> const&)+75) (BuildId: a475f45490a4af8930c211b5e753852e)
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #05 pc 00000000000219c6  /vendor/bin/hw/android.hardware.radio-service.ranchu (aidl::android::hardware::radio::implementation::AtChannel::receiveResponsesImpl(char const*, char const*, std::__1::vector<char, std::__1::allocator<char>>*)+422) (BuildId: a475f45490a4af8930c211b5e753852e)
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #06 pc 00000000000227e2  /vendor/bin/hw/android.hardware.radio-service.ranchu (void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, aidl::android::hardware::radio::implementation::AtChannel::getHostChannelPipe()::$_0>>(void*)+178) (BuildId: a475f45490a4af8930c211b5e753852e)
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #07 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:36:25.213  6597  6597 F DEBUG   :       #08 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:36:25.213  6597  6597 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:36:25.213  6597  6597 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-30 15:45:10.371  5975  6331 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6331 (TaskSnapshotPer), pid 5975 (system_server)
+11-30 15:45:13.714  8679  8679 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:45:13.714  8679  8679 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:45:13.714  8679  8679 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:45:13.714  8679  8679 F DEBUG   : Revision: '0'
+11-30 15:45:13.714  8679  8679 F DEBUG   : ABI: 'x86_64'
+11-30 15:45:13.714  8679  8679 F DEBUG   : Timestamp: 2026-11-30 15:45:10.546335087+0000
+11-30 15:45:13.714  8679  8679 F DEBUG   : Process uptime: 532s
+11-30 15:45:13.714  8679  8679 F DEBUG   : Executable: /system/bin/app_process64
+11-30 15:45:13.714  8679  8679 F DEBUG   : Cmdline: system_server
+11-30 15:45:13.714  8679  8679 F DEBUG   : pid: 5975, ppid: 5891, tid: 6331, name: TaskSnapshotPer  >>> system_server <<<
+11-30 15:45:13.714  8679  8679 F DEBUG   : uid: 1000
+11-30 15:45:13.714  8679  8679 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-30 15:45:13.714  8679  8679 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+11-30 15:45:13.714  8679  8679 F DEBUG   :     rax 0000000000000000  rbx 0000000000001757  rcx 000071f803f19add  rdx 0000000000000006
+11-30 15:45:13.714  8679  8679 F DEBUG   :     r8  001a000000000029  r9  001a000000000029  r10 000071f42fc51980  r11 0000000000000207
+11-30 15:45:13.714  8679  8679 F DEBUG   :     r12 0000000000000000  r13 000071f436ca3010  r14 00000000000018bb  r15 000071f42fc51980
+11-30 15:45:13.714  8679  8679 F DEBUG   :     rdi 0000000000001757  rsi 00000000000018bb
+11-30 15:45:13.714  8679  8679 F DEBUG   :     rbp 000071f42fc51a30  rsp 000071f42fc51980  rip 000071f803f19add  err 0000000000000004
+11-30 15:45:13.714  8679  8679 F DEBUG   : 39 total frames
+11-30 15:45:13.714  8679  8679 F DEBUG   : backtrace:
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #01 pc 00000000008ea8f7  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+1607) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #02 pc 00000000000165be  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+62) (BuildId: 2ecca23d34d49b8e847226a61f55ed7d)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #03 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #04 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #05 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #06 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #07 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #08 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #09 pc 000000000002d4cd  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned int, android::Rect const&, void**, int, int*, int*)+29) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #10 pc 000000000017e926  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::sp<android::GraphicBuffer>, unsigned int, android::Rect const&, int, android::CpuConsumer::LockedBuffer*)+374) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #11 pc 000000000017e6f1  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::BufferItem*, unsigned int, int, android::CpuConsumer::LockedBuffer*)+113) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #12 pc 00000000001000ee  /system/lib64/libandroid_runtime.so (Image_createSurfacePlanes(_JNIEnv*, _jobject*, int, int, unsigned long) (.__uniq.88697204270599846072908047188773788973)+302) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #13 pc 000000000083825e  /system/framework/x86_64/boot-framework.oat (art_jni_trampoline+142) (BuildId: 352c2c5738847a4a02974ce476488c8b226cafc1)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #14 pc 0000000000209f97  /apex/com.android.art/lib64/libart.so (nterp_helper+5643) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #15 pc 00000000004b4afa  /system/framework/framework.jar (offset 0x96b000) (android.media.ImageReader$SurfaceImage.getPlanes+50)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #16 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #17 pc 000000000027ecc0  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copyToSwBitmapDirect+56)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #18 pc 00000000002125d6  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #19 pc 0000000000476428  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+264) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #20 pc 000000000061c02c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2300) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #21 pc 00000000002351f7  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+16615) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #22 pc 0000000000210c55  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #23 pc 000000000027ec40  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copySWBitmap+0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #24 pc 0000000000613361  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238)+513) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #25 pc 0000000000a09149  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+777) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #26 pc 000000000022ce3c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #27 pc 0000000000208a31  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #28 pc 0000000000266c42  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.writeBuffer+66)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #29 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #30 pc 00000000002671a8  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.write+140)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #31 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #32 pc 000000000026641e  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$1.run+186)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #33 pc 0000000000212274  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #34 pc 00000000004763e1  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+193) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #35 pc 000000000093bf03  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1603) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #36 pc 000000000093b8b8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #37 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:45:13.714  8679  8679 F DEBUG   :       #38 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:45:13.714  8679  8679 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:45:13.714  8679  8679 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: PID: 8932
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: Couldn't report crash. Here's the crash:
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+11-30 15:45:19.099  8932  8932 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: Error reporting crash. Here's the error:
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.handleApplicationCrash(IActivityManager.java:6202)
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+11-30 15:45:19.100  8932  8932 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3387)
+11-30 15:46:42.702  8802  9095 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 9095 (TaskSnapshotPer), pid 8802 (system_server)
+11-30 15:46:45.252 10401 10401 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:46:45.252 10401 10401 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:46:45.252 10401 10401 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:46:45.252 10401 10401 F DEBUG   : Revision: '0'
+11-30 15:46:45.252 10401 10401 F DEBUG   : ABI: 'x86_64'
+11-30 15:46:45.252 10401 10401 F DEBUG   : Timestamp: 2026-11-30 15:46:42.883544145+0000
+11-30 15:46:45.252 10401 10401 F DEBUG   : Process uptime: 87s
+11-30 15:46:45.252 10401 10401 F DEBUG   : Executable: /system/bin/app_process64
+11-30 15:46:45.252 10401 10401 F DEBUG   : Cmdline: system_server
+11-30 15:46:45.252 10401 10401 F DEBUG   : pid: 8802, ppid: 8733, tid: 9095, name: TaskSnapshotPer  >>> system_server <<<
+11-30 15:46:45.252 10401 10401 F DEBUG   : uid: 1000
+11-30 15:46:45.252 10401 10401 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-30 15:46:45.252 10401 10401 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+11-30 15:46:45.252 10401 10401 F DEBUG   :     rax 0000000000000000  rbx 0000000000002262  rcx 0000767cfacf3add  rdx 0000000000000006
+11-30 15:46:45.252 10401 10401 F DEBUG   :     r8  001a000000000029  r9  001a000000000029  r10 00007679ce37b980  r11 0000000000000207
+11-30 15:46:45.252 10401 10401 F DEBUG   :     r12 0000000000000000  r13 00007679cc161010  r14 0000000000002387  r15 00007679ce37b980
+11-30 15:46:45.252 10401 10401 F DEBUG   :     rdi 0000000000002262  rsi 0000000000002387
+11-30 15:46:45.252 10401 10401 F DEBUG   :     rbp 00007679ce37ba30  rsp 00007679ce37b980  rip 0000767cfacf3add  err 0000000000000004
+11-30 15:46:45.252 10401 10401 F DEBUG   : 39 total frames
+11-30 15:46:45.252 10401 10401 F DEBUG   : backtrace:
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #01 pc 00000000008ea8f7  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+1607) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #02 pc 00000000000165be  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+62) (BuildId: 2ecca23d34d49b8e847226a61f55ed7d)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #03 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #04 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #05 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #06 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #07 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #08 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #09 pc 000000000002d4cd  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned int, android::Rect const&, void**, int, int*, int*)+29) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #10 pc 000000000017e926  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::sp<android::GraphicBuffer>, unsigned int, android::Rect const&, int, android::CpuConsumer::LockedBuffer*)+374) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #11 pc 000000000017e6f1  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::BufferItem*, unsigned int, int, android::CpuConsumer::LockedBuffer*)+113) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #12 pc 00000000001000ee  /system/lib64/libandroid_runtime.so (Image_createSurfacePlanes(_JNIEnv*, _jobject*, int, int, unsigned long) (.__uniq.88697204270599846072908047188773788973)+302) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #13 pc 000000000083825e  /system/framework/x86_64/boot-framework.oat (art_jni_trampoline+142) (BuildId: 352c2c5738847a4a02974ce476488c8b226cafc1)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #14 pc 0000000000209f97  /apex/com.android.art/lib64/libart.so (nterp_helper+5643) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #15 pc 00000000004b4afa  /system/framework/framework.jar (offset 0x96b000) (android.media.ImageReader$SurfaceImage.getPlanes+50)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #16 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #17 pc 000000000027ecc0  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copyToSwBitmapDirect+56)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #18 pc 00000000002125d6  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #19 pc 0000000000476428  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+264) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #20 pc 000000000061c02c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2300) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #21 pc 00000000002351f7  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+16615) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #22 pc 0000000000210c55  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #23 pc 000000000027ec40  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copySWBitmap+0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #24 pc 0000000000613361  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238)+513) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #25 pc 0000000000a09149  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+777) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #26 pc 000000000022ce3c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #27 pc 0000000000208a31  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #28 pc 0000000000266c42  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.writeBuffer+66)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #29 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #30 pc 00000000002671a8  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.write+140)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #31 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #32 pc 000000000026641e  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$1.run+186)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #33 pc 0000000000212274  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #34 pc 00000000004763e1  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+193) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #35 pc 000000000093bf03  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1603) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #36 pc 000000000093b8b8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #37 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:46:45.252 10401 10401 F DEBUG   :       #38 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:46:45.252 10401 10401 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:46:45.252 10401 10401 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-30 15:50:07.604 10523 10804 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 10804 (TaskSnapshotPer), pid 10523 (system_server)
+11-30 15:50:16.654 12471 12471 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:50:16.654 12471 12471 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:50:16.654 12471 12471 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:50:16.654 12471 12471 F DEBUG   : Revision: '0'
+11-30 15:50:16.654 12471 12471 F DEBUG   : ABI: 'x86_64'
+11-30 15:50:16.654 12471 12471 F DEBUG   : Timestamp: 2026-11-30 15:50:07.935350778+0000
+11-30 15:50:16.654 12471 12471 F DEBUG   : Process uptime: 201s
+11-30 15:50:16.654 12471 12471 F DEBUG   : Executable: /system/bin/app_process64
+11-30 15:50:16.654 12471 12471 F DEBUG   : Cmdline: system_server
+11-30 15:50:16.654 12471 12471 F DEBUG   : pid: 10523, ppid: 10454, tid: 10804, name: TaskSnapshotPer  >>> system_server <<<
+11-30 15:50:16.654 12471 12471 F DEBUG   : uid: 1000
+11-30 15:50:16.654 12471 12471 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-30 15:50:16.654 12471 12471 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+11-30 15:50:16.654 12471 12471 F DEBUG   :     rax 0000000000000000  rbx 000000000000291b  rcx 0000752fa349cadd  rdx 0000000000000006
+11-30 15:50:16.654 12471 12471 F DEBUG   :     r8  001a000000000029  r9  001a000000000029  r10 0000752bb417c980  r11 0000000000000207
+11-30 15:50:16.654 12471 12471 F DEBUG   :     r12 0000000000000000  r13 0000752b851e3010  r14 0000000000002a34  r15 0000752bb417c980
+11-30 15:50:16.654 12471 12471 F DEBUG   :     rdi 000000000000291b  rsi 0000000000002a34
+11-30 15:50:16.654 12471 12471 F DEBUG   :     rbp 0000752bb417ca30  rsp 0000752bb417c980  rip 0000752fa349cadd  err 0000000000000004
+11-30 15:50:16.654 12471 12471 F DEBUG   : 39 total frames
+11-30 15:50:16.654 12471 12471 F DEBUG   : backtrace:
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #01 pc 00000000008ea8f7  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+1607) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #02 pc 00000000000165be  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+62) (BuildId: 2ecca23d34d49b8e847226a61f55ed7d)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #03 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #04 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #05 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #06 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #07 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #08 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #09 pc 000000000002d4cd  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned int, android::Rect const&, void**, int, int*, int*)+29) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #10 pc 000000000017e926  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::sp<android::GraphicBuffer>, unsigned int, android::Rect const&, int, android::CpuConsumer::LockedBuffer*)+374) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #11 pc 000000000017e6f1  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::BufferItem*, unsigned int, int, android::CpuConsumer::LockedBuffer*)+113) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #12 pc 00000000001000ee  /system/lib64/libandroid_runtime.so (Image_createSurfacePlanes(_JNIEnv*, _jobject*, int, int, unsigned long) (.__uniq.88697204270599846072908047188773788973)+302) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #13 pc 000000000083825e  /system/framework/x86_64/boot-framework.oat (art_jni_trampoline+142) (BuildId: 352c2c5738847a4a02974ce476488c8b226cafc1)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #14 pc 0000000000209f97  /apex/com.android.art/lib64/libart.so (nterp_helper+5643) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #15 pc 00000000004b4afa  /system/framework/framework.jar (offset 0x96b000) (android.media.ImageReader$SurfaceImage.getPlanes+50)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #16 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #17 pc 000000000027ecc0  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copyToSwBitmapDirect+56)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #18 pc 00000000002125d6  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #19 pc 0000000000476428  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+264) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #20 pc 000000000061c02c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2300) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #21 pc 00000000002351f7  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+16615) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #22 pc 0000000000210c55  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #23 pc 000000000027ec40  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copySWBitmap+0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #24 pc 0000000000613361  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238)+513) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #25 pc 0000000000a09149  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+777) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #26 pc 000000000022ce3c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #27 pc 0000000000208a31  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #28 pc 0000000000266c42  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.writeBuffer+66)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #29 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #30 pc 00000000002671a8  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.write+140)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #31 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #32 pc 000000000026641e  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$1.run+186)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #33 pc 0000000000212274  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #34 pc 00000000004763e1  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+193) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #35 pc 000000000093bf03  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1603) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #36 pc 000000000093b8b8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #37 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:50:16.654 12471 12471 F DEBUG   :       #38 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:50:16.654 12471 12471 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:50:16.654 12471 12471 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-30 15:53:41.661 12581 12854 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 12854 (TaskSnapshotPer), pid 12581 (system_server)
+11-30 15:53:45.028 14637 14637 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:53:45.028 14637 14637 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:53:45.028 14637 14637 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:53:45.028 14637 14637 F DEBUG   : Revision: '0'
+11-30 15:53:45.028 14637 14637 F DEBUG   : ABI: 'x86_64'
+11-30 15:53:45.028 14637 14637 F DEBUG   : Timestamp: 2026-11-30 15:53:41.852668251+0000
+11-30 15:53:45.028 14637 14637 F DEBUG   : Process uptime: 200s
+11-30 15:53:45.028 14637 14637 F DEBUG   : Executable: /system/bin/app_process64
+11-30 15:53:45.029 14637 14637 F DEBUG   : Cmdline: system_server
+11-30 15:53:45.029 14637 14637 F DEBUG   : pid: 12581, ppid: 12511, tid: 12854, name: TaskSnapshotPer  >>> system_server <<<
+11-30 15:53:45.029 14637 14637 F DEBUG   : uid: 1000
+11-30 15:53:45.029 14637 14637 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-30 15:53:45.029 14637 14637 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+11-30 15:53:45.029 14637 14637 F DEBUG   :     rax 0000000000000000  rbx 0000000000003125  rcx 000078a018b21add  rdx 0000000000000006
+11-30 15:53:45.029 14637 14637 F DEBUG   :     r8  001a000000000029  r9  001a000000000029  r10 0000789c31c62980  r11 0000000000000207
+11-30 15:53:45.029 14637 14637 F DEBUG   :     r12 0000000000000000  r13 0000789c0a8ac010  r14 0000000000003236  r15 0000789c31c62980
+11-30 15:53:45.029 14637 14637 F DEBUG   :     rdi 0000000000003125  rsi 0000000000003236
+11-30 15:53:45.029 14637 14637 F DEBUG   :     rbp 0000789c31c62a30  rsp 0000789c31c62980  rip 000078a018b21add  err 0000000000000006
+11-30 15:53:45.029 14637 14637 F DEBUG   : 39 total frames
+11-30 15:53:45.029 14637 14637 F DEBUG   : backtrace:
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #01 pc 00000000008ea8f7  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+1607) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #02 pc 00000000000165be  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+62) (BuildId: 2ecca23d34d49b8e847226a61f55ed7d)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #03 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #04 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #05 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #06 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #07 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #08 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #09 pc 000000000002d4cd  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned int, android::Rect const&, void**, int, int*, int*)+29) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #10 pc 000000000017e926  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::sp<android::GraphicBuffer>, unsigned int, android::Rect const&, int, android::CpuConsumer::LockedBuffer*)+374) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #11 pc 000000000017e6f1  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::BufferItem*, unsigned int, int, android::CpuConsumer::LockedBuffer*)+113) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #12 pc 00000000001000ee  /system/lib64/libandroid_runtime.so (Image_createSurfacePlanes(_JNIEnv*, _jobject*, int, int, unsigned long) (.__uniq.88697204270599846072908047188773788973)+302) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #13 pc 000000000083825e  /system/framework/x86_64/boot-framework.oat (art_jni_trampoline+142) (BuildId: 352c2c5738847a4a02974ce476488c8b226cafc1)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #14 pc 0000000000209f97  /apex/com.android.art/lib64/libart.so (nterp_helper+5643) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #15 pc 00000000004b4afa  /system/framework/framework.jar (offset 0x96b000) (android.media.ImageReader$SurfaceImage.getPlanes+50)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #16 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #17 pc 000000000027ecc0  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copyToSwBitmapDirect+56)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #18 pc 00000000002125d6  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #19 pc 0000000000476428  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+264) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #20 pc 000000000061c02c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2300) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #21 pc 00000000002351f7  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+16615) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #22 pc 0000000000210c55  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #23 pc 000000000027ec40  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copySWBitmap+0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #24 pc 0000000000613361  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238)+513) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #25 pc 0000000000a09149  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+777) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #26 pc 000000000022ce3c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #27 pc 0000000000208a31  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #28 pc 0000000000266c42  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.writeBuffer+66)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #29 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #30 pc 00000000002671a8  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.write+140)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #31 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #32 pc 000000000026641e  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$1.run+186)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #33 pc 0000000000212274  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #34 pc 00000000004763e1  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+193) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #35 pc 000000000093bf03  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1603) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #36 pc 000000000093b8b8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #37 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:53:45.029 14637 14637 F DEBUG   :       #38 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:53:45.029 14637 14637 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:53:45.029 14637 14637 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: PID: 14853
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: Couldn't report crash. Here's the crash:
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+11-30 15:53:48.700 14853 14853 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: Error reporting crash. Here's the error:
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService2(IServiceManager.java:589)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.os.ServiceManagerProxy.checkService2(ServiceManagerNative.java:81)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService2(ServiceManagerNative.java:70)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:394)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:156)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6118)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6115)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.util.Singleton.maybeCreate(Singleton.java:55)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:46)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:6106)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+11-30 15:53:48.724 14853 14853 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3387)
+11-30 15:55:46.342 14757 15111 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 15111 (TaskSnapshotPer), pid 14757 (system_server)
+11-30 15:55:48.929 16475 16475 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 15:55:48.929 16475 16475 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+11-30 15:55:48.929 16475 16475 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+11-30 15:55:48.929 16475 16475 F DEBUG   : Revision: '0'
+11-30 15:55:48.929 16475 16475 F DEBUG   : ABI: 'x86_64'
+11-30 15:55:48.929 16475 16475 F DEBUG   : Timestamp: 2026-11-30 15:55:46.550904629+0000
+11-30 15:55:48.929 16475 16475 F DEBUG   : Process uptime: 120s
+11-30 15:55:48.929 16475 16475 F DEBUG   : Executable: /system/bin/app_process64
+11-30 15:55:48.929 16475 16475 F DEBUG   : Cmdline: system_server
+11-30 15:55:48.929 16475 16475 F DEBUG   : pid: 14757, ppid: 14692, tid: 15111, name: TaskSnapshotPer  >>> system_server <<<
+11-30 15:55:48.929 16475 16475 F DEBUG   : uid: 1000
+11-30 15:55:48.929 16475 16475 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-30 15:55:48.929 16475 16475 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+11-30 15:55:48.929 16475 16475 F DEBUG   :     rax 0000000000000000  rbx 00000000000039a5  rcx 0000779a44131add  rdx 0000000000000006
+11-30 15:55:48.929 16475 16475 F DEBUG   :     r8  001a000000000029  r9  001a000000000029  r10 0000779673ef9980  r11 0000000000000207
+11-30 15:55:48.929 16475 16475 F DEBUG   :     r12 0000000000000000  r13 0000779659921010  r14 0000000000003b07  r15 0000779673ef9980
+11-30 15:55:48.929 16475 16475 F DEBUG   :     rdi 00000000000039a5  rsi 0000000000003b07
+11-30 15:55:48.929 16475 16475 F DEBUG   :     rbp 0000779673ef9a30  rsp 0000779673ef9980  rip 0000779a44131add  err 0000000000000004
+11-30 15:55:48.929 16475 16475 F DEBUG   : 39 total frames
+11-30 15:55:48.929 16475 16475 F DEBUG   : backtrace:
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #01 pc 00000000008ea8f7  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+1607) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #02 pc 00000000000165be  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+62) (BuildId: 2ecca23d34d49b8e847226a61f55ed7d)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #03 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #04 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #05 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #06 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #07 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #08 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #09 pc 000000000002d4cd  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned int, android::Rect const&, void**, int, int*, int*)+29) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #10 pc 000000000017e926  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::sp<android::GraphicBuffer>, unsigned int, android::Rect const&, int, android::CpuConsumer::LockedBuffer*)+374) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #11 pc 000000000017e6f1  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::BufferItem*, unsigned int, int, android::CpuConsumer::LockedBuffer*)+113) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #12 pc 00000000001000ee  /system/lib64/libandroid_runtime.so (Image_createSurfacePlanes(_JNIEnv*, _jobject*, int, int, unsigned long) (.__uniq.88697204270599846072908047188773788973)+302) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #13 pc 000000000083825e  /system/framework/x86_64/boot-framework.oat (art_jni_trampoline+142) (BuildId: 352c2c5738847a4a02974ce476488c8b226cafc1)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #14 pc 0000000000209f97  /apex/com.android.art/lib64/libart.so (nterp_helper+5643) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #15 pc 00000000004b4afa  /system/framework/framework.jar (offset 0x96b000) (android.media.ImageReader$SurfaceImage.getPlanes+50)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #16 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #17 pc 000000000027ecc0  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copyToSwBitmapDirect+56)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #18 pc 00000000002125d6  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #19 pc 0000000000476428  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+264) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #20 pc 000000000061c02c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2300) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #21 pc 00000000002351f7  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+16615) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #22 pc 0000000000210c55  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #23 pc 000000000027ec40  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copySWBitmap+0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #24 pc 0000000000613361  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238)+513) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #25 pc 0000000000a09149  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+777) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #26 pc 000000000022ce3c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #27 pc 0000000000208a31  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #28 pc 0000000000266c42  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.writeBuffer+66)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #29 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #30 pc 00000000002671a8  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.write+140)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #31 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #32 pc 000000000026641e  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$1.run+186)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #33 pc 0000000000212274  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #34 pc 00000000004763e1  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+193) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #35 pc 000000000093bf03  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1603) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #36 pc 000000000093b8b8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #37 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:55:48.929 16475 16475 F DEBUG   :       #38 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-30 15:55:48.929 16475 16475 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-30 15:55:48.929 16475 16475 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb

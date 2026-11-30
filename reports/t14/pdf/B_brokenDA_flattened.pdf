@@ -1,0 +1,132 @@
+%PDF-1.7
+%цдья
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+/AcroForm 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Kids [4 0 R]
+/Count 1
+>>
+endobj
+3 0 obj
+<<
+/Fields [5 0 R]
+/DA (/Helv 12 Tf 0 g)
+/DR <<
+/Font <<
+/Helv 6 0 R
+/ZaDb 7 0 R
+>>
+>>
+/NeedAppearances true
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Resources <<
+/Font <<
+/Helv 6 0 R
+>>
+>>
+/Annots []
+/Contents 8 0 R
+>>
+endobj
+5 0 obj
+<<
+/FT /Tx
+/T (broken_da_field)
+/DA (0 g)
+/V (initial)
+/Kids [9 0 R]
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /ZapfDingbats
+>>
+endobj
+8 0 obj
+<<
+/Length 56
+>>
+stream
+BT /F1 24 Tf 72 700 Td (Broken-DA probe document) Tj ET
+
+endstream
+endobj
+9 0 obj
+<<
+/Type /Annot
+/Subtype /Widget
+/Parent 5 0 R
+/Rect [100 600 400 630]
+/AP 10 0 R
+>>
+endobj
+10 0 obj
+<<
+/N 11 0 R
+>>
+endobj
+11 0 obj
+<<
+/Length 0
+/Type /XObject
+/Subtype /Form
+/BBox [0.0 0.0 300.0 30.0]
+/FormType 1
+/Resources <<
+/Font 12 0 R
+>>
+>>
+stream
+
+endstream
+endobj
+12 0 obj
+<<
+>>
+endobj
+xref
+0 13
+0000000000 65535 f
+0000000015 00000 n
+0000000080 00000 n
+0000000137 00000 n
+0000000264 00000 n
+0000000403 00000 n
+0000000490 00000 n
+0000000560 00000 n
+0000000633 00000 n
+0000000741 00000 n
+0000000841 00000 n
+0000000873 00000 n
+0000001024 00000 n
+trailer
+<<
+/Size 13
+/Root 1 0 R
+/ID [<AA70ED2648E8CAF4D9A915185A137324> <AA70ED2648E8CAF4D9A915185A137324>]
+>>
+startxref
+1046
+%%EOF
