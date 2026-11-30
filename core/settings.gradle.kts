@@ -53,3 +53,10 @@ include(":pdfbox-shims")
 // :font), unbracketed choice seam, signature-field tap hook onto SurfaceLayer.activatePen
 // (D-F2-fields + D-F2-sigfield), and FieldValue write-back for the T9 exporter.
 include(":forms")
+
+// T11 — ":session" versioned WIP session persistence (Lane F · session, duty D-F6-session):
+// sealed LoadResult (OW-6), n→n+1 migration enforcement (OW-7) and the zero-dependency
+// PSSE codec over the frozen :core contract; the on-device wiring (file location, lifecycle,
+// suspend/cold-restart) is T13's app-seam task. Merge integration: see the INTEGRATION NOTE
+// above — module hoists to session/ at the same time as the other core modules.
+include(":session")
