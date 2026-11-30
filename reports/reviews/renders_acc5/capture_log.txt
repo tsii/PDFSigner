@@ -1,0 +1,202 @@
+10:58:49
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+10:59:04 LIGHT pass start: cmd uimode night no; pm clear; settle 25 s; launcher start (APK bbf8bead… installed + sha-verified on device; show_ime_with_hard_keyboard=)
+10:59:35 pid 
+10:59:36 live: frames=NO_GFXINFO wm=Service window: found
+10:59:36 S01_light 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+10:59:43 HARNESS: the 10:59:04–10:59:36 lines are void (bare `adb` not on PATH → pm clear/start never ran; shot = stale screen). Redo:
+10:59:43 LIGHT pass start: cmd uimode night no; pm clear; settle 25 s; launcher start (APK bbf8bead… installed + sha-verified on device; show_ime_with_hard_keyboard=1)
+Success
+11:00:14 pid 2252
+11:00:14 live: frames=1 wm=Service window: found
+11:00:15 S01_light 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:00:22 S01_light 1236x2748
+11:00:22 R1/R2 fresh-open witness: ACTION_VIEW form.pdf -t application/pdf (cold, into the running S01 instance) → S02
+11:00:25 pid after ACTION_VIEW: 2252
+11:00:28 S02_light_fresh_open 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:01:10 regression S03: tap signature field (673,1058)px → S03
+11:01:13 S03_light 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:02:10 S03 Done (903,2366) → S02 PenArmed
+11:02:13 S02_light_pen_armed 1236x2748
+11:02:13 regression S04: tap Sign pill (980,2362) → S04
+11:02:15 S04_light_empty 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:02:38 stroke via input motionevent DOWN/MOVE…/UP inside the capture box
+11:02:40 S04_light 1236x2748
+11:02:40 S04b: Place on page (900,1828); tap page (570,1020)
+11:02:45 S04b_light 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:02:54 S04b Done (900,2277) → S02; tap full_name (520,645) → S05 (unified sheet; IME should open, field focused)
+11:02:57 S02_light_after_sig_done 1236x2748
+11:03:00 S05_light_ime_open 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:03:20 R4a in-sheet dead-area tap (618,1350)px [13dp_below_dropdown] — sheet must stay
+11:03:22 S05_light_deadtap_13dp_below_dropdown 1236x2748
+11:03:22 R4a in-sheet dead-area tap (300,1490)px [gap_radio_done_left] — sheet must stay
+11:03:24 S05_light_deadtap_gap_radio_done_left 1236x2748
+11:03:24 R4a in-sheet dead-area tap (900,1490)px [gap_radio_done_right] — sheet must stay
+11:03:25 S05_light_deadtap_gap_radio_done_right 1236x2748
+11:03:25 R4a in-sheet dead-area tap (1000,805)px [title_row_right] — sheet must stay
+11:03:27 S05_light_deadtap_title_row_right 1236x2748
+11:03:27 R4a in-sheet dead-area tap (900,1070)px [gap_field_country_caption] — sheet must stay
+11:03:29 S05_light_deadtap_gap_field_country_caption 1236x2748
+11:03:29 R4a in-sheet dead-area tap (200,1340)px [gap_dropdown_colour_caption] — sheet must stay
+11:03:31 S05_light_deadtap_gap_dropdown_colour_caption 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:06:01 control check: tap 'blue' radio (510,1460)px → must select blue (child wins hit-testing over the sheet tap consumer)
+11:06:02 S05_light_radio_blue_tap 1236x2748
+11:06:02 control check: tap the dropdown (618,1236)px → option must change (Germany → next ≠ current)
+11:06:05 S05_light_after_dropdown_tap 1236x2748
+11:06:05 R1 commit: Ctrl+A in the focused field, type 'Jane Appleseed' (the master's S02 value)
+11:06:07 S05_light_typed 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:06:18 S05 Done (618,1591) → S02 (committed full_name='Jane Appleseed', country='France', colour=blue, subscribe=checked)
+11:06:21 S02_light_after_done 1236x2748
+11:06:24 S02_light_after_done_settled 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:07:06 R4: reopen S05 (tap full_name 520,645) → IME-lifted sheet
+11:07:10 S05_light_reopened 1236x2748
+11:07:10 R4b scrim tap OUTSIDE the sheet (618,450)px = (206,150)dp — must dismiss
+11:07:13 S02_light_after_scrimtap 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:07:23 regression S06: Text pill (616,2363); tap page (245,650) → S06; tap the sheet field (618,2190) → IME; type 'Received, thanks!'
+11:07:31 S06_light_typed_ime 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:08:07 S06_light_ime_closed 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:08:24 S06_light_18pt 1236x2748
+11:08:24 drag the frame +60 dp: swipe (478,658)→(658,658) 400 ms
+11:08:26 S06_light_after_drag 1236x2748
+11:08:26 S06 Done (894,2450) → S02; OW-88: Browse tap on the placed item (560,700)
+11:08:29 S02_light_freetext_done 1236x2748
+11:08:32 S06_light_reselected 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:08:44 S06 Done → S02; overflow (1200,166) → 'Export / Share…' (1016,466) → S07 (regression)
+11:08:49 S02_light_overflow_menu 1236x2748
+11:08:52 S07_light 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:09:09 S07 Cancel (390,1552) → S02
+11:09:12 S02_light_after_cancel 1236x2748
+11:09:12 R2 pan probe: swipe (600,1300)→(600,1400) (+33 dp down) — overlays must follow the page
+11:09:15 S02_light_after_pan 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:09:31 R1 witness: original form.pdf sha256 after the commit round: 64b1b1c296a6c2b6ebbd26560be2206ba39b994c5e6e924244e9a3acfe2a4656
+11:09:31 R2 cold restore: force-stop own app process; settle 22 s; ACTION_VIEW form.pdf (WIP rehydrate)
+11:09:59 pid after relaunch: 4071
+11:09:59 live: frames=7 wm=Service window: found
+11:10:01 S02_light_cold_restore 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:10:13 S02 master-state chrome (regression): ACTION_VIEW multipage.pdf into the running instance; next-page ×2 (1075,1937)
+11:10:20 S02_light_multipage_p3 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:10:38 R2 warm re-open (X1 path): ACTION_VIEW form.pdf into the running instance (multipage open); WIP form state should return
+11:10:44 S02_light_warm_reopen 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:11:37 DARK pass: cmd uimode night yes; settle 25 s
+11:12:02 live: frames=121 wm=Service window: found
+11:12:02 R2 dark fresh open: force-stop; settle 22 s; ACTION_VIEW form.pdf (cold)
+11:12:29 pid after relaunch: 4367
+11:12:29 live: frames=5 wm=Service window: found
+11:12:32 S02_dark_fresh_open 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:12:49 R3/R4 dark: tap full_name (520,645) → S05 dark (IME open, focused)
+11:12:52 S05_dark_ime_open 1236x2748
+11:12:52 R4a dark: dead-area tap INSIDE the sheet (618,1350)px = (206,450)dp — sheet must stay
+11:12:54 S05_dark_after_deadtap 1236x2748
+11:12:54 control checks dark: dropdown tap (618,1236) → next option; radio 'red' tap (135,1460) → red
+11:12:58 S05_dark_after_control_taps 1236x2748
+11:13:00 S05_dark_typed 1236x2748
+11:13:00 S05 dark Done (618,1591) → S02
+11:13:04 S02_dark_after_done 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:13:15 R4b dark: reopen S05 (tap full_name); scrim tap OUTSIDE (618,450)px — must dismiss
+11:13:18 S05_dark_reopened 1236x2748
+11:13:21 S02_dark_after_scrimtap 1236x2748
+11:13:21 R1/R2 dark cold restore: force-stop; settle 22 s; ACTION_VIEW form.pdf
+11:13:49 pid after relaunch: 6058
+11:13:49 live: frames=6 wm=Service window: found
+11:13:52 S02_dark_cold_restore 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:14:12 regression S03/S04 dark: tap signature field (673,1058) → S03
+11:14:15 S03_dark 1236x2748
+11:14:15 S03 Cancel (343,2366) → S02; Sign pill (980,2362) → S04
+11:14:20 S04_dark_empty 1236x2748
+11:14:22 S04_dark 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:15:35 CORRECTION: the 11:14:20/11:14:22 frames are S04b (dark), not S04 — a saved signature exists (light pass), so the Sign pill enters placement directly (S04 helper text: 'A saved signature can be placed later from Sign'); renamed → S04b_dark_default_placement(_after_page_swipe). S04's border regression is covered by the light capture.
+11:15:35 S04b Done (900,2277) → S02; overflow (1200,166) → 'Export / Share…' (1016,466) → S07 dark (regression); Cancel (390,1552)
+11:15:38 S02_dark_after_place_done 1236x2748
+11:15:43 S07_dark 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:15:54 WIP-free dark fresh open: pm clear; settle 25 s; launcher start → S01
+Success
+11:16:26 pid 6279
+11:16:26 live: frames=1 wm=Service window: found
+11:16:26 S01_dark 1236x2748
+11:16:26 ACTION_VIEW form.pdf (cold, into the running S01 instance) → S02 dark, no WIP
+11:16:31 pid after ACTION_VIEW: 6279
+11:16:32 S02_dark_fresh_open_nowip 1236x2748
+11:16:32 crash buffer → raw/crash_buffer_final.log (158 lines; FATAL EXCEPTION count: 0; app FATAL: 0)
+11:16:32 show_ime_with_hard_keyboard at end: 1; form.pdf sha: 64b1b1c296a6c2b6…
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:16:43 shutdown: cmd uimode night no (AVD left light); adb emu kill (own instance: qemu PID 2279179)
+11:16:53 qemu remaining (non-defunct): 0
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:27:59 ENVIRONMENT DELTA found while cross-checking S02 chrome vs the ACC #3/#4 frames: bottom chrome 24 dp more compact (pills bottom 788 vs 812; page bottom 612 vs 620). Cause: the AVD now runs 3-BUTTON navigation (48 dp inset) where ACC #3/#4 ran GESTURE navigation (24 dp) — also true for the lane's renders_acc3_r2 frames. No S02 chrome code changed (diff 8711c5b..4c92187). Re-booting the AVD (own qemu PID 2283655) to restore gesture nav and re-capture the S02 master state + IME-closed S05.
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:29:09 restore gesture navigation: cmd overlay enable com.android.internal.systemui.navbar.gestural
+11:29:25 SHOT FAILED env_nav_gesture_check
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:29:55 gesture nav enabled ([x] navbar.gestural); launcher start → S01; ACTION_VIEW form.pdf → S02
+11:30:01 pid 3769
+11:30:01 live: frames=4 wm=Service window: found
+11:30:02 S01_light_gnav 1236x2748
+11:30:07 S02_light_fresh_open_gnav 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:30:29 S02 master-state chrome under gesture nav: ACTION_VIEW multipage.pdf; next ×2 (1075,2010)
+11:30:36 S02_light_multipage_p3_gnav 1236x2748
+11:30:36 S05 IME-closed under gesture nav: ACTION_VIEW form.pdf; tap full_name; Back
+11:30:43 S05_light_ime_open_gnav 1236x2748
+11:30:46 S05_light_ime_closed_gnav 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:31:11 R1 under gesture nav: tap the field (618,1900) → IME; Ctrl+A; type 'Jane Appleseed'; dropdown tap (618,1236) → France; Done (618,1591)
+11:31:18 S05_light_typed_gnav 1236x2748
+11:31:21 S02_light_after_done_gnav 1236x2748
+11:31:24 S02_light_after_done_gnav_settled 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:31:41 crash buffer → raw/crash_buffer_final_gnav.log (37 lines; FATAL EXCEPTION count: 0; app FATAL: 0)
+11:31:41 form.pdf sha at end: 64b1b1c296a6c2b6ebbd26560be2206ba39b994c5e6e924244e9a3acfe2a4656
+11:31:42 shutdown: AVD left light + GESTURE nav (the ACC #3/#4 environment; 3-button was the delta), show_ime_with_hard_keyboard=1; adb emu kill (own qemu PID 2283656)
+11:31:50 qemu remaining (non-defunct): 0
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:34:02 3rd boot (gesture nav kept): launcher start → cold restore (WIP) ; tap signature field → S03; Done → S02 pen armed (F1 under the matched environment)
+11:34:11 pid 4401
+11:34:11 live: frames=4 wm=Service window: found
+11:34:12 S02_light_restored_cold_gnav 1236x2748
+11:34:14 S03_light_gnav 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:34:31 S02_light_pen_armed_gnav 1236x2748
+11:34:32 crash buffer → raw/crash_buffer_final_gnav2.log (88 lines; FATAL EXCEPTION count: 1; app FATAL: 0)
+11:34:32 shutdown: adb emu kill (own qemu PID 2284851); AVD left light + gesture nav
+11:34:40 qemu remaining (non-defunct): 0
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:40:00 4th boot (gesture nav): DARK S02 pair under the matched environment: night yes; settle; launcher start → cold restore
+11:40:34 pid 5571
+11:40:34 live: frames=9 wm=Service window: found
+11:40:35 S02_dark_restored_cold_gnav 1236x2748
+11:40:35 tap full_name (520,645) → S05 dark; tap 'red' (135,1460); Done (618,1591) → S02 after Done
+11:40:38 S05_dark_ime_open_gnav 1236x2748
+11:40:43 S02_dark_after_done_gnav 1236x2748
+11:40:43 cold restore: force-stop; settle 22; ACTION_VIEW form.pdf
+11:41:10 pid after relaunch: 5649
+11:41:10 live: frames=5 wm=Service window: found
+11:41:13 S02_dark_cold_restore_gnav 1236x2748
+# ACC #5 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate at 4c92187), console screenshots 1236x2748
+11:41:35 crash buffer → raw/crash_buffer_final_gnav_dark.log (139 lines; FATAL EXCEPTION count: 2; app FATAL: 0)
+11:41:35 shutdown: cmd uimode night no (AVD left light + gesture nav = ACC #3/#4 environment); adb emu kill (own qemu PID 2285998)
+1
+11:41:47 qemu remaining (non-defunct): 0

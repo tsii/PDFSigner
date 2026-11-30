@@ -1,0 +1,2 @@
+emulator -avd acc3_a37 -port 5582 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader
+(detached: setsid nohup … & ; software draw; adb root; setprop debug.sf.luma_sampling 0)
