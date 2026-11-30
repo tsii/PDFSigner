@@ -84,6 +84,13 @@ class DeclaredFontStage {
                 partialFamily = declared.name,
                 evidence = "declared size $size is the auto-size marker, no concrete size",
             )
+            declared.name == null -> Stage1Outcome.Resolved(
+                // OW-15 guard: unreachable via AcroFormDaParser (a Tf without a name is not
+                // a declaration), but direct context callers can construct it — the size
+                // alone still resolves, with a null family (implementation default face).
+                font = ResolvedFont(sizePt = size, family = null, stage = ResolutionStage.DECLARED),
+                evidence = "declared size=$size without a font name (OW-15 guard)",
+            )
             else -> Stage1Outcome.Resolved(
                 font = ResolvedFont(sizePt = size, family = declared.name, stage = ResolutionStage.DECLARED),
                 evidence = "declared Tf: name=${declared.name} size=$size",

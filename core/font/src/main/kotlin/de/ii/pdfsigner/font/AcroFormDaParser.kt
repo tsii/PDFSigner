@@ -104,15 +104,13 @@ object AcroFormDaParser {
 
         /** A numeric-looking token that is not a valid PDF number, e.g. `1x`. */
         data class Malformed(val text: String) : Token
-
-        /** An operator keyword, e.g. `Tf`, `rg`, or any unknown word. */
-        data class Keyword(val word: String) : Token
     }
 
     fun parse(da: String): DaParseResult {
         var fontName: String? = null
         var sizePt: Float? = null
         var fillColor: DaColor? = null
+        var sawCompleteTf = false // OW-16: a malformed later Tf must not clobber a valid one
         val operators = mutableListOf<String>()
         val issues = mutableListOf<DaIssue>()
         val pending = mutableListOf<Token>()
@@ -160,8 +158,25 @@ object AcroFormDaParser {
                     while (i < da.length && da[i] !in DELIMITERS) i++
                     val word = da.substring(start, i)
                     consumeKeyword(word, pending, issues)?.let { (name, size) ->
-                        fontName = name
-                        sizePt = size
+                        when {
+                            // Complete declaration (name + size): last one wins.
+                            name != null && size != null -> {
+                                fontName = name
+                                sizePt = size
+                                sawCompleteTf = true
+                            }
+                            // Incomplete declaration BEFORE any complete one: harvest the
+                            // name as the partial declaration (stage-2 partialFamily path,
+                            // e.g. "/Helv Tf" = name without size).
+                            !sawCompleteTf && name != null -> {
+                                fontName = name
+                                sizePt = null
+                            }
+                            // OW-16: an incomplete/malformed Tf AFTER a complete declaration
+                            // records its issue (in applyTf) but does NOT clobber the
+                            // earlier valid name/size — a bad fragment cannot destroy
+                            // usable evidence.
+                        }
                     }
                     if (word in KNOWN_NON_FONT_OPERATORS || word in FONT_COLOUR_OPERATORS ||
                         word == "Tf"
@@ -265,6 +280,5 @@ object AcroFormDaParser {
         is Token.Name -> "/${token.value}"
         is Token.Number -> token.value.toString()
         is Token.Malformed -> token.text
-        is Token.Keyword -> token.word
     }
 }

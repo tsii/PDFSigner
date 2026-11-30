@@ -40,7 +40,15 @@ object T0aFixtures {
     /** Multi-page document (>= 5 pages) for page-routed fill content. */
     const val MULTIPAGE = "multipage.pdf"
 
+    /** T6 stages 2–3 font-resolution chain fixtures. */
+    const val FONT_DECLARED = "font-declared.pdf"
+    const val FONT_UNDECLARED = "font-undeclared.pdf"
+    const val CURVED_TEXT = "curved-text.pdf"
+
     /** Custody pins from fixtures/out/sha256sum (T0a merge `9b462a5`). */
     const val FORM_SHA256 = "e215603a9ef06eb91e6d5a8fe0157b16ce2782efb6635c75b3c7e9ca206d6145"
     const val MULTIPAGE_SHA256 = "fce01545e58e2cd1a18c3e48463554ec4e022a816d0d2949ef5e4e0e37ad1da3"
+    const val FONT_DECLARED_SHA256 = "599effa5b4771fbb530b4eeac8f00019afc50069ce279077cf225bcf7219fad7"
+    const val FONT_UNDECLARED_SHA256 = "aaf199c22e14bbdb4607f4b23f3d80a95984c7c617b368f1eec5519db4457c63"
+    const val CURVED_TEXT_SHA256 = "a9d89dc6319aa2ab26dd4617d3e7296127993bd4090a00bd98bb912fd35af50d"
 }

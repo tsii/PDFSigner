@@ -146,4 +146,31 @@ class AcroFormDaParserTest {
         assertEquals("A B", r.fontName)
         assertEquals(8f, r.sizePt!!, 0f)
     }
+
+    // ---- OW-16: a malformed/incomplete later Tf must not clobber an earlier valid one ----
+
+    @Test
+    fun `incomplete later Tf does not clobber the earlier complete declaration (OW-16)`() {
+        val r = AcroFormDaParser.parse("/F1 10 Tf /F2 Tf")
+        assertEquals("F1", r.fontName)
+        assertEquals(10f, r.sizePt!!, 0f)
+        assertFalse(r.isWellFormed)
+        assertTrue(r.issues.any { it.detail.startsWith("Tf expects 2 operands") })
+    }
+
+    @Test
+    fun `malformed-number later Tf does not clobber the earlier complete declaration (OW-16)`() {
+        // "12x" tokenizes as 12 + unknown keyword "x", so this Tf arrives empty
+        val r = AcroFormDaParser.parse("/F1 10 Tf 12x /F2 Tf")
+        assertEquals("F1", r.fontName)
+        assertEquals(10f, r.sizePt!!, 0f)
+        assertFalse(r.isWellFormed)
+    }
+
+    @Test
+    fun `an incomplete Tf before a complete one yields to the complete declaration`() {
+        val r = AcroFormDaParser.parse("/Helv Tf /F1 10 Tf")
+        assertEquals("F1", r.fontName)
+        assertEquals(10f, r.sizePt!!, 0f)
+    }
 }

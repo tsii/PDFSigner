@@ -70,6 +70,11 @@ dependencies {
     api(project(":core"))
     api("com.tom-roush:pdfbox-android:2.0.27.0")
 
+    // T6 stages 2–3: the engine seam produces TextRuns (PdfBoxTextRuns) and the /DR face
+    // mapper (PdfBoxFontFaceMapper) for the :font resolution chain — implementation dep
+    // (the chain's logic types stay :font-internal; the app composes the chain at assembly).
+    implementation(project(":font"))
+
     // JVM battery. The shims provide the minimal android.* surface the port touches on
     // the engine path (Log, AssetManager, Context) — test-only, never production.
     // Shared AcroForm fixtures compile into both test variants via src/fixtures.
