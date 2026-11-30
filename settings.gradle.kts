@@ -49,3 +49,6 @@ project(":font").projectDir = file("core/font")
 // T5: the AcroForm forms engine joins the root build (consumed by the app seam and T13).
 include(":forms")
 project(":forms").projectDir = file("core/forms")
+// T11: the session persistence module joins the root build (wired into the app by T13).
+include(":session")
+project(":session").projectDir = file("core/session")
