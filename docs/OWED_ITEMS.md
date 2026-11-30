@@ -51,3 +51,8 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-40 | REVIEW_T6_stage23.md (`d849538`) | Rotated-page caveat documented but not runtime-guarded (silent mis-resolution risk) | P3 | T13/T14: surface-transform policy wiring; runtime guard at next :font touch |
 | OW-41 | REVIEW_T6_stage23.md (`d849538`) | Rich stage-2/3 evidence (candidates, separations) dropped by resolve() — frozen contract carries only `stage` | P3 | Contract evolution decision at integration (versioned session schema hook exists) |
 | OW-42 | REVIEW_T6_stage23.md (`d849538`) | candidateRuns=0 for null-fieldRect conflates "not inspected" with "0 usable" | P3 | Next :font touch (cosmetic) |
+| OW-43 | REVIEW_T3_surface.md (`0b38270`) | Silent-null overloads the rotated/crop seam — blank placeholder with only a logcat warning; typed result needed eventually | P3 | T13/T14 seam polish; pairs with OW-40's runtime guard |
+| OW-44 | REVIEW_T3_surface.md (`0b38270`) | `cancelled` keyed by value equality and dead in production (surface never calls cancel) | P3 | Next :surface touch |
+| OW-45 | REVIEW_T3_surface.md (`0b38270`) | pfd leak on partial-open failure (opened before session construction; catch closes only source) | P3 | Next :surface touch |
+| OW-46 | REVIEW_T3_surface.md (`0b38270`) | Heavy open on main thread (readBytes + PdfRenderer ctor at ACTION_VIEW) — N2 deferral documented | P3 | T13 wiring: move to a background dispatcher |
+| OW-47 | REVIEW_T3_surface.md (`0b38270`) | Doc gap (reviewer P3-1): T3's KDoc points at a PLAN_CONSOLIDATED OPEN_QUESTIONS entry that did not exist; also reviewer saw stale OWED_ITEMS (branch predated OW-28..42 — OW-40 exists on main) | P3 (closed by this booking + the OPEN_QUESTIONS addition) | Closed |
