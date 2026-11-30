@@ -240,7 +240,7 @@ class AppSessionWiringTest {
     // ---------------------------------------------------------------- S07 export flow (both modes)
 
     @Test
-    fun `exportForShare runs the real export and stages a pending payload for the picker`() {
+    fun `exportForShare runs the real export and delivers the payload for the share sheet`() {
         val (graph, _) = buildGraph()
         val textField = graph.fields.first { it.type == de.ii.pdfsigner.forms.FormFieldType.TEXT }
         graph.applyFieldFill(textField.qualifiedName, FieldValue.Text("export witness"))
@@ -256,11 +256,9 @@ class AppSessionWiringTest {
         val payload = delivered
         assertNotNull(payload)
         assertTrue("exported bytes must be a PDF", payload!!.bytes.size > 1000)
-        assertTrue(
-            "no SAF target yet — the payload waits for the picker",
-            graph.pendingExport != null,
-        )
-        assertEquals(payload.suggestedFileName, graph.exportFileName.takeIf { it.isNotEmpty() } ?: payload.suggestedFileName)
+        // DR-8 untangling: the share-out path owns NO save state — the delivered
+        // payload goes straight to the system share sheet (ACTION_SEND), never
+        // through a SAF CreateDocument detour (the R1WireWitnessTest pins the intent).
     }
 
     @Test
