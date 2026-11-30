@@ -38,8 +38,22 @@ interface SessionCodec {
  * length-prefixed UTF-8 strings need no escaping for arbitrary user text). Full
  * rationale in reports/T11.md.
  *
+ * **Payload format version (OW-56, wallclock ruling 2026-11-30):** the payload is
+ * versioned INSIDE the codec, independently of the envelope's schema version
+ * ([SESSION_SCHEMA_VERSION] is NOT bumped). The current payload format is
+ * [PssCodec.PSSE_PAYLOAD_VERSION]; a payload written in that format starts with the
+ * marker "PSVF" + int32 payload version, which cannot collide with a legacy
+ * (pre-family) payload — its first four bytes are a URI byte length, and a length
+ * of `0x50535646` (~1.3 GB) is structurally impossible (refused as truncated, never
+ * guessed). Legacy payloads decode through the codec-internal migration branch:
+ * every free-text item gets `family = null` — the pre-OW-55 behaviour, so consumers
+ * keep their existing fallback. The next save re-writes the payload in the current
+ * format (load-time migration, lazy upgrade).
+ *
  * **Payload layout** (all integers big-endian):
  * ```
+ * payload marker         : 4 bytes "PSVF" (current format only; absent = legacy v1)
+ * payload version        : int32 = 2 (current format only)
  * documentUri            : string
  * pageCount              : int32
  * currentPage            : int32
@@ -48,7 +62,10 @@ interface SessionCodec {
  *                            int32 colorArgb, float baseWidth,
  *                            int32 pointCount, pointCount × (float x, float y, float width))
  * freeTexts              : list = int32 count, then count × (int32 page, string text,
- *                            float fontSizePt, float position.x, float position.y)
+ *                            float fontSizePt, float position.x, float position.y,
+ *                            byte familyTag, [string family] — current format only;
+ *                            familyTag 0 = null (unresolved), 1 = family follows.
+ *                            Legacy records have no familyTag — family = null.)
  * signaturePlacements    : list = int32 count, then count × (int32 page,
  *                            float position.x, float position.y, float scale,
  *                            float rotationDegrees)
@@ -57,12 +74,16 @@ interface SessionCodec {
  *                            2=Radio: string, 3=Dropdown: string)
  * ```
  * The envelope around the payload (magic + schema version) is owned by
- * [SessionStoreImpl]; [StoredSession.schemaVersion] is the single version truth.
+ * [SessionStoreImpl]; [StoredSession.schemaVersion] is the single version truth for
+ * the envelope — the codec's own payload format version above is a separate,
+ * codec-internal truth.
  */
 class PssCodec : SessionCodec {
 
     override fun serialize(state: SessionState): StoredSession {
         val w = Sink()
+        w.raw(PSSE_PAYLOAD_MARKER)
+        w.int(PSSE_PAYLOAD_VERSION)
         w.string(state.documentUri.value)
         w.int(state.doc.pageCount)
         w.int(state.doc.currentPage)
@@ -93,6 +114,13 @@ class PssCodec : SessionCodec {
             w.float(t.fontSizePt)
             w.float(t.position.x)
             w.float(t.position.y)
+            val family = t.family // local copy: cross-module smart cast is impossible
+            if (family == null) {
+                w.byte(FAMILY_NULL)
+            } else {
+                w.byte(FAMILY_PRESENT)
+                w.string(family)
+            }
         }
 
         w.int(state.doc.signaturePlacements.size)
@@ -109,6 +137,22 @@ class PssCodec : SessionCodec {
 
     override fun deserialize(stored: StoredSession): SessionState {
         val r = Source(stored.payload)
+        // Codec-internal migration branch (OW-56): a payload without the marker is a
+        // legacy pre-family payload — it decodes with family = null (the pre-OW-55
+        // behaviour, the existing fallback); a payload with the marker must carry a
+        // payload version this codec knows (newer formats are refused, never guessed).
+        val legacyFormat = r.peekInt() != PSSE_PAYLOAD_MARKER_AS_INT
+        if (!legacyFormat) {
+            r.int() // consume the marker
+            val version = r.int()
+            if (version != PSSE_PAYLOAD_VERSION) {
+                throw SessionFormatException(
+                    "payload format version $version is newer than this codec knows " +
+                        "($PSSE_PAYLOAD_VERSION) — refusing to guess",
+                )
+            }
+        }
+
         val documentUri = Uri(r.string())
         val pageCount = r.int()
         val currentPage = r.int()
@@ -140,7 +184,19 @@ class PssCodec : SessionCodec {
             val page = r.int()
             val text = r.string()
             val fontSizePt = r.float()
-            freeTexts.add(FreeTextItem(page, text, fontSizePt, PdfPoint(r.float(), r.float())))
+            val position = PdfPoint(r.float(), r.float())
+            // Legacy (pre-family) records carry no family bytes — null is the honest
+            // decode; the current format carries a presence tag (+ string when present).
+            val family = if (legacyFormat) {
+                null
+            } else {
+                when (val tag = r.byte()) {
+                    FAMILY_NULL -> null
+                    FAMILY_PRESENT -> r.string()
+                    else -> throw SessionFormatException("unknown family tag $tag")
+                }
+            }
+            freeTexts.add(FreeTextItem(page, text, fontSizePt, position, family))
         }
 
         val placementCount = r.nonNegativeCount("signaturePlacements")
@@ -215,6 +271,11 @@ class PssCodec : SessionCodec {
             byte(v)
         }
 
+        /** Writes a fixed 4-byte marker verbatim (payload-format detection). */
+        fun raw(bytes: ByteArray) {
+            for (x in bytes) buf.add(x)
+        }
+
         /** Raw-bit copy: byte-exact float round-trip, including -0.0f and NaN payloads. */
         fun float(v: Float) = int(v.toRawBits())
 
@@ -257,6 +318,15 @@ class PssCodec : SessionCodec {
             return v
         }
 
+        /** Reads the next 4 bytes as an int WITHOUT consuming them (format sniffing). */
+        fun peekInt(): Int {
+            need(4)
+            return ((b[pos].toInt() and 0xFF) shl 24) or
+                ((b[pos + 1].toInt() and 0xFF) shl 16) or
+                ((b[pos + 2].toInt() and 0xFF) shl 8) or
+                (b[pos + 3].toInt() and 0xFF)
+        }
+
         fun float(): Float = Float.fromBits(int())
 
         fun boolean(): Boolean = byte() != 0
@@ -276,10 +346,28 @@ class PssCodec : SessionCodec {
         }
     }
 
-    private companion object {
-        const val TAG_TEXT = 0
-        const val TAG_CHECKBOX = 1
-        const val TAG_RADIO = 2
-        const val TAG_DROPDOWN = 3
+    companion object {
+        /** Legacy pre-family payload tag values (family = null on legacy decode). */
+        const val FAMILY_NULL = 0
+        const val FAMILY_PRESENT = 1
+
+        /**
+         * The codec-internal payload format version (OW-56): v2 adds the payload
+         * marker + version prefix and the free-text `family` field. Independent of
+         * the envelope's schema version — bumping THIS never touches
+         * [de.ii.pdfsigner.core.SESSION_SCHEMA_VERSION].
+         */
+        const val PSSE_PAYLOAD_VERSION = 2
+
+        /** "PSVF" — PDF Signer payload format marker; absent on legacy (v1) payloads. */
+        val PSSE_PAYLOAD_MARKER = byteArrayOf(0x50, 0x53, 0x56, 0x46)
+
+        /** The marker as the int a legacy payload's first bytes can never be. */
+        const val PSSE_PAYLOAD_MARKER_AS_INT = 0x50535646
+
+        private const val TAG_TEXT = 0
+        private const val TAG_CHECKBOX = 1
+        private const val TAG_RADIO = 2
+        private const val TAG_DROPDOWN = 3
     }
 }

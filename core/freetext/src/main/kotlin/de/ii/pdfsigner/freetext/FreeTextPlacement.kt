@@ -8,12 +8,15 @@ import de.ii.pdfsigner.core.ResolutionStage
  * evidence the export/session lanes need (duty D-F4-freetext):
  *
  * - [item] is the contract-shaped [FreeTextItem] (`page`, `text`, `fontSizePt`,
- *   `position`) that lands in [de.ii.pdfsigner.core.DocState.freeTexts] and is what
+ *   `position`, `family`) that lands in [de.ii.pdfsigner.core.DocState.freeTexts] and is what
  *   the T9 exporter consumes (D-F5-export-flat / D-F5-export-form). Its
  *   `fontSizePt` is always the **effective** size: the user override when one is
- *   set ([userSizePt]), otherwise the resolved default ([defaultSizePt]).
- * - [family] is the resolved typeface (completes OW-5: the bare contract item does
- *   not carry the face; T9 needs it to reproduce the resolved appearance).
+ *   set ([userSizePt]), otherwise the resolved default ([defaultSizePt]); its
+ *   `family` is the resolved typeface, identical to [family] (OW-55: the contract
+ *   item now carries the face itself, so the export/session paths can see it).
+ * - [family] is the resolved typeface (completes OW-5) — mirrored into
+ *   [FreeTextItem.family] so the export lane no longer needs this wrapper to
+ *   reproduce the resolved appearance (OW-55).
  * - [defaultStage]/[defaultEvidence]/[defaultSizePt] record which resolution stage
  *   served the default and from what input (evidence rule — never guessed silently).
  * - [userSizePt] is the explicit user size override ("user-adjustable" letter of
@@ -51,7 +54,8 @@ data class FreeTextPlacement(
     companion object {
         /**
          * Re-derives the placement's contract item after a text/size edit — the
-         * "re-render" of the engine model: same page/position, new content/size.
+         * "re-render" of the engine model: same page/position, new content/size,
+         * family preserved (the resolved face never changes on edits — OW-55).
          */
         internal fun rebuildItem(
             placement: FreeTextPlacement,
@@ -62,6 +66,7 @@ data class FreeTextPlacement(
             text = text,
             fontSizePt = sizePt,
             position = placement.item.position,
+            family = placement.family,
         )
     }
 }

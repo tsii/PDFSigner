@@ -47,6 +47,9 @@ class FreeTextEngineTest {
         assertEquals(11f, placed.item.fontSizePt, 0f) // effective == default
         assertEquals(11f, placed.defaultSizePt, 0f)
         assertEquals(ResolutionStage.SURROUNDING_TEXT, placed.defaultStage)
+        // OW-55: the contract item carries the resolved face itself.
+        assertEquals("Helvetica", placed.item.family)
+        assertEquals(placed.family, placed.item.family)
         assertTrue(placed.defaultEvidence.contains("nearby 11pt"))
         assertFalse(placed.hasUserOverride)
     }
@@ -81,6 +84,8 @@ class FreeTextEngineTest {
         assertEquals(ResolutionStage.SURROUNDING_TEXT, resized.defaultStage)
         assertEquals(placed.defaultEvidence, resized.defaultEvidence)
         assertEquals(placed.family, resized.family)
+        // OW-55: re-rendering never loses the resolved face on the contract item.
+        assertEquals("Helvetica", resized.item.family)
     }
 
     @Test
