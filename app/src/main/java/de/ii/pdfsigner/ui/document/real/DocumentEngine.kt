@@ -44,25 +44,46 @@ object DocumentEngine {
      * session, or null when the Uri cannot be opened (caller surfaces an error state;
      * the exception is logged, not silently swallowed).
      */
-    fun open(context: Context, androidUri: Uri): RealDocumentSession? {
+    fun open(context: Context, androidUri: Uri): RealDocumentSession? =
+        (openWithOutcome(context, androidUri) as? Outcome.Opened)?.session
+
+    /** [openWithOutcome] result: the session, or the failure class for the UI state. */
+    sealed interface Outcome {
+        data class Opened(val session: RealDocumentSession) : Outcome
+        data object Missing : Outcome
+        data object Corrupt : Outcome
+    }
+
+    /**
+     * T13 (OW-46 + the masters' error states): the full heavy open — SAF stream read +
+     * pdfbox parse + platform `PdfRenderer` construction — as one call the background
+     * dispatcher runs, with the failure class the open state machine needs (missing vs
+     * corrupt) instead of a null that conflates them.
+     */
+    fun openWithOutcome(context: Context, androidUri: Uri): Outcome {
         val appContext = context.applicationContext
         val opener = resolverOpener(appContext)
         val source = PdfBoxDocumentSource(opener)
         return try {
             val document: PdfBoxDocument = source.openDocument(CoreUri(androidUri.toString()))
-            val pfd: ParcelFileDescriptor = appContext.contentResolver.openFileDescriptor(
-                androidUri,
-                "r",
-            ) ?: throw FileNotFoundException("not seekable: $androidUri")
+            val pfd: ParcelFileDescriptor =
+                appContext.contentResolver.openFileDescriptor(androidUri, "r")
+                    ?: throw FileNotFoundException("not seekable: $androidUri")
             val mediaBoxes = (0 until document.pageCount).map { document.mediaBox(it) }
             val session = RealDocumentSession(document, mediaBoxes, pfd)
             close()
             current = session
-            session
+            Outcome.Opened(session)
         } catch (e: Exception) {
             source.close()
             android.util.Log.w(TAG, "cannot open document $androidUri: ${e.message}")
-            null
+            // Classification for the masters' error states: a missing/inaccessible file
+            // anywhere in the cause chain (the engine wraps read failures) is Missing;
+            // anything else (readable but unparseable/unrenderable) is Corrupt.
+            val missing = generateSequence<Throwable>(e) { it.cause }.any {
+                it is FileNotFoundException || it is SecurityException
+            }
+            if (missing) Outcome.Missing else Outcome.Corrupt
         }
     }
 
@@ -85,11 +106,17 @@ class RealDocumentSession(
     val mediaBoxes: List<PdfRect>,
     /** Seekable descriptor for the platform renderer; owned here, closed with the session. */
     private val pfd: ParcelFileDescriptor,
+    /**
+     * T13 test seam: the Robolectric tier has no platform `PdfRenderer` (native
+     * methods only); the unit tests inject a [de.ii.pdfsigner.ui.document.fake.FakeTileSource]
+     * here so the REAL engine document + geometry drive the wiring tests.
+     */
+    tileSourceOverride: de.ii.pdfsigner.core.TileSource? = null,
 ) {
     val pageCount: Int get() = document.pageCount
 
     /** The REAL tile source for this session (created once, with the session's geometry). */
-    val tileSource: PdfRendererTileSource = PdfRendererTileSource(
+    val tileSource: de.ii.pdfsigner.core.TileSource = tileSourceOverride ?: PdfRendererTileSource(
         PlatformRendererDocument(pfd),
         mediaBoxes,
     )
@@ -97,7 +124,7 @@ class RealDocumentSession(
     /** Releases renderer, descriptor and engine document. Idempotent. */
     fun close() {
         try {
-            tileSource.shutdown()
+            (tileSource as? PdfRendererTileSource)?.shutdown()
         } finally {
             try {
                 pfd.close()

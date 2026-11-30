@@ -59,7 +59,7 @@ fun DocumentBottomBar(
     jumpInput: String,
     onJumpInputChange: (String) -> Unit,
     onJump: () -> Unit,
-    selectedTool: DocumentTool,
+    selectedTool: DocumentTool?,
     onToolSelect: (DocumentTool) -> Unit,
     onPageChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -173,7 +173,7 @@ fun PageJumpRow(
  */
 @Composable
 fun ToolPills(
-    selected: DocumentTool,
+    selected: DocumentTool?,
     onSelect: (DocumentTool) -> Unit,
     modifier: Modifier = Modifier,
 ) {

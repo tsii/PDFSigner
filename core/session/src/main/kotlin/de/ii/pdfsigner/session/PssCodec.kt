@@ -333,6 +333,10 @@ class PssCodec : SessionCodec {
 
         fun string(): String {
             val n = int()
+            // OW-48 (T13 reader hardening): a negative length must fail as a
+            // SessionFormatException, never as a bare StringIndexOutOfBounds from the
+            // String constructor (the user-facing corruption path is the sealed type).
+            if (n < 0) throw SessionFormatException("negative string length $n at byte $pos")
             need(n)
             val s = String(b, pos, n, Charsets.UTF_8)
             pos += n
@@ -342,6 +346,12 @@ class PssCodec : SessionCodec {
         fun nonNegativeCount(what: String): Int {
             val n = int()
             if (n < 0) throw SessionFormatException("negative count $n for $what")
+            // OW-49 (T13 reader hardening): every element consumes at least one byte,
+            // so a count larger than the remaining payload can never be honest input —
+            // refuse it instead of letting callers preallocate on a crafted file (OOM).
+            if (n > remaining) {
+                throw SessionFormatException("count $n for $what exceeds remaining $remaining bytes at byte $pos")
+            }
             return n
         }
     }

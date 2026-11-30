@@ -19,6 +19,15 @@ data class InkSurfaceTransform(
     val offsetX: Float,
     /** User-space coordinate of the view-space origin (0,0). */
     val offsetY: Float,
+    /**
+     * T13 wiring addition (D-F3-store capture box): flip the Y axis so a detached
+     * capture surface commits strokes in **y-up** PDF user space (view y is measured
+     * from the top; [viewToUserY] then reports the height-relative, y-up coordinate:
+     * `offsetY - y·scale` — the caller sets `offsetY = heightPx·scale`). Without the
+     * flip a captured signature would place vertically mirrored (see
+     * SignatureGeometry.mapPoint). Default false keeps the T4b-pinned y-down test seam.
+     */
+    val flipY: Boolean = false,
 ) {
     init {
         require(scale > 0f) { "scale must be > 0" }
@@ -26,7 +35,8 @@ data class InkSurfaceTransform(
 
     fun viewToUserX(x: Float): Float = offsetX + x * scale
 
-    fun viewToUserY(y: Float): Float = offsetY + y * scale
+    fun viewToUserY(y: Float): Float =
+        if (flipY) offsetY - y * scale else offsetY + y * scale
 
     /** Convert a view-px length (e.g. a stroke width) to user-space units. */
     fun lengthToUser(v: Float): Float = v * scale

@@ -33,7 +33,7 @@ fun DocumentSurfaceScreen(
     fileName: String = SampleData.ContractPdf,
     page: Int = SampleData.SamplePage,
     pageCount: Int = SampleData.SamplePageCount,
-    selectedTool: DocumentTool = DocumentTool.Pen,
+    selectedTool: DocumentTool? = DocumentTool.Pen,
     pageContent: @Composable BoxScope.() -> Unit = { SampleDocumentPageContent() },
 ) {
     var jumpInput by rememberSaveable(page) { mutableStateOf(page.toString()) }

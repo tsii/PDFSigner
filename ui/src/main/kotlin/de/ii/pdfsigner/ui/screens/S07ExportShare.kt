@@ -33,6 +33,8 @@ fun ExportShareScreen(
     exportFileName: String = SampleData.SignedPdf,
     onDismissRequest: (() -> Unit)? = onCancel,
     onBandClick: (() -> Unit)? = null,
+    /** T13 wiring: the real document surface behind the scrim (default = sample page). */
+    pageContent: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {},
 ) {
     DocumentScreenScaffold(
         fileName = fileName,
@@ -51,6 +53,7 @@ fun ExportShareScreen(
         },
         modifier = modifier,
         onBandClick = onBandClick,
+        pageContent = pageContent,
         overlay = {
             ExportShareDialog(
                 mode = mode,

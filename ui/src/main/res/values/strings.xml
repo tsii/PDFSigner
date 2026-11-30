@@ -63,6 +63,7 @@
     <string name="ps_sheet_placed_hint">Drag to move, pinch a corner handle to rescale.</string>
 
     <!-- Field editors sheet (S05) -->
+    <string name="ps_sheet_fields_title">Edit field</string>
     <string name="ps_sheet_fields_country">Country</string>
     <string name="ps_sheet_fields_delivery">Delivery preference</string>
 

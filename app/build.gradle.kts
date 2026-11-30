@@ -127,4 +127,13 @@ dependencies {
     // T10 (D-F5-share): the export engine behind the save/share facade (PdfBoxExporter
     // via :export's api seam :core/:pdfbox/:forms — no new external dependency).
     implementation(project(":export"))
+
+    // T13 (wiring): the ACCEPTED M3 chrome (:ui, T13a) the app consumes with real state.
+    implementation(project(":ui"))
+    // T13 Phase B: the AcroForm forms engine (D-F2) — field enumeration + tap routing.
+    implementation(project(":forms"))
+    // T13 Phase B: the free-text engine (D-F4) — tap-to-place + edit through the seam.
+    implementation(project(":freetext"))
+    // T13 Phase C: the session persistence engine (D-F6) — WIP survives cold restarts.
+    implementation(project(":session"))
 }

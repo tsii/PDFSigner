@@ -1,5 +1,6 @@
 package de.ii.pdfsigner.ui.screens
 
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import de.ii.pdfsigner.ui.chrome.OverflowMenuItem
@@ -15,6 +16,9 @@ import de.ii.pdfsigner.ui.placeholder.SampleData
  * top bar with back + overflow (NO share action), NO indicator band, NO bottom
  * bar; black swatch selected, thickness 3.0 pt, velocity preview, Cancel/Done;
  * full-viewport scrim dims the page behind.
+ *
+ * T13 wiring: [pageContent] hosts the real document surface behind the scrim
+ * (default = the sample page, matching-state renders unchanged).
  */
 @Composable
 fun PenSheetScreen(
@@ -34,6 +38,8 @@ fun PenSheetScreen(
     thicknessPt: Float = SampleData.SampleThicknessPt,
     thicknessRange: ClosedFloatingPointRange<Float> = PenSheetDefaults.ThicknessRange,
     onDismissRequest: (() -> Unit)? = onCancel,
+    pageContent: @Composable BoxScope.() -> Unit = {},
+    velocityInkPolygon: List<Float>? = null,
 ) {
     DocumentScreenScaffold(
         fileName = fileName,
@@ -51,6 +57,7 @@ fun PenSheetScreen(
             }
         },
         modifier = modifier,
+        pageContent = pageContent,
         overlay = {
             SheetOverlay(onDismissRequest = onDismissRequest) {
                 PenSheet(
@@ -61,6 +68,7 @@ fun PenSheetScreen(
                     onCancel = onCancel,
                     onDone = onDone,
                     thicknessRange = thicknessRange,
+                    velocityInkPolygon = velocityInkPolygon,
                 )
             }
         },

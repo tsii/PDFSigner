@@ -38,12 +38,14 @@ private fun DrawScope.drawHandle(centre: Offset, primary: Color, dot: Color) {
     drawCircle(dot, PdfSignerDimensions.HandleDotRadius.toPx(), centre)
 }
 
-/** Dashed frame inset by half the stroke so the stroke is centred on the box edge like the SVG. */
+/**
+ * Dashed frame centred ON the box edge like the SVG: the masters draw the frame as
+ * an SVG `rect stroke`, which straddles the rect edge (OW-59, T13 wiring fix — the
+ * earlier half-width inset drew the stroke 1 dp INSIDE the box).
+ */
 private fun DrawScope.drawDashedFrame(colour: Color, width: Float, dash: FloatArray, corner: Float) {
     drawRoundRect(
         color = colour,
-        topLeft = Offset(width / 2f, width / 2f),
-        size = Size(size.width - width, size.height - width),
         cornerRadius = CornerRadius(corner, corner),
         style = Stroke(width, pathEffect = PathEffect.dashPathEffect(dash)),
     )

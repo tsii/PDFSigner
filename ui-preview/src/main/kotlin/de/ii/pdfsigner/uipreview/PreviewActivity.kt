@@ -63,7 +63,9 @@ class PreviewActivity : ComponentActivity() {
             // Fallback capture path for emulator images whose screencap/screenrecord readback
             // is broken (API 37 image: "!rcEnc->featureInfo()->hasReadColorBufferDma"):
             // copy the window (PixelCopy) or draw the decor view into a bitmap, save to filesDir.
-            window.decorView.postDelayed({ captureWindow() }, 800)
+            // OW-60: 400 ms (≤500) so the focused S05 field's caret renders as the master
+            // shows it — the field grabs focus on composition (requestFieldFocus).
+            window.decorView.postDelayed({ captureWindow() }, 400)
         }
     }
 

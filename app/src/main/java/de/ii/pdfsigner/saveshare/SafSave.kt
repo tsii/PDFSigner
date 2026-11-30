@@ -40,6 +40,17 @@ class SafSave(private val context: Context) {
         private set
 
     /**
+     * OW-77 (T13 session wiring): the remembered target as a string for the session —
+     * persisted with the WIP so re-save survives a cold process restart.
+     */
+    fun savedTargetString(): String? = savedTarget?.toString()
+
+    /** Restores the persisted save target (the OW-77 cold-restart re-save path). */
+    fun restoreSavedTarget(target: Uri) {
+        savedTarget = target
+    }
+
+    /**
      * The `ACTION_CREATE_DOCUMENT` intent for the suggested file name — T13 launches
      * it (directly or through `ActivityResultContracts.CreateDocument`).
      */
