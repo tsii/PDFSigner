@@ -92,3 +92,8 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-81 | REVIEW_T13R1_wiring.md (`7287943`) | The new prepare-failure→Corrupt branch is untested | P3 | T14 suite |
 | OW-82 | REVIEW_T13R1_wiring.md (`7287943`) | The on-device "bytes untouched d6740a53…" claim has no preserved artifact; "over S01" is sequence-inferred | P3 | T14: preserve the pulled session bytes as artifacts |
 | OW-83 | REVIEW_T13R1_wiring.md (`7287943`) | Pre-existing: superseded opens drop RealDocumentSession without close() | P3 | Next :app touch — close on discard |
+| OW-84 | REVIEW_T13R2_drag.md (`3c9d74e`) | "Single geometry source" claim is FALSE — FreeTextFrameOverlay recomputes freeTextFrameRect's formula inline (aligned today, silent-drift risk) | P3 | **Before/within design acceptance** — unify to one source (reviewer suggestion) |
+| OW-85 | REVIEW_T13R2_drag.md (`3c9d74e`) | No touch slop on drag — jitter turns a tap into a committed move + session write | P3 | Next :app touch — slop threshold |
+| OW-86 | REVIEW_T13R2_drag.md (`3c9d74e`) | Never-dismiss scrim behavior has no asserting witness | P3 | Next :app touch |
+| OW-87 | REVIEW_T13R2_drag.md (`3c9d74e`) | Stale freeTextGrabHit on CANCEL | P3 | Next :app touch |
+| OW-88 | REVIEW_T13R2_drag.md (`3c9d74e`) | Pre-existing UX gap: no re-selection after Done — drag reachable only within the placement session | P3 | **ACC #3 judges** whether the masters require re-selection |
