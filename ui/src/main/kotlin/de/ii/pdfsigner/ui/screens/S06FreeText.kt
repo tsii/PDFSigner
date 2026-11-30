@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -87,14 +88,13 @@ fun FreeTextScreen(
         onBandClick = onBandClick,
         pageOverlay = {
             Box(Modifier.offset(54.dp, 160.dp).size(220.dp, 64.dp)) {
-                FreeTextItemFrame(text = text, sizePt = sizePt)
+                FreeTextItemFrame(text = text, sizePt = sizePt, modifier = Modifier.fillMaxSize())
             }
         },
         overlay = {
             SheetOverlay(onDismissRequest = onDismissRequest) {
                 PdfSignerSheet(
                     minHeight = PdfSignerDimensions.FreeTextSheetHeight,
-                    bottomPadding = PdfSignerDimensions.FreeTextSheetBottomSlack,
                     paneTitle = title,
                 ) {
                     Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {

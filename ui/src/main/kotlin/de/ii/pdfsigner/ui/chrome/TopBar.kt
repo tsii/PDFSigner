@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -39,7 +40,9 @@ enum class PdfSignerTopBarChrome(val back: Boolean, val share: Boolean, val over
 /**
  * Top app bar of the masters (y 24–88, 64 dp, `surfaceContainerLow`), title
  * 22 sp `onSurface` with its baseline at y 64 (centred in the bar), 48 dp icon
- * targets at x 8 / 304 / 356 and 4 dp between share and overflow. The overflow
+ * targets at x 8 / 304 / 356, 4 dp between share and overflow and 4 dp below the
+ * bar top (y 28–76: the 24 dp glyphs are centred at y 52, not at the bar centre
+ * 56 — master `<g transform='translate(20,40)'>`, ACC T13a F4). The overflow
  * target opens [PdfSignerOverflowMenu]; the menu state lives here.
  *
  * Status-bar inset is the caller's (screens pad the status bar; the masters'
@@ -56,13 +59,15 @@ fun PdfSignerTopBar(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
+    // Master placement of the icon targets: top-aligned 4 dp below the bar top.
+    val targetTop = Modifier.padding(top = PdfSignerDimensions.TopBarIconTargetTop)
     CompositionLocalProvider(LocalContentColor provides colors.onSurface) {
         Row(
             modifier = modifier
                 .fillMaxWidth()
                 .height(PdfSignerDimensions.TopBarHeight)
                 .background(colors.surfaceContainerLow),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.Top,
         ) {
             if (chrome.back) {
                 Spacer(Modifier.width(PdfSignerDimensions.TopBarEdgeInset))
@@ -70,6 +75,7 @@ fun PdfSignerTopBar(
                     icon = PdfSignerIcons.Back,
                     contentDescription = stringResource(R.string.ps_action_back),
                     onClick = onBack,
+                    modifier = targetTop,
                 )
                 // Title at x 64: 8 dp after the 48 dp back target (56 → 64).
                 Spacer(Modifier.width(PdfSignerDimensions.TopBarTitleInsetWithBack - PdfSignerDimensions.TopBarEdgeInset - PdfSignerDimensions.TopBarIconTarget))
@@ -82,18 +88,21 @@ fun PdfSignerTopBar(
                 color = colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .align(Alignment.CenterVertically),
             )
             if (chrome.share) {
                 PdfSignerIconButton(
                     icon = PdfSignerIcons.Share,
                     contentDescription = stringResource(R.string.ps_action_share),
                     onClick = onShare,
+                    modifier = targetTop,
                 )
             }
             if (chrome.overflow) {
                 if (chrome.share) Spacer(Modifier.width(PdfSignerDimensions.TopBarActionGap))
-                Box {
+                Box(Modifier.padding(top = PdfSignerDimensions.TopBarIconTargetTop)) {
                     PdfSignerIconButton(
                         icon = PdfSignerIcons.MoreVert,
                         contentDescription = stringResource(R.string.ps_action_more),

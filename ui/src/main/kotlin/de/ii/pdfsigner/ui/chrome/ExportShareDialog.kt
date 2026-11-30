@@ -87,15 +87,18 @@ fun ExportShareDialog(
                     modifier = Modifier.weight(1f),
                 )
             }
-            Spacer(Modifier.height(22.dp))
-            Text(
-                text = stringResource(R.string.ps_dialog_export_caption),
-                style = MaterialTheme.typography.caption,
-                color = colors.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
         }
+        Spacer(Modifier.height(22.dp))
+        // One line, centred on the dialog (S07 <text x='206' y='576' text-anchor='middle'>). The 13 sp
+        // string is ≈294 dp wide — wider than the 292 dp inset content column — so the caption gets
+        // the whole 340 dp container width like the SVG text, which never wraps (ACC T13a F7).
+        Text(
+            text = stringResource(R.string.ps_dialog_export_caption),
+            style = MaterialTheme.typography.caption,
+            color = colors.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -120,9 +123,11 @@ private fun ExportModeRow(
 
 /**
  * File-name field: 292×48, page fill, 1 dp `outlineVariant`, 14 sp `onSurfaceVariant`
- * text at x +16, trailing edit glyph (24 dp, `onSurfaceVariant`) in a 48 dp target with
- * 12 dp end inset. The master draws the glyph centred at y 450 in a field spanning
- * 430–478, i.e. 4 dp above the field centre — reproduced, flagged for the board.
+ * text at x +16, trailing edit glyph (24 dp, `onSurfaceVariant`) centred in a 48 dp
+ * target flush with the field's end edge (target x 304–352, glyph box 316–340 =
+ * `<g transform='translate(316,438)'>`, i.e. 12 dp before the field edge — no extra
+ * inset; ACC T13a F6). The master draws the glyph centred at y 450 in a field spanning
+ * 430–478, i.e. 4 dp above the field centre — reproduced (ACC ruling: keep-as-master).
  */
 @Composable
 private fun FileNameField(
@@ -149,7 +154,6 @@ private fun FileNameField(
                     modifier = Modifier.size(PdfSignerDimensions.IconSize).offset(y = (-4).dp),
                 )
             }
-            Spacer(Modifier.width(12.dp))
         },
     )
 }

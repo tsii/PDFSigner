@@ -52,8 +52,11 @@ private fun DrawScope.drawDashedFrame(colour: Color, width: Float, dash: FloatAr
 /**
  * Placed-signature frame of S04b: dashed `primary` 2 dp (6/4), rx 6, four corner
  * handles. Sized and positioned by the caller (master: x 90–290, y 300–380 on the
- * page, i.e. 200×80 at page offset (54, 160)). S04b has no scrim so the page stays
- * directly draggable.
+ * page, i.e. 200×80 at page offset (54, 160)); [modifier] must carry that size
+ * (e.g. `fillMaxSize()` inside the caller's sized box) — the frame and handles are
+ * drawn to the layout bounds (an unsized call draws nothing but a handle pile at
+ * the origin; found in T13a-R1 once the sheet no longer covered the page).
+ * S04b has no scrim so the page stays directly draggable.
  */
 @Composable
 fun SignaturePlacementFrame(modifier: Modifier = Modifier) {
@@ -76,7 +79,9 @@ val FreeTextItemTextStyle = TextStyle(fontSize = 17.sp, lineHeight = 22.sp)
 /**
  * Free-text item of S06: 220×64 `primaryContainer` box, dashed `primary` 2 dp (6/4),
  * rx 6, one top-left handle, the text (17 sp) and the "18 pt — drag to move" caption
- * (11 sp) at x +20 / y +14. Sized and positioned by the caller (master: page offset (54, 160)).
+ * (11 sp) at x +20 / y +14. Sized and positioned by the caller (master: page offset
+ * (54, 160), 220×64); [modifier] must carry that size (e.g. `fillMaxSize()` inside the
+ * caller's sized box) — without it the box wraps its text (T13a-R1).
  */
 @Composable
 fun FreeTextItemFrame(

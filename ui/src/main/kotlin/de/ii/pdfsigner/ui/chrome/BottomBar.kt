@@ -120,7 +120,10 @@ fun PagerRow(
     }
 }
 
-/** "Go to page:" at x 88; field 56×48 and "Go" 64×48 right-aligned with 24 dp end inset and 8 dp between. */
+/**
+ * "Go to page:" at x 88 (track start); field 56×48 and "Go" 64×48, 8 dp apart, ending at the
+ * slider track end (x 324 = 412 − 88) — not right-aligned to the 24 dp edge inset (ACC T13a F3).
+ */
 @Composable
 fun PageJumpRow(
     jumpInput: String,
@@ -132,7 +135,7 @@ fun PageJumpRow(
         modifier
             .fillMaxWidth()
             .height(PdfSignerDimensions.ButtonHeight)
-            .padding(start = PdfSignerDimensions.BottomBarPageJumpStart, end = PdfSignerDimensions.BottomBarHorizontalInset),
+            .padding(start = PdfSignerDimensions.BottomBarPageJumpStart, end = PdfSignerDimensions.BottomBarPageJumpEndInset),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -162,7 +165,12 @@ fun PageJumpRow(
     }
 }
 
-/** Three equal 48 dp pills 12 dp apart at 36 dp insets: selected = primaryContainer/onPrimaryContainer 14 sp medium; others surfaceContainerHighest/onSurface. */
+/**
+ * Three 48 dp pills 12 dp apart: x 36–140 / 152–256 / 268–372 on the master (104 dp each, start
+ * inset 36, end inset 40 — not symmetric; ACC T13a F8). Equal shares of the remaining width on
+ * other viewports. Selected = primaryContainer/onPrimaryContainer 14 sp medium; others
+ * surfaceContainerHighest/onSurface.
+ */
 @Composable
 fun ToolPills(
     selected: DocumentTool,
@@ -174,7 +182,7 @@ fun ToolPills(
         modifier
             .fillMaxWidth()
             .height(PdfSignerDimensions.ButtonHeight)
-            .padding(horizontal = PdfSignerDimensions.BottomBarPillsInset)
+            .padding(start = PdfSignerDimensions.BottomBarPillsInset, end = PdfSignerDimensions.BottomBarPillsEndInset)
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(PdfSignerDimensions.BottomBarPillsGap),
     ) {

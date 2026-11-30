@@ -48,7 +48,9 @@ fun PdfSignerButton(
     enabled: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
-    val container: Color
+    // Outlined buttons draw no fill at all (the container shows through, S07 Cancel
+    // centre = surfaceContainerHigh); `Color.Transparent.copy(alpha = 1f)` would be opaque black (ACC T13a F2).
+    val container: Color?
     val content: Color
     val outline: Color?
     when (style) {
@@ -58,7 +60,7 @@ fun PdfSignerButton(
             outline = null
         }
         PdfSignerButtonStyle.Outlined -> {
-            container = Color.Transparent
+            container = null
             content = colors.primary
             outline = colors.outline
         }
@@ -75,7 +77,13 @@ fun PdfSignerButton(
                 },
             )
             .clip(PdfSignerShape.pill)
-            .background(container.copy(alpha = alpha), PdfSignerShape.pill)
+            .then(
+                if (container != null) {
+                    Modifier.background(container.copy(alpha = container.alpha * alpha), PdfSignerShape.pill)
+                } else {
+                    Modifier
+                },
+            )
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,

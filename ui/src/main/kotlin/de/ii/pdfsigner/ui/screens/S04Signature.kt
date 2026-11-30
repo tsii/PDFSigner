@@ -74,7 +74,6 @@ fun SignatureCaptureScreen(
             SheetOverlay(onDismissRequest = onDismissRequest) {
                 PdfSignerSheet(
                     minHeight = PdfSignerDimensions.SignatureCaptureSheetHeight,
-                    bottomPadding = PdfSignerDimensions.SignatureCaptureSheetBottomSlack,
                     paneTitle = title,
                 ) {
                     Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
@@ -149,14 +148,13 @@ fun SignaturePlacementScreen(
             // S04b frame x 90–290, y 300–380 → page offset (54, 160), 200×80.
             Box(Modifier.offset(54.dp, 160.dp).size(200.dp, 80.dp)) {
                 PlaceholderInkStroke(PlaceholderStroke.Placed, Modifier.fillMaxSize())
-                SignaturePlacementFrame()
+                SignaturePlacementFrame(Modifier.fillMaxSize())
             }
         },
         overlay = {
             SheetOverlay(scrim = false) {
                 PdfSignerSheet(
                     minHeight = PdfSignerDimensions.PlacedSignatureSheetHeight,
-                    bottomPadding = PdfSignerDimensions.PlacedSignatureSheetBottomSlack,
                     paneTitle = title,
                 ) {
                     Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {

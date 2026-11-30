@@ -54,10 +54,22 @@ fun Scrim(modifier: Modifier = Modifier, onDismissRequest: (() -> Unit)? = null)
  * Standard bottom-sheet container of the masters: `surfaceContainerLow`, 28 dp
  * top corners with square bottom corners (the sheet runs edge-to-edge behind the
  * gesture inset), 32×4 dp drag handle 12 dp below the top edge in
- * `outlineVariant`. Content is top-aligned; [minHeight] reproduces the master's
- * sheet height on a 916 dp viewport (slack falls to the bottom), [bottomPadding]
- * is the measured space under the last control (before the gesture inset, which
- * [navigationBarInset] adds unless an IME covers it).
+ * `outlineVariant`. Content is top-aligned and never weighted: a weighted child
+ * would grow the Column to the viewport's full height and cover the page
+ * (ACC T13a F1).
+ *
+ * Height rule:
+ * - With a master [minHeight] (S03 436, S04 616, S04b/S06 276) the sheet is exactly
+ *   that tall while its content fits. The master's bottom slack is part of that
+ *   height, so the sheet's top edge stays at the master's y whatever the text
+ *   metrics round to and whatever the gesture inset measures (the inset is taken
+ *   out of the slack). The sheet grows with the content only when the content needs
+ *   more than [minHeight] (large font scale); the last control then ends at the
+ *   gesture inset.
+ * - Content-sized ([minHeight] = 0, S05): as tall as its content plus
+ *   [bottomPadding] under the last control (the master's 18 dp above the IME).
+ * [navigationBarInset] adds the gesture inset inside the sheet (the sheet paints
+ * behind it as in the masters) unless an IME covers it.
  *
  * In-tree (not a window): the scrim is a sibling drawn by [SheetOverlay], so
  * everything stays in one Compose hierarchy above the document surface.
@@ -88,8 +100,9 @@ fun PdfSignerSheet(
                 .background(colors.outlineVariant, PdfSignerShape.pill),
         )
         content()
-        Spacer(Modifier.weight(1f))
-        Spacer(Modifier.height(bottomPadding))
+        if (minHeight == 0.dp) {
+            Spacer(Modifier.height(bottomPadding))
+        }
     }
 }
 

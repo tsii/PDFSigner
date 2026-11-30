@@ -3,6 +3,7 @@ package de.ii.pdfsigner.ui.theme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.ii.pdfsigner.ui.chrome.PenColour
@@ -108,5 +109,34 @@ class ThemeTokensTest {
         assertEquals(4, range.snapToInt(3.5f))
         assertEquals(12, range.snapToInt(40f))
         assertEquals(0, range.snapToInt(-5f))
+    }
+
+    /** ACC T13a F1: fixed-height sheets are exactly 916 − sheet top tall; the master's slack lies inside. */
+    @Test
+    fun sheetHeights_matchMasterTopsWithTheSlackInside() {
+        // last master element bottom − sheet top + slack (to the gesture inset) + 24 dp inset
+        fun height(lastElementBottom: Int, sheetTop: Int, slack: Dp): Dp =
+            (lastElementBottom - sheetTop).dp + slack + PdfSignerDimensions.MasterGestureInset
+        assertEquals(PdfSignerDimensions.PenSheetHeight, height(812, 480, PdfSignerDimensions.PenSheetBottomSlack)) // S03 buttons end 812
+        assertEquals(PdfSignerDimensions.SignatureCaptureSheetHeight, height(634, 300, PdfSignerDimensions.SignatureCaptureSheetBottomSlack)) // S04 buttons end 634
+        assertEquals(PdfSignerDimensions.PlacedSignatureSheetHeight, height(784, 640, PdfSignerDimensions.PlacedSignatureSheetBottomSlack)) // S04b buttons end 784
+        assertEquals(PdfSignerDimensions.FreeTextSheetHeight, height(844, 640, PdfSignerDimensions.FreeTextSheetBottomSlack)) // S06 buttons end 844
+        assertEquals(PdfSignerDimensions.PenSheetHeight, PdfSignerDimensions.ViewportHeight - 480.dp) // S03 sheet top 480
+    }
+
+    /** ACC T13a F3/F4/F8: S02 chrome x/y positions measured from the master. */
+    @Test
+    fun s02Chrome_matchesTheMasterPositions() {
+        val d = PdfSignerDimensions
+        // Icon targets y 28–76 in the bar y 24–88 (<rect x='8' y='28'>): glyph centre y 52
+        assertEquals(4.dp, d.TopBarIconTargetTop)
+        assertEquals(28.dp, d.MasterStatusBar + d.TopBarIconTargetTop)
+        // Page-jump group ends at the slider track end 324 (<rect x='260' width='64'>): field 196–252, Go 260–324
+        assertEquals(324.dp, d.ViewportWidth - d.BottomBarPageJumpEndInset)
+        assertEquals(324.dp, d.BottomBarPageJumpStart + d.ThicknessSliderWidth)
+        assertEquals(196.dp, d.ViewportWidth - d.BottomBarPageJumpEndInset - d.PageJumpButtonWidth - d.PageJumpGap - d.PageJumpFieldWidth)
+        // Pills x 36–140 / 152–256 / 268–372 (<rect x='36' width='104'>)
+        assertEquals(104.dp, (d.ViewportWidth - d.BottomBarPillsInset - d.BottomBarPillsEndInset - d.BottomBarPillsGap * 2) / 3)
+        assertEquals(40.dp, d.ViewportWidth - d.BottomBarPillsInset - d.BottomBarPillsGap * 2 - 104.dp * 3)
     }
 }

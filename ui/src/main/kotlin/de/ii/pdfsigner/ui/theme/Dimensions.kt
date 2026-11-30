@@ -1,5 +1,6 @@
 package de.ii.pdfsigner.ui.theme
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
@@ -26,8 +27,16 @@ object PdfSignerDimensions {
     /** App bar height, 64 dp on every screen. */
     val TopBarHeight = 64.dp
 
-    /** Icon touch targets: back x 8–56, share x 304–352, overflow x 356–404 (48 dp squares, y 28–76). */
+    /** Icon touch targets: back x 8–56, share x 304–352, overflow x 356–404 (48 dp squares). */
     val TopBarIconTarget = 48.dp
+
+    /**
+     * Icon targets start 4 dp below the bar top (y 28–76 in the bar y 24–88), so the 24 dp glyph is
+     * centred at y 52, 4 dp above the bar's centre (S02 `<rect x='8' y='28' width='48' height='48'>`,
+     * `<g transform='translate(20,40)'>`; the same y on every document screen). The title stays
+     * centred in the bar (baseline 64). ACC T13a F4.
+     */
+    val TopBarIconTargetTop = 4.dp
 
     /** First target starts 8 dp from the start edge; last target ends 8 dp before the end edge. */
     val TopBarEdgeInset = 8.dp
@@ -75,8 +84,15 @@ object PdfSignerDimensions {
     /** Slider track x 88–324 (236 dp): 24 + 48 + 16 … 412 − 16 − 48 − 24. */
     val BottomBarPagerGap = 16.dp
 
-    /** "Go to page:" label x 88 (aligned with the track start); field x 196–252, Go x 260–324 (right-aligned group). */
+    /** "Go to page:" label x 88 (aligned with the track start); field x 196–252, Go x 260–324. */
     val BottomBarPageJumpStart = 88.dp
+
+    /**
+     * Page-jump group ends at the slider track end (Go ends 324 = 88 + 236), i.e. the same inset
+     * from the end edge as the track has from the start edge: 24 + 48 + 16 (S02 `<rect x='260' y='704'
+     * width='64'>`). ACC T13a F3.
+     */
+    val BottomBarPageJumpEndInset: Dp get() = BottomBarHorizontalInset + TopBarIconTarget + BottomBarPagerGap
 
     /** Page-jump field 56×48, Go button 64×48, 8 dp apart (S02 y 704–752). */
     val PageJumpFieldWidth = 56.dp
@@ -86,9 +102,10 @@ object PdfSignerDimensions {
     /** Pager row → page-jump row: 700 → 704. */
     val BottomBarJumpRowTop = 4.dp
 
-    /** Pills y 764 = 636 + 128 (gap 12 above), x 36–372, 12 dp apart (104 each on 412). */
+    /** Pills y 764 = 636 + 128 (gap 12 above), x 36–372: 104 each, 12 dp apart, start inset 36, end inset 40 (not symmetric). */
     val BottomBarPillsTop = 12.dp
     val BottomBarPillsInset = 36.dp
+    val BottomBarPillsEndInset = 40.dp
     val BottomBarPillsGap = 12.dp
 
     // ---- Sheets: S03 path 'M0 916 V508 Q0 480 28 480 H384 Q412 480 412 508 V916 Z' --
@@ -111,20 +128,28 @@ object PdfSignerDimensions {
     val SheetButtonGap = 12.dp
     val DialogButtonGap = 12.dp
 
-    /** Sheet heights per master (916 − sheet top); content is top-aligned, slack falls to the bottom. */
+    /**
+     * Sheet heights per master (916 − sheet top): the sheet is exactly this tall while its content
+     * fits (`PdfSignerSheet`); content is top-aligned, the slack falls to the bottom.
+     */
     val PenSheetHeight = 436.dp // S03 top 480
     val SignatureCaptureSheetHeight = 616.dp // S04 top 300
     val PlacedSignatureSheetHeight = 276.dp // S04b top 640
     val FreeTextSheetHeight = 276.dp // S06 top 640
-    // S05 (top 430) is content-sized: the open IME (140 dp in the master, "reference only") bounds it from below.
 
-    /** Space below the last control before the gesture inset (S03 buttons end 812 → 892; S04 634 → 892; S04b 784 → 892; S06 844 → 892). */
+    /*
+     * Master bottom slack, verification only (bottom of the last master element → gesture inset 892;
+     * the 24 dp inset lies inside the sheet): S03 buttons end 812 → 80; S04 buttons end 634 → 258
+     * (the 12 sp note after them, baseline 668, ends ≈ 671 → 221); S04b buttons end 784 → 108;
+     * S06 buttons end 844 → 48. Not layout inputs: fixed-height sheets take the slack from their
+     * min height (`PdfSignerSheet`).
+     */
     val PenSheetBottomSlack = 80.dp
-    val SignatureCaptureSheetBottomSlack = 246.dp
+    val SignatureCaptureSheetBottomSlack = 258.dp
     val PlacedSignatureSheetBottomSlack = 108.dp
     val FreeTextSheetBottomSlack = 48.dp
 
-    /** S05: Done ends 758, IME top 776. */
+    /** S05 is content-sized (top 430): Done ends 758, IME top 776 → 18 dp under the last control. */
     val FieldEditorsSheetBottomPadding = 18.dp
 
     /** Master IME area y 776–916 ("System IME — reference only"). */
@@ -151,6 +176,13 @@ object PdfSignerDimensions {
     /** Swatch: 44 dp circle (r 22), 56 dp pitch (S03 cx 52, 108, 164, 220, 276), first slot x 24–80. */
     val SwatchDiameter = 44.dp
     val SwatchSlot = 56.dp
+
+    /** Swatch rings are SVG strokes centred on the r 22 edge: selected 3 dp primary (`stroke-width='3'`, reaches r 23.5), unselected 1 dp outlineVariant. */
+    val SwatchSelectedRing = 3.dp
+    val SwatchRing = 1.dp
+
+    /** Swatch canvas: 2 × 23.5 dp so the selected ring is not clipped (the fill stays 44 dp; the slot has room). */
+    val SwatchRingCanvas = 47.dp
 
     /** Sliders: 8 dp track (rx 4), thumb r 10. Thickness track x 24–260 (236 dp); label 16 dp after it (x 276). */
     val SliderTrackHeight = 8.dp

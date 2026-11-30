@@ -8,16 +8,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -82,7 +80,6 @@ fun PenSheet(
     PdfSignerSheet(
         modifier = modifier,
         minHeight = PdfSignerDimensions.PenSheetHeight,
-        bottomPadding = PdfSignerDimensions.PenSheetBottomSlack,
         paneTitle = title,
     ) {
         Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
@@ -126,9 +123,12 @@ fun ColourSwatchRow(selected: PenColour, onSelect: (PenColour) -> Unit, modifier
 }
 
 /**
- * One swatch: 44 dp circle (touch target 44×44, ≥ 44 dp per the brief) inside a
- * 56 dp slot. Selected: 3 dp `primary` ring (S03 `<circle … stroke='#6750A4' stroke-width='3'>`);
- * unselected: 1 dp `outlineVariant` ring.
+ * One swatch: 44 dp fill circle (touch target ≥ 44 dp per the brief) inside a 56 dp slot.
+ * The ring is an SVG stroke centred on the circle's edge: selected = 3 dp `primary`
+ * (S03 `<circle cx='52' cy='596' r='22' stroke='#6750A4' stroke-width='3'>`, reaching r 23.5);
+ * unselected = 1 dp `outlineVariant`. The canvas is 47 dp so the selected ring is not
+ * clipped; the fill stays 44 dp. (T13a-R1: the ring widths were given in px — 1 dp instead
+ * of 3 — and the ring was drawn inside the circle.)
  */
 @Composable
 fun ColourSwatch(
@@ -139,30 +139,22 @@ fun ColourSwatch(
 ) {
     val colors = MaterialTheme.colorScheme
     val description = stringResource(R.string.ps_cd_pen_colour, colour.label)
-    val ringColour: Color
-    val ringWidth: Float
-    if (selected) {
-        ringColour = colors.primary
-        ringWidth = 3f
-    } else {
-        ringColour = colors.outlineVariant
-        ringWidth = 1f
-    }
+    val ringColour = if (selected) colors.primary else colors.outlineVariant
+    val ringWidth = if (selected) PdfSignerDimensions.SwatchSelectedRing else PdfSignerDimensions.SwatchRing
     Box(
         modifier = modifier.height(PdfSignerDimensions.MinimumTouchTarget),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(
             Modifier
-                .size(PdfSignerDimensions.SwatchDiameter)
-                .clip(CircleShape)
+                .requiredSize(PdfSignerDimensions.SwatchRingCanvas)
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
                 .semantics { contentDescription = description },
         ) {
             val centre = Offset(size.width / 2f, size.height / 2f)
-            val outer = size.minDimension / 2f
-            drawCircle(colour.colour, outer, centre)
-            drawCircle(ringColour, outer - ringWidth / 2f, centre, style = Stroke(ringWidth))
+            val radius = PdfSignerDimensions.SwatchDiameter.toPx() / 2f
+            drawCircle(colour.colour, radius, centre)
+            drawCircle(ringColour, radius, centre, style = Stroke(ringWidth.toPx()))
         }
     }
 }
@@ -193,19 +185,25 @@ fun ThicknessSliderRow(
 
 /**
  * Velocity-pen preview of S03: the tapered stroke `M40 716 C150 694, 260 694, 372 670
- * L372 678 C260 704, 150 704, 40 724 Z` (54 dp tall, x 40–372) in `onSurface`.
- * Scaled horizontally to the content width (332 dp in the master).
+ * L372 678 C260 704, 150 704, 40 724 Z` (8 dp at both ends, ≈9.5 dp mid-stroke,
+ * x 40–372, y 670–724) in `onSurface`. The canvas is the sheet's content width
+ * (x 24–388 on the master), so the path runs from 16 to 348 inside it; all
+ * coordinates are dp (the earlier px/dp mix-up drew it a third tall and 10 % wide,
+ * ACC T13a F5). Horizontally proportional on other viewport widths.
  */
 @Composable
 fun VelocityPreview(modifier: Modifier = Modifier) {
     val colour = MaterialTheme.colorScheme.onSurface
     Canvas(modifier.fillMaxWidth().height(54.dp)) {
-        val sx = size.width / 332f
+        // Master content width 364 dp (412 − 2 × 24); the factor is 1 on the master viewport.
+        val sx = size.width / 364.dp.toPx()
+        val x = { v: Float -> v.dp.toPx() * sx }
+        val y = { v: Float -> v.dp.toPx() }
         val path = Path().apply {
-            moveTo(16f * sx, 46f)
-            cubicTo(126f * sx, 24f, 236f * sx, 24f, 348f * sx, 0f)
-            lineTo(348f * sx, 8f)
-            cubicTo(236f * sx, 34f, 126f * sx, 34f, 16f * sx, 54f)
+            moveTo(x(16f), y(46f))
+            cubicTo(x(126f), y(24f), x(236f), y(24f), x(348f), y(0f))
+            lineTo(x(348f), y(8f))
+            cubicTo(x(236f), y(34f), x(126f), y(34f), x(16f), y(54f))
             close()
         }
         drawPath(path, colour)
