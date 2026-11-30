@@ -84,6 +84,11 @@ class SignaturePlacementInput(
         ScaleGestureDetector.SimpleOnScaleGestureListener() {
 
         override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
+            // P1-1 (RV-S T8): a document pinch while NO placement is active is the
+            // surface's own zoom, never a placement rescale — the touch dispatcher
+            // must not throw (beginRescale → requirePlacing) and must not start a
+            // placement. onScale/onScroll already guard; this was the missing one.
+            if (controller.activePlacement == null) return false
             controller.beginRescale(pinchFocus())
             return true
         }

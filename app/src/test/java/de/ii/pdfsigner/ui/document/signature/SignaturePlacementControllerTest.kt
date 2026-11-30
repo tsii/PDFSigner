@@ -6,6 +6,7 @@ import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.SignaturePlacement
 import de.ii.pdfsigner.core.StrokePoint
+import de.ii.pdfsigner.ui.document.surface.PageHit
 import de.ii.pdfsigner.ui.document.surface.PageLayout
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 import org.junit.Assert.assertEquals
@@ -51,6 +52,14 @@ class SignaturePlacementControllerTest {
 
     private fun controller(): SignaturePlacementController =
         SignaturePlacementController().apply { use(this@SignaturePlacementControllerTest.signature) }
+
+    /** A controller with the test layout's MediaBoxes wired in via the transform seam (P2-1). */
+    private fun clampedController(
+        minScale: Float = SignaturePlacementController.DEFAULT_MIN_PLACEMENT_SCALE,
+        maxScale: Float = SignaturePlacementController.DEFAULT_MAX_PLACEMENT_SCALE,
+    ): SignaturePlacementController =
+        SignaturePlacementController(minScale, maxScale, pageMediaBox = { layout.mediaBoxes[it] })
+            .apply { use(this@SignaturePlacementControllerTest.signature) }
 
     // ------------------------------------------------------------------ insert by tap
 
@@ -114,6 +123,40 @@ class SignaturePlacementControllerTest {
         assertThrows(IllegalStateException::class.java) { controller().moveBy(1f, 1f) }
     }
 
+    @Test
+    fun dragClampsAtAllFourPageEdges() {
+        // Natural ink bounds at scale 1: position ± (6, 1) (centre-anchored 12×2 ink).
+        // Page 0 MediaBox (0, 0, 100, 100) — every drag overshoot parks the ink flush
+        // at the violated edge (P2-1 witness, all four edges).
+        fun fresh(): SignaturePlacementController {
+            val c = clampedController()
+            c.insertAt(PageHit(0, PdfPoint(40f, 70f)))
+            return c
+        }
+        assertEquals(PdfPoint(94f, 70f), fresh().moveBy(1000f, 0f).position) // right edge
+        assertEquals(PdfPoint(6f, 70f), fresh().moveBy(-1000f, 0f).position) // left edge
+        assertEquals(PdfPoint(40f, 99f), fresh().moveBy(0f, 1000f).position) // top edge
+        assertEquals(PdfPoint(40f, 1f), fresh().moveBy(0f, -1000f).position) // bottom edge
+    }
+
+    @Test
+    fun dragClampsOnANonZeroOriginMediaBox() {
+        // Page 1 MediaBox (50, 20)-(120, 150) — the clamp is in USER space (OW-13):
+        // ink bounds left must land on the MediaBox left edge 50, not on doc 0.
+        val c = clampedController()
+        c.insertAt(PageHit(1, PdfPoint(100f, 116f)))
+        assertEquals(PdfPoint(56f, 116f), c.moveBy(-1000f, 0f).position)
+    }
+
+    @Test
+    fun insertNearThePageEdgeClampsTheNaturalInkInsideTheMediaBox() {
+        val c = clampedController()
+        // Tapped user (2, 70): ink bounds would start at −4 — clamped flush to 0.
+        assertEquals(PdfPoint(6f, 70f), c.insertAt(PageHit(0, PdfPoint(2f, 70f))).position)
+        // Without page geometry (the default provider) the exact hit is kept.
+        assertEquals(PdfPoint(2f, 70f), controller().insertAt(PageHit(0, PdfPoint(2f, 70f))).position)
+    }
+
     // ------------------------------------------------------------------ rescale (pinch / handle)
 
     @Test
@@ -159,6 +202,42 @@ class SignaturePlacementControllerTest {
         val rescaled = controller.rescaleBy(1.6f)
         assertEquals(2f, rescaled.scale, 1e-4f)
         assertEquals(centre, rescaled.position)
+    }
+
+    @Test
+    fun pinchRescaleIsClampedToTheScaleBandAtBothEnds() {
+        // Default band mirrors the surface's own zoom band (SurfaceTransform 0.5..24).
+        val controller = controller()
+        controller.insertAt(transform().screenToUser(80f, 60f)!!)
+        controller.beginRescale(null)
+        // Lower end: 1 · 0.01 would collapse the ink to invisible — clamped to 0.5.
+        assertEquals(0.5f, controller.rescaleBy(0.01f).scale, 0f)
+        // Upper end: 0.5 · 1000 = 500 would blow it up — clamped to 24.
+        assertEquals(24f, controller.rescaleBy(1000f).scale, 0f)
+        // And back down through the whole band to the lower end again.
+        assertEquals(0.5f, controller.rescaleBy(0.001f).scale, 0f)
+    }
+
+    @Test
+    fun anInjectedScaleBandClampsPinchRescale() {
+        // The wiring may inject its own band (P2-1): 2..3 clamps a 4× and a 0.01× step.
+        val controller = clampedController(minScale = 2f, maxScale = 3f)
+        controller.insertAt(transform().screenToUser(80f, 60f)!!)
+        controller.beginRescale(null)
+        assertEquals(3f, controller.rescaleBy(4f).scale, 0f)
+        assertEquals(2f, controller.rescaleBy(0.01f).scale, 0f)
+    }
+
+    @Test
+    fun anchoredRescaleClampsTheInkBackInsideThePageMediaBox() {
+        // Focus right of the placement: a scale-up anchoring on it swings the ink
+        // across the page's left edge — the clamp parks it flush inside (P2-1).
+        val controller = clampedController()
+        controller.insertAt(transform().screenToUser(80f, 60f)!!)
+        controller.beginRescale(PdfPoint(98f, 70f))
+        val rescaled = controller.rescaleBy(2f)
+        assertEquals(2f, rescaled.scale, 0f)
+        assertEquals(PdfPoint(12f, 70f), rescaled.position) // bounds [0, 24] × [68, 72]
     }
 
     // ------------------------------------------------------------------ finalize / delete / DocState
@@ -219,6 +298,22 @@ class SignaturePlacementControllerTest {
         assertEquals(listOf(kept), removed.signaturePlacements)
         // Removing an absent placement is a no-op copy.
         assertEquals(removed, removeSignaturePlacement(removed, finalized))
+    }
+
+    @Test
+    fun structurallyIdenticalCommittedPlacementsAreDeletedByIndex() {
+        // P3-3: two equal committed placements are indistinguishable by value — the
+        // stable delete removes exactly the SELECTED index (the selection state owns
+        // it), never an arbitrary equal entry.
+        val controller = controller()
+        val a = SignaturePlacement(page = 0, position = PdfPoint(1f, 1f), scale = 1f, rotationDegrees = 0f)
+        val b = SignaturePlacement(page = 1, position = PdfPoint(2f, 2f), scale = 1f, rotationDegrees = 0f)
+        val state = emptyState().copy(signaturePlacements = listOf(a, b, a))
+        assertEquals(listOf(a, b), controller.deleteCommittedAt(state, 2).signaturePlacements)
+        assertEquals(listOf(b, a), controller.deleteCommittedAt(state, 0).signaturePlacements)
+        // Out-of-range indices are refused, never silently ignored.
+        assertThrows(IllegalArgumentException::class.java) { controller.deleteCommittedAt(state, 3) }
+        assertThrows(IllegalArgumentException::class.java) { controller.deleteCommittedAt(state, -1) }
     }
 
     // ------------------------------------------------------------------ placed geometry hand-off

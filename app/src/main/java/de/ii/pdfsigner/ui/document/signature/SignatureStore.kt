@@ -115,16 +115,24 @@ object SignaturePayloadCodec {
             out.writeInt(SIGNATURE_STORE_SCHEMA_VERSION)
             out.writeInt(signature.strokes.size)
             for (stroke in signature.strokes) {
+                requireFinite(stroke.baseWidth, "baseWidth")
                 out.writeInt(stroke.page)
                 out.writeInt(stroke.colorArgb)
                 out.writeFloat(stroke.baseWidth)
                 out.writeInt(stroke.points.size)
                 for (pt in stroke.points) {
+                    requireFinite(pt.x, "point x")
+                    requireFinite(pt.y, "point y")
+                    requireFinite(pt.width, "point width")
                     out.writeFloat(pt.x)
                     out.writeFloat(pt.y)
                     out.writeFloat(pt.width)
                 }
             }
+            requireFinite(signature.naturalBounds.left, "naturalBounds.left")
+            requireFinite(signature.naturalBounds.bottom, "naturalBounds.bottom")
+            requireFinite(signature.naturalBounds.top, "naturalBounds.top")
+            requireFinite(signature.naturalBounds.right, "naturalBounds.right")
             out.writeFloat(signature.naturalBounds.left)
             out.writeFloat(signature.naturalBounds.bottom)
             out.writeFloat(signature.naturalBounds.top)
@@ -162,13 +170,20 @@ object SignaturePayloadCodec {
                 val page = input.readInt()
                 val colorArgb = input.readInt()
                 val baseWidth = input.readFloat()
+                requireFinite(baseWidth, "baseWidth")
                 val pointCount = input.readInt()
                 if (pointCount < 2 || pointCount > MAX_POINTS_PER_STROKE) {
                     throw PayloadFormatException("implausible point count $pointCount")
                 }
                 val points = ArrayList<StrokePoint>(pointCount)
                 repeat(pointCount) {
-                    points.add(StrokePoint(input.readFloat(), input.readFloat(), input.readFloat()))
+                    val x = input.readFloat()
+                    val y = input.readFloat()
+                    val width = input.readFloat()
+                    requireFinite(x, "point x")
+                    requireFinite(y, "point y")
+                    requireFinite(width, "point width")
+                    points.add(StrokePoint(x, y, width))
                 }
                 strokes.add(
                     InkStroke(page = page, points = points, colorArgb = colorArgb, baseWidth = baseWidth),
@@ -180,6 +195,10 @@ object SignaturePayloadCodec {
                 top = input.readFloat(),
                 right = input.readFloat(),
             )
+            requireFinite(bounds.left, "naturalBounds.left")
+            requireFinite(bounds.bottom, "naturalBounds.bottom")
+            requireFinite(bounds.top, "naturalBounds.top")
+            requireFinite(bounds.right, "naturalBounds.right")
             if (input.read() != -1) {
                 throw PayloadFormatException("trailing bytes after payload")
             }
@@ -212,6 +231,17 @@ object SignaturePayloadCodec {
             ((payload[2].toInt() and 0xFF) shl 8) or (payload[3].toInt() and 0xFF)
 
     private const val BOUNDS_TOLERANCE = 0.01f
+
+    /**
+     * P3-2 (RV-S T8): non-finite coordinates (NaN/±Inf) are refused, never persisted
+     * or decoded — a NaN point otherwise survives decode whenever the remaining points
+     * keep the bbox valid (NaN comparisons are always false, `inkBounds` would skip it).
+     */
+    private fun requireFinite(value: Float, name: String) {
+        if (!value.isFinite()) {
+            throw PayloadFormatException("non-finite $name: $value — refused, never persisted")
+        }
+    }
 }
 
 /** A structurally invalid payload — refused, never guessed. */

@@ -166,6 +166,48 @@ class SignaturePlacementInputTest {
     }
 
     @Test
+    fun pinchWhileIdleDoesNotThrowAndDoesNotStartAPlacement() {
+        // P1-1 (RV-S T8): a document pinch with NO active placement is the surface's
+        // own zoom — the touch dispatcher must not throw (the unguarded onScaleBegin
+        // used to) and must not start a placement.
+        val controller = controller()
+        val input = input(controller)
+        pinch(
+            input,
+            fx = 100f, fy = 200f,
+            span0 = minScalingSpan, span1 = 2f * minScalingSpan,
+            steps = 10,
+        )
+        assertNull(controller.activePlacement)
+        assertEquals(SignaturePlacementController.Phase.Idle, controller.phase)
+        // The machine is not jammed: the next tap still inserts.
+        tap(input, 80f, 60f)
+        assertNotNull(controller.activePlacement)
+    }
+
+    @Test
+    fun pinchBeyondTheScaleBandIsClampedAtBothEnds() {
+        // P2-1 end-to-end: the achieved scale of a pinch stream is span1/span_begin
+        // (the begin event carries factor 1.0) — a 2× stretch reaches ≈1.82×, a 0.5×
+        // pinch-in ≈0.53×; with the injected band [0.6, 1.2] both clamp to the band.
+        // (The default band — the surface-band mirror 0.5..24 — is pinned by the
+        // controller-level witnesses.)
+        val span0 = minScalingSpan
+        val up = SignaturePlacementController(minPlacementScale = 0.6f, maxPlacementScale = 1.2f)
+            .apply { use(this@SignaturePlacementInputTest.signature) }
+        val inputUp = input(up)
+        tap(inputUp, 150f, 200f)
+        pinch(inputUp, fx = 150f, fy = 200f, span0 = span0, span1 = 2f * span0, steps = 10)
+        assertEquals(1.2f, up.activePlacement!!.scale, 0f)
+        val down = SignaturePlacementController(minPlacementScale = 0.6f, maxPlacementScale = 1.2f)
+            .apply { use(this@SignaturePlacementInputTest.signature) }
+        val inputDown = input(down)
+        tap(inputDown, 150f, 200f)
+        pinch(inputDown, fx = 150f, fy = 200f, span0 = span0, span1 = 0.5f * span0, steps = 10)
+        assertEquals(0.6f, down.activePlacement!!.scale, 0f)
+    }
+
+    @Test
     fun dragMovesTheActivePlacement() {
         val controller = controller()
         val input = input(controller)

@@ -5,6 +5,7 @@ import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.SignaturePlacement
 import de.ii.pdfsigner.ui.document.surface.PageHit
+import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 
 /**
  * The placement interaction model (D-F3-store): insert-by-tap, then move (drag) and
@@ -18,11 +19,38 @@ import de.ii.pdfsigner.ui.document.surface.PageHit
  *   gestures transform it; [finalize] commits it (DocState via [commitTo]) and returns
  *   to Idle; [deleteActive] discards it.
  *
+ * Two guard rails (RV-S T8 review, P2-1 — fixed in T8-R1):
+ * - the placement's [SignaturePlacement.scale] is clamped to a band
+ *   ([minPlacementScale]..[maxPlacementScale], defaulting to a mirror of the surface's
+ *   own zoom band — the surface is NOT modified), so a pinch can neither collapse the
+ *   ink to invisible nor blow it up; insert stays `scale = 1.0` (OW-1 natural size);
+ * - moves, rescales and inserts clamp the placement's rendered ink bounds
+ *   ([placedBounds]) to stay inside the touched page's MediaBox rect (page geometry
+ *   carried in via [pageMediaBox] from the transform seam, `PageLayout.mediaBoxes`),
+ *   so T9's export can never land ink outside the MediaBox.
+ *
  * All geometry is PDF user space (the frozen coordinate contract); screen-space
  * conversions stay with the single surface transform — callers feed user-space deltas
  * ([SignaturePlacementInput] converts via [de.ii.pdfsigner.ui.document.surface.SurfaceTransform]).
  */
-class SignaturePlacementController {
+class SignaturePlacementController(
+    /** Lower end of the placement scale band (P2-1) — see class KDoc. */
+    private val minPlacementScale: Float = DEFAULT_MIN_PLACEMENT_SCALE,
+    /** Upper end of the placement scale band (P2-1) — see class KDoc. */
+    private val maxPlacementScale: Float = DEFAULT_MAX_PLACEMENT_SCALE,
+    /**
+     * The page geometry seam (P2-1): the MediaBox rect of the page with the given
+     * index (PDF user space), or null when unknown — then no clamp is applied. The
+     * wiring/glue hands this in from the transform seam ([PageLayout.mediaBoxes]).
+     */
+    private val pageMediaBox: (page: Int) -> PdfRect? = { null },
+) {
+
+    init {
+        require(minPlacementScale > 0f && minPlacementScale <= maxPlacementScale) {
+            "invalid placement scale band [$minPlacementScale, $maxPlacementScale]"
+        }
+    }
 
     /** The interaction phase — the observable state of the machine. */
     sealed class Phase {
@@ -53,7 +81,8 @@ class SignaturePlacementController {
      * tapping"): [hit] comes from the surface's single transform hit-test
      * (`SurfaceTransform.screenToUser`), so page and position are exactly what the user
      * tapped — page from the hit, position = hit point, `scale = 1.0` (natural size,
-     * OW-1), rotation 0.
+     * OW-1), rotation 0. When page geometry is provided, the position is clamped the
+     * minimal amount so the natural ink bounds stay inside the page's MediaBox (P2-1).
      *
      * @throws IllegalStateException no signature loaded, or a placement is already active.
      */
@@ -66,21 +95,27 @@ class SignaturePlacementController {
             scale = 1f,
             rotationDegrees = 0f,
         )
-        phase = Phase.Placing(placement)
-        return placement
+        phase = Phase.Placing(clampInsidePage(placement))
+        return (phase as Phase.Placing).placement
     }
 
     // ------------------------------------------------------------------ move (drag)
 
     /**
      * Moves the active placement by a user-space delta (the drag gesture; screen deltas
-     * are converted by the single surface transform before this call).
+     * are converted by the single surface transform before this call), clamped so the
+     * rendered ink bounds stay inside the page's MediaBox (P2-1 — a drag cannot park
+     * the ink off-page).
      * @throws IllegalStateException no active placement.
      */
     fun moveBy(dxUser: Float, dyUser: Float): SignaturePlacement {
         val current = requirePlacing()
         return update(
-            current.copy(position = PdfPoint(current.position.x + dxUser, current.position.y + dyUser)),
+            clampInsidePage(
+                current.copy(
+                    position = PdfPoint(current.position.x + dxUser, current.position.y + dyUser),
+                ),
+            ),
         )
     }
 
@@ -100,20 +135,25 @@ class SignaturePlacementController {
     /**
      * Applies one incremental rescale step of [factor] (> 0) to the active placement —
      * the pinch driver feeds the detector's incremental factor per event, a handle drag
-     * feeds its own ratio. Anchored at the pinch focus (the ink under the focus stays
+     * feeds its own ratio. The resulting scale is clamped to the placement scale band
+     * (P2-1). Anchored at the pinch focus (the ink under the focus stays
      * fixed — same contract as the surface's own pinch zoom) when a focus on the
      * placement's page was recorded via [beginRescale]; otherwise the position is kept.
+     * In both cases the ink bounds are clamped back inside the page's MediaBox (P2-1).
      * @throws IllegalStateException no active placement or no [beginRescale] call.
      */
     fun rescaleBy(factor: Float): SignaturePlacement {
         require(factor > 0f) { "rescale factor must be > 0, was $factor" }
         val current = requirePlacing()
         check(rescaleBegun) { "beginRescale was not called" }
-        val focus = rescaleFocus ?: return update(current.copy(scale = current.scale * factor))
         val sig = signature ?: error("no saved signature loaded")
-        val newScale = current.scale * factor
-        val newPosition = SignatureGeometry.anchoredPosition(sig, current, newScale, focus)
-        return update(current.copy(position = newPosition, scale = newScale))
+        // P2-1: the pinch cannot collapse the ink to invisible or blow it up — the
+        // scale band defaults to a mirror of the surface's own zoom band.
+        val newScale = (current.scale * factor).coerceIn(minPlacementScale, maxPlacementScale)
+        val newPosition = rescaleFocus
+            ?.let { SignatureGeometry.anchoredPosition(sig, current, newScale, it) }
+            ?: current.position
+        return update(clampInsidePage(current.copy(position = newPosition, scale = newScale)))
     }
 
     /** Ends the pinch/rescale gesture (focus anchor forgotten). */
@@ -146,6 +186,24 @@ class SignaturePlacementController {
         rescaleFocus = null
     }
 
+    /**
+     * Deletes a committed placement from the document state **by its list index**
+     * (RV-S T8 P3-3, fixed in T8-R1): structurally identical placements are
+     * indistinguishable by value — a value-based removal (`minusElement`) would drop
+     * an arbitrary one of them — so the selection state owns the index (no contract
+     * change). This is the stable delete path; [removeSignaturePlacement] remains for
+     * structurally distinct placements only.
+     * @throws IllegalArgumentException [index] out of range.
+     */
+    fun deleteCommittedAt(state: DocState, index: Int): DocState {
+        require(index in state.signaturePlacements.indices) {
+            "no committed placement at index $index (have ${state.signaturePlacements.size})"
+        }
+        return state.copy(
+            signaturePlacements = state.signaturePlacements.filterIndexed { i, _ -> i != index },
+        )
+    }
+
     // ------------------------------------------------------------------ placed geometry (rendering / hit-test / T13 handles)
 
     /** The active placement's rendered ink bounds (hit-testing, handle layout). */
@@ -163,6 +221,39 @@ class SignaturePlacementController {
     private fun requirePlacing(): SignaturePlacement =
         activePlacement ?: error("no placement is being placed (phase=$phase)")
 
+    /**
+     * P2-1: shifts the placement the minimal amount that keeps its rendered ink bounds
+     * ([SignatureGeometry.placedBounds]) inside the touched page's MediaBox — all four
+     * edges (an ink larger than the page clamps to the nearer violated pair,
+     * left/bottom priority). Without page geometry (no [pageMediaBox] for the page) the
+     * placement passes through unchanged.
+     */
+    private fun clampInsidePage(placement: SignaturePlacement): SignaturePlacement {
+        val rect = pageMediaBox(placement.page) ?: return placement
+        val sig = signature ?: return placement
+        val bounds = SignatureGeometry.placedBounds(sig, placement)
+        var dx = 0f
+        var dy = 0f
+        if (bounds.left < rect.left) dx = rect.left - bounds.left
+        else if (bounds.right > rect.right) dx = rect.right - bounds.right
+        if (bounds.bottom < rect.bottom) dy = rect.bottom - bounds.bottom
+        else if (bounds.top > rect.top) dy = rect.top - bounds.top
+        if (dx == 0f && dy == 0f) return placement
+        return placement.copy(
+            position = PdfPoint(placement.position.x + dx, placement.position.y + dy),
+        )
+    }
+
+    companion object {
+        /**
+         * The placement scale band defaults (P2-1) mirror the surface's own zoom band
+         * ([SurfaceTransform.MIN_SCALE]/[MAX_SCALE] — the surface is not modified);
+         * the wiring may inject its own band via the constructor.
+         */
+        const val DEFAULT_MIN_PLACEMENT_SCALE: Float = SurfaceTransform.MIN_SCALE
+        const val DEFAULT_MAX_PLACEMENT_SCALE: Float = SurfaceTransform.MAX_SCALE
+    }
+
     private fun update(placement: SignaturePlacement): SignaturePlacement {
         phase = Phase.Placing(placement)
         return placement
@@ -179,6 +270,11 @@ fun commitSignaturePlacement(state: DocState, placement: SignaturePlacement): Do
 /**
  * Deletes a committed placement from the document state (D-F3-store: "delete placed
  * signature") — removes the first equal entry; a no-op copy when absent.
+ *
+ * **Ambiguity note (RV-S T8 P3-3):** with two structurally identical placements this
+ * drops an arbitrary one — the stable delete for that case is the index-based
+ * [SignaturePlacementController.deleteCommittedAt]; this value-based variant is only
+ * for structurally distinct placements.
  */
 fun removeSignaturePlacement(state: DocState, placement: SignaturePlacement): DocState =
     state.copy(
