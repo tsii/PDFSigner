@@ -304,7 +304,11 @@ private fun DocumentStateOverlay(graph: AppGraph) {
         }
 
         // Free-text items at their anchors (left edge of the first line's baseline).
+        // The SELECTED item is skipped while S06 is open — the frame overlay renders
+        // it (and carries it through the live drag preview); no duplicate under the
+        // frame box, no stale text at the old anchor mid-drag.
         graph.freeTexts.forEach { placement ->
+            if (graph.mode == AppMode.FreeText && placement === graph.selectedFreeText) return@forEach
             val item = placement.item
             val (_, topY) = transform.userToScreen(item.page, PdfPoint(item.position.x, item.position.y + item.fontSizePt))
             val (anchorX, anchorY) = transform.userToScreen(item.page, item.position)
@@ -581,7 +585,11 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
         onTextChange = graph::editSelectedFreeText,
         sizePt = selected.effectiveSizePt.toInt(),
         onSizeChange = graph::resizeSelectedFreeText,
-        onDismissRequest = graph::commitFreeText,
+        // The scrim stays VISUAL-ONLY in S06 (onDismissRequest = null): the page hosts
+        // the "drag to move" affordance — a page touch is a drag candidate on the
+        // selected item's frame, never a sheet dismissal (S06 master idiom; a tap is
+        // a zero-delta drag and does nothing). Done and Back dismiss the sheet.
+        onDismissRequest = null,
         pageContent = {
             SurfaceHost(graph)
             DocumentStateOverlay(graph)
@@ -601,10 +609,14 @@ private fun BoxScope.FreeTextFrameOverlay(graph: AppGraph) {
 
     // Anchor = left edge of the first line's baseline → top-left of the frame sits
     // one line-height above it. Visual only (the engine owns placement truth).
+    // While a drag runs, the LIVE preview (screen-space offset only — no conversion,
+    // no engine call mid-drag, FTMOVE §7) carries the frame with the finger; the
+    // engine move happens once, at release.
+    val preview = graph.freeTextDragPreview ?: Offset.Zero
     val (x, baselineY) = transform.userToScreen(item.page, PdfPoint(item.position.x, item.position.y))
     val linePx = item.fontSizePt * transform.scale
-    val xDp = x / density.density
-    val yDp = (baselineY - linePx) / density.density
+    val xDp = (x + preview.x) / density.density
+    val yDp = (baselineY + preview.y - linePx) / density.density
     val wDp = (item.text.length * item.fontSizePt * 0.55f * transform.scale + 16f).coerceAtLeast(24f) / density.density
     val hDp = (linePx * 1.9f).coerceAtLeast(20f) / density.density
 
