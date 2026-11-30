@@ -180,6 +180,9 @@ class PdfBoxFormEngine(
             declaredFont = declared,
         )
         val evidence = resolveFontEvidence(context)
+        // OW-38: true only when the raw-/V fallback below fired — the receipt must
+        // distinguish it from a normal fill (incl. normal font deferrals) for T9.
+        var rawValueFallback = false
         try {
             field.setValue(value.text)
         } catch (broken: IllegalArgumentException) {
@@ -192,8 +195,9 @@ class PdfBoxFormEngine(
             // re-forces NeedAppearances(false) at entry, so later fills keep generating.
             field.cosObject.setItem(COSName.V, COSString(value.text))
             requireAcroForm(field.acroForm).setNeedAppearances(true)
+            rawValueFallback = true
         }
-        return FillReceipt(field.fullyQualifiedName, value, evidence)
+        return FillReceipt(field.fullyQualifiedName, value, evidence, rawValueFallback)
     }
 
     /** Stage-1 attempt + merged-resolver call, with the T6 stub deferral recorded. */

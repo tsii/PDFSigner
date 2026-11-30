@@ -245,6 +245,37 @@ class PdfBoxFormEngineTest {
         }
     }
 
+    /**
+     * OW-38: the receipt's `rawValueFallback` flag marks exactly the Tf-less-DA
+     * raw-/V fallback (T9 info gap, REVIEW_T5_forms finding 3) — true when the
+     * port's appearance generator rejects the /DA and the engine records /V raw,
+     * false for normal fills, including normal font-resolution deferrals
+     * (case 2's synthesized "/Helv 0 Tf" default still generates an appearance).
+     */
+    @Test
+    fun `fill receipt flags exactly the Tf-less-DA raw value fallback`() {
+        // Fallback case: colour-only /DA ("0 g", no Tf) → setValue throws → raw /V.
+        withForm(noDeclarationTextPdf(fieldDa = "0 g")) { doc ->
+            val receipt = engine.fill(doc, "Bare", FieldValue.Text("Plain"))
+            assertTrue(receipt.rawValueFallback)
+            assertEquals(FieldValue.Text("Plain"), engine.readFieldValues(doc)["Bare"])
+        }
+
+        // Normal deferral, no fallback: no /DA anywhere → the port synthesizes its
+        // "/Helv 0 Tf 0 g" default, setValue succeeds — deferral is font-evidence only.
+        withForm(noDeclarationTextPdf(fieldDa = null)) { doc ->
+            val receipt = engine.fill(doc, "Bare", FieldValue.Text("Plain"))
+            assertFalse(receipt.rawValueFallback)
+        }
+
+        // Normal fill with declared font evidence on the committed project fixture
+        // (form.pdf's /DA "/Helv 12 Tf" resolves at stage 1 — no fallback, no deferral).
+        withForm(FormsTestInit.formPdf) { doc ->
+            val receipt = engine.fill(doc, "full_name", FieldValue.Text("Grace Hopper"))
+            assertFalse(receipt.rawValueFallback)
+        }
+    }
+
     // ------------------------------------------------------------------ 3. checkbox
 
     /**
