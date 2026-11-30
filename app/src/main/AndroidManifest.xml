@@ -46,6 +46,23 @@
                 <data android:mimeType="application/pdf" />
             </intent-filter>
         </activity>
+
+        <!-- T10 (D-F5-share): FileProvider for the ACTION_SEND share-out. Additive entry
+             — the ONLY manifest change of this lane. The staged share copies live in
+             the app's private cache (res/xml/file_paths.xml: exactly one cache-path,
+             "share/"), so NO permission is needed or granted: the provider is not
+             exported, the receiving app reads the one content Uri through the
+             FLAG_GRANT_READ_URI_PERMISSION the share intent carries. Keep the
+             permission policy above untouched (no <uses-permission> anywhere). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>
