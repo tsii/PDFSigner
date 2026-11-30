@@ -115,6 +115,25 @@ class FreeTextPlacementRoundTripTest {
     }
 
     @Test
+    fun `moved placements round-trip - the move adds no payload gap`() {
+        // FTMOVE: position was already a codec field (place persists it), so a moved
+        // placement survives serialize → deserialize byte-for-byte like any other —
+        // the move seam adds NO new non-streamable state.
+        val defaults = FreeTextDefaults(
+            surrounding = SurroundingTextRuns { _ -> emptyList() },
+        )
+        val engine = FreeTextEngine(defaults)
+        val moved = engine.move(
+            engine.resize(engine.commitText(engine.place(1, PdfPoint(111.5f, 222.25f)), "moved"), 17.5f),
+            PdfPoint(9.75f, 8.5f),
+        )
+        val back = TestCodec.decode(TestCodec.encode(moved))
+        assertEquals(moved, back)
+        assertEquals(PdfPoint(9.75f, 8.5f), back.item.position) // the NEW anchor survives
+        assertEquals(17.5f, back.userSizePt!!, 0f) // override still rides the payload
+    }
+
+    @Test
     fun `the contract item alone carries all T9 export inputs`() {
         // T9 consumes the bare FreeTextItem (D-F5-export-form): text, size, position,
         // page — and, since OW-55, the resolved family; the stage/evidence still ride

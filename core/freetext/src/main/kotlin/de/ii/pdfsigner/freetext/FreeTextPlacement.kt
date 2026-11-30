@@ -1,6 +1,7 @@
 package de.ii.pdfsigner.freetext
 
 import de.ii.pdfsigner.core.FreeTextItem
+import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.ResolutionStage
 
 /**
@@ -53,20 +54,27 @@ data class FreeTextPlacement(
 
     companion object {
         /**
-         * Re-derives the placement's contract item after a text/size edit — the
-         * "re-render" of the engine model: same page/position, new content/size,
-         * family preserved (the resolved face never changes on edits — OW-55).
+         * Re-derives the placement's contract item after a text/size/position edit — the
+         * "re-render" of the engine model: same page, new content/size/position, family
+         * preserved (the resolved face never changes on edits — OW-55).
+         *
+         * **OW-66 (fixed, item-first):** the family is taken from
+         * `placement.item.family` — the frozen contract item is the authoritative face
+         * the export/session lanes consume, so edits keep IT stable even for a
+         * placement whose wrapper `family` diverged (only constructible via the public
+         * ctor; every engine path sets both identically — see the OW-66 witness tests).
          */
         internal fun rebuildItem(
             placement: FreeTextPlacement,
             text: String = placement.item.text,
             sizePt: Float = placement.effectiveSizePt,
+            position: PdfPoint = placement.item.position,
         ): FreeTextItem = FreeTextItem(
             page = placement.item.page,
             text = text,
             fontSizePt = sizePt,
-            position = placement.item.position,
-            family = placement.family,
+            position = position,
+            family = placement.item.family,
         )
     }
 }
