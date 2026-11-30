@@ -10,6 +10,10 @@ import de.ii.pdfsigner.ui.chrome.PenSheetDefaults
 import de.ii.pdfsigner.ui.chrome.PdfSignerTopBarChrome
 import de.ii.pdfsigner.ui.chrome.SheetOverlay
 import de.ii.pdfsigner.ui.placeholder.SampleData
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
+import de.ii.pdfsigner.ui.chrome.SideSheetOverlay
+import de.ii.pdfsigner.ui.theme.LandscapeDimensions
 
 /**
  * S03 — Pen sheet. Matching state: document open (page 3) with the pen sheet:
@@ -57,19 +61,37 @@ fun PenSheetScreen(
             }
         },
         modifier = modifier,
+        landscapePageWidth = LandscapeDimensions.SheetPageWidth,
         pageContent = pageContent,
         overlay = {
-            SheetOverlay(onDismissRequest = onDismissRequest) {
-                PenSheet(
-                    selectedColour = selectedColour,
-                    onColourSelect = onColourSelect,
-                    thicknessPt = thicknessPt,
-                    onThicknessChange = onThicknessChange,
-                    onCancel = onCancel,
-                    onDone = onDone,
-                    thicknessRange = thicknessRange,
-                    velocityInkPolygon = velocityInkPolygon,
-                )
+            // DR-11 (S03_landscape master): the pen sheet docks right (348 wide,
+            // 38%) over the full-viewport scrim; the document keeps 520/916 = 57%.
+            if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                SideSheetOverlay(onDismissRequest = onDismissRequest) {
+                    PenSheet(
+                        selectedColour = selectedColour,
+                        onColourSelect = onColourSelect,
+                        thicknessPt = thicknessPt,
+                        onThicknessChange = onThicknessChange,
+                        onCancel = onCancel,
+                        onDone = onDone,
+                        thicknessRange = thicknessRange,
+                        velocityInkPolygon = velocityInkPolygon,
+                    )
+                }
+            } else {
+                SheetOverlay(onDismissRequest = onDismissRequest) {
+                    PenSheet(
+                        selectedColour = selectedColour,
+                        onColourSelect = onColourSelect,
+                        thicknessPt = thicknessPt,
+                        onThicknessChange = onThicknessChange,
+                        onCancel = onCancel,
+                        onDone = onDone,
+                        thicknessRange = thicknessRange,
+                        velocityInkPolygon = velocityInkPolygon,
+                    )
+                }
             }
         },
     )

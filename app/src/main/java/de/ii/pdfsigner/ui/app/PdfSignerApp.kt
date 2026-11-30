@@ -332,7 +332,7 @@ private fun SurfaceHost(graph: AppGraph) {
  * change ([AppGraph.surfaceFrame]).
  */
 @Composable
-private fun DocumentStateOverlay(graph: AppGraph) {
+internal fun DocumentStateOverlay(graph: AppGraph) {
     val density = LocalDensity.current
     // Consume the frame counter so pan/zoom/fit recomposes the overlay positions.
     @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
@@ -426,7 +426,16 @@ private fun DocumentStateOverlay(graph: AppGraph) {
             val (anchorX, anchorY) = transform.userToScreen(item.page, item.position)
             Text(
                 text = item.text,
-                fontSize = with(density) { (item.fontSizePt * transform.scale / density.density).coerceAtLeast(1f).toSp() },
+                // DR-5 (D-R1): ONE px→sp conversion. The on-screen em is
+                // `fontSizePt * transform.scale` px (the single transform, OW-9); in sp
+                // that is px/density — exactly what [freeTextOverlayFontSizeSp]
+                // returns. The delivered build divided by density a SECOND time via
+                // `Density.Float.toSp()` (`with(density){ (px/density.density).toSp() }`),
+                // shrinking the on-screen size by density²: at density 3.0 a 12 pt item
+                // rendered ~2.3 sp (~7 px ink — a speck), at the client's ~3.5 class it
+                // hit the 1 sp floor ≈ 3.5 px em — "the text does not appear over the
+                // PDF" while the S06 editor frame (single conversion) still rendered.
+                fontSize = freeTextOverlayFontSizeSp(item.fontSizePt, transform.scale, density.density),
                 color = Color.Black,
                 modifier = Modifier.offset { androidx.compose.ui.unit.IntOffset(anchorX.toInt(), topY.toInt()) },
             )
@@ -601,6 +610,21 @@ private const val COMMITTED_CAP_PER_SP = 0.711f
 
 internal fun committedValueFontSizeSp(heightDp: Float): Float =
     (heightDp * COMMITTED_INK_PER_BOX_HEIGHT / COMMITTED_CAP_PER_SP).coerceAtLeast(1f)
+
+/**
+ * DR-5 (D-R1): the browse-overlay free-text item's on-screen em size in sp — the
+ * single px→sp conversion for the overlay text. The on-screen em through the single
+ * transform (OW-9) is `fontSizePt * scale` PIXELS; in sp that is `px / density`
+ * (ONE division). `Density.Float.toSp()` would divide by density (and fontScale)
+ * again — the delivered bug that shrank the overlay text by density² until it was
+ * invisible on the client's device while the emulator still showed a speck. The
+ * 1 sp floor keeps the text a visible minimum at extreme zoom-out (sp semantics
+ * still let the user's font scale grow it).
+ *
+ * Internal: pinned across the density matrix by FreeTextOverlayRenderWitnessTest.
+ */
+internal fun freeTextOverlayFontSizeSp(fontSizePt: Float, scalePxPerPt: Float, density: Float): androidx.compose.ui.unit.TextUnit =
+    (fontSizePt * scalePxPerPt / density).coerceAtLeast(1f).sp
 
 /** Placed signature ink drawn through the single transform (centreline with widths). */
 @Composable

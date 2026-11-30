@@ -31,6 +31,10 @@ import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
 import de.ii.pdfsigner.ui.theme.hint
 import de.ii.pdfsigner.ui.theme.sheetTitle
 import de.ii.pdfsigner.ui.theme.caption
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
+import de.ii.pdfsigner.ui.chrome.SideSheetOverlay
+import de.ii.pdfsigner.ui.theme.LandscapeDimensions
 
 /**
  * S04 — Signature capture sheet. Matching state: sheet open with one drawn stroke in
@@ -192,6 +196,7 @@ fun SignaturePlacementScreen(
         },
         modifier = modifier,
         onBandClick = onBandClick,
+        landscapePageWidth = LandscapeDimensions.SheetPageWidth,
         pageContent = pageContent,
         pageOverlay = {
             val overlay = placementOverlay
@@ -206,24 +211,32 @@ fun SignaturePlacementScreen(
             }
         },
         overlay = {
-            SheetOverlay(scrim = false) {
-                PdfSignerSheet(
-                    minHeight = PdfSignerDimensions.PlacedSignatureSheetHeight,
-                    paneTitle = title,
-                ) {
-                    Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
-                        Spacer(Modifier.height(PdfSignerDimensions.SheetTitleGap))
-                        Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
-                        Spacer(Modifier.height(8.dp))
-                        Text(stringResource(R.string.ps_sheet_placed_hint), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
-                        Spacer(Modifier.height(17.dp))
-                    }
-                    PdfSignerSheetButtonPair(
-                        secondaryText = stringResource(R.string.ps_action_delete),
-                        primaryText = stringResource(R.string.ps_action_done),
-                        onSecondaryClick = onDelete,
-                        onPrimaryClick = onDone,
-                    )
+            // DR-11 (S04b_landscape master): the placement sheet docks right (348,
+            // 38%), NO scrim (the signature stays directly draggable); the document
+            // keeps 520/916 = 57%.
+            val sheetBody: @Composable () -> Unit = {
+                Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
+                    Spacer(Modifier.height(PdfSignerDimensions.SheetTitleGap))
+                    Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.ps_sheet_placed_hint), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
+                    Spacer(Modifier.height(17.dp))
+                }
+                PdfSignerSheetButtonPair(
+                    secondaryText = stringResource(R.string.ps_action_delete),
+                    primaryText = stringResource(R.string.ps_action_done),
+                    onSecondaryClick = onDelete,
+                    onPrimaryClick = onDone,
+                )
+            }
+            if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                SideSheetOverlay(scrim = false) { sheetBody() }
+            } else {
+                SheetOverlay(scrim = false) {
+                    PdfSignerSheet(
+                        minHeight = PdfSignerDimensions.PlacedSignatureSheetHeight,
+                        paneTitle = title,
+                    ) { sheetBody() }
                 }
             }
         },

@@ -56,19 +56,26 @@ fun PdfSignerTopBar(
     onBack: () -> Unit = {},
     onShare: () -> Unit = {},
     onMenuItem: (OverflowMenuItem) -> Unit = {},
+    /**
+     * Landscape (DR-11, S02/S04b masters): the page indicator ("Page 3 of 12")
+     * centers in the bar (text x 458 = 916/2, baseline 66) when the portrait band is
+     * replaced by the landscape layout. Portrait keeps the band — pass null there.
+     */
+    pageIndicator: Pair<Int, Int>? = null,
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     // Master placement of the icon targets: top-aligned 4 dp below the bar top.
     val targetTop = Modifier.padding(top = PdfSignerDimensions.TopBarIconTargetTop)
     CompositionLocalProvider(LocalContentColor provides colors.onSurface) {
-        Row(
-            modifier = modifier
-                .fillMaxWidth()
-                .height(PdfSignerDimensions.TopBarHeight)
-                .background(colors.surfaceContainerLow),
-            verticalAlignment = Alignment.Top,
-        ) {
+        Box(modifier.fillMaxWidth().height(PdfSignerDimensions.TopBarHeight)) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(PdfSignerDimensions.TopBarHeight)
+                    .background(colors.surfaceContainerLow),
+                verticalAlignment = Alignment.Top,
+            ) {
             if (chrome.back) {
                 Spacer(Modifier.width(PdfSignerDimensions.TopBarEdgeInset))
                 PdfSignerIconButton(
@@ -115,6 +122,15 @@ fun PdfSignerTopBar(
                     )
                 }
                 Spacer(Modifier.width(PdfSignerDimensions.TopBarEdgeInset))
+            }
+            }
+            pageIndicator?.let { (page, pageCount) ->
+                Text(
+                    text = stringResource(R.string.ps_page_of, page, pageCount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.align(Alignment.Center),
+                )
             }
         }
     }

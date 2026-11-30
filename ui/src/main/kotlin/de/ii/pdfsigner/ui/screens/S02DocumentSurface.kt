@@ -7,6 +7,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
+import de.ii.pdfsigner.ui.chrome.DocumentSideRail
 import de.ii.pdfsigner.ui.chrome.DocumentBottomBar
 import de.ii.pdfsigner.ui.chrome.DocumentTool
 import de.ii.pdfsigner.ui.chrome.OverflowMenuItem
@@ -37,6 +40,7 @@ fun DocumentSurfaceScreen(
     pageContent: @Composable BoxScope.() -> Unit = { SampleDocumentPageContent() },
 ) {
     var jumpInput by rememberSaveable(page) { mutableStateOf(page.toString()) }
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     DocumentScreenScaffold(
         fileName = fileName,
         chrome = PdfSignerTopBarChrome.BackShareOverflow,
@@ -55,18 +59,33 @@ fun DocumentSurfaceScreen(
         modifier = modifier,
         onBandClick = null, // the S02 bar carries the page-jump affordance
         bottomBar = {
-            DocumentBottomBar(
-                page = page,
-                pageCount = pageCount,
-                jumpInput = jumpInput,
-                onJumpInputChange = { jumpInput = it },
-                onJump = {
-                    jumpInput.toIntOrNull()?.let { target -> onPageChange(target.coerceIn(1, pageCount)) }
-                },
-                selectedTool = selectedTool,
-                onToolSelect = onToolSelect,
-                onPageChange = onPageChange,
-            )
+            if (landscape) {
+                DocumentSideRail(
+                    page = page,
+                    pageCount = pageCount,
+                    jumpInput = jumpInput,
+                    onJumpInputChange = { jumpInput = it },
+                    onJump = {
+                        jumpInput.toIntOrNull()?.let { target -> onPageChange(target.coerceIn(1, pageCount)) }
+                    },
+                    selectedTool = selectedTool,
+                    onToolSelect = onToolSelect,
+                    onPageChange = onPageChange,
+                )
+            } else {
+                DocumentBottomBar(
+                    page = page,
+                    pageCount = pageCount,
+                    jumpInput = jumpInput,
+                    onJumpInputChange = { jumpInput = it },
+                    onJump = {
+                        jumpInput.toIntOrNull()?.let { target -> onPageChange(target.coerceIn(1, pageCount)) }
+                    },
+                    selectedTool = selectedTool,
+                    onToolSelect = onToolSelect,
+                    onPageChange = onPageChange,
+                )
+            }
         },
         pageContent = pageContent,
     )

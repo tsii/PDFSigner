@@ -78,14 +78,20 @@ val LocalPageAnnotationVisible = staticCompositionLocalOf { true }
  * placeholder bars. Page content is a placeholder: the tiled PDF surface (T3) will
  * render into [content]'s place; page-relative offsets match the masters
  * (field at (34, 160) on S02, (24, 160) on S05; frames at (54, 160) on S04b/S06).
+ *
+ * Landscape (DR-11): [width]/[height] take the accepted landscape masters' window
+ * sizes (S02: 620×268 at (24,104); S03/S04b: 520×268) — the portrait defaults stay
+ * the accepted masters' 340×480.
  */
 @Composable
 fun PlaceholderPage(
     modifier: Modifier = Modifier,
+    width: Dp = PdfSignerDimensions.PageWidth,
+    height: Dp = PdfSignerDimensions.PageHeight,
     content: @Composable BoxScope.() -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
-    Box(modifier.size(PdfSignerDimensions.PageWidth, PdfSignerDimensions.PageHeight)) {
+    Box(modifier.size(width, height)) {
         Box(
             Modifier
                 .fillMaxSize()
