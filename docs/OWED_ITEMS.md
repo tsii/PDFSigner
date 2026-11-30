@@ -44,7 +44,7 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-33 | REVIEW_T0a-fix.md (`b49fab4`) | Report wording on OW-24 slightly off vs. implementation | P3 | Next fixture touch |
 | OW-34 | REVIEW_T0a-fix.md (`b49fab4`) | Fill round-trip witness covers only unCheck + radio→red (not the full type set) | P3 | T5/T9 witnesses extend the round-trip coverage |
 | OW-35 | REVIEW_T0a-fix.md (`b49fab4`) | Staged deletion of a watchdog_log row found in the fixtures worktree — NOT committed; restored by the orchestrator (verified: main log intact, 63 rows) | P3 (closed) | Closed by restoration; log-integrity check noted |
-| OW-36 | REVIEW_T5_forms.md (`7421d2e`) | Checkbox-synthesis NO-OP path untested — all checkbox fixtures at the SHA were /AP-less; the pre-existing-/AP checkbox (post-T0a-fix form.pdf, now on main) is the missing witness | P3 | Next :forms touch — re-run against the stateful form.pdf |
+| OW-36 | REVIEW_T5_forms.md (`7421d2e`) | Checkbox-synthesis NO-OP path untested — pre-existing-/AP witness missing | P3 | **CLOSED** (`beee611`: witness added, expectations re-anchored 14/14 debug+release; RV-S PASS_WITH_CHANGES — P1 was the ledger row itself, fixed by the orchestrator as dok-fix) |
 | OW-37 | REVIEW_T5_forms.md (`7421d2e`) | Dead elvis (`kidOn ?: OFF`) at PdfBoxFormEngine.kt:253 — compiler warning | P3 | Next :forms touch |
 | OW-38 | REVIEW_T5_forms.md (`7421d2e`) | FillReceipt does not distinguish the Tf-less-DA raw-/V fallback from a normal deferral — T9 info gap | P3 | **T9 export** — extend FillReceipt before consuming |
 | OW-39 | REVIEW_T6_stage23.md (`d849538`) | Stage-2 multi-column trap unfenced (single geometric metric, no reading-order/column guard) | P3 | Next :font touch — column guard or documented limitation |
@@ -60,3 +60,6 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-49 | REVIEW_T11_session.md (`50e5347`) | Counts preallocated without bounding against remaining bytes (OOM path on crafted input) | P3 | **T13 reader-hardening patch** |
 | OW-50 | REVIEW_T11_session.md (`50e5347`) | No integrity check in the envelope — a structure-preserving bit flip decodes silently | P3 | T13/T14: decide checksum vs. accept (offline threat model) |
 | OW-51 | REVIEW_T11_session.md (`50e5347`) | reports/T11.md:39 pins the superseded SHA 09d4012 instead of 50e5347 | P3 | Report polish at next touch |
+| OW-52 | REVIEW_OW36.md (`beee611`) | `onStreamBefore.isNotEmpty()` assert missing (80 B today, vacuum-prone in future) | P3 | Next :forms touch |
+| OW-53 | REVIEW_OW36.md (`beee611`) | Off-stream and /Yes object identity only byte-compared, not COS-identity | P3 | Next :forms touch |
+| OW-54 | REVIEW_OW36.md (`beee611`) | /AP persistence only tested in-memory — save/reload and export/flatten persistence belongs to the T9 touch | P3 | **T9** |
