@@ -417,7 +417,7 @@ class R1WireWitnessTest {
             (graphCold.openState as? OpenState.Failed)?.reason == OpenState.Failed.Reason.Missing,
         )
         assertTrue(
-            "the open settled (Opened on ART; Failed(Corrupt) is the documented Robolectric terminal)",
+            "the open settled (this harness always settles Failed(Corrupt); Opened is the ART/emulator-tier terminal)",
             graphCold.openState is OpenState.Opened ||
                 (graphCold.openState is OpenState.Failed &&
                     (graphCold.openState as OpenState.Failed).reason == OpenState.Failed.Reason.Corrupt),
