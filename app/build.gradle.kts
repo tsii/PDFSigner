@@ -25,7 +25,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
-
+        // T3 ART witnesses (real PdfRenderer + real multipage.pdf on the emulator).
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -75,6 +75,8 @@ kotlin {
 dependencies {
     // T3R: cross-lane contract (DocState, TileSource, Geometry — PDF user space).
     implementation(project(":core"))
+    // T3: the adopted PDFBox Android engine (T2R) — document open + page geometry.
+    implementation(project(":pdfbox"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
@@ -103,4 +105,12 @@ dependencies {
     // fling/page-jump witness on the fake page provider.
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
+
+    // T3 ART witnesses on the emulator: the REAL platform PdfRenderer + real multipage.pdf
+    // (Robolectric has no PdfRenderer implementation — native methods only). Mirrors the
+    // :pdfbox module's androidTest setup.
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:core:1.6.1")
+    androidTestImplementation(kotlin("test"))
 }

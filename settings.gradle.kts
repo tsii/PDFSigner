@@ -31,3 +31,13 @@ project(":core").projectDir = file("core/core")
 // coordinate) without touching its internal layout. `core/` is NOT an includeBuild —
 // T3R hoisted it as `:core` above (T4b's includeBuild("core") is superseded by that).
 includeBuild("ink")
+// T3: the engine module (:pdfbox, pdfbox-android port — T2R adoption) and its TEST-ONLY
+// JVM-shim module join the root build. Same pattern as :core above: the modules stay
+// where their lanes committed them (core/pdfbox, core/pdfbox-shims — see the
+// INTEGRATION NOTE in core/settings.gradle.kts); the hoist to the repository root
+// remains a merge step. :pdfbox-shims is only wired as testImplementation inside
+// :pdfbox's test sources, so it can never reach the production classpath.
+include(":pdfbox")
+project(":pdfbox").projectDir = file("core/pdfbox")
+include(":pdfbox-shims")
+project(":pdfbox-shims").projectDir = file("core/pdfbox-shims")

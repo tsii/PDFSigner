@@ -13,4 +13,7 @@
 
     <!-- Page indicator fed by the surface's page-change hook (D-F1-multipage). -->
     <string name="page_indicator">Page %1$d of %2$d</string>
+
+    <!-- Empty state while no document is open (T3; T13 adds the picker UI). -->
+    <string name="no_document_open">No document is open. Share or open a PDF to view it.</string>
 </resources>
