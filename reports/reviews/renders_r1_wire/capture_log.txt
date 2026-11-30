@@ -1,0 +1,41 @@
+# R1-WIRE master-witness capture (attempt R1-a2) — private AVD acc3_a37, emulator-5582, console screenshots 1236x2748, luma_sampling 0, APK = lane build (see apk_sha256.txt)
+18:04:35 S01 pass: pm clear (WIP-free); settle 25 s; launcher start via am start -n
+18:05:29 S01_light 1236x2748 pid 4505 — differs from predecessor (fresh frame)
+18:05:32 retry-until-different confirmation: a second S01 frame must differ in content only if animated (expect identical => settled)
+18:07:59 S07 pass: ACTION_VIEW form.pdf (cold, into the running S01 instance) -> S02
+18:08:05 overflow (1200,166) -> 'Export / Share…' (1016,468) -> S07
+18:08:09 S07_light 1236x2748 pid 4505 — differs from predecessor (fresh frame)
+18:08:46 side_S01_open_empty_light.png = master | render_S01_light.png 1236x1374
+18:08:46 side_S07_export_share_light.png = master | render_S07_light.png 1236x1374
+18:08:57 W-DR8: S07 Share button (846,1554) — expect the SYSTEM SHARE SHEET (ResolverActivity), NOT DocumentsUI
+18:08:59 r1w_w08_share_from_sheet 1236x2748 pid 4505 — differs from predecessor (fresh frame)
+18:09:01 chooser dismissed (keyevent BACK) -> app; OW-73 cleanup runs
+18:09:03 S07 Cancel (390,1552) -> S02
+18:09:05 W-DR7: S02 top-bar share icon (984,156) — expect the SYSTEM SHARE SHEET
+18:09:08 r1w_w07_share_from_s02 1236x2748 pid 4505 — differs from predecessor (fresh frame)
+18:09:09 chooser dismissed -> app (S02)
+18:09:11 W-DR12: chrome back on the document (96,156) — expect S01 (document closed)
+18:09:14 r1w_w12_back_document_to_s01 1236x2748 pid 4505 — differs from predecessor (fresh frame)
+18:09:21 W-DR1: S01 'Open PDF' pill (618,1692) — expect the SAF DocumentsUI picker (ACTION_OPEN_DOCUMENT)
+18:09:24 r1w_w01_picker_from_s01_pill 1236x2748 pid 4505 — differs from predecessor (fresh frame)
+18:09:24 picker dismissed (BACK)
+18:09:30 W-DR1 parity: ACTION_VIEW form.pdf -> S02; overflow (1200,166) -> 'Open PDF' item (1016,360) — expect the SAME SAF picker
+18:09:39 picker dismissed (BACK)
+18:09:58 recover: app relaunched (was exited by the stray BACK)
+18:10:03 overflow (1200,166) tap, then shot with menu open
+18:10:06 r1w_w01_overflow_menu_open 1236x2748 pid 5909 — differs from predecessor (fresh frame)
+18:10:03 CORRECTION/harness note: the first overflow attempt (18:09:30 pass) tapped (1200,166) while the ACTION_VIEW open had NOT settled (Loading state: S01 + spinner, no overflow) — the (1016,360) tap hit nothing and the stray BACK correctly finished the empty-state app (S01 system back = finish; app content unaffected). Redone with the menu open shot: menu box x 850–1211, y 228–707; items "Open PDF" (y 328), "Export / Share…" (y 471), "About" (y 611).
+18:10:10 W-DR1 parity: overflow 'Open PDF' (1030,328) -> com.android.documentsui/.picker.PickActivity (the SAME SAF picker as the S01 pill — both entries equivalent, D-R1)
+18:10:15 picker dismissed (BACK) -> app (S02, document still open)
+18:10:19 W-DR12 second back on the document -> S01, app alive (no finish); crash buffer: 0 FATAL EXCEPTION, 0 app FATAL — no crash across the whole evidence round (pickers, share-outs, backs)
+18:10:30 emulator shut down (emu kill)
+
+# Master-witness result (carried design verdict, R1-a2):
+# - render_S01_light.png vs the approved ACC#6 frame of the same state: 2185-1337 px... precisely:
+#   S01: 1337 px differ, ALL within y 18–53 (status-bar clock/icons — environmental);
+#   below the status bar: 0 px (byte-comparable content, python pixel truth).
+# - render_S07_light.png vs the approved ACC#6 frame: 2185 px differ, ALL within y 19–53
+#   (status bar); below the status bar: 0 px. NO visible deviation beyond the bugfix —
+#   the carried ACC#6 PASS holds for the repaired build on both touched states.
+# - Whole-screen side-by-sides vs the sha-identical masters:
+#   side_S01_open_empty_light.png, side_S07_export_share_light.png (master | render).

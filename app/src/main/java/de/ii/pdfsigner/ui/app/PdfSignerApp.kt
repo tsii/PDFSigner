@@ -76,21 +76,26 @@ import kotlin.math.sin
 @Composable
 fun PdfSignerApp(graph: AppGraph) {
     PdfSignerTheme {
+        // DR-1: ONE picker contract behind BOTH launch sites — the S01 pill and the
+        // top-bar overflow item construct EQUIVALENT intents (the entry label documents
+        // the site; the platform-documented idiom: CATEGORY_OPENABLE + application/pdf —
+        // see OpenPdfPickerContract).
         val picker = rememberLauncherForActivityResult(
-            ActivityResultContracts.OpenDocument(),
+            OpenPdfDocumentContract(),
         ) { uri -> uri?.let(graph::openDocument) }
-        val openPdf = { picker.launch(arrayOf("application/pdf")) }
+        val openPdfFromS01 = { picker.launch(OpenPdfEntry.S01_PILL) }
+        val openPdfFromOverflow = { picker.launch(OpenPdfEntry.TOP_BAR_OVERFLOW) }
 
-        // Back exits the active mode (sheet/placement/dialog) back to the surface.
-        if (graph.mode != AppMode.Browse || graph.selectedTool != null) {
-            BackHandler { graph.exitToBrowse() }
-        }
+        // DR-12: the masters' back idiom — ONE source for the system BackHandler and
+        // the top-bar back button: sheet/armed tool → dismiss/clear; document → S01;
+        // S01 → the system default (finish). See [AppGraph.backAction].
+        graph.backAction()?.let { action -> BackHandler(onBack = action) }
 
         androidx.compose.runtime.CompositionLocalProvider(
             de.ii.pdfsigner.ui.placeholder.LocalPageAnnotationVisible provides false,
         ) {
             when (graph.openState) {
-            OpenState.Empty -> OpenEmptyScreen(onOpenPdf = openPdf)
+            OpenState.Empty -> OpenEmptyScreen(onOpenPdf = openPdfFromS01)
 
             OpenState.Loading -> Box(Modifier.fillMaxSize()) {
                 OpenEmptyScreen(onOpenPdf = {})
@@ -98,14 +103,14 @@ fun PdfSignerApp(graph: AppGraph) {
             }
 
             is OpenState.Failed -> Box(Modifier.fillMaxSize()) {
-                OpenEmptyScreen(onOpenPdf = openPdf)
+                OpenEmptyScreen(onOpenPdf = openPdfFromS01)
                 OpenErrorDialog(
                     reason = (graph.openState as OpenState.Failed).reason,
                     onDismiss = graph::dismissError,
                 )
             }
 
-            OpenState.Opened -> OpenedHost(graph, openPdf)
+            OpenState.Opened -> OpenedHost(graph, openPdfFromOverflow)
             }
 
             // T13-R1 (review P2-2): the UnreadableVersion notice surfaces at the APP ROOT —
@@ -140,22 +145,15 @@ private fun ExportShareHost(graph: AppGraph, openPdf: () -> Unit) {
     val shareLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
     ) { graph.onShareCompleted() }
-    // SAF destination picker (first save of this document; OW-77 target persists after).
-    val savePicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("application/pdf"),
-    ) { uri -> graph.onSaveTargetPicked(uri) { payload -> launchShare(graph, payload, shareLauncher) } }
 
     ExportShareScreen(
         onCancel = graph::exitToBrowse,
-        onShare = {
-            graph.exportForShare { payload ->
-                if (graph.pendingExport != null) {
-                    savePicker.launch(payload.suggestedFileName)
-                } else {
-                    launchShare(graph, payload, shareLauncher)
-                }
-            }
-        },
+        // DR-8 untangling: Share SHARES — export, then the system share sheet
+        // (ACTION_SEND + application/pdf + the T10 grant). The share path NEVER
+        // detours through a SAF CreateDocument save (the delivered build armed a
+        // pending save from THIS button — the reported "Share saves" crossing);
+        // the save leg stays a separate engine capability (SaveShareWitnessTest).
+        onShare = { shareOut(graph, shareLauncher) },
         onBack = graph::exitToBrowse,
         onOpenPdf = openPdf,
         onExportShare = {},
@@ -171,6 +169,14 @@ private fun ExportShareHost(graph: AppGraph, openPdf: () -> Unit) {
     )
 
     if (graph.exportWarnings.isNotEmpty()) ExportWarningsDialog(graph)
+}
+
+/** Share-out (DR-7/DR-8): export the CURRENT document state, then ACTION_SEND. */
+private fun shareOut(
+    graph: AppGraph,
+    launcher: androidx.activity.result.ActivityResultLauncher<android.content.Intent>,
+) {
+    graph.exportForShare { payload -> launchShare(graph, payload, launcher) }
 }
 
 /** Launches the system share sheet (T10 ShareSender); OW-73 cleanup runs on return. */
@@ -256,10 +262,22 @@ private fun SessionNoticeDialog(graph: AppGraph) {
 @Composable
 private fun SurfaceHostScreen(graph: AppGraph, openPdf: () -> Unit) {
     var showAbout by remember { mutableStateOf(false) }
+    // DR-7: the top-bar share icon shares the EDITED document straight out —
+    // export, then the system share sheet: ACTION_SEND + application/pdf + the
+    // FileProvider grant (the proven T10 ShareSender path; OW-73 staging cleanup on
+    // return). Dead in the delivered build — the S02 wiring never passed onShare.
+    val shareLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) { graph.onShareCompleted() }
     DocumentSurfaceScreen(
         onOpenPdf = openPdf,
         onExportShare = { graph.enterExportShare() },
         onAbout = { showAbout = true },
+        // DR-12: document → S01; armed tool → cleared (one source with BackHandler).
+        onBack = graph.backAction() ?: {},
+        // DR-7: the top-bar share icon shares the edited document (dead in the
+        // delivered build — the S02 wiring never passed onShare).
+        onShare = { shareOut(graph, shareLauncher) },
         fileName = graph.fileName,
         page = graph.page + 1, // the chrome reports 1-based pages (S02: 3 of 12)
         pageCount = graph.pageCount,

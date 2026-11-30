@@ -480,10 +480,6 @@ class AppGraph internal constructor(
     var exportWarnings: List<String> by mutableStateOf(emptyList())
         private set
 
-    /** The payload waiting for its SAF destination (picker in flight). */
-    var pendingExport: de.ii.pdfsigner.saveshare.SaveSharePayload? = null
-        private set
-
     /** Heavy work runs off the main thread (same discipline as OW-46). */
     private val exportExecutor =
         java.util.concurrent.Executors.newSingleThreadExecutor { r ->
@@ -496,7 +492,6 @@ class AppGraph internal constructor(
         val engine = saveShare ?: return
         exportFileName = engine.suggestedFileName(coreExportMode(exportModeUi))
         exportWarnings = emptyList()
-        pendingExport = null
         enterMode(AppMode.ExportShare)
     }
 
@@ -507,16 +502,20 @@ class AppGraph internal constructor(
     }
 
     /**
-     * Share... (the S07 primary action, "saves to device and opens the system share
-     * sheet"): export on the background dispatcher, then either re-save straight to
-     * the remembered target ([onSaveTargetPicked] never fires) or hand the payload to
-     * the SAF picker via [pendingExport].
+     * Share-out export (D-R1, DR-8 untangling): exports the CURRENT document state on
+     * the background dispatcher and delivers the payload to the caller — which launches
+     * the system share sheet ([shareIntentFor] → ACTION_SEND + application/pdf + the
+     * T10 grant). BOTH share entries consume this (the S07 Share button and the S02
+     * top-bar share icon). The share path NEVER detours through a SAF save: the
+     * delivered build armed a pending CreateDocument save from the Share button (the
+     * reported "Share saves" crossing); the SAF save leg stays a separate engine
+     * capability ([de.ii.pdfsigner.saveshare.SaveShareEngine.createDocumentIntent],
+     * pinned by the engine tier — SaveShareWitnessTest) that this path no longer arms.
      */
     fun exportForShare(onExportReady: (de.ii.pdfsigner.saveshare.SaveSharePayload) -> Unit) {
         val engine = saveShare ?: return
         val state = docState ?: return
         val mode = coreExportMode(exportModeUi)
-        val name = exportFileName
         exportExecutor.execute {
             val payload = try {
                 engine.export(state, mode)
@@ -527,37 +526,8 @@ class AppGraph internal constructor(
             }
             mainHandler.post {
                 exportWarnings = payload.warnings.map { it.describe() }
-                if (engine.hasSavedTarget) {
-                    try {
-                        engine.reSave(payload)
-                        onExportReady(payload)
-                    } catch (e: Exception) {
-                        android.util.Log.w("AppGraph", "re-save failed: ${e.message}")
-                    }
-                } else {
-                    pendingExport = payload
-                    onExportReady(payload) // the host launches the SAF picker with pendingExport
-                }
+                onExportReady(payload)
             }
-        }
-    }
-
-    /** The SAF CreateDocument result: save, then share. */
-    fun onSaveTargetPicked(
-        target: android.net.Uri?,
-        onSaved: (de.ii.pdfsigner.saveshare.SaveSharePayload) -> Unit,
-    ) {
-        val engine = saveShare
-        val payload = pendingExport
-        pendingExport = null
-        if (target == null || engine == null || payload == null) return
-        try {
-            engine.save(target, payload)
-            // OW-77: the target is persisted with the session (re-save survives cold start).
-            saveTargetFile.writeText(target.toString())
-            onSaved(payload)
-        } catch (e: Exception) {
-            android.util.Log.w("AppGraph", "save failed: ${e.message}")
         }
     }
 
@@ -709,6 +679,25 @@ class AppGraph internal constructor(
     fun exitToBrowse() {
         selectedTool = null
         enterMode(AppMode.Browse)
+    }
+
+    /**
+     * DR-12 (masters' back idiom) — ONE source for the top-bar back button and the
+     * system BackHandler (the wiring registers it in [PdfSignerApp]):
+     * - a sheet/armed mode → dismiss ([exitToBrowse]);
+     * - an armed tool on the document → clear the tool;
+     * - the open document (S02 browse) → close it back to S01
+     *   ([releaseDocument] — the persisted WIP stays, D-F6);
+     * - S01 (no document) → `null`: the system default (finish).
+     *
+     * The delivered build wired every screen's back to [exitToBrowse] — a no-op in
+     * Browse, i.e. a dead back button on the document (DR-12).
+     */
+    fun backAction(): (() -> Unit)? = when {
+        mode != AppMode.Browse -> ::exitToBrowse
+        selectedTool != null -> ::exitToBrowse
+        openState == OpenState.Opened -> ::releaseDocument
+        else -> null
     }
 
     // ------------------------------------------------------------------ pen (S03, D-F3-styles)
