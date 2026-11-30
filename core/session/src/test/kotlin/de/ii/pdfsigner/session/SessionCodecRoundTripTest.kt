@@ -156,8 +156,8 @@ class SessionCodecRoundTripTest {
                 ),
             ),
             freeTexts = listOf(
-                FreeTextItem(page = 1, text = "Free text\ntwo lines", fontSizePt = 11.5f, position = PdfPoint(72f, 720f)),
-                FreeTextItem(page = 1, text = "", fontSizePt = 0.01f, position = PdfPoint(0f, 0f)),
+                FreeTextItem(page = 1, text = "Free text\ntwo lines", fontSizePt = 11.5f, position = PdfPoint(72f, 720f), family = "Helvetica"),
+                FreeTextItem(page = 1, text = "", fontSizePt = 0.01f, position = PdfPoint(0f, 0f)), // family = null (unresolved)
             ),
             signaturePlacements = listOf(
                 SignaturePlacement(page = 2, position = PdfPoint(500.25f, 80.5f), scale = 1.0f, rotationDegrees = 0f),

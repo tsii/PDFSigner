@@ -69,6 +69,44 @@ class FreeTextSessionTest {
     }
 
     @Test
+    fun `the placement to item mapping carries the resolved family - OW-55 seam`() {
+        // A page whose surrounding text yields a face: the contract item (what T9/T11
+        // consume from DocState.freeTexts) must carry it, not just the placement.
+        val defaults = FreeTextDefaults(
+            surrounding = SurroundingTextRuns { _ ->
+                listOf(
+                    de.ii.pdfsigner.font.TextRun(
+                        text = "nearby 11pt",
+                        rect = de.ii.pdfsigner.core.PdfRect(100f, 600f, 300f, 611f),
+                        sizePt = 11f,
+                        family = "Helvetica",
+                    ),
+                )
+            },
+        )
+        val s = FreeTextSession.withDefaults(defaults)
+        s.place(0, PdfPoint(150f, 600f))
+        s.select(0)
+        s.editSelectedText("typed")
+        s.resizeSelected(24f)
+
+        val item = s.contractItems().single()
+
+        assertEquals("Helvetica", item.family) // resolved face on the frozen contract
+        assertEquals(s.all.single().family, item.family) // identical to the placement's
+    }
+
+    @Test
+    fun `unresolved face stays null - stage-3 fallback rides the contract unchanged`() {
+        val s = session() // run-less pages: stage 3, family null
+        s.place(0, PdfPoint(10f, 20f))
+
+        val item = s.contractItems().single()
+
+        assertEquals(null, item.family) // unresolved — consumers use their fallback
+    }
+
+    @Test
     fun `remove drops the selected item and clears the selection`() {
         val s = session()
         s.place(0, PdfPoint(10f, 20f))

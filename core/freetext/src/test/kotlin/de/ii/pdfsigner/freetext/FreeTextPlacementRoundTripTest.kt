@@ -42,6 +42,7 @@ class FreeTextPlacementRoundTripTest {
                     text = f[1],
                     fontSizePt = f[2].toFloat(),
                     position = PdfPoint(f[3].toFloat(), f[4].toFloat()),
+                    family = f[5].ifEmpty { null }, // OW-55: the face rides the contract item too
                 ),
                 family = f[5].ifEmpty { null },
                 defaultSizePt = f[6].toFloat(),
@@ -116,13 +117,15 @@ class FreeTextPlacementRoundTripTest {
     @Test
     fun `the contract item alone carries all T9 export inputs`() {
         // T9 consumes the bare FreeTextItem (D-F5-export-form): text, size, position,
-        // page — the family/stage/evidence ride the placement; nothing is derivable
-        // ONLY from engine state (completeness for an out-of-process exporter).
+        // page — and, since OW-55, the resolved family; the stage/evidence still ride
+        // the placement, and nothing is derivable ONLY from engine state (completeness
+        // for an out-of-process exporter).
         val p = placement("export me", userSize = null)
         val item = TestCodec.decode(TestCodec.encode(p)).item
         assertEquals(2, item.page)
         assertEquals("export me", item.text)
         assertEquals(12f, item.fontSizePt, 0f)
         assertEquals(PdfPoint(111.5f, 222.25f), item.position)
+        assertEquals(p.family, item.family)
     }
 }

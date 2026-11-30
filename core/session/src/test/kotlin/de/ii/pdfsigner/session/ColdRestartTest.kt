@@ -73,7 +73,7 @@ class ColdRestartTest {
                 ),
             ),
             freeTexts = listOf(
-                FreeTextItem(page = 0, text = "cold\nrestart", fontSizePt = 12f, position = PdfPoint(72f, 700f)),
+                FreeTextItem(page = 0, text = "cold\nrestart", fontSizePt = 12f, position = PdfPoint(72f, 700f), family = "Times-Roman"),
             ),
             signaturePlacements = listOf(
                 SignaturePlacement(page = 1, position = PdfPoint(480f, 90f), scale = 1.5f, rotationDegrees = -7.5f),

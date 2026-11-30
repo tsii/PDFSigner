@@ -31,6 +31,8 @@ class FreeTextEngine(private val defaults: FreeTextDefaults) {
      * @param page 0-based page index from the surface hit.
      * @param position the tapped point in PDF user space — it IS the contract anchor
      *        (left edge of the first line's baseline), verbatim.
+     * @return the new placement; its contract [de.ii.pdfsigner.core.FreeTextItem]
+     *         carries the resolved `family` (OW-55) alongside the effective size.
      */
     fun place(page: Int, position: PdfPoint): FreeTextPlacement {
         require(page >= 0) { "page must be >= 0, was $page" }
@@ -41,6 +43,7 @@ class FreeTextEngine(private val defaults: FreeTextDefaults) {
                 text = "",
                 fontSizePt = resolution.sizePt,
                 position = position,
+                family = resolution.family, // OW-55: the contract item carries the resolved face
             ),
             family = resolution.family,
             defaultSizePt = resolution.sizePt,
