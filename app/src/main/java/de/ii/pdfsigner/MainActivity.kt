@@ -33,9 +33,24 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val graph = AppGraphHolder.get(applicationContext)
-        graph.handleIntent(intent)
-        // Cold start without a hand-over: reopen the persisted WIP's document (D-F6).
-        if (graph.openState == OpenState.Empty) graph.restoreOnLaunch()
+        // OW-89 recreation guard (D-F6): a configuration change (e.g. the in-app theme
+        // switch) recreates the activity and re-delivers the ORIGINAL hand-over intent
+        // to this onCreate; re-handling it would re-open the SAME document and clobber
+        // the live WIP (fieldValues reset to file values, session.pss overwritten).
+        // The graph is process-scoped (AppGraphHolder) and already owns the open
+        // document across the recreation, so the launch hand-over is consumed only
+        // when the graph has NO document outcome yet. Guard choice (deliberately NOT
+        // a savedInstanceState flag): after a PROCESS DEATH the system re-creates the
+        // activity with the saved bundle AND re-delivers the ACTION_VIEW intent —
+        // there the fresh (empty) graph MUST still consume it, which the graph-keyed
+        // guard does and a bundle flag would block. Hand-overs into a LIVE activity
+        // always arrive through [onNewIntent] (singleTask, X1) — unchanged, so a warm
+        // re-open of a DIFFERENT document still replaces the session (D-F6 design).
+        if (graph.openState == OpenState.Empty) {
+            graph.handleIntent(intent)
+            // Cold start without a hand-over: reopen the persisted WIP's document (D-F6).
+            if (graph.openState == OpenState.Empty) graph.restoreOnLaunch()
+        }
         setContent {
             PdfSignerApp(AppGraphHolder.get(applicationContext))
         }
