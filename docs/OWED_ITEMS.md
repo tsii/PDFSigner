@@ -81,3 +81,8 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-70 | REVIEW_T9_export.md (`bfb5b89`) | Flatten-mode OW-1 witnesses scale 1.0 only (2.0 proven in editable mode) | P3 | Next :export touch — mirror the 2.0 witness in flatten |
 | OW-71 | REVIEW_T9_export.md (`bfb5b89`) | /Ink + /FreeText omit explicit /P; no non-zero-MediaBox-origin witness for annotations | P3 | Next :export touch — set /P + origin witness |
 | OW-72 | REVIEW_T9_export.md (`bfb5b89`) | Editable /AP vs flatten diverge on near-zero stroke width (raw width vs coerceAtLeast(0.05f)) | P3 | Next :export touch — unify the coerce |
+| OW-73 | REVIEW_T10_saveshare.md (`b6f1bb76`) | Staging cleanup API present but unwired (share cache leftovers possible) | P3 | **T13 wiring** — wire cleanup after share completes |
+| OW-74 | REVIEW_T10_saveshare.md (`b6f1bb76`) | Permissions witness is source-manifest-level; the merged baseline should be pinned | P3 | **T13/T14** — pin merged-manifest audit in the emulator suite |
+| OW-75 | REVIEW_T10_saveshare.md (`b6f1bb76`) | Re-save truncation is provider-emulated ("wt" contract itself genuinely measured) | P3 | **T14** — real SAF truncation on emulator |
+| OW-76 | REVIEW_T10_saveshare.md (`b6f1bb76`) | Report's "11/11 Robolectric" is really 6 Robolectric + 5 JVM | P3 | Report polish — T13 touch |
+| OW-77 | REVIEW_T10_saveshare.md (`b6f1bb76`) | savedTarget lost on cold start (re-save overwrite needs the picker again after process death) | P3 | **T13 session wiring** — persist the save target with the session |
