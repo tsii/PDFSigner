@@ -1,0 +1,45 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='916' height='412' viewBox='0 0 916 412'>
+<rect x='0' y='0' width='916' height='412' fill='#FEF7FF'/>
+<rect x='0' y='0' width='916' height='24' fill='#FEF7FF'/>
+<text x='16' y='17' font-size='12' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>09:30</text>
+<text x='900' y='17' font-size='12' text-anchor='end' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>5G 100%</text>
+<rect x='0' y='24' width='916' height='64' fill='#F7F2FA'/>
+<rect x='8' y='28' width='48' height='48' fill='none'/>
+<!-- 48dp touch target -->
+<g transform='translate(20,40)'><path d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z' fill='#1D1B20'/></g>
+<text x='64' y='64' font-size='22' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif'>contract.pdf</text>
+<text x='458' y='66' font-size='13' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>Page 3 of 12</text>
+<rect x='808' y='28' width='48' height='48' fill='none'/>
+<!-- 48dp touch target -->
+<g transform='translate(820,40)'><path d='M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z' fill='#1D1B20'/></g>
+<rect x='860' y='28' width='48' height='48' fill='none'/>
+<!-- 48dp touch target -->
+<g><circle cx='884' cy='46' r='2.2' fill='#1D1B20'/><circle cx='884' cy='52' r='2.2' fill='#1D1B20'/><circle cx='884' cy='58' r='2.2' fill='#1D1B20'/></g>
+<rect x='24' y='104' width='520' height='268' rx='4' fill='#FFFFFF' stroke='#CAC4D0'/>
+<text x='284' y='104' font-size='11' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>PDF page</text>
+<rect x='48' y='128' width='400' height='8' rx='4' fill='#CAC4D0'/>
+<rect x='48' y='144' width='360' height='8' rx='4' fill='#CAC4D0'/>
+<rect x='48' y='160' width='380' height='8' rx='4' fill='#CAC4D0'/>
+<rect x='80' y='210' width='200' height='80' rx='6' fill='none' stroke='#6750A4' stroke-width='2' stroke-dasharray='6 4'/>
+<path d='M110 258 C 130 228, 140 228, 145 258 S 170 278, 190 253 C 205 238, 220 248, 250 258' stroke='#1D4ED8' stroke-width='2.5' fill='none'/>
+<circle cx='80' cy='210' r='10' fill='#6750A4'/><circle cx='80' cy='210' r='4' fill='#FFFFFF'/>
+<circle cx='280' cy='210' r='10' fill='#6750A4'/><circle cx='280' cy='210' r='4' fill='#FFFFFF'/>
+<circle cx='80' cy='290' r='10' fill='#6750A4'/><circle cx='80' cy='290' r='4' fill='#FFFFFF'/>
+<circle cx='280' cy='290' r='10' fill='#6750A4'/><circle cx='280' cy='290' r='4' fill='#FFFFFF'/>
+<text x='284' y='364' font-size='11' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>document 520/916 = 57% of viewport width</text>
+<rect x='0' y='0' width='916' height='412' fill='rgba(0,0,0,0.32)'/>
+<path d='M916 412 V88 H596 Q568 88 568 116 V360 Q568 388 596 388 H916 Z' fill='#F7F2FA'/>
+<rect x='728' y='100' width='32' height='4' rx='2' fill='#CAC4D0'/>
+<text x='592' y='140' font-size='20' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif'>Placed signature</text>
+<text x='592' y='166' font-size='12' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>Drag to move, pinch a corner</text>
+<text x='592' y='182' font-size='12' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>handle to rescale.</text>
+<rect x='592' y='248' width='142' height='44' rx='22' fill='none' stroke='#79747E'/>
+<text x='663.0' y='276' font-size='15' fill='#6750A4' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Delete</text>
+<rect x='742' y='248' width='142' height='44' rx='22' fill='#6750A4'/>
+<text x='813.0' y='276' font-size='15' fill='#FFFFFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Done</text>
+<rect x='592' y='312' width='292' height='44' rx='22' fill='none' stroke='#79747E'/>
+<text x='738.0' y='340' font-size='14' fill='#6750A4' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Capture new signature</text>
+<text x='738' y='382' font-size='11' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>side sheet 348/916 = 38%</text>
+<rect x='230' y='396' width='108' height='4' rx='2' fill='#79747E'/>
+<!-- system gesture inset 388-412: exempt surface -->
+</svg>
