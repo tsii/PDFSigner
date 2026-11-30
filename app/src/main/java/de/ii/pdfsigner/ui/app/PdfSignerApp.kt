@@ -52,6 +52,8 @@ import de.ii.pdfsigner.ui.screens.FieldEditorsScreen
 import de.ii.pdfsigner.ui.screens.FreeTextScreen
 import de.ii.pdfsigner.ui.screens.OpenEmptyScreen
 import de.ii.pdfsigner.ui.screens.PenSheetScreen
+import de.ii.pdfsigner.ui.document.signature.SavedSignature
+import de.ii.pdfsigner.ui.document.signature.SignatureGeometry
 import de.ii.pdfsigner.ui.screens.SignatureCaptureScreen
 import de.ii.pdfsigner.ui.screens.SignaturePlacementScreen
 import de.ii.pdfsigner.ui.theme.PdfSignerTheme
@@ -641,16 +643,20 @@ private fun PenSheetHost(graph: AppGraph, openPdf: () -> Unit) {
 
 @Composable
 private fun SignCaptureHost(graph: AppGraph, openPdf: () -> Unit) {
+    // S04c (DR-4, accepted master): with a stored signature and no active recapture,
+    // the sheet shows the REVIEW variant — the saved ink + Capture new / Place on
+    // page; "Capture new" re-enters the classic capture (saving replaces the store).
+    val review = graph.savedSignature != null && !graph.captureRecapturing
     SignatureCaptureScreen(
         onClear = graph::clearCapture,
-        onPlaceOnPage = graph::placeCapturedSignature,
+        onPlaceOnPage = if (review) graph::placeSavedSignature else graph::placeCapturedSignature,
         onBack = graph::exitToBrowse,
         onOpenPdf = openPdf,
         onExportShare = { graph.enterExportShare() },
         fileName = graph.fileName,
         page = graph.page + 1,
         pageCount = graph.pageCount,
-        placeEnabled = graph.captureHasInk,
+        placeEnabled = if (review) graph.savedSignature != null else graph.captureHasInk,
         pageContent = { SurfaceHost(graph) },
         captureContent = {
             AndroidView(
@@ -658,7 +664,48 @@ private fun SignCaptureHost(graph: AppGraph, openPdf: () -> Unit) {
                 modifier = Modifier.fillMaxSize(),
             )
         },
+        reviewVariant = review,
+        savedInkContent = { SavedInkPreview(graph.savedSignature) },
+        onCaptureNew = graph::startRecapture,
     )
+}
+
+/**
+ * S04c (DR-4): the stored signature's ink drawn inside the review box — the strokes'
+ * natural bounds (y-up user space) scaled to fit the box with a margin, segments
+ * as round-capped lines at their per-point widths, in the signature's own colour.
+ */
+@Composable
+private fun BoxScope.SavedInkPreview(signature: SavedSignature?) {
+    if (signature == null) return
+    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+        val bounds = SignatureGeometry.inkBounds(signature.strokes)
+        if (bounds.width <= 0f || bounds.height <= 0f) return@Canvas
+        val margin = 12.dp.toPx()
+        val scale = minOf(
+            (size.width - 2 * margin) / bounds.width,
+            (size.height - 2 * margin) / bounds.height,
+        ).coerceAtLeast(0f)
+        if (scale <= 0f) return@Canvas
+        // Map natural (y-up) → canvas (y-down): fit centered.
+        fun mapX(x: Float) = margin + (x - bounds.left) * scale +
+            ((size.width - 2 * margin) - bounds.width * scale) / 2f
+        fun mapY(y: Float) = margin + (bounds.top - y) * scale +
+            ((size.height - 2 * margin) - bounds.height * scale) / 2f
+        for (stroke in signature.strokes) {
+            for (i in 0 until stroke.points.size - 1) {
+                val a = stroke.points[i]
+                val b = stroke.points[i + 1]
+                drawLine(
+                    color = androidx.compose.ui.graphics.Color(stroke.colorArgb),
+                    start = androidx.compose.ui.geometry.Offset(mapX(a.x), mapY(a.y)),
+                    end = androidx.compose.ui.geometry.Offset(mapX(b.x), mapY(b.y)),
+                    strokeWidth = ((a.width + b.width) / 2f * scale).coerceAtLeast(1f),
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                )
+            }
+        }
+    }
 }
 
 // ------------------------------------------------------------------ S04b (placement)

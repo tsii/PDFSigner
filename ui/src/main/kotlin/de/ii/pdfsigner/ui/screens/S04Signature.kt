@@ -38,6 +38,13 @@ import de.ii.pdfsigner.ui.theme.caption
  * NO band, NO bottom bar; the page behind is plain and dimmed by the scrim.
  * Sheet top 300 (616 dp): handle 312, "Draw signature" 350, box 364–544, hint 570,
  * buttons 586–634, note 668.
+ *
+ * S04c variant (DR-4, accepted master `S04c_signature_recapture_{light,dark}.svg`):
+ * with [reviewVariant], the SAME sheet geometry shows the STORED signature instead —
+ * title "Your signature", the saved ink in the dotted box (via [savedInkContent]),
+ * hint "Saved signature, shown as placed…", pills "Capture new" (outlined, Clear's
+ * slot) / "Place on page" (filled), note "Capturing a new signature replaces the one
+ * above." One tap on "Capture new" re-enters the classic capture; saving replaces.
  */
 @Composable
 fun SignatureCaptureScreen(
@@ -58,6 +65,12 @@ fun SignatureCaptureScreen(
     placeEnabled: Boolean = true,
     /** T13 wiring: the real document surface behind the scrim (default = plain placeholder page). */
     pageContent: @Composable BoxScope.() -> Unit = {},
+    /** S04c (DR-4): show the review variant — the SAVED signature instead of capture. */
+    reviewVariant: Boolean = false,
+    /** S04c (DR-4): the saved signature's ink drawn inside the dotted box. */
+    savedInkContent: @Composable BoxScope.() -> Unit = {},
+    /** S04c (DR-4): "Capture new" — re-enter the classic capture flow. */
+    onCaptureNew: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val title = stringResource(R.string.ps_sheet_signature_title)
@@ -86,26 +99,40 @@ fun SignatureCaptureScreen(
                 ) {
                     Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
                         Spacer(Modifier.height(PdfSignerDimensions.SheetTitleGap))
-                        Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
+                        Text(
+                            if (reviewVariant) stringResource(R.string.ps_sheet_signature_review_title) else title,
+                            style = MaterialTheme.typography.sheetTitle,
+                            color = colors.onSurface,
+                        )
                         Spacer(Modifier.height(9.dp))
                         SignatureCaptureBox(
                             Modifier.fillMaxWidth().height(180.dp),
-                            content = captureContent,
+                            content = if (reviewVariant) savedInkContent else captureContent,
                         )
                         Spacer(Modifier.height(15.dp))
-                        Text(stringResource(R.string.ps_sheet_signature_hint), style = MaterialTheme.typography.hint, color = colors.onSurfaceVariant)
+                        Text(
+                            if (reviewVariant) stringResource(R.string.ps_sheet_signature_review_hint)
+                            else stringResource(R.string.ps_sheet_signature_hint),
+                            style = MaterialTheme.typography.hint,
+                            color = colors.onSurfaceVariant,
+                        )
                         Spacer(Modifier.height(13.dp))
                     }
                     PdfSignerSheetButtonPair(
-                        secondaryText = stringResource(R.string.ps_action_clear),
+                        secondaryText = stringResource(
+                            if (reviewVariant) R.string.ps_action_capture_new else R.string.ps_action_clear,
+                        ),
                         primaryText = stringResource(R.string.ps_action_place_on_page),
-                        onSecondaryClick = onClear,
+                        onSecondaryClick = if (reviewVariant) onCaptureNew else onClear,
                         onPrimaryClick = onPlaceOnPage,
                         primaryEnabled = placeEnabled,
                     )
                     Spacer(Modifier.height(24.dp))
                     Text(
-                        text = stringResource(R.string.ps_sheet_signature_note),
+                        text = stringResource(
+                            if (reviewVariant) R.string.ps_sheet_signature_review_note
+                            else R.string.ps_sheet_signature_note,
+                        ),
                         style = MaterialTheme.typography.hint,
                         color = colors.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = PdfSignerDimensions.ContentInset),

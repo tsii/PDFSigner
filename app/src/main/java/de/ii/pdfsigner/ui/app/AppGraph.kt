@@ -199,6 +199,16 @@ class AppGraph internal constructor(
     var captureHasInk: Boolean by mutableStateOf(false)
         private set
 
+    /**
+     * DR-4 (D-R1, S04c): with a SAVED signature, entering SignCapture first shows the
+     * S04c review variant (the saved ink + "Capture new" / "Place on page" per the
+     * accepted master). "Capture new" sets this flag — the sheet then behaves as the
+     * classic first-time capture (blank box, Clear / Place on page); saving replaces
+     * the stored signature (the one-signature invariant holds) and clears the flag.
+     */
+    var captureRecapturing: Boolean by mutableStateOf(false)
+        private set
+
     private val placementController = SignaturePlacementController(
         // OW-61: THE production call site of the page-geometry seam — the MediaBox of
         // the placement's page over the transform seam (PageLayout.mediaBoxes of the
@@ -656,8 +666,11 @@ class AppGraph internal constructor(
                 selectedTool = DocumentTool.Text
             }
             DocumentTool.Sign -> {
-                val sig = savedSignature
-                if (sig != null) beginPlacement(sig) else enterMode(AppMode.SignCapture)
+                // DR-4 (S04c): with a saved signature enter the REVIEW variant of the
+                // capture sheet (saved ink + Capture new / Place on page) instead of
+                // jumping straight into placement — re-capture stays reachable.
+                captureRecapturing = false
+                enterMode(AppMode.SignCapture)
             }
         }
     }
@@ -807,18 +820,39 @@ class AppGraph internal constructor(
         captureHasInk = false
     }
 
+    /**
+     * S04c "Capture new" (DR-4): re-enter the classic capture flow — the sheet shows
+     * the blank capture box; saving will REPLACE the stored signature.
+     */
+    fun startRecapture() {
+        clearCapture()
+        captureRecapturing = true
+    }
+
+    /** S04c "Place on page": place the STORED signature (no capture round-trip). */
+    fun placeSavedSignature() {
+        val sig = savedSignature ?: return
+        beginPlacement(sig)
+    }
+
     /** S04 "Place on page": capture → store → the S04b placement mode. */
     fun placeCapturedSignature() {
         val strokes = captureSurface.strokes
         if (strokes.isEmpty()) return
         val signature = SavedSignature.capture(strokes)
-        signatureStore.save(signature)
+        signatureStore.save(signature) // one-signature invariant: save replaces
         savedSignature = signature
+        captureRecapturing = false
         beginPlacement(signature)
     }
 
     /** T13 test seam: enter placement with a given signature (capture needs real ink input). */
     internal fun beginPlacementForTesting(signature: SavedSignature) = beginPlacement(signature)
+
+    /** R2 test seam (DR-4): put a stored signature live (the S04c review keys on it). */
+    internal fun setSavedSignatureForTesting(signature: SavedSignature?) {
+        savedSignature = signature
+    }
 
     private fun beginPlacement(signature: SavedSignature) {
         placementController.use(signature)

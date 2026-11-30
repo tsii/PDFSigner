@@ -35,11 +35,67 @@ class SignaturePlacementInput(
     private val gestureDetector = GestureDetector(context, PlacementGestureListener())
     private val scaleDetector = ScaleGestureDetector(context, PlacementScaleListener())
 
-    /** Feed one touch event; true when a placement gesture consumed it. */
+    /**
+     * RV-R2 P1/P2: once a stream contained a second pointer, the gesture detector's
+     * single-pointer tap/scroll state is STALE (its anchor is the pre-pinch DOWN —
+     * GestureDetector cannot be reset mid-stream). Feeding it the remainder would
+     * fire onSingleTapUp on a pinch's UP (accidental insert, P1) and a one-shot
+     * onScroll jump (drag-after-pinch, P2). The remainder is therefore handed through
+     * untouched until the next fresh ACTION_DOWN (which re-anchors the detector).
+     */
+    private var sawMultiPointer = false
+
+    /**
+     * Feed one touch event; true when a placement gesture consumed it.
+     *
+     * DR-3 arbitration (D-R1, R2 brief — probe-pinned on the real API-37 detectors):
+     * the framework's `ScaleGestureDetector.onTouchEvent` returns TRUE for
+     * `ACTION_POINTER_DOWN` even when `onScaleBegin` rejects (verified: a
+     * no-placement pointer-down reported scale=true) — the old
+     * `scaleConsumed || gestureConsumed` therefore CLAIMED-AND-DROPPED the pinch
+     * both with and without an active placement: no rescale ran, and the surface
+     * never saw the stream, so a pinch had NO effect at all (client: "place ✓,
+     * move ✓, resize ✗").
+     *
+     * The arbitration rule the R2 brief pins:
+     *  - **No active placement** → multi-pointer events are the SURFACE's zoom: the
+     *    router returns FALSE for them (never feeds its scale detector, never
+     *    claims) so `DocumentSurface`'s own pinch zooms the document. Single-pointer
+     *    events keep the tap-insert path (onDown claims the single-pointer stream —
+     *    unless the stream contained a second finger: see [sawMultiPointer]).
+     *  - **Active placement** → the multi-pointer stream belongs to the placement:
+     *    claimed from the FIRST `ACTION_POINTER_DOWN` (before onScaleBegin's span
+     *    slop passes) so the surface's zoom never starts on the same gesture; the
+     *    scale detector rescales the placement once the span passes the framework's
+     *    begin conditions.
+     *  - `ACTION_CANCEL` is fed to the scale detector (scale ends → `endRescale`) and
+     *    not claimed — cancel stays clean for both consumers. */
     fun onTouchEvent(event: MotionEvent): Boolean {
-        val scaleConsumed = scaleDetector.onTouchEvent(event)
-        val gestureConsumed = gestureDetector.onTouchEvent(event)
-        return scaleConsumed || gestureConsumed
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> sawMultiPointer = false
+            MotionEvent.ACTION_CANCEL -> {
+                scaleDetector.onTouchEvent(event)
+                sawMultiPointer = false
+                return false
+            }
+        }
+        val multiPointer = event.pointerCount > 1 || scaleDetector.isInProgress
+        if (controller.activePlacement == null) {
+            // No selection: hand multi-pointer events to the surface (doc zoom).
+            if (multiPointer) {
+                sawMultiPointer = true
+                return false
+            }
+            if (sawMultiPointer) return false // dead tap stream: hand the remainder through
+            return gestureDetector.onTouchEvent(event)
+        }
+        if (multiPointer) {
+            scaleDetector.onTouchEvent(event)
+            sawMultiPointer = true
+            return true
+        }
+        if (sawMultiPointer) return false // post-pinch remainder: no stale-anchor drag
+        return gestureDetector.onTouchEvent(event)
     }
 
     /** The pinch focus as a hit on the placement's page, or null (gap / other page). */
