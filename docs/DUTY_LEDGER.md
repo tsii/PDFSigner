@@ -39,3 +39,7 @@ verify against the ledger duty, not the brief's restatement of it. A FAIL-2 re-i
 - 2026-11-30: T9 filled its two duty rows (target files + witnessing tests, module engine
   green on the JVM tier; emulator checks stay with the T13 wiring). OW-1/OW-2/OW-5/OW-38/OW-54
   closed in docs/OWED_ITEMS.md (see reports/T9.md for the OW-38 decision evidence).
+- 2026-11-30: CD-25-64 deputy harness-abort ruling: one same-route fresh-seat retry; no
+  synthetic probe; one bounded harness/provider-log correlation attempt. Stop the affected
+  lane if its retry also aborts; pause new dispatches and re-plan at ≥3 aborts in any rolling
+  10 seat starts. Applied to T10-a2 and future watchdog/dispatch handling.
