@@ -123,4 +123,8 @@ dependencies {
     // T7 (D-F4-freetext): the free-text engine for the test-only tap hook + Robolectric
     // tap-type witness; T13 wires the production UI affordances and the surface routing.
     testImplementation(project(":freetext"))
+
+    // T10 (D-F5-share): the export engine behind the save/share facade (PdfBoxExporter
+    // via :export's api seam :core/:pdfbox/:forms — no new external dependency).
+    implementation(project(":export"))
 }

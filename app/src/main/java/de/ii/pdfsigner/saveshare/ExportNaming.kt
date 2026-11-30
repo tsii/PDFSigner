@@ -1,0 +1,78 @@
+package de.ii.pdfsigner.saveshare
+
+import de.ii.pdfsigner.core.ExportMode
+
+/**
+ * T10 (duty D-F5-share) — file-name conventions for everything the app writes out.
+ *
+ * Both export modes land at a user-visible destination (SAF picker location, share
+ * sheet target), so the exported file name must say WHAT it is: the **original
+ * document name + a per-mode suffix** (client ruling: S07's master shows
+ * `contract-signed.pdf` for the flattened mode — the flattened suffix reproduces
+ * exactly that shape):
+ *  - [FLATTENED_FINAL][ExportMode.FLATTENED_FINAL] → `-signed` (the final, baked PDF);
+ *  - [PREFILLED_EDITABLE_FORM][ExportMode.PREFILLED_EDITABLE_FORM] → `-editable`
+ *    (still a live form).
+ *
+ * All output is i18n-neutral ASCII (N6): suffixes are English by design and are not
+ * localizable (they name the document TYPE, not UI text).
+ */
+object ExportNaming {
+
+    /** The one MIME type this app reads and writes (F1/F5). */
+    const val PDF_MIME = "application/pdf"
+
+    /** Canonical PDF file extension (lowercase; comparison is case-insensitive). */
+    const val PDF_EXTENSION = ".pdf"
+
+    /** Mode suffix: the flattened final PDF (values baked, nothing editable). */
+    const val SUFFIX_FLATTENED = "-signed"
+
+    /** Mode suffix: the prefilled but still editable form. */
+    const val SUFFIX_EDITABLE = "-editable"
+
+    /** Fallback stem when the source document had no usable name at all. */
+    const val DEFAULT_STEM = "document"
+
+    /** The suffix the given [mode] appends to the original document stem. */
+    fun suffix(mode: ExportMode): String = when (mode) {
+        ExportMode.FLATTENED_FINAL -> SUFFIX_FLATTENED
+        ExportMode.PREFILLED_EDITABLE_FORM -> SUFFIX_EDITABLE
+    }
+
+    /**
+     * The suggested file name for one export: `<original stem><mode suffix>.pdf`.
+     *
+     * Rules (evidence: `ExportNamingTest`):
+     *  - the `.pdf` extension of the original name is stripped first (case-insensitive),
+     *    then re-appended — never doubled;
+     *  - if the stem ALREADY carries this mode's suffix (the user exported a document
+     *    whose name ends in `-signed`/`-editable`), the suffix is not appended a second
+     *    time (`contract-signed.pdf` flattened stays `contract-signed.pdf`);
+     *  - path separators and characters that are illegal in file names on Android are
+     *    replaced with `_` (the name travels into an SAF `EXTRA_TITLE` and a
+     *    FileProvider share file — it must never smuggle a path);
+     *  - an empty/whitespace name falls back to [DEFAULT_STEM].
+     */
+    fun suggestedFileName(displayName: String, mode: ExportMode): String {
+        val cleaned = sanitize(displayName).trim()
+        val lowered = cleaned.lowercase()
+        val stem = if (lowered.endsWith(PDF_EXTENSION)) cleaned.dropLast(PDF_EXTENSION.length) else cleaned
+        val base = if (stem.isEmpty()) DEFAULT_STEM else stem
+        val sfx = suffix(mode)
+        return if (base.endsWith(sfx)) {
+            base + PDF_EXTENSION
+        } else {
+            base + sfx + PDF_EXTENSION
+        }
+    }
+
+    /**
+     * Strips what a picked share file name must never contain: path separators
+     * (a name must not carry directory structure into the SAF `EXTRA_TITLE` or the
+     * FileProvider staging dir) and characters illegal on Android file systems.
+     */
+    private fun sanitize(name: String): String = name
+        .replace(Regex("[\\\\/]"), "_")
+        .replace(Regex("[:*?\"<>|]"), "_")
+}
