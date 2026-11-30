@@ -1,0 +1,60 @@
+# ACC3-R2 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK bbf8bead… (clean gate build on the ACC3-R2 tree), console screenshots 1236x2748
+10:40:33 LIGHT pass start: cmd uimode night no; pm clear; settle 25 s; launcher start
+10:41:11 pid 2585
+10:41:12 S01_light_fresh 1236x2748
+10:41:15 R1/R2 fresh-open witness: ACTION_VIEW form.pdf -t application/pdf (cold, after S01) → S02
+10:41:38 pid 2585 (fresh open, same process as S01? X1 singleTask)
+10:41:38 S02_light_fresh_open 1236x2748
+10:41:38 side_S02_light.png = master | render_S02_light_fresh_open.png
+10:44:11 R3/R4: tap full_name (520,645) → S05 unified (IME opens, focused)
+10:44:13 pid 2585
+10:44:13 S05_light_ime_open 1236x2748
+10:44:13 side_S05_light.png = master | render_S05_light_ime_open.png
+10:44:49 S05_light_state_check 1236x2748
+10:45:03 probe: tap the S05 text field (520,1834)px directly → IME?
+10:45:05 S05_light_fieldtap 1236x2748
+10:45:36 S05_light_after_type 1236x2748
+10:46:14 IME restart probe: tap the field (520,1834) again
+10:46:17 S05_light_ime_retry 1236x2748
+10:46:52 settings_search_ime 1236x2748
+10:47:20 system_server TaskSnapshotPer SIGABRT (documented image defect, SESSION_LOG 23:12) at 10:46:31 — recovered pid 2972; app process died → treating as cold restore
+10:47:42 cold relaunch: ACTION_VIEW form.pdf (fresh process, WIP restore)
+10:48:04 pid 4625
+10:48:06 S02_light_cold_restore_wedge 1236x2748
+10:48:15 R3/R4 redo on healthy system: tap full_name (520,645) → S05 (IME should open)
+10:48:20 S05_light_ime_open 1236x2748
+10:48:49 S05_light_ime_open_settled 1236x2748
+10:49:02 ENV NOTE: -wipe-data reset show_ime_with_hard_keyboard to 0 (emulator hw keyboard suppresses the soft IME); restored to 1 — the ACC#3/#4 environment had it set. Not an app defect.
+10:49:02 R3/R4: re-tap the field (520,1834)px → IME lifts the sheet
+10:49:07 S05_light_ime_open 1236x2748
+10:49:07 side_S05_light.png = master | render_S05_light_ime_open.png
+10:49:38 R4a: dead-area tap INSIDE the sheet 12 dp below the dropdown (206,450)dp = (618,1350)px — must NOT dismiss
+10:49:41 S05_light_after_deadtap 1236x2748
+10:49:46 R4b: tap OUTSIDE on the scrim above the sheet (206,150)dp = (618,450)px — must dismiss
+10:49:48 S02_light_after_scrimtap 1236x2748
+10:50:12 R1 commit: tap full_name (520,645) → S05; type 'Apt 5 '; tap dropdown (618,1236) → France; Done (618,1591)
+10:50:16 S05_light_typed 1236x2748
+10:50:18 S05_light_after_dropdown 1236x2748
+10:50:21 S02_light_after_done 1236x2748
+10:50:21 side_S02_light.png = master | render_S02_light_after_done.png
+10:50:43 R2 cold restore: force-stop own app process; settle 22 s; ACTION_VIEW relaunch (WIP rehydrate)
+10:51:27 pid 4755
+10:51:28 S02_light_cold_restore 1236x2748
+10:51:44 DARK pass: cmd uimode night yes; settle 25 s (activity recreates dark, WIP values persist)
+10:52:09 S02_dark_after_switch 1236x2748
+10:52:09 R2 dark cold restore: force-stop; settle; ACTION_VIEW
+10:52:54 pid 6351
+10:52:55 S02_dark_cold_restore 1236x2748
+10:52:56 side_S02_dark.png = master | render_S02_dark_cold_restore.png
+10:53:07 R3 dark: tap full_name (520,645) → S05 dark ime-open
+10:53:12 S05_dark_ime_open 1236x2748
+10:53:12 side_S05_dark.png = master | render_S05_dark_ime_open.png
+10:53:18 R4a dark: dead-area tap (618,1350)px — sheet must stay open
+10:53:21 S05_dark_after_deadtap 1236x2748
+10:53:21 R4b dark: scrim tap (618,450)px — must dismiss
+10:53:24 S02_dark_after_scrimtap 1236x2748
+10:53:44 crash buffer: FATAL EXCEPTION count (app): 0; system_server TaskSnapshotPer SIGABRT: 4
+10:53:44 superseded → raw/superseded/: the first S05_light_ime_open (IME invisible — show_ime_with_hard_keyboard=0 after wipe), state_check/fieldtap/ime_retry/after_type (same cause; after_type also left an uncommitted draft that died with the process at the wedge), settings_search_ime (black screen during the system_server crash window). All affected steps were redone on live frames after the fix/recovery.
+10:53:44 leave AVD light (uimode night no), then emu kill (own instance only)
+10:53:53 qemu remaining: 421 (defunct zombies only)
+10:54:30 CORRECTION (file hygiene): the first S05_light_ime_open (10:44:13, IME invisible — show_ime_with_hard_keyboard=0 after wipe) was OVERWRITTEN by the valid redo at 10:49:07; the supersede pass had therefore moved the VALID capture out. Restored: raw/render_S05_light_ime_open.png = the 10:49:07 capture (sheet 225.3–570.0 dp, IME visible 346 dp — R3 measurement basis). render_S05_light_ime_open_settled (10:48:49, ime-closed) → raw/superseded/.

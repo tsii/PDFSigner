@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +36,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -290,35 +294,88 @@ private fun SurfaceHost(graph: AppGraph) {
 @Composable
 private fun DocumentStateOverlay(graph: AppGraph) {
     val density = LocalDensity.current
-    // Consume the frame counter so pan/zoom recomposes the overlay positions.
+    // Consume the frame counter so pan/zoom/fit recomposes the overlay positions.
     @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
     val transform = graph.surface.surfaceTransform ?: return
+    // ACC R2: the transform settles (initial fit) only after the view measured —
+    // `setViewport` runs in onSizeChanged. Until then the numbers below are garbage;
+    // skip that first frame instead of composing children with stale offsets that
+    // never re-evaluate (the fit's afterScrollChanged bumps surfaceFrame → this
+    // overlay recomposes and re-derives every number below).
+    if (transform.viewportW <= 0f || transform.viewportH <= 0f) return
 
     Box(Modifier.fillMaxSize()) {
         /*
-         * Filled field widgets (ACC3 F2):
-         * - TEXT and DROPDOWN values are BAKED into the widget appearance by the fill
-         *   engine (setValue regenerates the appearance stream, NeedAppearances forced
-         *   off) — the page tiles already show them, so an overlay would DOUBLE-DRAW
-         *   the value offset over the page's own appearance ("Jane Doe"/"Germany" ×2).
-         *   No overlay for those.
+         * Filled field widgets (ACC4 R1/R2):
+         * - TEXT/DROPDOWN: PdfRendererTileSource renders the file AS OPENED AT SESSION
+         *   START via the platform PdfRenderer — the in-session pdfbox fills NEVER reach
+         *   the tiles, so the page keeps the file's stale baked appearance ("Jane Doe"/
+         *   "Germany"). Every COMMITTED value therefore gets an on-page visual in the
+         *   masters' idiom: the primaryContainer filled-field box with the 2 dp primary
+         *   stroke (master bbox 71–249 × 301–335 dp), drawn OVER the widget rect (the
+         *   opaque box covers the stale baked appearance — no visible double-draw).
+         *   Export still applies the real pdfbox values; this overlay is what the user
+         *   sees while working (the original file itself is never modified — WIP view).
          * - CHECKBOX: the master's check visual over the widget (kept as accepted).
-         * - RADIO: the selected option as the master's M3 disc (the radio widgets
-         *   carry no disc appearance of their own) at the SELECTED kid's rect —
-         *   the option list is the per-kid on-value list, so option index == widget
-         *   index; a mismatch falls back to no overlay rather than guessing.
+         * - RADIO: the selected option as the master's M3 disc at the SELECTED kid's
+         *   rect — option index == widget index; a mismatch falls back to no overlay.
+         *
+         * ACC R2: every position/size number is DERIVED HERE (in the composition that
+         * reads surfaceFrame) and passed as a VALUE — child composables with stable
+         * unchanged parameters (the transform instance mutates in place) are skipped by
+         * Compose and would otherwise freeze their first, pre-fit offsets at fresh
+         * open and cold restore (displaced −47.6/−41 dp, ACC #4 R2).
          */
         graph.fields.forEach { field ->
             val value = graph.fieldValues[field.qualifiedName] ?: return@forEach
             when (value) {
                 is FieldValue.Checkbox -> if (value.checked) {
-                    field.widgets.forEach { widget -> CheckboxMark(graph, widget, transform, density.density) }
+                    field.widgets.forEach { widget ->
+                        val (x, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+                        val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
+                        CheckboxMark(
+                            offsetXDp = x / density.density,
+                            offsetYDp = minOf(top, bottom) / density.density,
+                            sizeDp = max(abs(top - bottom) / density.density, 18f),
+                        )
+                    }
                 }
                 is FieldValue.Radio -> {
                     val widget = field.widgets.getOrNull(field.options.indexOf(value.onValue))
-                    if (widget != null) RadioDisc(graph, widget, transform, density.density)
+                    if (widget != null) {
+                        val (x, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+                        val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
+                        RadioDisc(
+                            offsetXDp = x / density.density,
+                            offsetYDp = minOf(top, bottom) / density.density,
+                            sizeDp = (abs(top - bottom) / density.density).coerceAtLeast(20f),
+                        )
+                    }
                 }
-                is FieldValue.Text, is FieldValue.Dropdown -> Unit // baked in the widget appearance
+                is FieldValue.Text -> field.widgets.forEach { widget ->
+                    val (left, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+                    val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
+                    val (_, right) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.top))
+                    CommittedValueBox(
+                        text = value.text,
+                        offsetXDp = left / density.density,
+                        offsetYDp = minOf(top, bottom) / density.density,
+                        widthDp = max(abs(right - left) / density.density, 8f),
+                        heightDp = max(abs(top - bottom) / density.density, 8f),
+                    )
+                }
+                is FieldValue.Dropdown -> field.widgets.forEach { widget ->
+                    val (left, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+                    val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
+                    val (_, right) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.top))
+                    CommittedValueBox(
+                        text = value.option,
+                        offsetXDp = left / density.density,
+                        offsetYDp = minOf(top, bottom) / density.density,
+                        widthDp = max(abs(right - left) / density.density, 8f),
+                        heightDp = max(abs(top - bottom) / density.density, 8f),
+                    )
+                }
             }
         }
 
@@ -355,23 +412,17 @@ private fun DocumentStateOverlay(graph: AppGraph) {
 /**
  * The master's check over a checked checkbox widget (ACC3 F2: kept as accepted —
  * the synthesized on-appearance renders on the tiles; this overlay is the visible
- * mark in the widget rect).
+ * mark in the widget rect). ACC4 R2: the offset/size are VALUES derived by
+ * [DocumentStateOverlay] (which reads `surfaceFrame`), so the mark re-positions on
+ * every fit/pan/zoom — it never freezes its first, pre-fit position.
  */
 @Composable
-private fun BoxScope.CheckboxMark(
-    graph: AppGraph,
-    widget: de.ii.pdfsigner.forms.FormWidget,
-    transform: de.ii.pdfsigner.ui.document.surface.SurfaceTransform,
-    density: Float,
-) {
+private fun BoxScope.CheckboxMark(offsetXDp: Float, offsetYDp: Float, sizeDp: Float) {
     val colors = MaterialTheme.colorScheme
-    val (x, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
-    val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
-    val wDp = abs(top - bottom) / density
     Canvas(
         Modifier
-            .offset((x / density).dp, (minOf(top, bottom) / density).dp)
-            .size(max(wDp, 18f).dp, max(wDp, 18f).dp),
+            .offset(offsetXDp.dp, offsetYDp.dp)
+            .size(sizeDp.dp, sizeDp.dp),
     ) {
         val radius = 2.dp.toPx()
         drawRoundRect(colors.primary, cornerRadius = androidx.compose.ui.geometry.CornerRadius(radius, radius))
@@ -387,23 +438,16 @@ private fun BoxScope.CheckboxMark(
 /**
  * The master's M3 radio selection disc over the SELECTED kid's widget rect (ACC3 F2):
  * `primary` disc with the `onPrimary` inner dot (the S05 radio row's selected visual,
- * r 10 + r 4.5) — never the option's word.
+ * r 10 + r 4.5) — never the option's word. ACC4 R2: offset/size as VALUES from
+ * [DocumentStateOverlay] (re-positions on every fit/pan/zoom).
  */
 @Composable
-private fun BoxScope.RadioDisc(
-    graph: AppGraph,
-    widget: de.ii.pdfsigner.forms.FormWidget,
-    transform: de.ii.pdfsigner.ui.document.surface.SurfaceTransform,
-    density: Float,
-) {
+private fun BoxScope.RadioDisc(offsetXDp: Float, offsetYDp: Float, sizeDp: Float) {
     val colors = MaterialTheme.colorScheme
-    val (x, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
-    val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
-    val dDp = (abs(top - bottom) / density).coerceAtLeast(20f)
     Canvas(
         Modifier
-            .offset((x / density).dp, (minOf(top, bottom) / density).dp)
-            .size(dDp.dp, dDp.dp),
+            .offset(offsetXDp.dp, offsetYDp.dp)
+            .size(sizeDp.dp, sizeDp.dp),
     ) {
         val r = size.minDimension / 2f
         drawCircle(colors.primary, r, center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height / 2f))
@@ -411,6 +455,49 @@ private fun BoxScope.RadioDisc(
             colors.onPrimary,
             4.5.dp.toPx(),
             center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height / 2f),
+        )
+    }
+}
+
+/**
+ * The committed TEXT/DROPDOWN value in the masters' filled-field idiom (ACC4 R1):
+ * the primaryContainer box with the 2 dp primary stroke (master bbox 71–249 × 301–335
+ * dp + 2 dp stroke) drawn OVER the widget rect — the page tiles render the file as
+ * opened at session start and never show in-session pdfbox fills, so without this
+ * box a committed value is invisible on the page (the opaque fill also covers the
+ * stale baked appearance — no visible double-draw). Empty values draw nothing (the
+ * widget's own empty state stays visible). Position/size are VALUES derived by
+ * [DocumentStateOverlay] (ACC4 R2 — re-positions on every fit/pan/zoom; a child
+ * that received the transform instance would be skipped and freeze its pre-fit
+ * offset).
+ */
+@Composable
+private fun BoxScope.CommittedValueBox(
+    text: String,
+    offsetXDp: Float,
+    offsetYDp: Float,
+    widthDp: Float,
+    heightDp: Float,
+) {
+    if (text.isEmpty()) return
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(4.dp)
+    Box(
+        Modifier
+            .offset(offsetXDp.dp, offsetYDp.dp)
+            .size(widthDp.dp, heightDp.dp)
+            .background(colors.primaryContainer, shape)
+            .border(2.dp, colors.primary, shape),
+    ) {
+        Text(
+            text = text,
+            fontSize = 14.sp,
+            color = colors.onPrimaryContainer,
+            maxLines = 1,
+            overflow = TextOverflow.Clip,
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = 4.dp, end = 4.dp),
         )
     }
 }

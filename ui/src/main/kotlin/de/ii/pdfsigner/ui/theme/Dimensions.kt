@@ -122,6 +122,16 @@ object PdfSignerDimensions {
     /** Title line top = handle bottom + 16 on every sheet (S03: 496 → 511.5 for a 20 sp line). */
     val SheetTitleGap = 16.dp
 
+    /**
+     * S05 editor groups: the master's inter-group gaps are not uniform (ACC4 R3) —
+     * 22 dp after the text field (field→"Country" ≈ 24 dp ink gap, measured master
+     * S05 light), 14 dp after the dropdown ("Germany"→"Delivery preference" ≈ 16 dp;
+     * the old flat 22 dp grew the sheet 7–9 dp past the master's 346 dp content).
+     */
+    val FieldGroupGap = 22.dp
+    val FieldGroupGapAfterDropdown = 14.dp
+
+
     val ButtonHeight = 48.dp
 
     /** Button pairs: 176 + 12 + 176 (S03/S04/S04b), dialog 140 + 12 + 140 (S07). */

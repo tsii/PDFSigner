@@ -124,6 +124,15 @@ class ThemeTokensTest {
         assertEquals(PdfSignerDimensions.PenSheetHeight, PdfSignerDimensions.ViewportHeight - 480.dp) // S03 sheet top 480
     }
 
+    /** ACC4 R3: the S05 inter-group gaps are the master's non-uniform pair (22 / 14 dp). */
+    @Test
+    fun s05FieldGroupGaps_matchTheMaster() {
+        // field→"Country" ≈ 24 dp ink gap (22 dp spacer + caption ascent),
+        // "Germany"→"Delivery preference" ≈ 16 dp (14 dp spacer + ascent).
+        assertEquals(22.dp, PdfSignerDimensions.FieldGroupGap)
+        assertEquals(14.dp, PdfSignerDimensions.FieldGroupGapAfterDropdown)
+    }
+
     /** ACC T13a F3/F4/F8: S02 chrome x/y positions measured from the master. */
     @Test
     fun s02Chrome_matchesTheMasterPositions() {

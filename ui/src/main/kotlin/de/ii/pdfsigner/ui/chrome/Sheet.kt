@@ -1,5 +1,6 @@
 package de.ii.pdfsigner.ui.chrome
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -27,6 +28,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.input.pointer.pointerInput
 import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
 import de.ii.pdfsigner.ui.theme.PdfSignerScrimColor
 import de.ii.pdfsigner.ui.theme.PdfSignerShape
@@ -141,7 +143,14 @@ fun SheetOverlay(
             Modifier
                 .align(Alignment.BottomCenter)
                 .imePadding()
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                // ACC4 R4: consume taps that hit no control on the sheet body. Without
+                // pointer handling the sheet is not hit-testable, so a dead-area tap
+                // (e.g. 12 dp below the dropdown) fell through to the sibling scrim's
+                // full-viewport clickable and dismissed the sheet. Children still win
+                // hit-testing (they sit above this node); only the scrim OUTSIDE the
+                // sheet keeps dismissing.
+                .pointerInput(onDismissRequest) { detectTapGestures { } },
         ) {
             sheet()
             belowSheet()

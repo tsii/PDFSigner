@@ -148,7 +148,22 @@ fun FieldEditorsScreen(
                         Text(paneTitle, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
                         Spacer(Modifier.height(9.dp))
                         resolved.forEachIndexed { index, editor ->
-                            if (index > 0) Spacer(Modifier.height(22.dp))
+                            if (index > 0) {
+                                // ACC4 R3: the master's inter-group gaps are NOT uniform —
+                                // 22 dp after the text field (field→"Country" ≈ 24 dp), but
+                                // only ≈16 dp after the dropdown ("Germany"→"Delivery
+                                // preference"); the old flat 22 dp made the sheet 7–9 dp too
+                                // tall (master content 346 dp, IME-normalised top 430).
+                                Spacer(
+                                    Modifier.height(
+                                        if (resolved[index - 1] is FieldEditor.Dropdown) {
+                                            PdfSignerDimensions.FieldGroupGapAfterDropdown
+                                        } else {
+                                            PdfSignerDimensions.FieldGroupGap
+                                        },
+                                    ),
+                                )
+                            }
                             EditorSlot(editor, requestFocus = requestFieldFocus && index == 0)
                         }
                         Spacer(Modifier.height(10.dp))
