@@ -171,8 +171,9 @@ fun SheetOverlay(
  * (`M916 412 V88 H596 Q568 88 568 116 V360 Q568 388 596 388 H916 Z`), the
  * 32×4 dp handle 12 dp below the sheet top, and content inset 24 dp (x 592).
  *
- * y-convention: the caller hosts this INSIDE the scaffold's content area which
- * starts below the status bar, so the sheet's top offset here is 88 − 24 = 64 dp.
+ * y-convention: the overlay slot is a direct child of the scaffold's full-screen
+ * edge-to-edge root Box, so the sheet's top offset is the master's y 88 from the
+ * SCREEN top (the status band 0–24 stays visible above the top bar 24–88).
  */
 @Composable
 fun SideSheetOverlay(
@@ -187,7 +188,11 @@ fun SideSheetOverlay(
         Column(
             Modifier
                 .align(Alignment.TopEnd)
-                .offset(y = LandscapeDimensions.SideSheetY - PdfSignerDimensions.MasterStatusBar)
+                // The overlay slot is a DIRECT child of the scaffold's full-screen
+                // (edge-to-edge) root Box — y here is from the screen top: the master's
+                // sheet top 88 (RV R3 pass-1 P1: the -24 status subtraction wrongly
+                // lifted the sheet over the top bar).
+                .offset(y = LandscapeDimensions.SideSheetY)
                 .width(LandscapeDimensions.SideSheetWidth)
                 .height(LandscapeDimensions.SideSheetHeight)
                 .background(

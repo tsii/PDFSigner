@@ -74,7 +74,9 @@ class LandscapeGeometryWitnessTest {
         assertTrue(LandscapeDimensions.RailIconTargetHeight.value >= 44f) // master 48x44
         assertTrue(LandscapeDimensions.RailTrackWidth.value >= 44f) // slider span
         assertTrue(LandscapeDimensions.PillsWidth.value >= 44f)
-        assertEquals(48f, 48f) // pills/jump buttons 48 dp tall per master rx=24 rects
+        // The pills' and jump buttons' height source is the 48 dp button height
+        // (master <rect ... height='48' rx='24'> rows).
+        assertEquals(48f, PdfSignerDimensions.ButtonHeight.value)
     }
 
     @Test

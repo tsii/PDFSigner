@@ -42,6 +42,14 @@ Scope (D-R1 dossier `docs/delivery/DEVICE_DEFECTS_R1.md`, render/layout class on
 
 ## Steps
 
+> NOTE (RV pass 1, finding 4): items 6–7 below are a1's ASPIRATIONAL plan text,
+> retained for the abort record. The ACTUAL DR-11 implementation (names and
+> structure) is documented in the "Orchestrator completion" table — there is no
+> `LandscapeScaffoldGeometry` helper (LandscapeDimensions + the composables carry
+> the geometry) and no 892×411 matrix (the rationale floors + master coordinates
+> are pinned by LandscapeGeometryWitnessTest; whole-screen renders are the ACC/T14R
+> tier).
+
 1. [x] Step log START (this file). Commit the log early.
 2. [x] DR-5 fix: ONE px→sp conversion for the browse-overlay free-text size
        (extracted pure `freeTextOverlayFontSizeSp`, PdfSignerApp.kt).
@@ -93,3 +101,4 @@ Scope (D-R1 dossier `docs/delivery/DEVICE_DEFECTS_R1.md`, render/layout class on
 | 2026-12-01 ~03:30Z | DR-11 IMPLEMENTED (orchestrator-side) | Landscape per the accepted master set: `LandscapeDimensions` (every number cites its SVG element), `DocumentSideRail` (S02: prev/next 48×44 + 104×8 track + go-to row + 216×48 pills stacked), `SideSheetOverlay` (S03/S04b: 348-wide sheet at the right edge, 28 dp left corners, horizontal handle, S03 scrim / S04b none), `PdfSignerTopBar` optional centered page indicator (landscape replaces the band), `DocumentScreenScaffold` orientation branch (page window (24,104), per-screen width 620/520; bottomBar slot renders as the right rail region), `PlaceholderPage` optional width/height (portrait defaults unchanged), screens S02/S03/S04b pick the landscape variants. Portrait code paths byte-identical (branch only). |
 | 2026-12-01 ~03:45Z | DR-11 WITNESSES | (1) PURE tier green: `ui/.../LandscapeGeometryWitnessTest` (7 tests) — exact master coordinates + rationale floors (document 68%/57% ≥55%, controls 28%/38% ≤40%, touch targets 44/48) + non-overlap invariants (page right 644<660 rail; 544<568 sheet). (2) Composed whole-screen renders are NOT feasible at the Robolectric tier — evidence-backed: :ui also carries minSdk 37 in the merged test manifest; Robolectric's sandbox (34, JDK-17) refuses to parse it with resources included (PackageParserException, same documented class as :app's resources-off note; a scratch attempt + the temporary test-config change were reverted). The whole-screen landscape evidence lands at its designated stages: the fresh ACC round (DR-11 explicitly in its scope) + the T14R portrait×landscape matrix. |
 | 2026-12-01 ~04:00Z | FINAL GATES | Full battery GREEN: app 201 + ui 17 + ink 23 = 241/241, 0 failures; :app:assembleDebug smoke green. DONE: DR-5/DR-10/DR-11 all implemented orchestrator-side (deputy ruling A, exec-f1688adc); landscape whole-screen renders owed to the fresh ACC + T14R (the designated master-witness stages); DR-5/DR-10/DR-11 remain DEVICE-PENDING for the client's final acceptance. |
+| 2026-12-01 ~04:40Z | RV pass-1 FIXES (loop 1/2) | P1-1: TopBar Row's 64dp height restored (my DR-11 refactor moved it to the outer Box only — portrait bar shrank to 52dp; regression, fixed). P1-2: SideSheetOverlay top = master y 88 from the SCREEN top (the overlay slot is edge-to-edge; my −24 status subtraction lifted the sheet over the top bar; fixed + KDoc corrected). P2: tautology assert → real ButtonHeight=48 pin; a1's stale step text annotated as superseded. Gates re-run: 241/241 green. |

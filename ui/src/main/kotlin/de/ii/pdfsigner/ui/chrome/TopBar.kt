@@ -72,6 +72,7 @@ fun PdfSignerTopBar(
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .height(PdfSignerDimensions.TopBarHeight)
                     .background(colors.surfaceContainerLow),
                 verticalAlignment = Alignment.Top,
             ) {
