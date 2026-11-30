@@ -18,7 +18,8 @@ import de.ii.pdfsigner.core.PdfPoint
  * draws from it; T13 wires the final UI affordances and the real view invalidation).
  *
  * The minimal edit path this engine exposes (T13 wires the UI affordances on top):
- * [place] → [commitText] (type / edit text) → [resize]/[resetSize] (adjust size).
+ * [place] → [commitText] (type / edit text) → [resize]/[resetSize] (adjust size) →
+ * [move] (drag — position only).
  */
 class FreeTextEngine(private val defaults: FreeTextDefaults) {
 
@@ -85,4 +86,36 @@ class FreeTextEngine(private val defaults: FreeTextDefaults) {
             item = FreeTextPlacement.rebuildItem(placement, sizePt = placement.defaultSizePt),
             userSizePt = null,
         )
+
+    /**
+     * **Move (S06 drag seam, deputy ruling — position-only):** relocates the item to
+     * [newPosition] and changes NOTHING else.
+     *
+     * The default evidence model is placement-time by design: the surrounding text
+     * at the ORIGINAL tap is what the user saw when the item got its face, so the
+     * placement-time resolution (default size, family, stage, verbatim evidence) and
+     * any explicit user size override are carried over VERBATIM — there is NO
+     * re-resolution and NO re-anchoring, even when the move crosses text-run
+     * boundaries (approximating a move as place()+commitText()+resize() would re-resolve
+     * the default and silently change the item's face mid-drag — rejected by the deputy
+     * ruling). Pure like every engine operation: returns a NEW [FreeTextPlacement].
+     *
+     * **Move invariant:** the moved placement's [FreeTextPlacement.item] carries
+     * [newPosition] verbatim (same single-transform discipline as [place]: the caller
+     * hands in the surface's user-space hit; the engine converts nothing), text,
+     * effective size and family unchanged; the placement wrapper itself has no
+     * position member of its own — item-first pairing, so the placement and its item
+     * cannot disagree.
+     *
+     * @param newPosition the target anchor in PDF user space (the contract's
+     *        left-edge/first-baseline point), verbatim.
+     */
+    fun move(placement: FreeTextPlacement, newPosition: PdfPoint): FreeTextPlacement {
+        require(newPosition.x.isFinite() && newPosition.y.isFinite()) {
+            "newPosition must be finite, was $newPosition"
+        }
+        return placement.copy(
+            item = FreeTextPlacement.rebuildItem(placement, position = newPosition),
+        )
+    }
 }

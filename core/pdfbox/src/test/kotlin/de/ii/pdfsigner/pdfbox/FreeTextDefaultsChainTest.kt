@@ -24,6 +24,10 @@ import kotlin.test.assertTrue
  * - curved-text.pdf → zero extractable runs (vector strokes) → **stage 3**, the
  *   documented no-geometry 12pt.
  * - an explicit user size overrides every stage and is recorded as such.
+ *
+ * FTMOVE — the position-only move seam (S06 drag, deputy ruling): a move crosses
+ * text-run boundaries WITHOUT re-resolution — the placement-time default, its stage
+ * and its verbatim evidence stay frozen at what the ORIGINAL tap resolved.
  */
 class FreeTextDefaultsChainTest {
 
@@ -105,6 +109,58 @@ class FreeTextDefaultsChainTest {
             assertEquals(24f, resized.userSizePt!!, 0f) // recorded as an override
             assertEquals(11f, resized.defaultSizePt, 0f) // default + evidence preserved
             assertEquals(ResolutionStage.SURROUNDING_TEXT, resized.defaultStage)
+        }
+    }
+
+    // ------------------------------------------------- FTMOVE: crossing text-run boundaries
+
+    @Test
+    fun `move across a run boundary keeps the placement-time default - 11pt zone to 18pt title`() {
+        PDDocument.load(T0aFixtures.bytes(T0aFixtures.FONT_UNDECLARED)).use { doc ->
+            val e = engine(doc)
+            // Placed among the 11pt runs (a fresh place HERE resolves 11pt — pinned above).
+            val placed = e.commitText(e.place(0, PdfPoint(150f, 600f)), "typed")
+            assertEquals(11f, placed.defaultSizePt, 0f)
+            // Dragged to the 18pt title zone: a fresh place THERE would resolve 18pt
+            // (pinned above) — the MOVE must not adopt it.
+            val moved = e.move(placed, PdfPoint(80f, 712f))
+            assertEquals(PdfPoint(80f, 712f), moved.item.position)
+            assertEquals(11f, moved.item.fontSizePt, 0f) // the 11pt default still renders
+            assertEquals(11f, moved.defaultSizePt, 0f)
+            assertEquals(ResolutionStage.SURROUNDING_TEXT, moved.defaultStage)
+            assertEquals(placed.defaultEvidence, moved.defaultEvidence) // verbatim, no re-resolution
+            assertEquals(placed.family, moved.family)
+            assertEquals("Helvetica", moved.item.family)
+            assertEquals("typed", moved.item.text) // nothing but the position changed
+        }
+    }
+
+    @Test
+    fun `move across a run boundary keeps the placement-time default - 18pt title to 11pt zone`() {
+        PDDocument.load(T0aFixtures.bytes(T0aFixtures.FONT_UNDECLARED)).use { doc ->
+            val e = engine(doc)
+            val placed = e.place(0, PdfPoint(80f, 712f)) // by the 18pt title
+            assertEquals(18f, placed.defaultSizePt, 0f)
+            val moved = e.move(placed, PdfPoint(150f, 600f)) // into the 11pt zone
+            assertEquals(18f, moved.defaultSizePt, 0f) // placement-time default stays
+            assertEquals(18f, moved.item.fontSizePt, 0f)
+            assertEquals(placed.defaultEvidence, moved.defaultEvidence)
+            assertEquals(ResolutionStage.SURROUNDING_TEXT, moved.defaultStage)
+        }
+    }
+
+    @Test
+    fun `move into a run-less page region still does not re-resolve`() {
+        PDDocument.load(T0aFixtures.bytes(T0aFixtures.CURVED_TEXT)).use { doc ->
+            val e = engine(doc)
+            // Stage-3 page (zero runs): placed here AND moved here — the recorded
+            // stage-3 default with its no-geometry evidence survives the move verbatim.
+            val placed = e.place(0, PdfPoint(300f, 400f))
+            val moved = e.move(placed, PdfPoint(50f, 100f))
+            assertEquals(12f, moved.defaultSizePt, 0f)
+            assertEquals(ResolutionStage.HEURISTIC_FALLBACK, moved.defaultStage)
+            assertEquals(placed.defaultEvidence, moved.defaultEvidence)
+            assertNull(moved.family)
         }
     }
 }

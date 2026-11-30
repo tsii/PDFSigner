@@ -16,6 +16,10 @@ import org.junit.Test
  * (single-transform discipline: the engine consumes the seam's user-space hit and
  * converts nothing), the default size is resolved once at placement, and the user
  * size override re-renders the item while the recorded default + evidence stay intact.
+ *
+ * FTMOVE — the position-only move seam (S06 drag, deputy ruling): move updates ONLY
+ * the position; the placement-time default evidence and the user override ride along
+ * verbatim — no re-resolution, no re-anchoring.
  */
 class FreeTextEngineTest {
 
@@ -117,5 +121,106 @@ class FreeTextEngineTest {
         engine.resize(placed, 40f)
         assertEquals("", placed.item.text)
         assertEquals(11f, placed.item.fontSizePt, 0f)
+    }
+
+    // ------------------------------------------------- FTMOVE: the position-only move seam
+
+    @Test
+    fun `move - position only, everything else verbatim`() {
+        val placed = engine.commitText(engine.place(0, PdfPoint(150f, 600f)), "drag me")
+        val moved = engine.move(placed, PdfPoint(80f, 712f))
+        // The new anchor lands verbatim on the contract item (no conversion):
+        assertEquals(PdfPoint(80f, 712f), moved.item.position)
+        assertEquals(0, moved.item.page) // a move is not a page change either
+        assertEquals("drag me", moved.item.text)
+        assertEquals(11f, moved.item.fontSizePt, 0f) // default still effective
+        // The placement-time resolution is carried over VERBATIM — no re-resolution,
+        // no re-anchoring (the deputy ruling's Option A):
+        assertEquals(placed.defaultSizePt, moved.defaultSizePt, 0f)
+        assertEquals(placed.defaultStage, moved.defaultStage)
+        assertEquals(placed.defaultEvidence, moved.defaultEvidence)
+        assertEquals(placed.family, moved.family)
+        assertEquals(moved.family, moved.item.family) // OW-55 face still mirrored
+        assertFalse(moved.hasUserOverride)
+    }
+
+    @Test
+    fun `move - a user size override and its recorded default ride along unchanged`() {
+        val placed = engine.place(0, PdfPoint(150f, 600f))
+        val resized = engine.resize(placed, 24f)
+        val moved = engine.move(resized, PdfPoint(300f, 400f))
+        assertEquals(24f, moved.item.fontSizePt, 0f) // override still in effect
+        assertEquals(24f, moved.userSizePt!!, 0f) // still recorded as the override
+        assertEquals(11f, moved.defaultSizePt, 0f) // default + evidence untouched
+        assertEquals(resized.defaultEvidence, moved.defaultEvidence)
+        assertEquals(ResolutionStage.SURROUNDING_TEXT, moved.defaultStage)
+        // resetSize after the move still drops back to the placement-time default:
+        val back = engine.resetSize(moved)
+        assertEquals(11f, back.item.fontSizePt, 0f)
+        assertEquals(PdfPoint(300f, 400f), back.item.position) // the move survives
+    }
+
+    @Test
+    fun `move is pure - the source placement is never mutated`() {
+        val placed = engine.place(0, PdfPoint(10f, 20f))
+        engine.move(placed, PdfPoint(99f, 88f))
+        assertEquals(PdfPoint(10f, 20f), placed.item.position)
+    }
+
+    @Test
+    fun `move and resize are order-independent - both yield the same placement`() {
+        val placed = engine.place(0, PdfPoint(150f, 600f))
+        val movedThenResized = engine.resize(engine.move(placed, PdfPoint(80f, 712f)), 24f)
+        val resizedThenMoved = engine.move(engine.resize(placed, 24f), PdfPoint(80f, 712f))
+        assertEquals(movedThenResized, resizedThenMoved)
+        assertEquals(PdfPoint(80f, 712f), movedThenResized.item.position)
+        assertEquals(24f, movedThenResized.item.fontSizePt, 0f)
+    }
+
+    @Test
+    fun `move rejects non-finite coordinates - never guessed`() {
+        val placed = engine.place(0, PdfPoint(10f, 20f))
+        for (bad in listOf(PdfPoint(Float.NaN, 20f), PdfPoint(10f, Float.POSITIVE_INFINITY))) {
+            try {
+                engine.move(placed, bad)
+                fail("expected rejection of position $bad")
+            } catch (expected: IllegalArgumentException) {
+            }
+        }
+    }
+
+    // ------------------------------------------------- OW-66: rebuildItem is item-first
+
+    @Test
+    fun `OW-66 - edits preserve the contract item's family even when the wrapper diverges`() {
+        // Divergence is constructible ONLY via the public FreeTextPlacement ctor (every
+        // engine path sets wrapper family == item family — see the engine witnesses).
+        // rebuildItem is item-first: the frozen contract item's face (what T9/T11
+        // consume from DocState.freeTexts) survives every edit unchanged.
+        val base = engine.place(0, PdfPoint(10f, 20f)).item // family "Helvetica"
+        val divergent = FreeTextPlacement(
+            item = base,
+            family = "Courier", // diverged wrapper face
+            defaultSizePt = 11f,
+            defaultStage = ResolutionStage.SURROUNDING_TEXT,
+            defaultEvidence = "evidence",
+            userSizePt = null,
+        )
+        val typed = engine.commitText(divergent, "typed")
+        assertEquals("Helvetica", typed.item.family) // the ITEM's face, not the wrapper's
+        val resized = engine.resize(typed, 30f)
+        assertEquals("Helvetica", resized.item.family)
+        val moved = engine.move(resized, PdfPoint(1f, 2f))
+        assertEquals("Helvetica", moved.item.family)
+        assertEquals("Courier", moved.family) // wrapper untouched — not rebuildItem's business
+    }
+
+    @Test
+    fun `OW-66 - engine-produced placements keep wrapper and item family identical through moves`() {
+        // The non-divergent case the engine actually produces: wrapper == item family,
+        // and a move (like every edit) keeps them identical.
+        val moved = engine.move(engine.place(0, PdfPoint(10f, 20f)), PdfPoint(5f, 6f))
+        assertEquals(moved.family, moved.item.family)
+        assertEquals("Helvetica", moved.item.family)
     }
 }

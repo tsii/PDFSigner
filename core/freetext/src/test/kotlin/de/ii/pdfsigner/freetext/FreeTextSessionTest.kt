@@ -107,6 +107,46 @@ class FreeTextSessionTest {
     }
 
     @Test
+    fun `moveSelected - drag repositions the selected item, position only`() {
+        // S06 drag seam: the session's engine call for the drag affordance. The moved
+        // item keeps its placement-time default (stage-3 12pt on run-less pages) and
+        // the selection tracks it.
+        val s = session()
+        s.place(0, PdfPoint(10f, 20f))
+        s.editSelectedText("note")
+        s.resizeSelected(18f)
+        val moved = s.moveSelected(PdfPoint(70f, 80f))
+        assertEquals(PdfPoint(70f, 80f), moved.item.position)
+        assertEquals(PdfPoint(70f, 80f), s.selected!!.item.position)
+        assertEquals("note", moved.item.text) // everything but position unchanged
+        assertEquals(18f, moved.item.fontSizePt, 0f)
+        assertEquals(12f, moved.defaultSizePt, 0f) // stage-3 default carried verbatim
+        assertTrue(moved.hasUserOverride)
+    }
+
+    @Test
+    fun `moved items round-trip into DocState - the session persistence view`() {
+        // What T11 persists is DocState.freeTexts = contractItems(): after a move the
+        // persisted position is the NEW anchor, everything else unchanged.
+        val s = session()
+        s.place(2, PdfPoint(10f, 20f))
+        s.editSelectedText("typed")
+        s.moveSelected(PdfPoint(55.5f, 66.25f))
+        val doc = DocState(
+            pageCount = 5,
+            currentPage = 0,
+            fieldValues = emptyMap(),
+            inkStrokes = emptyList(),
+            freeTexts = s.contractItems(),
+            signaturePlacements = emptyList(),
+        )
+        val item = doc.freeTexts.single()
+        assertEquals(PdfPoint(55.5f, 66.25f), item.position)
+        assertEquals(2, item.page)
+        assertEquals("typed", item.text)
+    }
+
+    @Test
     fun `remove drops the selected item and clears the selection`() {
         val s = session()
         s.place(0, PdfPoint(10f, 20f))
