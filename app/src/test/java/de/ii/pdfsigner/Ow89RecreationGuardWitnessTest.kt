@@ -273,8 +273,11 @@ class Ow89RecreationGuardWitnessTest {
         // ---------------- D. process death: fresh graph consumes the re-delivered intent
         resetHolder()
         File(appContext.filesDir, "session.pss").delete()
+        // P2-1 (REVIEW_OW89_guard.md): a REAL saved-instance bundle must not block the
+        // fresh graph from consuming the re-delivered intent — pin the bundle case,
+        // not just the null case (which merely repeats scenario A).
         val controllerD = Robolectric.buildActivity(MainActivity::class.java, launchIntent)
-            .create(null).start().resume()
+            .create(android.os.Bundle()).start().resume()
         val graphD = AppGraphHolder.get(appContext)
         // The Loading transition is SYNCHRONOUS in openDocument; the explicit loop
         // (no helper indirection) pins it without a timing window.
