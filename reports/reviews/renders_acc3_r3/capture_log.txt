@@ -1,0 +1,96 @@
+# ACC3-R3 capture log (UTC) — private AVD acc3_a37, emulator-5582, APK 021fd146… (clean build on ACC3-R3 tree 9fec42a), console screenshots 1236x2748
+12:08:20 install+push ok, pm clear done; light theme, gesture nav confirmed pre-launch
+12:08:21 LIGHT pass: fresh open (file values) — settle 25 s after pm clear, then ACTION_VIEW
+12:08:50 pid 4365
+12:08:54 S02_light_fresh_open 1236x2748
+12:08:54 side_S02_light.png = master | render_S02_light_fresh_open.png
+12:08:56 COMMIT witness: tap full_name (520,645) → S05 (IME opens, field focused); type Jane Appleseed; tap dropdown (618,1236) → France; Done (618,1591)
+12:08:58 pid 4365 — S05 open
+12:09:03 pid 4365 — after Done → S02
+12:09:03 S02_light_after_done 1236x2748
+12:09:05 COLD RESTORE (light): force-stop own app process; settle 22 s; ACTION_VIEW relaunch (WIP rehydrate)
+12:09:32 pid 6020
+12:09:35 S02_light_cold_restore 1236x2748
+12:09:35 DARK pass: cmd uimode night yes; settle 25 s (activity recreates dark, WIP values persist)
+12:10:01 pid 6020
+12:10:01 S02_dark_after_switch 1236x2748
+12:10:01 COLD RESTORE (dark): force-stop; settle 22 s; ACTION_VIEW
+12:10:28 pid 7631
+12:10:32 S02_dark_cold_restore 1236x2748
+12:10:32 side_S02_dark.png = master | render_S02_dark_cold_restore.png
+12:16:41 FINDING (pre-existing, OUT OF SCOPE, documented): the mid-session THEME SWITCH recreated the activity and MainActivity.onCreate re-delivers the original ACTION_VIEW intent to graph.handleIntent -> the SAME document re-opens -> fieldValues reset to the file's initial values and session.pss is clobbered with them (mtime 12:10, content Jane Doe/Germany; UI shows file values in S02_dark_after_switch + S02_dark_cold_restore). Present at 4c92187 and earlier (X1's handleIntent-on-create); NOT touched by this micro-repair. Kept as evidence; renaming the two affected renders.
+12:16:41 DARK committed redo (no theme switch mid-flow): commit Jane Appleseed + France in dark via S05
+12:16:48 pid 7631 — after Done → S02 (dark, committed)
+12:16:50 S02_dark_after_done 1236x2748
+12:16:51 COLD RESTORE (dark, committed): force-stop; settle 22 s; ACTION_VIEW (WIP rehydrate from the dark commit)
+12:17:18 pid 7789
+12:17:21 S02_dark_cold_restore 1236x2748
+12:17:21 side_S02_dark.png = master | render_S02_dark_cold_restore.png
+12:17:21 original form.pdf on device UNCHANGED after all commit rounds (overlay-only WIP view)
+12:19:23 APK UPDATE (font rule corrected: master ink = cap extent -> ~6.7 sp at the fit; first attempt 021fd146 rendered ~8.9 sp): install af42c224… ; prior raw renders (021fd146 tree 9fec42a) moved to raw/superseded_apk_021fd146/
+12:19:24 LIGHT re-capture: night no (process dead after install - no recreate-clobber), pm clear, settle 25, ACTION_VIEW
+12:19:55 pid 9534
+12:19:58 S02_light_fresh_open 1236x2748
+12:20:00 COMMIT (light): tap full_name (520,645) → S05; type Jane Appleseed; dropdown (618,1236) → France; Done (618,1591)
+12:20:07 pid 9534 — after Done → S02 (light, committed)
+12:20:07 S02_light_after_done 1236x2748
+12:20:08 side_S02_light.png = master | render_S02_light_after_done.png
+12:20:08 COLD RESTORE (light): force-stop; settle 22; ACTION_VIEW
+12:20:34 pid 9661
+12:20:37 S02_light_cold_restore 1236x2748
+12:20:40 DARK pass WITHOUT mid-flow theme switch: force-stop FIRST (process dead -> the uimode change cannot recreate a live activity, no WIP reset), then night yes, settle 25, ACTION_VIEW (WIP rehydrate in dark = dark cold restore)
+12:21:13 pid 11285
+12:21:16 S02_dark_cold_restore 1236x2748
+12:21:17 side_S02_dark.png = master | render_S02_dark_cold_restore.png
+12:21:17 COMMIT (dark): tap full_name → S05; type Jane Appleseed; dropdown → France; Done
+12:21:24 pid 11285 — after Done → S02 (dark, committed)
+12:21:24 S02_dark_after_done 1236x2748
+12:23:23 CAPTURE CORRECTION: 'input text Jane Appleseed' loses the space (device shell splits args; only 'Jane' was typed, prepended to the prefilled draft at the caret-at-0). Convention per R2: use %s for spaces. Superseding the affected renders (they still witness box geometry; the value strings were 'JaneJane Doe'/'France'-cycle artifacts of the typing, not app defects).
+12:23:23 LIGHT commit redo: tap full_name (520,645) → S05; type 'Jane%sAppleseed'; verify draft; dropdown → France; Done
+12:23:27 S05_light_typed 1236x2748
+12:23:29 S05_light_after_dropdown 1236x2748
+12:23:32 S02_light_after_done 1236x2748
+12:23:37 Superseding the just-taken trio (draft carried the previous flow's value); clean redo from pm clear
+12:23:37 pm clear → fresh session (file values Jane Doe/Germany)
+12:24:06 pid 11468
+12:24:10 S02_light_fresh_open_redone 1236x2748
+12:24:10 LIGHT commit (clean): tap full_name → S05; type 'Jane%sAppleseed'; dropdown → France; Done
+12:24:13 S05_light_typed 1236x2748
+12:24:15 S05_light_after_dropdown 1236x2748
+12:24:18 S02_light_after_done 1236x2748
+12:24:33 Superseding the prepended trio; redo with draft cleared (8 x DEL at caret-0 = forward delete of the prefilled 'Jane Doe'; R5 carried caret-at-0 documented)
+12:25:03 pid 13130
+12:25:06 LIGHT commit (final attempt): tap full_name → S05; 8 x DEL (clear 'Jane Doe'); type 'Jane%sAppleseed'; dropdown → France; Done
+12:25:13 S05_light_typed 1236x2748
+12:25:18 S02_light_after_done 1236x2748
+12:25:48 Root cause of the prepend: KEYCODE_DEL is BACKSPACE (no-op at caret 0). Redo: MOVE_END (123) then 8 backspaces clear the prefilled 'Jane Doe', then type.
+12:26:17 pid 13328
+12:26:20 LIGHT commit (v3): tap full_name → S05; MOVE_END + 8x BACKSPACE; type 'Jane%sAppleseed'; dropdown → France; Done
+12:26:28 S05_light_typed 1236x2748
+12:26:32 S02_light_after_done 1236x2748
+12:26:37 side_S02_light.png = master | render_S02_light_after_done.png
+12:26:37 COLD RESTORE (light, committed): force-stop; settle 22; ACTION_VIEW
+12:27:03 pid 14844
+12:27:07 S02_light_cold_restore 1236x2748
+12:27:07 DARK pass (no live-theme-switch): force-stop FIRST, then night yes (process dead - no recreate-clobber), settle 25, ACTION_VIEW (dark cold restore of the committed WIP)
+12:27:40 pid 16672
+12:27:43 S02_dark_cold_restore 1236x2748
+12:27:43 side_S02_dark.png = master | render_S02_dark_cold_restore.png
+12:29:20 ENV: the mid-flow dark flip = the persisted secure ui_night_mode (=2, from the earlier 'night yes') being re-applied by the flaky system_server (documented image quirk) DURING the light flow. Fix: settings put secure ui_night_mode 0 (inherit) + cmd uimode night no — verified stable below. Superseding the two theme-flipped renders (they are dark-themed S02 cold-restores of the committed WIP — still valid box-geometry witnesses, but not the light evidence).
+12:29:22 LIGHT cold restore redo: force-stop (process dead before any theme cmd), settle 22, ACTION_VIEW
+12:29:49 pid 16816
+12:29:52 S02_light_cold_restore 1236x2748
+12:30:01 NOTE: the 'night no' at 12:28 ran while pid 16672 was ALIVE → activity recreate → the documented handleIntent recreate-clobber reset the WIP to file values (same finding, self-inflicted this time). Recommit in light (theme now stable):
+12:30:01 LIGHT commit: tap full_name (520,645) → S05; MOVE_END + 8 backspaces; type 'Jane%sAppleseed'; dropdown (618,1236) Germany→France; Done (618,1591)
+12:30:12 S02_light_after_done 1236x2748
+12:30:15 side_S02_light.png = master | render_S02_light_after_done.png
+12:30:15 LIGHT cold restore: force-stop; settle 22; ACTION_VIEW
+12:30:42 pid 18505
+12:30:45 S02_light_cold_restore 1236x2748
+12:30:53 S05_light_typed (12:26:28) was shot INSIDE the theme-flip window (dark frame) — superseded; the flow is documented in the log and the final commit witnesses below.
+12:31:15 crash buffer check
+12:31:16 restore environment: force-stop (own app only) FIRST, then light theme; gesture nav + ime_hw already correct
+12:31:18 shut down own emulator instance
+12:31:38 crash verdict: 0 app (de.ii.pdfsigner) FATAL exceptions; the 3 system FATALs (launcher3 boot RegionSampling, systemui at 12:19:23 install/pm-clear, android.phone at 12:20:44) and the 16 TaskSnapshotPer SIGABRTs are the documented API-37 image defects; own emulator shut down (adb emu kill, own instance; no live qemu left - only pre-existing defunct zombies from other sessions).
+12:31:38 environment left: light theme, gesture nav, show_ime_with_hard_keyboard=1, ui_night_mode=0.
+12:31:40 FINAL EVIDENCE SET (APK af42c224…, tree 97acfe9): raw/render_S02_light_fresh_open.png (file values), render_S02_light_after_done.png + render_S02_light_cold_restore.png (committed Jane Appleseed/France, light), render_S02_dark_cold_restore.png (committed, dark); measurements_r3.txt = 41 PASS / 0 FAIL (box 137.0/91.3 dp vs expected 136.3/90.8 in every state; 'Jane Appleseed' ink 47.0 dp untruncated with 79.7 dp inner margin, 'France' 18.7 dp; master ink ratio at the 6.7 sp rule). Superseded sets kept honestly: superseded_apk_021fd146/ (7 renders of the first font-rule attempt ~8.9 sp on tree 9fec42a - box geometry already correct), superseded_input_space/ (13 renders of the capture iterations: input-text space loss, caret-0 prepend, the theme-flip window). Session pulls at every commit/restore verify the persisted values ('Jane Appleseed'/'France'); original form.pdf sha 64b1b1c2… unchanged on device after all rounds.

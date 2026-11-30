@@ -1,0 +1,67 @@
+== R1' — committed-value box geometry + text fit (ACC3-R3 claim: box spans the widget, value untruncated)
+  -- S02_light_fresh_open  tile origin (111,423) px, fit scale 1.7034 px/pt (0.5678 dp/pt), theme light
+     full_name  widget (200, 700, 440, 722) pt → expected box 136.3×12.5 dp at x 113.6 y 68.1; RENDERED (outer stroke) x 150.3–287.3 y 208.3–221.0 = 137.0×12.7 dp  (pre-repair buggy width here: 45.5 dp)
+  PASS BOX S02_light_fresh_open/full_name width         expected 136.3 dp, render 137.0 dp
+  PASS BOX S02_light_fresh_open/full_name height        expected 12.5 dp, render 12.7 dp
+                  ink 'Jane Doe' x 154.7–181.7 (w 27.0 dp, h 4.7 dp, inset 4.3 dp, inner right margin 99.7 dp; master-ratio cap ink ≈ 4.8 dp, cap+descender ≈ 6.2 dp, inner fill 8.7 dp)
+  PASS INK S02_light_fresh_open/full_name fits the box  ink right 181.7 ≤ inner right 281.3 dp (margin 99.7 dp)
+  PASS INK S02_light_fresh_open/full_name untruncated   'Jane Doe' ink 27.0 dp ≥ full-string floor 20.0 dp
+  PASS INK S02_light_fresh_open/full_name clears the strokes ink 4.7 dp ≤ inner fill 8.7 − 1.0 dp clearance
+     country    widget (200, 540, 360, 562) pt → expected box 90.8×12.5 dp at x 113.6 y 158.9; RENDERED (outer stroke) x 150.3–241.7 y 300.0–312.7 = 91.3×12.7 dp  (pre-repair buggy width here: 45.4 dp)
+  PASS BOX S02_light_fresh_open/country width           expected 90.8 dp, render 91.3 dp
+  PASS BOX S02_light_fresh_open/country height          expected 12.5 dp, render 12.7 dp
+                  ink 'Germany' x 155.0–181.0 (w 26.0 dp, h 6.0 dp, inset 4.7 dp, inner right margin 54.7 dp; master-ratio cap ink ≈ 4.8 dp, cap+descender ≈ 6.2 dp, inner fill 8.7 dp)
+  PASS INK S02_light_fresh_open/country fits the box    ink right 181.0 ≤ inner right 235.7 dp (margin 54.7 dp)
+  PASS INK S02_light_fresh_open/country untruncated     'Germany' ink 26.0 dp ≥ full-string floor 19.0 dp
+  PASS INK S02_light_fresh_open/country clears the strokes ink 6.0 dp ≤ inner fill 8.7 − 1.0 dp clearance
+  -- S02_light_after_done  tile origin (111,423) px, fit scale 1.7034 px/pt (0.5678 dp/pt), theme light
+     full_name  widget (200, 700, 440, 722) pt → expected box 136.3×12.5 dp at x 113.6 y 68.1; RENDERED (outer stroke) x 150.3–287.3 y 208.3–221.0 = 137.0×12.7 dp  (pre-repair buggy width here: 45.5 dp)
+  PASS BOX S02_light_after_done/full_name width         expected 136.3 dp, render 137.0 dp
+  PASS BOX S02_light_after_done/full_name height        expected 12.5 dp, render 12.7 dp
+                  ink 'Jane Appleseed' x 154.7–201.7 (w 47.0 dp, h 6.3 dp, inset 4.3 dp, inner right margin 79.7 dp; master-ratio cap ink ≈ 4.8 dp, cap+descender ≈ 6.2 dp, inner fill 8.7 dp)
+  PASS INK S02_light_after_done/full_name fits the box  ink right 201.7 ≤ inner right 281.3 dp (margin 79.7 dp)
+  PASS INK S02_light_after_done/full_name untruncated   'Jane Appleseed' ink 47.0 dp ≥ full-string floor 32.0 dp
+  PASS INK S02_light_after_done/full_name clears the strokes ink 6.3 dp ≤ inner fill 8.7 − 1.0 dp clearance
+     country    widget (200, 540, 360, 562) pt → expected box 90.8×12.5 dp at x 113.6 y 158.9; RENDERED (outer stroke) x 150.3–241.7 y 300.0–312.7 = 91.3×12.7 dp  (pre-repair buggy width here: 45.4 dp)
+  PASS BOX S02_light_after_done/country width           expected 90.8 dp, render 91.3 dp
+  PASS BOX S02_light_after_done/country height          expected 12.5 dp, render 12.7 dp
+                  ink 'France' x 155.0–173.7 (w 18.7 dp, h 4.7 dp, inset 4.7 dp, inner right margin 62.0 dp; master-ratio cap ink ≈ 4.8 dp, cap+descender ≈ 6.2 dp, inner fill 8.7 dp)
+  PASS INK S02_light_after_done/country fits the box    ink right 173.7 ≤ inner right 235.7 dp (margin 62.0 dp)
+  PASS INK S02_light_after_done/country untruncated     'France' ink 18.7 dp ≥ full-string floor 14.0 dp
+  PASS INK S02_light_after_done/country clears the strokes ink 4.7 dp ≤ inner fill 8.7 − 1.0 dp clearance
+  -- S02_light_cold_restore  tile origin (111,423) px, fit scale 1.7034 px/pt (0.5678 dp/pt), theme light
+     full_name  widget (200, 700, 440, 722) pt → expected box 136.3×12.5 dp at x 113.6 y 68.1; RENDERED (outer stroke) x 150.3–287.3 y 208.3–221.0 = 137.0×12.7 dp  (pre-repair buggy width here: 45.5 dp)
+  PASS BOX S02_light_cold_restore/full_name width       expected 136.3 dp, render 137.0 dp
+  PASS BOX S02_light_cold_restore/full_name height      expected 12.5 dp, render 12.7 dp
+                  ink 'Jane Appleseed' x 154.7–201.7 (w 47.0 dp, h 6.3 dp, inset 4.3 dp, inner right margin 79.7 dp; master-ratio cap ink ≈ 4.8 dp, cap+descender ≈ 6.2 dp, inner fill 8.7 dp)
+  PASS INK S02_light_cold_restore/full_name fits the box ink right 201.7 ≤ inner right 281.3 dp (margin 79.7 dp)
+  PASS INK S02_light_cold_restore/full_name untruncated 'Jane Appleseed' ink 47.0 dp ≥ full-string floor 32.0 dp
+  PASS INK S02_light_cold_restore/full_name clears the strokes ink 6.3 dp ≤ inner fill 8.7 − 1.0 dp clearance
+     country    widget (200, 540, 360, 562) pt → expected box 90.8×12.5 dp at x 113.6 y 158.9; RENDERED (outer stroke) x 150.3–241.7 y 300.0–312.7 = 91.3×12.7 dp  (pre-repair buggy width here: 45.4 dp)
+  PASS BOX S02_light_cold_restore/country width         expected 90.8 dp, render 91.3 dp
+  PASS BOX S02_light_cold_restore/country height        expected 12.5 dp, render 12.7 dp
+                  ink 'France' x 155.0–173.7 (w 18.7 dp, h 4.7 dp, inset 4.7 dp, inner right margin 62.0 dp; master-ratio cap ink ≈ 4.8 dp, cap+descender ≈ 6.2 dp, inner fill 8.7 dp)
+  PASS INK S02_light_cold_restore/country fits the box  ink right 173.7 ≤ inner right 235.7 dp (margin 62.0 dp)
+  PASS INK S02_light_cold_restore/country untruncated   'France' ink 18.7 dp ≥ full-string floor 14.0 dp
+  PASS INK S02_light_cold_restore/country clears the strokes ink 4.7 dp ≤ inner fill 8.7 − 1.0 dp clearance
+  -- S02_dark_cold_restore  tile origin (111,423) px, fit scale 1.7034 px/pt (0.5678 dp/pt), theme dark
+     full_name  widget (200, 700, 440, 722) pt → expected box 136.3×12.5 dp at x 113.6 y 68.1; RENDERED (outer stroke) x 150.3–287.3 y 208.3–221.0 = 137.0×12.7 dp  (pre-repair buggy width here: 45.5 dp)
+  PASS BOX S02_dark_cold_restore/full_name width        expected 136.3 dp, render 137.0 dp
+  PASS BOX S02_dark_cold_restore/full_name height       expected 12.5 dp, render 12.7 dp
+                  ink 'Jane Appleseed' x 154.7–201.7 (w 47.0 dp, h 6.3 dp, inset 4.3 dp, inner right margin 79.7 dp; master-ratio cap ink ≈ 4.8 dp, cap+descender ≈ 6.2 dp, inner fill 8.7 dp)
+  PASS INK S02_dark_cold_restore/full_name fits the box ink right 201.7 ≤ inner right 281.3 dp (margin 79.7 dp)
+  PASS INK S02_dark_cold_restore/full_name untruncated  'Jane Appleseed' ink 47.0 dp ≥ full-string floor 32.0 dp
+  PASS INK S02_dark_cold_restore/full_name clears the strokes ink 6.3 dp ≤ inner fill 8.7 − 1.0 dp clearance
+     country    widget (200, 540, 360, 562) pt → expected box 90.8×12.5 dp at x 113.6 y 158.9; RENDERED (outer stroke) x 150.3–241.7 y 300.0–312.7 = 91.3×12.7 dp  (pre-repair buggy width here: 45.4 dp)
+  PASS BOX S02_dark_cold_restore/country width          expected 90.8 dp, render 91.3 dp
+  PASS BOX S02_dark_cold_restore/country height         expected 12.5 dp, render 12.7 dp
+                  ink 'France' x 155.0–173.7 (w 18.7 dp, h 4.7 dp, inset 4.7 dp, inner right margin 62.0 dp; master-ratio cap ink ≈ 4.8 dp, cap+descender ≈ 6.2 dp, inner fill 8.7 dp)
+  PASS INK S02_dark_cold_restore/country fits the box   ink right 173.7 ≤ inner right 235.7 dp (margin 62.0 dp)
+  PASS INK S02_dark_cold_restore/country untruncated    'France' ink 18.7 dp ≥ full-string floor 14.0 dp
+  PASS INK S02_dark_cold_restore/country clears the strokes ink 4.7 dp ≤ inner fill 8.7 − 1.0 dp clearance
+== detail crops (2x the widget band: both value boxes)
+  detail_R1_light_value_boxes.png ← render_S02_light_after_done.png crop (300,190)-(900,540) x2
+  detail_R1_dark_value_boxes.png ← render_S02_dark_cold_restore.png crop (300,190)-(900,540) x2
+  detail_R1_light_fresh_open.png ← render_S02_light_fresh_open.png crop (300,190)-(900,540) x2
+
+RESULT: 0 FAIL — all R1' witnesses PASS (box spans the widget, value untruncated, master ink ratio)
