@@ -63,3 +63,6 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-52 | REVIEW_OW36.md (`beee611`) | `onStreamBefore.isNotEmpty()` assert missing (80 B today, vacuum-prone in future) | P3 | Next :forms touch |
 | OW-53 | REVIEW_OW36.md (`beee611`) | Off-stream and /Yes object identity only byte-compared, not COS-identity | P3 | Next :forms touch |
 | OW-54 | REVIEW_OW36.md (`beee611`) | /AP persistence only tested in-memory — save/reload and export/flatten persistence belongs to the T9 touch | P3 | **T9** |
+| OW-55 | REVIEW_T7_freetext.md (`ccb7847`) | OW-5 NOT closed at the T9 boundary: `family` lives only on FreeTextPlacement; `Exporter.export(state: DocState)` cannot see it | **P2** | **Contract-evolution decision before T9 dispatch** (extend FreeTextItem additively vs. export-path via placements) — wallclock consult queued |
+| OW-56 | REVIEW_T7_freetext.md (`ccb7847`) | T11 schema: SessionState.doc = DocState → family/stage/evidence/override lost on session round-trip | **P2** | Same consult as OW-55 — session payload extension decision |
+| OW-57 | REVIEW_T7_freetext.md (`ccb7847`) | T7's "state-less checkbox synth" witness ran on the stateful form.pdf (hits NO-OP branch); name/KDoc + FormsTestInit docstring stale | P3 | Largely resolved by OW-36's re-fixturing (PortForms); residual KDoc/name polish at next :forms touch |
