@@ -69,3 +69,5 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-58 | REVIEW_T13aR1_chrome.md (`265eb16`) | Masters draw the sheet corner as quadratic Bézier, render as true circle — max 2.75 dp deviation; brief says "28 dp corners" so accepted | P3 (info) | Master-vs-render note for the design brief; no action |
 | OW-59 | REVIEW_T13aR1_chrome.md (`265eb16`) | Dashed frame stroke drawn 1 dp inside the box | P3 | One-line fix in drawDashedFrame at the T13 wiring pass |
 | OW-60 | REVIEW_T13aR1_chrome.md (`265eb16`) | :ui-preview carry-over: focus the S05 field and capture within 500 ms so the caret renders as the master shows | P3 | T13/T14 capture harness |
+| OW-61 | REVIEW_T8R1_signature.md (`af2df80`) | MediaBox seam has no production call site yet — clamp fails open until T13 wires it (documented in KDoc) | P3 | **T13 wiring**: production call site + one end-to-end witness |
+| OW-62 | REVIEW_T8R1_signature.md (`af2df80`) | SignatureStore.save KDoc should state non-finite payloads are refused | P3 | Comment-only, next :signature touch |
