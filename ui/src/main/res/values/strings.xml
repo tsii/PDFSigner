@@ -17,6 +17,7 @@
     <string name="ps_action_open_pdf">Open PDF</string>
     <string name="ps_action_share">Share</string>
     <string name="ps_action_share_ellipsis">Share...</string>
+    <string name="ps_action_save">Save</string>
     <string name="ps_action_cancel">Cancel</string>
     <string name="ps_action_done">Done</string>
     <string name="ps_action_delete">Delete</string>

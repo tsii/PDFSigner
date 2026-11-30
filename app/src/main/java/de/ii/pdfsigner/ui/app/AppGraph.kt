@@ -490,6 +490,15 @@ class AppGraph internal constructor(
     var exportWarnings: List<String> by mutableStateOf(emptyList())
         private set
 
+    /**
+     * OW-92 (R-EXPORT): the export waiting for its SAF destination — armed ONLY by the
+     * S07 **Save** entry ([exportForSave]) and consumed by [onSaveTargetPicked]. The
+     * share path never touches it (DR-8 decoupling: Share = ACTION_SEND, Save = SAF
+     * CreateDocument — neither triggers the other).
+     */
+    var pendingSave: de.ii.pdfsigner.saveshare.SaveSharePayload? = null
+        private set
+
     /** Heavy work runs off the main thread (same discipline as OW-46). */
     private val exportExecutor =
         java.util.concurrent.Executors.newSingleThreadExecutor { r ->
@@ -520,9 +529,44 @@ class AppGraph internal constructor(
      * delivered build armed a pending CreateDocument save from the Share button (the
      * reported "Share saves" crossing); the SAF save leg stays a separate engine
      * capability ([de.ii.pdfsigner.saveshare.SaveShareEngine.createDocumentIntent],
-     * pinned by the engine tier — SaveShareWitnessTest) that this path no longer arms.
+     * pinned by the engine tier — SaveShareWitnessTest) that this path never arms.
+     *
+     * OW-93: the export name is the user-edited S07 sheet name ([exportFileName],
+     * sanitized/`.pdf`-ensured by
+     * [de.ii.pdfsigner.saveshare.ExportNaming.editedFileName]) whenever the sheet is
+     * (or was last) open with an edit — the payload's suggested name (staged file +
+     * chooser title) follows it. With NO sheet open (the S02 top-bar share entry has no
+     * name editor; [exitToBrowse] clears the edit) the engine's ExportNaming suggestion
+     * stays the export name — that entry's behaviour is unchanged.
      */
     fun exportForShare(onExportReady: (de.ii.pdfsigner.saveshare.SaveSharePayload) -> Unit) {
+        exportAsync({ it.withEditedName() }, onExportReady)
+    }
+
+    /**
+     * OW-92 (R-EXPORT): the Save entry's export — the SAME background export as the
+     * share leg, but the payload (EDITED name applied, OW-93) is armed as
+     * [pendingSave] and handed to the caller to launch the SAF create-document picker
+     * (`ActivityResultContracts.CreateDocument("application/pdf")`, launched with
+     * `payload.suggestedFileName`). The returned Uri goes to [onSaveTargetPicked],
+     * which writes the bytes through the engine's replace-truncation SAF write.
+     * NEVER arms a share.
+     */
+    fun exportForSave(onExportReady: (de.ii.pdfsigner.saveshare.SaveSharePayload) -> Unit) {
+        exportAsync({ it.withEditedName() }) { payload ->
+            pendingSave = payload
+            onExportReady(payload)
+        }
+    }
+
+    /**
+     * The shared background export (the OW-46 discipline) with the name mapping applied
+     * on delivery; a no-op when no document/engine is open (the entries no-op).
+     */
+    private fun exportAsync(
+        nameFor: (de.ii.pdfsigner.saveshare.SaveSharePayload) -> de.ii.pdfsigner.saveshare.SaveSharePayload,
+        onExportReady: (de.ii.pdfsigner.saveshare.SaveSharePayload) -> Unit,
+    ) {
         val engine = saveShare ?: return
         val state = docState ?: return
         val mode = coreExportMode(exportModeUi)
@@ -536,8 +580,45 @@ class AppGraph internal constructor(
             }
             mainHandler.post {
                 exportWarnings = payload.warnings.map { it.describe() }
-                onExportReady(payload)
+                onExportReady(nameFor(payload))
             }
+        }
+    }
+
+    /**
+     * The payload under the EDITED S07 name (OW-93). No sheet edit pending → the
+     * engine's ExportNaming suggestion stays the export name (the S02 share entry).
+     */
+    private fun de.ii.pdfsigner.saveshare.SaveSharePayload.withEditedName():
+        de.ii.pdfsigner.saveshare.SaveSharePayload =
+        if (exportFileName.isBlank()) {
+            this
+        } else {
+            copy(suggestedFileName = de.ii.pdfsigner.saveshare.ExportNaming.editedFileName(exportFileName))
+        }
+
+    /**
+     * The SAF CreateDocument result: writes [pendingSave] to [target] through the
+     * engine (replace-truncation `"wt"` write — T14 OW-75 semantics) and persists the
+     * target for the session (OW-77). No share is armed by a save (DR-8).
+     */
+    fun onSaveTargetPicked(target: android.net.Uri?) {
+        val engine = saveShare
+        val payload = pendingSave
+        pendingSave = null
+        if (target == null || engine == null || payload == null) return
+        try {
+            engine.save(target, payload)
+            // OW-77: the target is persisted with the session (survives cold restart).
+            saveTargetFile.writeText(target.toString())
+        } catch (e: Exception) {
+            // Refuse + inform, never fake success (the honest-loss rule): logged
+            // loudly; the armed state was consumed above, the sheet stays open AND
+            // the refusal is SURFACED to the user through the S07 warning state (the
+            // export_failed idiom, same dialog — P2 fix, review exec-0e1b0dfb:
+            // previously only logged, an unwritable SAF target left the sheet silent).
+            android.util.Log.w("AppGraph", "save failed: ${e.message}")
+            exportWarnings = listOf("save_failed:${e.message}")
         }
     }
 
@@ -691,6 +772,10 @@ class AppGraph internal constructor(
 
     fun exitToBrowse() {
         selectedTool = null
+        // OW-93: the sheet's name edit lives ONLY while the sheet is open — S07 re-entry
+        // re-derives the suggestion (enterExportShare); the S02 top-bar share keeps the
+        // engine's ExportNaming suggestion, never a stale S07 edit.
+        exportFileName = ""
         enterMode(AppMode.Browse)
     }
 

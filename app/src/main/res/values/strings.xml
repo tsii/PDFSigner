@@ -32,6 +32,8 @@
     <string name="export_warnings_title">Export notes</string>
     <string name="export_warning_value_not_baked">The value of “%1$s” is saved as form data only. The document declares no usable font for it, so it is not drawn in the flattened pages.</string>
     <string name="export_warning_font_fallback">One free-text item uses the unavailable font “%1$s” and was rendered with a standard font instead.</string>
+    <!-- R-EXPORT review fix (exec-0e1b0dfb P2): a failed SAF save is surfaced, never silent. -->
+    <string name="export_warning_save_failed">The file could not be written to the chosen location. Nothing was saved — choose a different location and try again.</string>
 
     <!-- T13 Phase C: session notices (refuse + inform, never wipe). -->
     <string name="session_notice_title">Saved work not restored</string>
