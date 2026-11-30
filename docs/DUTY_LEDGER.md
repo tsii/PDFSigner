@@ -47,3 +47,16 @@ verify against the ledger duty, not the brief's restatement of it. A FAIL-2 re-i
   per-field sheet as the accepted master's unified three-group editor (text, size, colour;
   top 430 dp). Folded into the running S04/S05/S06 repair round; acceptance requires a
   whole-screen comparison beside the master.
+- 2026-11-30 ~14:25 UTC: CD-25-64 deputy OW-89 tail-stop ruling: the two-tail-abort branch
+  binds strictly; no third delegated OW-89 implementation attempt and its unused restart is
+  extinguished. The orchestrator directly preserves and completes the bounded surviving guard
+  and focused tests, proves the full D-F6 witness matrix, and obtains independent quick RV-S.
+  T14 stays blocked until OW-89 closes; RV-S/T14/T15 are independent gates, not retries, and
+  T14/T15 must use the same final SHA. Any guard outgrowth stops for re-routing.
+
+## D-R1 — post-delivery repair duties (client device report 2026-11-30; planner chain exec-6c6d28fd, wallclock-confirmed)
+- D-R1-WIRE: DR-1 S01 picker parity with the working hamburger path; DR-7 top-bar share-out live; DR-8 export-sheet Share/Save decoupled correctly; DR-12 back functional. Witnesses: callback/SAF-intent + cold/warm secondary ACTION_VIEW/SEND lifecycle (no duplicate/crash) + master-witness side-by-sides for the touched states (S01/S07; carried design verdict per planner). Owner: R1 lane.
+- D-R1-GESTURE: DR-3 signature pinch-resize without surface pan/zoom conflict; DR-4 signature re-capture affordance (client-mandated); DR-6 velocity widths from real MotionEvent timing incl. defined fallback. Witnesses: unit/Robolectric for logic; DEVICE-PENDING for finger pinch/timing (honest boundary). Owner: R2 lane.
+- D-R1-RENDER: DR-5 free text visible over the PDF + exported; DR-10 page-2+ chrome above the page stack (share reachable); DR-11 landscape keeps the document visible. Witnesses: portrait/landscape + pixel density/aspect configs + geometry/Z-order tests. Owner: R3 lane.
+- D-R1-DESIGN: missing masters (existing-signature capture state; landscape variants) via Muse design pass; fresh GLM-5.4 ACC for DR-4/DR-11 after implementation. Owner: design lane + ACC instances.
+- D-R1-VALIDATE: ONE T14R suite on the final merged SHA (extended matrix: both picker entries, share-OUT both entries w/ ACTION_SEND + MIME + URI-grant + save/share separation, re-capture, back, free-text visibility/export, pinch/velocity logic, page-2 chrome, portrait×landscape×density/aspect, cold/warm intents). Then APK/SHA + re-delivery via tools/smtp_delivery.py + client device acceptance.
