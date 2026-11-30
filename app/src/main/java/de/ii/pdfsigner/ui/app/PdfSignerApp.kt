@@ -353,27 +353,23 @@ private fun DocumentStateOverlay(graph: AppGraph) {
                     }
                 }
                 is FieldValue.Text -> field.widgets.forEach { widget ->
-                    val (left, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
-                    val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
-                    val (_, right) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.top))
+                    val box = committedValueBoxGeometry(transform, widget, density.density)
                     CommittedValueBox(
                         text = value.text,
-                        offsetXDp = left / density.density,
-                        offsetYDp = minOf(top, bottom) / density.density,
-                        widthDp = max(abs(right - left) / density.density, 8f),
-                        heightDp = max(abs(top - bottom) / density.density, 8f),
+                        offsetXDp = box.offsetXDp,
+                        offsetYDp = box.offsetYDp,
+                        widthDp = box.widthDp,
+                        heightDp = box.heightDp,
                     )
                 }
                 is FieldValue.Dropdown -> field.widgets.forEach { widget ->
-                    val (left, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
-                    val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
-                    val (_, right) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.top))
+                    val box = committedValueBoxGeometry(transform, widget, density.density)
                     CommittedValueBox(
                         text = value.option,
-                        offsetXDp = left / density.density,
-                        offsetYDp = minOf(top, bottom) / density.density,
-                        widthDp = max(abs(right - left) / density.density, 8f),
-                        heightDp = max(abs(top - bottom) / density.density, 8f),
+                        offsetXDp = box.offsetXDp,
+                        offsetYDp = box.offsetYDp,
+                        widthDp = box.widthDp,
+                        heightDp = box.heightDp,
                     )
                 }
             }
@@ -469,7 +465,11 @@ private fun BoxScope.RadioDisc(offsetXDp: Float, offsetYDp: Float, sizeDp: Float
  * widget's own empty state stays visible). Position/size are VALUES derived by
  * [DocumentStateOverlay] (ACC4 R2 — re-positions on every fit/pan/zoom; a child
  * that received the transform instance would be skipped and freeze its pre-fit
- * offset).
+ * offset). ACC3-R3 (ACC#5 R1′): the geometry comes from [committedValueBoxGeometry]
+ * (ONE source for both branches — the right-edge probe binds the screen X component,
+ * so the box spans the WIDGET's width: 136.3/90.8 dp per field at the fit, not
+ * |screenY − screenX|), and the value's size comes from [committedValueFontSizeSp]
+ * with [TextOverflow.Ellipsis] — the drawn value always fits the box.
  */
 @Composable
 private fun BoxScope.CommittedValueBox(
@@ -491,16 +491,76 @@ private fun BoxScope.CommittedValueBox(
     ) {
         Text(
             text = text,
-            fontSize = 14.sp,
+            // ACC3-R3 text-fit: the size derives from the box height (master ink
+            // ratio, see committedValueFontSizeSp) — it tracks the zoom exactly like
+            // the widget's baked content instead of fitting only at one zoom.
+            fontSize = committedValueFontSizeSp(heightDp).sp,
             color = colors.onPrimaryContainer,
             maxLines = 1,
-            overflow = TextOverflow.Clip,
+            // ACC3-R3: a value longer than the box ellipsizes INSIDE it (never
+            // bleeds over the neighbouring widgets); the fixture values stay
+            // untruncated — the on-device witnesses measure the real ink.
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.CenterStart)
                 .padding(start = 4.dp, end = 4.dp),
         )
     }
 }
+
+/** Screen-space geometry of the committed-value box over [widget] (dp; ACC3-R3 one source). */
+internal data class CommittedValueBoxGeometry(
+    val offsetXDp: Float,
+    val offsetYDp: Float,
+    val widthDp: Float,
+    val heightDp: Float,
+)
+
+/**
+ * ACC3-R3 (ACC#5 R1′): the committed-value box spans the WIDGET's screen extents.
+ * `userToScreen` returns `(x, y)` — the right-edge probe must bind the FIRST
+ * component (screen X); the pre-repair code bound screen Y ("`val (_, right)`"),
+ * producing width = |screenY(top) − screenX(left)| (a position-dependent value that
+ * covered 34 %/50 % of the fields and clipped every value to a prefix). Width from
+ * the X extents, height from the Y extents; `minOf`/`abs` keep it orientation-safe.
+ * Internal: the Robolectric witnesses (Acc3R3WitnessTest) pin this against the real
+ * fixture geometry so the ACC #3/#4 blind spot cannot recur silently.
+ */
+internal fun committedValueBoxGeometry(
+    transform: de.ii.pdfsigner.ui.document.surface.SurfaceTransform,
+    widget: de.ii.pdfsigner.forms.FormWidget,
+    density: Float,
+): CommittedValueBoxGeometry {
+    val (left, top) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+    val (right, _) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.top))
+    val (_, bottom) = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.bottom))
+    return CommittedValueBoxGeometry(
+        offsetXDp = left / density,
+        offsetYDp = minOf(top, bottom) / density,
+        widthDp = max(abs(right - left) / density, 8f),
+        heightDp = max(abs(top - bottom) / density, 8f),
+    )
+}
+
+/**
+ * ACC3-R3 text-fit (ACC#5 R1′): the drawn value must fit the box. Rule (masters'
+ * idiom, documented choice): the master's filled field draws its value ink at
+ * ~38 % of the box height (13.0 dp ink in the 34 dp master box) — that ink is the
+ * value's cap-to-baseline extent (the master's value string has no descenders,
+ * same glyph class as ours), and a cap measures ≈ 0.711 em — so the size is the box
+ * height × 13/34 / 0.711 (≈ 0.54 × height in sp ≈ 6.7 sp at the 12.5 dp fit): the
+ * value sits in the box at the master's proportion and tracks the zoom exactly
+ * like the widget's baked content (NOT the pre-repair fixed 14 sp, which clipped
+ * at one zoom and overflowed the fill at others; and NOT a scale derived from the
+ * ACC#5 ink measurement — that 7.3 dp was itself vertically clipped by the old
+ * 12.5 dp box, so it never was a clean font metric). [TextOverflow.Ellipsis] is the
+ * absolute backstop for values longer than the box.
+ */
+private const val COMMITTED_INK_PER_BOX_HEIGHT = 13f / 34f
+private const val COMMITTED_CAP_PER_SP = 0.711f
+
+internal fun committedValueFontSizeSp(heightDp: Float): Float =
+    (heightDp * COMMITTED_INK_PER_BOX_HEIGHT / COMMITTED_CAP_PER_SP).coerceAtLeast(1f)
 
 /** Placed signature ink drawn through the single transform (centreline with widths). */
 @Composable
