@@ -219,6 +219,11 @@ private fun ExportWarningsDialog(graph: AppGraph) {
                                 stringResource(R.string.export_warning_value_not_baked, warning.removePrefix("value_not_baked:"))
                             warning.startsWith("font_family_fallback:") ->
                                 stringResource(R.string.export_warning_font_fallback, warning.removePrefix("font_family_fallback:"))
+                            warning.startsWith("save_failed:") ->
+                                // P2 (exec-0e1b0dfb): an unwritable SAF target must
+                                // not leave the S07 sheet silent — same dialog state
+                                // as the export failures (no new UI pattern).
+                                stringResource(R.string.export_warning_save_failed)
                             else -> warning
                         },
                         modifier = Modifier.padding(vertical = 4.dp),

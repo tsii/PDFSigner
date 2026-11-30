@@ -65,6 +65,13 @@ import org.robolectric.annotation.Config
  * - Decoupling matrix: the share path NEVER arms [AppGraph.pendingSave], the save
  *   path NEVER stages share bytes; ACTION_SEND and ACTION_CREATE_DOCUMENT stay
  *   distinct intents on their own entries.
+ *
+ * Review follow-up (exec-0e1b0dfb, PASS_WITH_CHANGES):
+ * - P2: an unbounded S07 edit (300+ chars) is byte-capped by
+ *   [ExportNaming.editedFileName] — staging and SAF naming never hit the 255-byte
+ *   file-name limit (the pre-fix crash seat was `File.writeBytes`/ENAMETOOLONG);
+ * - P2: a FAILED save is surfaced (exportWarnings, the export_failed dialog idiom)
+ *   and leaves no half-armed [AppGraph.pendingSave].
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(shadows = [de.ii.pdfsigner.saveshare.PortAssetsShadow::class])
@@ -378,5 +385,121 @@ class RExportWitnessTest {
         idleMain()
         val second = exportFor(graph) { onReady -> graph.exportForShare(onReady) }
         assertEquals("form-signed.pdf", second.suggestedFileName)
+    }
+
+    // ------------------------------------------ P2 (exec-0e1b0dfb): hostile edited names
+
+    /**
+     * P2: the hostile-filename matrix through [ExportNaming.editedFileName] — blank,
+     * whitespace, path smuggles, traversal dots, 255+/300+ char stems, multi-byte
+     * UTF-8 (an emoji edit is 4 bytes/char), missing and doubled extensions — never
+     * throws and always yields a valid CAPPED `.pdf` name: no separators, no path,
+     * ≤ 255 UTF-8 bytes (Android NAME_MAX — the bound the FileProvider staging write
+     * and the SAF destination sit on).
+     */
+    @Test
+    fun `edited file name survives hostile edits as a capped valid pdf name`() {
+        val hostile = listOf(
+            "",                                  // blank — caller contract, guard fallback
+            "   \t  ",
+            "a/b\\c:d*e?f\"g<h>i|.pdf",     // separators + illegal characters
+            "../../etc/passwd.pdf",              // traversal smuggle
+            "..",
+            "no-extension",
+            "double.pdf.PDF",                    // case-insensitive, never doubled
+            "a".repeat(255),
+            "a".repeat(300),                     // the crash seat pre-fix
+            "\uD83D\uDE00".repeat(150),          // 600 UTF-8 bytes — byte cap, not char cap
+        )
+        for (edit in hostile) {
+            val name = ExportNaming.editedFileName(edit)
+            assertTrue("blank must fall back, input=${edit.length}: '$name'", name.isNotEmpty())
+            assertTrue("must end in .pdf: '$name'", name.lowercase().endsWith(ExportNaming.PDF_EXTENSION))
+            assertFalse("must carry no separators: '$name'", name.contains('/') || name.contains('\\'))
+            val bytes = name.toByteArray(Charsets.UTF_8).size
+            assertTrue("name must fit NAME_MAX 255 bytes, was $bytes: '$name'", bytes <= 255)
+            assertTrue("cap must bite on 300-char stems", edit.length < 300 || bytes < edit.length)
+        }
+        // The byte-bound contract (documented at ExportNaming.MAX_STEM_BYTES):
+        // 240-byte stem + ".pdf" = 244 bytes, headroom under 255.
+        val capped = ExportNaming.editedFileName("a".repeat(300))
+        assertEquals("a".repeat(ExportNaming.MAX_STEM_BYTES) + ExportNaming.PDF_EXTENSION, capped)
+        assertEquals(244, capped.toByteArray(Charsets.UTF_8).size)
+        // Multi-byte truncation never splits a code point (no U+FFFD).
+        val emojiCapped = ExportNaming.editedFileName("\uD83D\uDE00".repeat(150))
+        assertFalse("no replacement chars from a split code point", emojiCapped.contains('\uFFFD'))
+    }
+
+    /**
+     * P2: the share path no longer crashes for a 300-char edit — the capped name is
+     * what travels: payload suggestion, staged FileProvider file AND the ACTION_SEND
+     * intent all resolve (pre-fix `File.writeBytes` threw ENAMETOOLONG uncaught on the
+     * main thread).
+     */
+    @Test
+    fun `share staging survives a 300-char edit through the byte cap`() {
+        val graph = buildGraph()
+        val textField = graph.fields.first { it.type == FormFieldType.TEXT }
+        graph.applyFieldFill(textField.qualifiedName, FieldValue.Text("long name witness"))
+        graph.enterExportShare()
+        graph.exportFileName = "L".repeat(300)
+        idleMain()
+
+        val payload = exportFor(graph) { onReady -> graph.exportForShare(onReady) }
+        val expected = "L".repeat(ExportNaming.MAX_STEM_BYTES) + ExportNaming.PDF_EXTENSION
+        assertEquals("the capped name is the export name", expected, payload.suggestedFileName)
+
+        // The crash seat itself: staging writes the file under the name on the
+        // CALLING thread (launchShare runs on main) — must resolve, not throw.
+        val shareIntent = graph.shareIntentFor(payload)!!
+        assertEquals(Intent.ACTION_SEND, shareIntent.action)
+        assertEquals("application/pdf", shareIntent.type)
+        val staged = stagedShareDir().listFiles()
+        assertEquals("exactly the one staged share file", 1, staged?.size)
+        assertEquals(expected, staged!!.single().name)
+        assertTrue(
+            "staged name must fit NAME_MAX 255 bytes",
+            staged.single().name.toByteArray(Charsets.UTF_8).size <= 255,
+        )
+        assertEquals(sha(payload.bytes), sha(staged.single().readBytes()))
+        graph.onShareCompleted()
+    }
+
+    // ------------------------------------------ P2 (exec-0e1b0dfb): save failure surfaces
+
+    /**
+     * P2: a FAILED save is never silent — an unwritable SAF target (unknown provider
+     * authority: `openOutputStream` cannot resolve) sets the user-visible warning
+     * state ([AppGraph.exportWarnings], the export_failed dialog idiom) and leaves
+     * the sheet state CLEAN: pendingSave consumed, no persisted target (OW-77 only
+     * writes on success), the warning dismissable per the standing idiom.
+     */
+    @Test
+    fun `save failure surfaces a warning and leaves no half-armed pending save`() {
+        val graph = buildGraph()
+        graph.enterExportShare()
+        graph.exportFileName = "Failure Witness"
+        idleMain()
+
+        val payload = exportFor(graph) { onReady -> graph.exportForSave(onReady) }
+        assertEquals(payload, graph.pendingSave)
+
+        // The unwritable SAF target: no provider backs this authority.
+        val hostileTarget = Uri.parse("content://unwritable.documents.witness/nowhere")
+        graph.onSaveTargetPicked(hostileTarget)
+        idleMain()
+
+        assertNull("no half-armed pendingSave after the refusal", graph.pendingSave)
+        assertTrue(
+            "the refusal must be surfaced (was: ${graph.exportWarnings})",
+            graph.exportWarnings.any { it.startsWith("save_failed:") },
+        )
+        // OW-77 discipline: a FAILED write never persists a target.
+        assertFalse("failed save must not persist a target", graph.saveShare!!.hasSavedTarget)
+        assertFalse("failed save must not write save_target.txt", File(appContext.filesDir, "save_target.txt").isFile)
+
+        // The warning is dismissable through the standing S07 idiom (clean sheet state).
+        graph.dismissExportWarnings()
+        assertTrue("warning dismissed", graph.exportWarnings.isEmpty())
     }
 }

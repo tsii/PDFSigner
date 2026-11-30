@@ -613,8 +613,12 @@ class AppGraph internal constructor(
             saveTargetFile.writeText(target.toString())
         } catch (e: Exception) {
             // Refuse + inform, never fake success (the honest-loss rule): logged
-            // loudly; the armed state was consumed above, the sheet stays open.
+            // loudly; the armed state was consumed above, the sheet stays open AND
+            // the refusal is SURFACED to the user through the S07 warning state (the
+            // export_failed idiom, same dialog — P2 fix, review exec-0e1b0dfb:
+            // previously only logged, an unwritable SAF target left the sheet silent).
             android.util.Log.w("AppGraph", "save failed: ${e.message}")
+            exportWarnings = listOf("save_failed:${e.message}")
         }
     }
 
