@@ -26,7 +26,7 @@ enum class PreviewScreen(val id: String) {
             S03 -> PenSheetScreen()
             S04 -> SignatureCaptureScreen()
             S04b -> SignaturePlacementScreen()
-            S05 -> FieldEditorsScreen()
+            S05 -> FieldEditorsScreen(requestFieldFocus = true) // OW-60: caret renders as the master shows
             S06 -> FreeTextScreen()
             S07 -> ExportShareScreen()
         }

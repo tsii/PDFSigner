@@ -1,6 +1,7 @@
 package de.ii.pdfsigner.ui.screens
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,6 +52,12 @@ fun SignatureCaptureScreen(
     page: Int = SampleData.SamplePage,
     pageCount: Int = SampleData.SamplePageCount,
     onDismissRequest: (() -> Unit)? = null,
+    /** T13 wiring: the real capture surface inside the dotted box (default = sample stroke). */
+    captureContent: @Composable BoxScope.() -> Unit = { PlaceholderInkStroke(PlaceholderStroke.Capture, Modifier.fillMaxSize()) },
+    /** T13 wiring: "Place on page" is only actionable with captured ink. */
+    placeEnabled: Boolean = true,
+    /** T13 wiring: the real document surface behind the scrim (default = plain placeholder page). */
+    pageContent: @Composable BoxScope.() -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val title = stringResource(R.string.ps_sheet_signature_title)
@@ -70,6 +77,7 @@ fun SignatureCaptureScreen(
             }
         },
         modifier = modifier,
+        pageContent = pageContent,
         overlay = {
             SheetOverlay(onDismissRequest = onDismissRequest) {
                 PdfSignerSheet(
@@ -80,7 +88,10 @@ fun SignatureCaptureScreen(
                         Spacer(Modifier.height(PdfSignerDimensions.SheetTitleGap))
                         Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
                         Spacer(Modifier.height(9.dp))
-                        SignatureCaptureBox(Modifier.fillMaxWidth().height(180.dp))
+                        SignatureCaptureBox(
+                            Modifier.fillMaxWidth().height(180.dp),
+                            content = captureContent,
+                        )
                         Spacer(Modifier.height(15.dp))
                         Text(stringResource(R.string.ps_sheet_signature_hint), style = MaterialTheme.typography.hint, color = colors.onSurfaceVariant)
                         Spacer(Modifier.height(13.dp))
@@ -90,6 +101,7 @@ fun SignatureCaptureScreen(
                         primaryText = stringResource(R.string.ps_action_place_on_page),
                         onSecondaryClick = onClear,
                         onPrimaryClick = onPlaceOnPage,
+                        primaryEnabled = placeEnabled,
                     )
                     Spacer(Modifier.height(24.dp))
                     Text(
@@ -124,6 +136,15 @@ fun SignaturePlacementScreen(
     page: Int = SampleData.SamplePage,
     pageCount: Int = SampleData.SamplePageCount,
     onBandClick: (() -> Unit)? = null,
+    /** T13 wiring: the real document surface (default = plain placeholder page). */
+    pageContent: @Composable BoxScope.() -> Unit = {},
+    /**
+     * T13 wiring: the placed signature's frame + ink at its REAL page position — a
+     * sized/positioned overlay drawn over the surface (S04b master: frame + handles on
+     * the page). `null` keeps the accepted sample overlay (frame at page offset
+     * (54, 160), 200×80).
+     */
+    placementOverlay: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val title = stringResource(R.string.ps_sheet_placed_title)
@@ -144,11 +165,17 @@ fun SignaturePlacementScreen(
         },
         modifier = modifier,
         onBandClick = onBandClick,
+        pageContent = pageContent,
         pageOverlay = {
-            // S04b frame x 90–290, y 300–380 → page offset (54, 160), 200×80.
-            Box(Modifier.offset(54.dp, 160.dp).size(200.dp, 80.dp)) {
-                PlaceholderInkStroke(PlaceholderStroke.Placed, Modifier.fillMaxSize())
-                SignaturePlacementFrame(Modifier.fillMaxSize())
+            val overlay = placementOverlay
+            if (overlay == null) {
+                // S04b frame x 90–290, y 300–380 → page offset (54, 160), 200×80.
+                Box(Modifier.offset(54.dp, 160.dp).size(200.dp, 80.dp)) {
+                    PlaceholderInkStroke(PlaceholderStroke.Placed, Modifier.fillMaxSize())
+                    SignaturePlacementFrame(Modifier.fillMaxSize())
+                }
+            } else {
+                overlay()
             }
         },
         overlay = {

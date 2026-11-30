@@ -116,6 +116,45 @@ class DocumentSurface @JvmOverloads constructor(
     /** Page-indicator consumer hook (page, pageCount). Fired on attach and on every change. */
     var onPageChanged: ((page: Int, pageCount: Int) -> Unit)? = null
 
+    /**
+     * T13 wiring seam (D-F2/D-F4/D-F3-store): single-tap routing in the PAN regime.
+     * `null` = no routing (old behaviour). When set, a single tap that resolves on a
+     * page is handed to the hook as a [de.ii.pdfsigner.ui.document.surface.PageHit]; a
+     * `true` return means the tap was consumed (form field / free-text placement /
+     * signature insertion), `false` falls through to nothing. Never consulted while
+     * [penActive] (the ink regime owns every event — one regime at a time).
+     */
+    var onSingleTap: ((de.ii.pdfsigner.ui.document.surface.PageHit) -> Boolean)? = null
+
+    /**
+     * T13 wiring seam (D-F3-store, S04b): first-chance touch routing. When set (and
+     * the pen is inactive), EVERY touch event is first offered to the router (the
+     * [de.ii.pdfsigner.ui.document.signature.SignaturePlacementInput] driver); an event
+     * the router does not consume falls through to the normal pan/zoom regime. This is
+     * the single place a second input regime can mount — it is only ever set while the
+     * placement mode is active (penActive discipline: never two regimes at once).
+     */
+    var touchRouter: ((android.view.MotionEvent) -> Boolean)? = null
+
+    /** The attached document's MediaBoxes (PDF user space) — empty while detached. */
+    val mediaBoxes: List<PdfRect>
+        get() = pageLayout?.mediaBoxes ?: emptyList()
+
+    /**
+     * T13 wiring seam (S04b / field overlays): read access to the ONE transform — the
+     * placement driver ([de.ii.pdfsigner.ui.document.signature.SignaturePlacementInput])
+     * and the overlay positioning consume it; no second conversion is ever built.
+     */
+    val surfaceTransform: de.ii.pdfsigner.ui.document.surface.SurfaceTransform?
+        get() = transform
+
+    /**
+     * T13 wiring seam: fired after ANY scroll/zoom change — the chrome overlays
+     * (field values, placement frames, free-text frames) re-derive their positions
+     * from the single transform on every change.
+     */
+    var onScrollChanged: (() -> Unit)? = null
+
     // ------------------------------------------------------------------ pen state (T4b)
 
     /** Pen colour, packed ARGB (contract expects opaque alpha, A=255). */
@@ -174,6 +213,20 @@ class DocumentSurface @JvmOverloads constructor(
     /** View-space geometries of committed strokes — the data this view redraws. */
     private val committedGeometries = ArrayList<StrokeGeometry>()
 
+    /**
+     * Session-restored strokes (T13 Phase C): contract data re-injected after a cold
+     * restart — drawn from the contract points through the single transform each frame
+     * (no view-space geometry is cached for them; widths are per-point).
+     */
+    private val restoredStrokes = ArrayList<InkStroke>()
+
+    /** Re-injects contract-shaped strokes after a session restore (clears previous). */
+    fun restoreStrokes(strokes: List<InkStroke>) {
+        restoredStrokes.clear()
+        restoredStrokes.addAll(strokes)
+        invalidate()
+    }
+
     /** Fired on the UI thread when a stroke is committed in contract shape (user space). */
     var onStrokeCommitted: ((InkStroke) -> Unit)? = null
 
@@ -220,10 +273,32 @@ class DocumentSurface @JvmOverloads constructor(
         pageLayout = PageLayout(mediaBoxes)
         transform = SurfaceTransform(pageLayout!!)
         initialized = false
+        restoredStrokes.clear()
         tileCache.clear()
         pending.clear()
         lastReportedPage = -1
         if (width > 0 && height > 0) initialize() else invalidate()
+    }
+
+    /**
+     * Detaches the current document (activity finishing): releases source, geometry
+     * and every cached/committed artefact — the view returns to its empty state.
+     * T13 wiring addition (the app graph owns the single close path).
+     */
+    fun detach() {
+        tileSource = null
+        pageLayout = null
+        transform = null
+        initialized = false
+        tileCache.clear()
+        pending.clear()
+        lastReportedPage = -1
+        committedStrokes.clear()
+        committedGeometries.clear()
+        restoredStrokes.clear()
+        resetActiveStroke()
+        deactivatePen()
+        invalidate()
     }
 
     /** Current page under the viewport center (0-based). */
@@ -316,6 +391,26 @@ class DocumentSurface @JvmOverloads constructor(
         for (geometry in committedGeometries) {
             drawGeometry(canvas, geometry)
         }
+        // Session-restored strokes (Phase C): drawn from contract data through the
+        // single transform — the one conversion path for restored ink.
+        val restoreTransform = transform
+        if (restoredStrokes.isNotEmpty() && restoreTransform != null) {
+            for (stroke in restoredStrokes) {
+                for (i in 0 until stroke.points.size - 1) {
+                    val a = stroke.points[i]
+                    val b = stroke.points[i + 1]
+                    val (ax, ay) = restoreTransform.userToScreen(
+                        stroke.page,
+                        de.ii.pdfsigner.core.PdfPoint(a.x, a.y),
+                    )
+                    val (bx, by) = restoreTransform.userToScreen(
+                        stroke.page,
+                        de.ii.pdfsigner.core.PdfPoint(b.x, b.y),
+                    )
+                    drawRestoredSegment(canvas, ax, ay, bx, by, (a.width + b.width) / 2f * restoreTransform.scale, stroke.colorArgb)
+                }
+            }
+        }
         activeGeometry?.let { drawGeometry(canvas, it) }
     }
 
@@ -377,7 +472,11 @@ class DocumentSurface @JvmOverloads constructor(
      * the seam where T13 wires the pen-sheet toggle.
      */
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        return if (penActive) handleInkTouch(event) else handleSurfaceTouch(event)
+        if (penActive) return handleInkTouch(event)
+        touchRouter?.let { router ->
+            if (router(event)) return true
+        }
+        return handleSurfaceTouch(event)
     }
 
     // ------------------------------------------------------------------ touch: surface regime (T3R)
@@ -398,6 +497,14 @@ class DocumentSurface @JvmOverloads constructor(
 
     private inner class SurfaceGestureListener : GestureDetector.SimpleOnGestureListener() {
         override fun onDown(e: MotionEvent): Boolean = true
+
+        /** T13 wiring: single taps route through the hook (field/freetext/signature). */
+        override fun onSingleTapUp(e: MotionEvent): Boolean {
+            val hook = onSingleTap ?: return false
+            val t = transform ?: return false
+            val hit = t.screenToUser(e.x, e.y) ?: return false
+            return hook(hit)
+        }
 
         override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
             // GestureDetector reports the CONTENT distance (negated finger delta):
@@ -671,6 +778,20 @@ class DocumentSurface @JvmOverloads constructor(
         color = penColorArgb,
     )
 
+    private val restoredPaint = Paint().apply {
+        style = Paint.Style.STROKE
+        isAntiAlias = true
+        strokeCap = Paint.Cap.ROUND
+    }
+
+    /** One restored-ink segment: a round-capped line at the per-segment width (Phase C). */
+    private fun drawRestoredSegment(canvas: Canvas, ax: Float, ay: Float, bx: Float, by: Float, widthPx: Float, color: Int) {
+        if (widthPx <= 0f) return
+        restoredPaint.color = color
+        restoredPaint.strokeWidth = widthPx
+        canvas.drawLine(ax, ay, bx, by, restoredPaint)
+    }
+
     /** View-space ink draw (T4b): polygon fill; no transform is ever applied here. */
     private fun drawGeometry(canvas: Canvas, geometry: StrokeGeometry) {
         if (geometry.isEmpty) return
@@ -751,6 +872,7 @@ class DocumentSurface @JvmOverloads constructor(
             lastReportedPage = page
             onPageChanged?.invoke(page, t.layout.pageCount)
         }
+        onScrollChanged?.invoke()
         invalidate()
     }
 

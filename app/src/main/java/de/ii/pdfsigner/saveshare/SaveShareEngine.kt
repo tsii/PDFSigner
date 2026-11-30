@@ -51,6 +51,15 @@ class SaveShareEngine(
 ) {
     private val safSave = SafSave(context)
 
+    /** OW-77: the remembered SAF target as a string (persisted with the session). */
+    fun savedTargetString(): String? = safSave.savedTargetString()
+
+    /** OW-77: restore the persisted SAF target after a cold process restart. */
+    fun restoreSavedTarget(target: String) = safSave.restoreSavedTarget(Uri.parse(target))
+
+    /** The remembered SAF target, if a save already happened (re-save without picker). */
+    val hasSavedTarget: Boolean get() = safSave.savedTarget != null
+
     /** The full export result + the suggested destination file name for this mode. */
     fun export(state: DocState, mode: ExportMode): SaveSharePayload {
         val result = exporter.exportDetailed(sourceUri, state, mode)

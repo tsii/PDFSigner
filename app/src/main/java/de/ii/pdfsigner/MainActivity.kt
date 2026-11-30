@@ -1,29 +1,27 @@
 package de.ii.pdfsigner
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Modifier
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
-import de.ii.pdfsigner.ui.document.DocumentRoute
-import de.ii.pdfsigner.ui.document.real.DocumentEngine
-import de.ii.pdfsigner.ui.theme.PDFSignerTheme
+import de.ii.pdfsigner.ui.app.AppGraphHolder
+import de.ii.pdfsigner.ui.app.OpenState
+import de.ii.pdfsigner.ui.app.PdfSignerApp
 
 /**
- * Single activity hosting the whole app in Compose.
+ * Single activity hosting the whole app in Compose (T13 wiring).
  *
- * T3: the pdfbox-android port's Android startup requirement runs here —
- * [PDFBoxResourceLoader.init] once at app start (the port loads its font resources
- * exclusively through the framework AssetManager; see PdfBoxDocumentSource KDoc).
+ * T3/T2R port startup requirement stays exactly once here:
+ * [PDFBoxResourceLoader.init] at app start, before any PDFBox class touches font
+ * resources (the port loads its font resources exclusively through the framework
+ * AssetManager; see PdfBoxDocumentSource KDoc).
  *
- * Document handover (D-F1-import): ACTION_VIEW / ACTION_SEND `application/pdf` intents
- * are already routed here by the manifest (T1); T3 consumes `intent.data` of a VIEW
- * intent through the [DocumentEngine] seam (open → page count + MediaBoxes → surface).
- * The full picker/share-in UI (SAF picker button, SEND EXTRA_STREAM) is T13's scope.
+ * Document hand-over (D-F1-import): ACTION_VIEW / ACTION_SEND `application/pdf`
+ * intents routed by the manifest are consumed by the app graph (heavy open OFF the
+ * main thread — OW-46); the SAF picker is launched from the S01 "Open PDF" pill.
+ * New documents handed over while the activity runs arrive through [onNewIntent].
  */
 class MainActivity : ComponentActivity() {
 
@@ -34,27 +32,27 @@ class MainActivity : ComponentActivity() {
         PDFBoxResourceLoader.init(applicationContext)
         enableEdgeToEdge()
 
-        val session = intent?.data?.let { uri ->
-            DocumentEngine.open(this, uri)
-        }
+        val graph = AppGraphHolder.get(applicationContext)
+        graph.handleIntent(intent)
+        // Cold start without a hand-over: reopen the persisted WIP's document (D-F6).
+        if (graph.openState == OpenState.Empty) graph.restoreOnLaunch()
         setContent {
-            PDFSignerTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    DocumentRoute(
-                        document = session,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding),
-                    )
-                }
-            }
+            PdfSignerApp(AppGraphHolder.get(applicationContext))
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        AppGraphHolder.get(applicationContext).handleIntent(intent)
     }
 
     override fun onDestroy() {
         // Single-document session (contract DocState): release the renderer + engine
         // document with the session when the activity finishes (not on config changes).
-        if (isFinishing) DocumentEngine.close()
+        if (isFinishing) {
+            AppGraphHolder.get(applicationContext).releaseDocument()
+        }
         super.onDestroy()
     }
 }

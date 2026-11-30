@@ -74,6 +74,12 @@ fun PenSheet(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
     thicknessRange: ClosedFloatingPointRange<Float> = PenSheetDefaults.ThicknessRange,
+    /**
+     * T13 wiring: the velocity preview from the REAL ink profile — the flat polygon
+     * (x0, y0, x1, y1, …) of a stroke rendered through the production ink pipeline at
+     * the current colour/thickness. `null` (default) keeps the master's sample path.
+     */
+    velocityInkPolygon: List<Float>? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val title = stringResource(R.string.ps_sheet_pen_title)
@@ -93,7 +99,7 @@ fun PenSheet(
             Text(stringResource(R.string.ps_sheet_pen_thickness), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
             Spacer(Modifier.height(3.dp))
             ThicknessSliderRow(thicknessPt = thicknessPt, onThicknessChange = onThicknessChange, range = thicknessRange)
-            VelocityPreview()
+            VelocityPreview(polygon = velocityInkPolygon, strokeColour = selectedColour.colour)
             Spacer(Modifier.height(9.dp))
             Text(stringResource(R.string.ps_sheet_pen_velocity_hint), style = MaterialTheme.typography.hint, color = colors.onSurfaceVariant)
             Spacer(Modifier.height(17.dp))
@@ -190,13 +196,35 @@ fun ThicknessSliderRow(
  * (x 24–388 on the master), so the path runs from 16 to 348 inside it; all
  * coordinates are dp (the earlier px/dp mix-up drew it a third tall and 10 % wide,
  * ACC T13a F5). Horizontally proportional on other viewport widths.
+ *
+ * T13 wiring: [polygon] — the flat coordinate list (x0, y0, x1, y1, …, preview-local
+ * dp, x 0..364, y 0..54) of a stroke rendered through the REAL ink pipeline at the
+ * current pen settings — replaces the sample path when non-null (the masters'
+ * velocity preview demands the real ink profile); [strokeColour] defaults to the
+ * master's `onSurface` and is used ONLY for the real polygon (the sample stays as
+ * accepted).
  */
 @Composable
-fun VelocityPreview(modifier: Modifier = Modifier) {
+fun VelocityPreview(
+    modifier: Modifier = Modifier,
+    polygon: List<Float>? = null,
+    strokeColour: Color? = null,
+) {
     val colour = MaterialTheme.colorScheme.onSurface
     Canvas(modifier.fillMaxWidth().height(54.dp)) {
         // Master content width 364 dp (412 − 2 × 24); the factor is 1 on the master viewport.
         val sx = size.width / 364.dp.toPx()
+        if (polygon != null && polygon.size >= 6) {
+            val path = Path().apply {
+                moveTo(polygon[0].dp.toPx() * sx, polygon[1].dp.toPx())
+                for (i in 2 until polygon.size - 1 step 2) {
+                    lineTo(polygon[i].dp.toPx() * sx, polygon[i + 1].dp.toPx())
+                }
+                close()
+            }
+            drawPath(path, strokeColour ?: colour)
+            return@Canvas
+        }
         val x = { v: Float -> v.dp.toPx() * sx }
         val y = { v: Float -> v.dp.toPx() }
         val path = Path().apply {

@@ -16,4 +16,24 @@
 
     <!-- Empty state while no document is open (T3; T13 adds the picker UI). -->
     <string name="no_document_open">No document is open. Share or open a PDF to view it.</string>
+
+    <!-- T13 Phase A: open seam (OW-46 loading + the masters' error states). -->
+    <string name="opening_document">Opening document…</string>
+    <string name="open_error_title">Could not open the document</string>
+    <string name="open_error_missing">The file is missing or not accessible. Pick the document again.</string>
+    <string name="open_error_corrupt">The file is not a readable PDF. It may be damaged.</string>
+    <string name="open_error_dismiss">OK</string>
+
+    <!-- T13: overflow "About" menu item. -->
+    <string name="about_title">PDF Signer</string>
+    <string name="about_body">PDF Signer lets you fill, sign and export PDF documents entirely on your device.</string>
+
+    <!-- T13 Phase D: export/share warnings (ExportResult incl. OW-38 ValueNotBaked). -->
+    <string name="export_warnings_title">Export notes</string>
+    <string name="export_warning_value_not_baked">The value of “%1$s” is saved as form data only. The document declares no usable font for it, so it is not drawn in the flattened pages.</string>
+    <string name="export_warning_font_fallback">One free-text item uses the unavailable font “%1$s” and was rendered with a standard font instead.</string>
+
+    <!-- T13 Phase C: session notices (refuse + inform, never wipe). -->
+    <string name="session_notice_title">Saved work not restored</string>
+    <string name="session_notice_newer_version">Your saved work is from a newer app version (schema %1$s) and was kept untouched. It will be available again after an app update.</string>
 </resources>

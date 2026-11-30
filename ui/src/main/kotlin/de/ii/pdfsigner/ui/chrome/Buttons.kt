@@ -110,6 +110,8 @@ fun PdfSignerSheetButtonPair(
     onSecondaryClick: () -> Unit,
     onPrimaryClick: () -> Unit,
     modifier: Modifier = Modifier,
+    /** T13 wiring: primary actionable only with real input (e.g. captured ink). */
+    primaryEnabled: Boolean = true,
 ) {
     Row(modifier.fillMaxWidth().padding(horizontal = PdfSignerDimensions.ContentInset)) {
         PdfSignerButton(
@@ -123,6 +125,7 @@ fun PdfSignerSheetButtonPair(
             text = primaryText,
             onClick = onPrimaryClick,
             modifier = Modifier.weight(1f),
+            enabled = primaryEnabled,
         )
     }
 }

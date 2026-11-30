@@ -3,6 +3,7 @@ package de.ii.pdfsigner.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -66,6 +67,15 @@ fun FreeTextScreen(
     sizeRange: ClosedRange<Int> = FreeTextSizeRange,
     onBandClick: (() -> Unit)? = null,
     onDismissRequest: (() -> Unit)? = null,
+    /** T13 wiring: the real document surface (default = plain placeholder page). */
+    pageContent: @Composable BoxScope.() -> Unit = {},
+    /**
+     * T13 wiring: the selected free-text item's frame at its REAL page position —
+     * a sized/positioned overlay drawn over the surface (S06 master: dashed frame,
+     * one handle, text + caption). `null` keeps the accepted sample overlay
+     * (frame at page offset (54, 160), 220×64).
+     */
+    itemOverlay: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val title = stringResource(R.string.ps_sheet_freetext_title)
@@ -86,9 +96,15 @@ fun FreeTextScreen(
         },
         modifier = modifier,
         onBandClick = onBandClick,
+        pageContent = pageContent,
         pageOverlay = {
-            Box(Modifier.offset(54.dp, 160.dp).size(220.dp, 64.dp)) {
-                FreeTextItemFrame(text = text, sizePt = sizePt, modifier = Modifier.fillMaxSize())
+            val overlay = itemOverlay
+            if (overlay == null) {
+                Box(Modifier.offset(54.dp, 160.dp).size(220.dp, 64.dp)) {
+                    FreeTextItemFrame(text = text, sizePt = sizePt, modifier = Modifier.fillMaxSize())
+                }
+            } else {
+                overlay()
             }
         },
         overlay = {
