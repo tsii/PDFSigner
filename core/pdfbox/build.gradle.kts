@@ -75,6 +75,10 @@ dependencies {
     // (the chain's logic types stay :font-internal; the app composes the chain at assembly).
     implementation(project(":font"))
 
+    // T7: free-text default-size composition over the SAME stage providers — the
+    // factory `freeTextDefaults(PDDocument)` returns :freetext types, so the dep is `api`.
+    api(project(":freetext"))
+
     // JVM battery. The shims provide the minimal android.* surface the port touches on
     // the engine path (Log, AssetManager, Context) — test-only, never production.
     // Shared AcroForm fixtures compile into both test variants via src/fixtures.

@@ -103,4 +103,8 @@ dependencies {
     // fling/page-jump witness on the fake page provider.
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
+
+    // T7 (D-F4-freetext): the free-text engine for the test-only tap hook + Robolectric
+    // tap-type witness; T13 wires the production UI affordances and the surface routing.
+    testImplementation(project(":freetext"))
 }
