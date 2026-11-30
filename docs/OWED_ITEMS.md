@@ -76,3 +76,8 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-65 | REVIEW_FTF_contract.md (`a3eddbc`) | Refusal text says "newer than this codec knows" for any mismatch — probe [B] (marker+v1) reports an older version as "newer" (cosmetic, unreachable) | P3 | Next :session touch |
 | OW-66 | REVIEW_FTF_contract.md (`a3eddbc`) | rebuildItem takes placement.family, not placement.item.family — divergence constructible via the public FreeTextPlacement ctor (engine always sets both identically) | P3 | Next :freetext touch — item-first or documented invariant |
 | OW-67 | REVIEW_FTF_contract.md (`a3eddbc`) | Two guards without witnesses: unknown family tag + older-marked version; resetSize family preservation unasserted (only resize) | P3 | Next :session/:freetext touch |
+| OW-68 | REVIEW_T9_export.md (`bfb5b89`) | Editable free-text /AP writes ISO-8859-1 raw bytes → non-Latin-1 silently "?-corrupted" while flatten fails loudly (asymmetric) | P3 | Next :export touch — unify: fail loudly or encode UTF-16 with BOM per PDF spec |
+| OW-69 | REVIEW_T9_export.md (`bfb5b89`) | Hand-built /AP non-emptiness asserted as presence only; byte-length reload proof only for the checkbox | P3 | Next :export touch |
+| OW-70 | REVIEW_T9_export.md (`bfb5b89`) | Flatten-mode OW-1 witnesses scale 1.0 only (2.0 proven in editable mode) | P3 | Next :export touch — mirror the 2.0 witness in flatten |
+| OW-71 | REVIEW_T9_export.md (`bfb5b89`) | /Ink + /FreeText omit explicit /P; no non-zero-MediaBox-origin witness for annotations | P3 | Next :export touch — set /P + origin witness |
+| OW-72 | REVIEW_T9_export.md (`bfb5b89`) | Editable /AP vs flatten diverge on near-zero stroke width (raw width vs coerceAtLeast(0.05f)) | P3 | Next :export touch — unify the coerce |
