@@ -29,3 +29,6 @@ Thumbs.db
 *.dex
 *.class
 *.log
+
+# Git worktrees for subagent lanes (harness-managed; never tracked)
+wt/
