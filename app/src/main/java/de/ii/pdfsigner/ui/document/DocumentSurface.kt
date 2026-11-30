@@ -494,13 +494,29 @@ class DocumentSurface @JvmOverloads constructor(
     // ------------------------------------------------------------------ touch: surface regime (T3R)
 
     @Suppress("ReturnCount")
+    /**
+     * RV-R2 P2 (surface half): the gesture router hands MID-STREAM events to the
+     * surface (DR-3: no-placement pinches; post-pinch remainders) — streams whose
+     * ACTION_DOWN was claimed elsewhere never anchor the pan. A scroll computed from
+     * the pre-stream anchor would jump-pan the document, so pan/fling require a
+     * DOWN-anchored stream. Normal Browse streams always begin with ACTION_DOWN
+     * (no router) — unchanged behaviour; the FreeText fall-through hands the DOWN
+     * through too (verified: FreeTextDragInput returns false from DOWN when not on
+     * the frame).
+     */
+    private var streamAnchored = false
+
     private fun handleSurfaceTouch(event: MotionEvent): Boolean {
         if (transform == null || !initialized) return false
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) streamAnchored = true
         scaleDetector.onTouchEvent(event)
         gestureDetector.onTouchEvent(event)
+        // Clear AFTER the detector dispatch: onFling fires from the UP processing —
+        // the stream is still anchored while its own UP is being consumed.
         if (event.actionMasked == MotionEvent.ACTION_UP ||
             event.actionMasked == MotionEvent.ACTION_CANCEL
         ) {
+            streamAnchored = false
             // Pan/zoom finished: re-request at the settled state (cheap, cache-backed).
             requestVisibleTiles()
         }
@@ -519,6 +535,9 @@ class DocumentSurface @JvmOverloads constructor(
         }
 
         override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
+            // RV-R2 P2: mid-stream handoffs (DR-3 arbitration) carry no DOWN anchor —
+            // a scroll here would pan from a stale pre-stream position.
+            if (!streamAnchored) return false
             // GestureDetector reports the CONTENT distance (negated finger delta):
             // a finger moving up 25px yields dy = +25 and must move the viewport DOWN
             // the document (scrollY += 25/scale).
@@ -528,6 +547,7 @@ class DocumentSurface @JvmOverloads constructor(
         }
 
         override fun onFling(e1: MotionEvent?, e2: MotionEvent, vX: Float, vY: Float): Boolean {
+            if (!streamAnchored) return false // RV-R2 P2: no DOWN anchor — no fling
             val t = transform ?: return false
             // Fling in document-space points (the scroller's units). GestureDetector
             // reports the FINGER velocity; the scroll position moves opposite to the

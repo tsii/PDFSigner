@@ -64,6 +64,12 @@ class R2GestureWitnessTest {
         ),
     )
 
+    /** The T10 seam: a PFD never read (the fake tile source replaces the renderer). */
+    private fun dummyPfd(): android.os.ParcelFileDescriptor =
+        android.os.ParcelFileDescriptor::class.java
+            .getConstructor(java.io.FileDescriptor::class.java)
+            .newInstance(java.io.FileInputStream(java.io.File("/dev/null")).fd)
+
     // ------------------------------------------------------------------ DR-3: pinch arbitration
 
     private fun twoPointerEvent(action: Int, downTime: Long, t: Long): MotionEvent {
@@ -116,6 +122,153 @@ class R2GestureWitnessTest {
         assertFalse(
             "DR-3: ACTION_CANCEL is not claimed (clean for both consumers)",
             input.onTouchEvent(cancel),
+        )
+    }
+
+    @Test
+    fun `DR-3 RV-R2 P1 - a no-placement pinch never inserts a signature`() {
+        val layout = PageLayout(listOf(PdfRect(0f, 0f, 612f, 792f)))
+        val transform = SurfaceTransform(layout).apply { setViewport(1080f, 1920f) }
+        val controller = SignaturePlacementController()
+        val input = SignaturePlacementInput(appContext, transform, controller)
+        val t = 0L
+
+        // A pinch-zoom stream (the R2 brief's "none -> doc zoom" leg) begins with a
+        // single DOWN... the router feeds the gesture detector (tap tracking starts)
+        input.onTouchEvent(MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, 100f, 200f, 0))
+        // ...then a second finger lands and the multi-pointer stream is handed to the
+        // surface. The RV-R2 P1 risk: the gesture detector still saw the DOWN, so its
+        // UP would fire onSingleTapUp -> insertAt (accidental signature).
+        input.onTouchEvent(
+            twoPointerEvent(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), t, t + 50),
+        )
+        input.onTouchEvent(twoPointerEvent(MotionEvent.ACTION_MOVE, t, t + 70))
+        input.onTouchEvent(twoPointerEvent(MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), t, t + 90))
+        // The pinch's final single-pointer UP: must NOT produce a placement.
+        input.onTouchEvent(MotionEvent.obtain(t, t + 120, MotionEvent.ACTION_UP, 140f, 200f, 0))
+        assertFalse(
+            "RV-R2 P1: a pinch-zoom stream must never insert a signature",
+            controller.activePlacement != null,
+        )
+        // And a fresh tap afterwards still inserts (the suppression resets on DOWN).
+        controller.use(signature())
+        input.onTouchEvent(MotionEvent.obtain(t, t + 200, MotionEvent.ACTION_DOWN, 100f, 200f, 0))
+        input.onTouchEvent(MotionEvent.obtain(t, t + 260, MotionEvent.ACTION_UP, 100f, 200f, 0))
+        assertNotNull(
+            "fresh tap after a pinch still inserts by tap",
+            controller.activePlacement,
+        )
+    }
+
+    @Test
+    fun `DR-3 RV-R2 P2 - the post-pinch remainder does not jump-move the placement`() {
+        val layout = PageLayout(listOf(PdfRect(0f, 0f, 612f, 792f)))
+        val transform = SurfaceTransform(layout)
+        val controller = SignaturePlacementController()
+        val input = SignaturePlacementInput(appContext, transform, controller)
+        val t = 0L
+
+        // Active placement, then a pinch, then leftover single-finger moves: the
+        // gesture detector's anchor is the PRE-pinch DOWN — feeding it the remainder
+        // would fire onScroll with a huge stale delta (one-shot jump).
+        controller.use(signature())
+        controller.insertAt(PageHit(0, PdfPoint(300f, 400f)))
+        val before = controller.activePlacement!!.position
+        input.onTouchEvent(MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, 300f, 400f, 0))
+        input.onTouchEvent(
+            twoPointerEvent(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), t, t + 50),
+        )
+        input.onTouchEvent(twoPointerEvent(MotionEvent.ACTION_MOVE, t, t + 70))
+        input.onTouchEvent(twoPointerEvent(MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), t, t + 90))
+        // Leftover single-finger moves far away: suppressed, not fed to the detector.
+        for (dt in 100..130 step 10) {
+            input.onTouchEvent(MotionEvent.obtain(t, t + dt, MotionEvent.ACTION_MOVE, 260f, 360f, 0))
+        }
+        assertEquals(
+            "RV-R2 P2: no stale-anchor jump-move after a pinch",
+            before,
+            controller.activePlacement!!.position,
+        )
+    }
+
+    @Test
+    fun `DR-3 RV-R2 P2 - the surface does not pan from an unanchored mid-stream handoff`() {
+        // The surface half of the P2 guard: the DR-3 arbitration hands multi-pointer
+        // streams to the surface WITHOUT their ACTION_DOWN (claimed by the router or
+        // by the placement); an unanchored onScroll would jump-pan from the previous
+        // stream's position. Same injection harness as AppInteractionModesTest.
+        de.ii.pdfsigner.saveshare.SaveShareTestSupport.initPortAssets()
+        var dir: File? = File(System.getProperty("user.dir") ?: ".").absoluteFile
+        var root: File? = null
+        while (dir != null) {
+            if (File(dir, "fixtures/out/form.pdf").isFile) { root = dir; break }
+            dir = dir.parentFile
+        }
+        assertNotNull("fixtures/out not found", root)
+        val pdf = root!!.resolve("fixtures/out/form.pdf")
+        class NoTiles(override val pageCount: Int) : de.ii.pdfsigner.core.TileSource {
+            override fun requestTile(request: de.ii.pdfsigner.core.TileRequest, onReady: (de.ii.pdfsigner.core.RenderedTile?) -> Unit) = onReady(null)
+            override fun cancel(request: de.ii.pdfsigner.core.TileRequest) {}
+        }
+        val source = de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource(
+            de.ii.pdfsigner.pdfbox.UriStreamOpener { uri ->
+                java.io.ByteArrayInputStream(java.nio.file.Files.readAllBytes(java.nio.file.Path.of(uri.value.removePrefix("file://"))))
+            },
+        )
+        val document = source.openDocument(de.ii.pdfsigner.core.Uri("file://${pdf.absolutePath}"))
+        val mediaBoxes = (0 until document.pageCount).map { document.mediaBox(it) }
+        val session = de.ii.pdfsigner.ui.document.real.RealDocumentSession(
+            document = document,
+            mediaBoxes = mediaBoxes,
+            pfd = dummyPfd(),
+            tileSourceOverride = NoTiles(document.pageCount),
+        )
+        val graph = de.ii.pdfsigner.ui.app.AppGraph(
+            appContext,
+            DocumentSurface(appContext).also { surface ->
+                surface.attach(NoTiles(document.pageCount), mediaBoxes)
+                surface.measure(
+                    android.view.View.MeasureSpec.makeMeasureSpec(1080, android.view.View.MeasureSpec.EXACTLY),
+                    android.view.View.MeasureSpec.makeMeasureSpec(1920, android.view.View.MeasureSpec.EXACTLY),
+                )
+                surface.layout(0, 0, 1080, 1920)
+            },
+        )
+        graph.injectSessionForTesting(
+            session,
+            android.net.Uri.parse("file://${pdf.absolutePath}"),
+            de.ii.pdfsigner.ui.app.OpenedDocument(
+                fields = emptyList(),
+                initialValues = emptyMap(),
+                freeTextEngine = de.ii.pdfsigner.freetext.FreeTextEngine(
+                    de.ii.pdfsigner.pdfbox.freeTextDefaults(document.pdf),
+                ),
+            ),
+        )
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+
+        val transform = graph.surface.surfaceTransform ?: error("no transform")
+        val before = transform.scrollX
+        // An UNANCHORED two-pointer handoff (router-claimed DOWN, POINTER_DOWN onward
+        // handed to the surface): MOVEs must not pan the document.
+        val props = Array(2) { i ->
+            MotionEvent.PointerProperties().apply { id = i + 1; toolType = MotionEvent.TOOL_TYPE_FINGER }
+        }
+        val coords = Array(2) { i ->
+            MotionEvent.PointerCoords().apply { x = 200f + 100f * i; y = 400f; pressure = 1f }
+        }
+        graph.surface.dispatchTouchEvent(
+            twoPointerEvent(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), 0L, 50L),
+        )
+        for (dt in 60..120 step 20) {
+            graph.surface.dispatchTouchEvent(
+                MotionEvent.obtain(0L, dt.toLong(), MotionEvent.ACTION_MOVE, 2, props, coords, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0),
+            )
+        }
+        assertEquals(
+            "RV-R2 P2: unanchored mid-stream MOVEs do not pan the document",
+            before,
+            graph.surface.surfaceTransform!!.scrollX,
         )
     }
 
