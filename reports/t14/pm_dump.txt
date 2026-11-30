@@ -1,0 +1,2228 @@
+DUMP OF SERVICE package:
+Activity Resolver Table:
+  Full MIME Types:
+      application/pdf:
+        b6b8746 de.ii.pdfsigner/.MainActivity filter 8a2ae34
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+        b6b8746 de.ii.pdfsigner/.MainActivity filter e90345d
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/pdf"
+
+  Base MIME Types:
+      application:
+        b6b8746 de.ii.pdfsigner/.MainActivity filter 8a2ae34
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+        b6b8746 de.ii.pdfsigner/.MainActivity filter e90345d
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/pdf"
+
+  Schemes:
+      file:
+        b6b8746 de.ii.pdfsigner/.MainActivity filter 8a2ae34
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+      content:
+        b6b8746 de.ii.pdfsigner/.MainActivity filter 8a2ae34
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        b6b8746 de.ii.pdfsigner/.MainActivity filter 6241d07
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+  MIME Typed Actions:
+      android.intent.action.SEND:
+        b6b8746 de.ii.pdfsigner/.MainActivity filter e90345d
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/pdf"
+      android.intent.action.VIEW:
+        b6b8746 de.ii.pdfsigner/.MainActivity filter 8a2ae34
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        48d1d2 de.ii.pdfsigner/androidx.profileinstaller.ProfileInstallReceiver filter 820b959
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        48d1d2 de.ii.pdfsigner/androidx.profileinstaller.ProfileInstallReceiver filter 95b82a3
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        48d1d2 de.ii.pdfsigner/androidx.profileinstaller.ProfileInstallReceiver filter ad679a0
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        48d1d2 de.ii.pdfsigner/androidx.profileinstaller.ProfileInstallReceiver filter 23e391e
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (309932b):
+    sourcePackage=de.ii.pdfsigner
+    uid=10156 gids=[] type=0 prot=signature
+    perm=PermissionInfo{7c4179 de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  de.ii.pdfsigner/androidx.core.content.FileProvider:
+    Provider{d70eebe de.ii.pdfsigner/androidx.core.content.FileProvider}
+  de.ii.pdfsigner/androidx.startup.InitializationProvider:
+    Provider{6c7bb1f de.ii.pdfsigner/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [de.ii.pdfsigner.fileprovider]:
+    Provider{d70eebe de.ii.pdfsigner/androidx.core.content.FileProvider}
+      applicationInfo=ApplicationInfo{42cf388 de.ii.pdfsigner}
+  [de.ii.pdfsigner.androidx-startup]:
+    Provider{6c7bb1f de.ii.pdfsigner/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{c875121 de.ii.pdfsigner}
+
+Key Set Manager:
+  [de.ii.pdfsigner]
+      Signing KeySets: 23
+
+Packages:
+  Package [de.ii.pdfsigner] (dc938ca):
+    appId=10156
+    pccId=-1
+    pkg=Package{436ea3b de.ii.pdfsigner}
+    codePath=/data/app/~~DwTVtnM9uXSVr4UgSq7aQA==/de.ii.pdfsigner-AyatwCSJnX48d1M4Us1t2A==
+    resourcePath=/data/app/~~DwTVtnM9uXSVr4UgSq7aQA==/de.ii.pdfsigner-AyatwCSJnX48d1M4Us1t2A==
+    legacyNativeLibraryDir=/data/app/~~DwTVtnM9uXSVr4UgSq7aQA==/de.ii.pdfsigner-AyatwCSJnX48d1M4Us1t2A==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=x86_64
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=37 targetSdk=37
+    minExtensionVersions=[]
+    versionName=0.1.0
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-11-30 15:10:55
+    lastUpdateTime=2026-11-30 15:10:55
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{814836e version:2, signatures:[2fef786f], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+    User 0: ceDataInode=14979 deDataInode=22751 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/de.ii.pdfsigner
+      firstInstallTime=2026-11-30 10:39:21
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-3huV.frro
+        /data/resource-cache/com.android.systemui-accent-Fg3J.frro
+        /data/resource-cache/com.android.systemui-dynamic-OZa6.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      runtime permissions:
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.android.settings.intelligence:
+      de.ii.pdfsigner
+  queryable via interaction:
+    User 0:
+  queryable via uses-library:
+
+Dexopt state:
+  [de.ii.pdfsigner]
+    path: /data/app/~~DwTVtnM9uXSVr4UgSq7aQA==/de.ii.pdfsigner-AyatwCSJnX48d1M4Us1t2A==/base.apk
+      x86_64: [status=run-from-apk] [reason=unknown] [primary-abi]
+        [location is error]
+
+DUMP OF SERVICE activity:
+ACTIVITY MANAGER SETTINGS (dumpsys activity settings) activity_manager_constants:
+  max_cached_processes=1024
+  background_settle_time=60000
+  fgservice_min_shown_time=2000
+  fgservice_min_report_time=3000
+  fgservice_screen_on_before_time=1000
+  fgservice_screen_on_after_time=5000
+  fgs_boot_completed_allowlist=1073743640
+  content_provider_retain_time=20000
+  gc_timeout=5000
+  gc_min_interval=60000
+  force_bg_check_on_restricted=true
+  full_pss_min_interval=1200000
+  full_pss_lowered_interval=300000
+  power_check_interval=300000
+  power_check_max_cpu_1=25
+  power_check_max_cpu_2=25
+  power_check_max_cpu_3=10
+  power_check_max_cpu_4=2
+  service_usage_interaction_time=1800000
+  service_usage_interaction_time_post_s=60000
+  usage_stats_interaction_interval=7200000
+  usage_stats_interaction_interval_post_s=600000
+  service_restart_duration=1000
+  service_reset_run_duration=60000
+  service_restart_duration_factor=4
+  service_min_restart_time_between=10000
+  service_max_inactivity=1800000
+  service_bg_start_timeout=15000
+  service_bg_activity_start_timeout=10000
+  service_crash_restart_duration=1800000
+  service_crash_max_retry=16
+  process_start_async=true
+  memory_info_throttle_time=300000
+  top_to_fgs_grace_duration=15000
+  top_to_almost_perceptible_grace_duration=15000
+  min_crash_interval=120000
+  process_crash_count_reset_interval=43200000
+  process_crash_count_limit=12
+  imperceptible_kill_exempt_proc_states=[0, 1, 2, 4, 12]
+  imperceptible_kill_exempt_packages=[]
+  min_assoc_log_duration=300000
+  binder_heavy_hitter_watcher_enabled=false
+  binder_heavy_hitter_watcher_batchsize=2000
+  binder_heavy_hitter_watcher_threshold=0.333
+  binder_heavy_hitter_auto_sampler_enabled=false
+  binder_heavy_hitter_auto_sampler_batchsize=400
+  binder_heavy_hitter_auto_sampler_threshold=0.333
+  max_phantom_processes=32
+  boot_time_temp_allowlist_duration=20000
+  fg_to_bg_fgs_grace_duration=5000
+  fgs_start_foreground_timeout=10000
+  default_background_activity_starts_enabled=false
+  default_background_fgs_starts_restriction_enabled=true
+  default_fgs_starts_restriction_enabled=true
+  default_fgs_starts_restriction_notification_enabled=false
+  default_fgs_starts_restriction_check_caller_target_sdk=true
+  fgs_atom_sample_rate=1.0
+  fgs_start_allowed_log_sample_rate=0.25
+  fgs_start_denied_log_sample_rate=1.0
+  push_messaging_over_quota_behavior=1
+  fgs_allow_opt_out=false
+  enable_experimental_component_alias=false
+  component_alias_overrides=
+  defer_boot_completed_broadcast=6
+  prioritize_alarm_broadcasts=true
+  no_kill_cached_processes_until_boot_completed=true
+  no_kill_cached_processes_post_boot_completed_duration_millis=600000
+  max_empty_time_millis=3600000000
+  service_start_foreground_timeout_ms=30000
+  service_start_foreground_anr_delay_ms=10000
+  service_bind_almost_perceptible_timeout_ms=15000
+  network_access_timeout_ms=200
+  max_service_connections_per_process=3000
+  proactive_kills_enabled=false
+  low_swap_threshold_percent=0.1
+  deferred_fgs_notifications_enabled=true
+  deferred_fgs_notifications_api_gated=false
+  deferred_fgs_notification_interval=10000
+  deferred_fgs_notification_interval_for_short=10000
+  deferred_fgs_notification_exclusion_time=120000
+  deferred_fgs_notification_exclusion_time_for_short=120000
+  system_exempt_power_restrictions_enabled=true
+  short_fgs_timeout_duration=180000
+  short_fgs_proc_state_extra_wait_duration=5000
+  short_fgs_anr_extra_wait_duration=10000
+  media_processing_fgs_timeout_duration=21600000
+  data_sync_fgs_timeout_duration=21600000
+  fgs_crash_extra_wait_duration=10000
+  use_tiered_cached_adj=false
+  tiered_cached_adj_decay_time=60000
+  tiered_cached_adj_ui_tier_size=10
+  freezer_cutoff_adj=900
+  disable_app_profiler_pss_profiling=false
+  pss_to_rss_threshold_modifier=1.5
+  max_previous_time=60000
+  enable_batching_oom_adj=true
+
+  mCustomizedMaxCachedProcesses=1024
+  CUR_MAX_CACHED_PROCESSES=1024
+  CUR_MAX_EMPTY_PROCESSES=512
+  CUR_TRIM_EMPTY_PROCESSES=256
+  CUR_TRIM_CACHED_PROCESSES=170
+  ENABLE_WAIT_FOR_FINISH_ATTACH_APPLICATION=true
+  follow_up_oomadj_update_wait_duration=1000
+  proc_state_debug_uids={}
+    uid-state-delay=0
+    proc-state-delay=0
+Compaction settings
+  use_compaction=true
+  compact_throttle_1=5000
+  compact_throttle_2=10000
+  compact_throttle_3=500
+  compact_throttle_4=10000
+  compact_throttle_min_oom_adj=900
+  compact_throttle_max_oom_adj=999
+  zram_writeback_enabled=false
+  zram_writeback_wait_seconds=600
+  zram_writeback_oom_adj=249
+  zram_writeback_threshold_kb=153600
+  zram_writeback_gpu_mem_threshold_kb=60
+  zram_writeback_dmabuf_mem_threshold_kb=0
+  compact_statsd_sample_rate=0.1
+  compact_full_rss_throttle_kb=12000
+  compact_full_delta_rss_throttle_kb=8000
+  compact_proc_state_throttle=[11]
+ Per-Process Compaction Stats
+-----com.android.quicksearchbox-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2556
+    Total Physical ZRAM Consumed (KB): 716
+    Total Anon Memory Freed (KB): 1840
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05349966510381782
+    Max Swap Efficiency: 0.05349966510381782
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.038513060951105155
+    Max Compaction Efficiency: 0.038513060951105155
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7198748043818466
+    Avg Anon Mem Freed/Compaction (KB) : 1840
+    Compaction Cost (ms/MB): 3.3391304347826085
+
+-----com.android.printspooler-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2712
+    Total Physical ZRAM Consumed (KB): 752
+    Total Anon Memory Freed (KB): 1960
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05669370348691362
+    Max Swap Efficiency: 0.05669370348691362
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.040973325528890374
+    Max Compaction Efficiency: 0.040973325528890374
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7227138643067846
+    Avg Anon Mem Freed/Compaction (KB) : 1960
+    Compaction Cost (ms/MB): 3.657142857142857
+
+-----com.android.carrierdefaultapp-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2844
+    Total Physical ZRAM Consumed (KB): 960
+    Total Anon Memory Freed (KB): 1884
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.059304362332137796
+    Max Swap Efficiency: 0.059304362332137796
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03928601217782968
+    Max Compaction Efficiency: 0.03928601217782968
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6624472573839663
+    Avg Anon Mem Freed/Compaction (KB) : 1884
+    Compaction Cost (ms/MB): 3.261146496815287
+
+-----com.android.photopicker-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2908
+    Total Physical ZRAM Consumed (KB): 820
+    Total Anon Memory Freed (KB): 2088
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.06053792988591889
+    Max Swap Efficiency: 0.06053792988591889
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.04346739945041219
+    Max Compaction Efficiency: 0.04346739945041219
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7180192572214581
+    Avg Anon Mem Freed/Compaction (KB) : 2088
+    Compaction Cost (ms/MB): 3.4329501915708813
+
+-----com.android.externalstorage-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/2)
+    Throttled:
+       Some: 0 Full: 1
+    Throttled by Type:
+       NoPid: 0 OomAdj: 0 Time: 0 RSS: 1 Misc: 0 Unaccounted: 0
+    Throttle Percentage: 50.0
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2540
+    Total Physical ZRAM Consumed (KB): 732
+    Total Anon Memory Freed (KB): 1808
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05322715842414082
+    Max Swap Efficiency: 0.05322715842414082
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03788767812238055
+    Max Compaction Efficiency: 0.03788767812238055
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7118110236220472
+    Avg Anon Mem Freed/Compaction (KB) : 1808
+    Compaction Cost (ms/MB): 2.831858407079646
+
+-----com.android.documentsui-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 4848
+    Total Physical ZRAM Consumed (KB): 1296
+    Total Anon Memory Freed (KB): 3552
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.09827292629530528
+    Max Swap Efficiency: 0.09827292629530528
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.0720019459985405
+    Max Compaction Efficiency: 0.0720019459985405
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7326732673267327
+    Avg Anon Mem Freed/Compaction (KB) : 3552
+    Compaction Cost (ms/MB): 1.7297297297297298
+
+-----com.android.traceur-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2676
+    Total Physical ZRAM Consumed (KB): 804
+    Total Anon Memory Freed (KB): 1872
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05593645484949833
+    Max Swap Efficiency: 0.05593645484949833
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.0391304347826087
+    Max Compaction Efficiency: 0.0391304347826087
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6995515695067265
+    Avg Anon Mem Freed/Compaction (KB) : 1872
+    Compaction Cost (ms/MB): 2.735042735042735
+
+-----.adservices-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2644
+    Total Physical ZRAM Consumed (KB): 820
+    Total Anon Memory Freed (KB): 1824
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.055323066622028794
+    Max Swap Efficiency: 0.055323066622028794
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.0381653833277536
+    Max Compaction Efficiency: 0.0381653833277536
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6898638426626325
+    Avg Anon Mem Freed/Compaction (KB) : 1824
+    Compaction Cost (ms/MB): 2.807017543859649
+
+-----com.android.cellbroadcastreceiver.module-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 3908
+    Total Physical ZRAM Consumed (KB): 1080
+    Total Anon Memory Freed (KB): 2828
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.08045787696615334
+    Max Swap Efficiency: 0.08045787696615334
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.05822284443712427
+    Max Compaction Efficiency: 0.05822284443712427
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7236438075742068
+    Avg Anon Mem Freed/Compaction (KB) : 2828
+    Compaction Cost (ms/MB): 2.5346534653465347
+
+-----com.android.imsserviceentitlement-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2952
+    Total Physical ZRAM Consumed (KB): 968
+    Total Anon Memory Freed (KB): 1984
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.061474385672636404
+    Max Swap Efficiency: 0.061474385672636404
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.04131611828404831
+    Max Compaction Efficiency: 0.04131611828404831
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6720867208672087
+    Avg Anon Mem Freed/Compaction (KB) : 1984
+    Compaction Cost (ms/MB): 3.096774193548387
+
+-----com.android.calendar-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2692
+    Total Physical ZRAM Consumed (KB): 836
+    Total Anon Memory Freed (KB): 1856
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.056445525455002935
+    Max Swap Efficiency: 0.056445525455002935
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.0389163801056781
+    Max Compaction Efficiency: 0.0389163801056781
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6894502228826151
+    Avg Anon Mem Freed/Compaction (KB) : 1856
+    Compaction Cost (ms/MB): 2.7586206896551726
+
+-----com.android.camera2-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2596
+    Total Physical ZRAM Consumed (KB): 968
+    Total Anon Memory Freed (KB): 1628
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.0544280442804428
+    Max Swap Efficiency: 0.0544280442804428
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03413284132841329
+    Max Compaction Efficiency: 0.03413284132841329
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6271186440677966
+    Avg Anon Mem Freed/Compaction (KB) : 1628
+    Compaction Cost (ms/MB): 2.515970515970516
+
+-----com.android.contacts-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2892
+    Total Physical ZRAM Consumed (KB): 920
+    Total Anon Memory Freed (KB): 1972
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.060471729675476746
+    Max Swap Efficiency: 0.060471729675476746
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.04123452659752425
+    Max Compaction Efficiency: 0.04123452659752425
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.681881051175657
+    Avg Anon Mem Freed/Compaction (KB) : 1972
+    Compaction Cost (ms/MB): 2.5963488843813387
+
+-----com.android.devicediagnostics-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2712
+    Total Physical ZRAM Consumed (KB): 840
+    Total Anon Memory Freed (KB): 1872
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05681722953155116
+    Max Swap Efficiency: 0.05681722953155116
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03921897259699992
+    Max Compaction Efficiency: 0.03921897259699992
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6902654867256637
+    Avg Anon Mem Freed/Compaction (KB) : 1872
+    Compaction Cost (ms/MB): 2.735042735042735
+
+-----com.android.federatedcompute.services-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2636
+    Total Physical ZRAM Consumed (KB): 700
+    Total Anon Memory Freed (KB): 1936
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05530379321920107
+    Max Swap Efficiency: 0.05530379321920107
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.04061765693185633
+    Max Compaction Efficiency: 0.04061765693185633
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7344461305007588
+    Avg Anon Mem Freed/Compaction (KB) : 1936
+    Compaction Cost (ms/MB): 2.115702479338843
+
+-----com.android.healthconnect.controller-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2952
+    Total Physical ZRAM Consumed (KB): 960
+    Total Anon Memory Freed (KB): 1992
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.0613823504948848
+    Max Swap Efficiency: 0.0613823504948848
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.041420610496548285
+    Max Compaction Efficiency: 0.041420610496548285
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6747967479674797
+    Avg Anon Mem Freed/Compaction (KB) : 1992
+    Compaction Cost (ms/MB): 3.5983935742971886
+
+-----com.android.permissioncontroller-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (2/2)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 8560
+    Total Physical ZRAM Consumed (KB): 2020
+    Total Anon Memory Freed (KB): 6540
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.08775526941687854
+    Max Swap Efficiency: 0.10887678256689633
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.06704666611990487
+    Max Compaction Efficiency: 0.0714629065854831
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.764018691588785
+    Avg Anon Mem Freed/Compaction (KB) : 3270
+    Compaction Cost (ms/MB): 1.8788990825688074
+
+-----com.android.managedprovisioning-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2820
+    Total Physical ZRAM Consumed (KB): 924
+    Total Anon Memory Freed (KB): 1896
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05873531617095726
+    Max Swap Efficiency: 0.05873531617095726
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03949012746813297
+    Max Compaction Efficiency: 0.03949012746813297
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.672340425531915
+    Avg Anon Mem Freed/Compaction (KB) : 1896
+    Compaction Cost (ms/MB): 3.240506329113924
+
+-----com.android.ondevicepersonalization.services-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2816
+    Total Physical ZRAM Consumed (KB): 816
+    Total Anon Memory Freed (KB): 2000
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05891706418947192
+    Max Swap Efficiency: 0.05891706418947192
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.04184450581638631
+    Max Compaction Efficiency: 0.04184450581638631
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7102272727272727
+    Avg Anon Mem Freed/Compaction (KB) : 2000
+    Compaction Cost (ms/MB): 2.048
+
+-----com.android.packageinstaller-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2668
+    Total Physical ZRAM Consumed (KB): 836
+    Total Anon Memory Freed (KB): 1832
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05593291404612159
+    Max Swap Efficiency: 0.05593291404612159
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03840670859538784
+    Max Compaction Efficiency: 0.03840670859538784
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.686656671664168
+    Avg Anon Mem Freed/Compaction (KB) : 1832
+    Compaction Cost (ms/MB): 2.2358078602620086
+
+-----com.android.providers.calendar-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 3320
+    Total Physical ZRAM Consumed (KB): 1020
+    Total Anon Memory Freed (KB): 2300
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.06913785922532278
+    Max Swap Efficiency: 0.06913785922532278
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.04789670970428988
+    Max Compaction Efficiency: 0.04789670970428988
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6927710843373494
+    Avg Anon Mem Freed/Compaction (KB) : 2300
+    Compaction Cost (ms/MB): 2.226086956521739
+
+-----com.android.rkpdapp-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 7288
+    Total Physical ZRAM Consumed (KB): 2352
+    Total Anon Memory Freed (KB): 4936
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.14109811817548207
+    Max Swap Efficiency: 0.14109811817548207
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.09556261132192365
+    Max Compaction Efficiency: 0.09556261132192365
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.677277716794731
+    Avg Anon Mem Freed/Compaction (KB) : 4936
+    Compaction Cost (ms/MB): 2.282009724473258
+
+-----com.android.shell-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2684
+    Total Physical ZRAM Consumed (KB): 872
+    Total Anon Memory Freed (KB): 1812
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.056277782437306044
+    Max Swap Efficiency: 0.056277782437306044
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03799379350834522
+    Max Compaction Efficiency: 0.03799379350834522
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6751117734724292
+    Avg Anon Mem Freed/Compaction (KB) : 1812
+    Compaction Cost (ms/MB): 2.260485651214128
+
+-----com.android.statementservice-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 4976
+    Total Physical ZRAM Consumed (KB): 1592
+    Total Anon Memory Freed (KB): 3384
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.0999839254139206
+    Max Swap Efficiency: 0.0999839254139206
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.06799549911589776
+    Max Compaction Efficiency: 0.06799549911589776
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.680064308681672
+    Avg Anon Mem Freed/Compaction (KB) : 3384
+    Compaction Cost (ms/MB): 3.0260047281323876
+
+-----com.android.messaging-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 4984
+    Total Physical ZRAM Consumed (KB): 1472
+    Total Anon Memory Freed (KB): 3512
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.10089885820714228
+    Max Swap Efficiency: 0.10089885820714228
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.07109887440278564
+    Max Compaction Efficiency: 0.07109887440278564
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7046548956661316
+    Avg Anon Mem Freed/Compaction (KB) : 3512
+    Compaction Cost (ms/MB): 2.3325740318906605
+
+-----android.process.acore-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/6)
+    Throttled:
+       Some: 0 Full: 5
+    Throttled by Type:
+       NoPid: 0 OomAdj: 0 Time: 0 RSS: 5 Misc: 0 Unaccounted: 0
+    Throttle Percentage: 83.33333333333334
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 8180
+    Total Physical ZRAM Consumed (KB): 2732
+    Total Anon Memory Freed (KB): 5448
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.15689734540432715
+    Max Swap Efficiency: 0.15689734540432715
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.1044959337118306
+    Max Compaction Efficiency: 0.1044959337118306
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6660146699266504
+    Avg Anon Mem Freed/Compaction (KB) : 5448
+    Compaction Cost (ms/MB): 3.0073421439060204
+
+-----com.android.keychain-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2956
+    Total Physical ZRAM Consumed (KB): 908
+    Total Anon Memory Freed (KB): 2048
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.061768639251086596
+    Max Swap Efficiency: 0.061768639251086596
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.042795051822133064
+    Max Compaction Efficiency: 0.042795051822133064
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6928281461434371
+    Avg Anon Mem Freed/Compaction (KB) : 2048
+    Compaction Cost (ms/MB): 2.5
+
+-----com.android.settings-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 6372
+    Total Physical ZRAM Consumed (KB): 2036
+    Total Anon Memory Freed (KB): 4336
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.1263082778306375
+    Max Swap Efficiency: 0.1263082778306375
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.08594988899460831
+    Max Compaction Efficiency: 0.08594988899460831
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6804770872567483
+    Avg Anon Mem Freed/Compaction (KB) : 4336
+    Compaction Cost (ms/MB): 2.5977859778597785
+
+-----com.android.dynsystem:dynsystem-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2592
+    Total Physical ZRAM Consumed (KB): 792
+    Total Anon Memory Freed (KB): 1800
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05444920594907991
+    Max Swap Efficiency: 0.05444920594907991
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03781194857574994
+    Max Compaction Efficiency: 0.03781194857574994
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6944444444444444
+    Avg Anon Mem Freed/Compaction (KB) : 1800
+    Compaction Cost (ms/MB): 2.2755555555555556
+
+-----com.android.dynsystem-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2604
+    Total Physical ZRAM Consumed (KB): 876
+    Total Anon Memory Freed (KB): 1728
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.05464159811985899
+    Max Swap Efficiency: 0.05464159811985899
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.03625986234681887
+    Max Compaction Efficiency: 0.03625986234681887
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.663594470046083
+    Avg Anon Mem Freed/Compaction (KB) : 1728
+    Compaction Cost (ms/MB): 2.3703703703703702
+
+-----com.android.localtransport-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 2188
+    Total Physical ZRAM Consumed (KB): 720
+    Total Anon Memory Freed (KB): 1468
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.04635986100516993
+    Max Swap Efficiency: 0.04635986100516993
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.031104330875497924
+    Max Compaction Efficiency: 0.031104330875497924
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.6709323583180987
+    Avg Anon Mem Freed/Compaction (KB) : 1468
+    Compaction Cost (ms/MB): 2.092643051771117
+
+-----android.process.media-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 6188
+    Total Physical ZRAM Consumed (KB): 1176
+    Total Anon Memory Freed (KB): 5012
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.12282651845970623
+    Max Swap Efficiency: 0.12282651845970623
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.09948392219134577
+    Max Compaction Efficiency: 0.09948392219134577
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.8099547511312217
+    Avg Anon Mem Freed/Compaction (KB) : 5012
+    Compaction Cost (ms/MB): 1.6344772545889865
+
+-----com.android.dialer-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (1/1)
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 4112
+    Total Physical ZRAM Consumed (KB): 720
+    Total Anon Memory Freed (KB): 3392
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.08452557145206381
+    Max Swap Efficiency: 0.08452557145206381
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.06972537411609933
+    Max Compaction Efficiency: 0.06972537411609933
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.8249027237354085
+    Avg Anon Mem Freed/Compaction (KB) : 3392
+    Compaction Cost (ms/MB): 1.8113207547169812
+
+
+ Per-Source Compaction Stats
+-----APP-----
+    Performed / Requested:
+      Some: (0/0)
+      Full: (34/40)
+    Throttled:
+       Some: 0 Full: 6
+    Throttled by Type:
+       NoPid: 0 OomAdj: 0 Time: 0 RSS: 6 Misc: 0 Unaccounted: 0
+    Throttle Percentage: 15.0
+    -----Memory Stats----
+    Total Delta Anon RSS (KB) : 122376
+    Total Physical ZRAM Consumed (KB): 36036
+    Total Anon Memory Freed (KB): 86340
+    Avg Swap Efficiency (KB) (Delta Anon RSS/Orig Anon RSS): 0.07429857857887029
+    Max Swap Efficiency: 0.15689734540432715
+    Avg Compaction Efficiency (Anon Freed/Anon RSS): 0.052419913009901134
+    Max Compaction Efficiency: 0.1044959337118306
+    Avg Compression Ratio (1 - ZRAM Consumed/DeltaAnonRSS): 0.7055304961757207
+    Avg Anon Mem Freed/Compaction (KB) : 2539
+    Compaction Cost (ms/MB): 2.5024785730831596
+
+
+Total Compactions Performed by profile: 0 some, 34 full
+Total compactions downgraded: 0
+Total compactions cancelled by reason: 
+
+ System Compaction Memory Stats
+    Compactions Performed: 0
+    Total Memory Freed (KB): 0
+    Avg Mem Freed per Compact (KB): 0.0
+
+  Tracking last compaction stats for 33 processes.
+Last Compaction per process stats:
+    (ProcessName,Source,DeltaAnonRssKBs,ZramConsumedKBs,AnonMemFreedKBs,SwapEfficiency,CompactEfficiency,CompactCost(ms/MB),procState,oomAdj,oomAdjReason)
+    (com.android.quicksearchbox,APP,2556,716,1840,0.05349966510381782,0.038513060951105155,3.3391304347826085,19,905,updateOomAdj_meh)
+    (com.android.printspooler,APP,2712,752,1960,0.05669370348691362,0.040973325528890374,3.657142857142857,19,905,updateOomAdj_meh)
+    (com.android.carrierdefaultapp,APP,2844,960,1884,0.059304362332137796,0.03928601217782968,3.261146496815287,19,905,updateOomAdj_meh)
+    (com.android.photopicker,APP,2908,820,2088,0.06053792988591889,0.04346739945041219,3.4329501915708813,19,915,updateOomAdj_meh)
+    (com.android.externalstorage,APP,2540,732,1808,0.05322715842414082,0.03788767812238055,2.831858407079646,19,915,updateOomAdj_meh)
+    (com.android.documentsui,APP,4848,1296,3552,0.09827292629530528,0.0720019459985405,1.7297297297297298,19,905,updateOomAdj_meh)
+    (com.android.traceur,APP,2676,804,1872,0.05593645484949833,0.0391304347826087,2.735042735042735,19,905,updateOomAdj_meh)
+    (.adservices,APP,2644,820,1824,0.055323066622028794,0.0381653833277536,2.807017543859649,19,905,updateOomAdj_meh)
+    (com.android.cellbroadcastreceiver.module,APP,3908,1080,2828,0.08045787696615334,0.05822284443712427,2.5346534653465347,19,905,updateOomAdj_meh)
+    (com.android.imsserviceentitlement,APP,2952,968,1984,0.061474385672636404,0.04131611828404831,3.096774193548387,19,905,updateOomAdj_meh)
+    (com.android.calendar,APP,2692,836,1856,0.056445525455002935,0.0389163801056781,2.7586206896551726,19,905,updateOomAdj_meh)
+    (com.android.camera2,APP,2596,968,1628,0.0544280442804428,0.03413284132841329,2.515970515970516,19,905,updateOomAdj_meh)
+    (com.android.contacts,APP,2892,920,1972,0.060471729675476746,0.04123452659752425,2.5963488843813387,19,905,updateOomAdj_meh)
+    (com.android.devicediagnostics,APP,2712,840,1872,0.05681722953155116,0.03921897259699992,2.735042735042735,19,905,updateOomAdj_meh)
+    (com.android.federatedcompute.services,APP,2636,700,1936,0.05530379321920107,0.04061765693185633,2.115702479338843,19,905,updateOomAdj_meh)
+    (com.android.healthconnect.controller,APP,2952,960,1992,0.0613823504948848,0.041420610496548285,3.5983935742971886,19,905,updateOomAdj_meh)
+    (com.android.managedprovisioning,APP,2820,924,1896,0.05873531617095726,0.03949012746813297,3.240506329113924,19,905,updateOomAdj_meh)
+    (com.android.ondevicepersonalization.services,APP,2816,816,2000,0.05891706418947192,0.04184450581638631,2.048,19,905,updateOomAdj_meh)
+    (com.android.packageinstaller,APP,2668,836,1832,0.05593291404612159,0.03840670859538784,2.2358078602620086,19,905,updateOomAdj_meh)
+    (com.android.providers.calendar,APP,3320,1020,2300,0.06913785922532278,0.04789670970428988,2.226086956521739,19,905,updateOomAdj_meh)
+    (com.android.rkpdapp,APP,7288,2352,4936,0.14109811817548207,0.09556261132192365,2.282009724473258,19,905,updateOomAdj_meh)
+    (com.android.shell,APP,2684,872,1812,0.056277782437306044,0.03799379350834522,2.260485651214128,19,905,updateOomAdj_meh)
+    (com.android.statementservice,APP,4976,1592,3384,0.0999839254139206,0.06799549911589776,3.0260047281323876,19,905,updateOomAdj_meh)
+    (com.android.messaging,APP,4984,1472,3512,0.10089885820714228,0.07109887440278564,2.3325740318906605,19,905,updateOomAdj_meh)
+    (android.process.acore,APP,8180,2732,5448,0.15689734540432715,0.1044959337118306,3.0073421439060204,19,905,updateOomAdj_meh)
+    (com.android.keychain,APP,2956,908,2048,0.061768639251086596,0.042795051822133064,2.5,19,905,updateOomAdj_meh)
+    (com.android.settings,APP,6372,2036,4336,0.1263082778306375,0.08594988899460831,2.5977859778597785,19,905,updateOomAdj_meh)
+    (com.android.dynsystem:dynsystem,APP,2592,792,1800,0.05444920594907991,0.03781194857574994,2.2755555555555556,19,905,updateOomAdj_meh)
+    (com.android.dynsystem,APP,2604,876,1728,0.05464159811985899,0.03625986234681887,2.3703703703703702,19,905,updateOomAdj_meh)
+    (com.android.localtransport,APP,2188,720,1468,0.04635986100516993,0.031104330875497924,2.092643051771117,19,915,updateOomAdj_meh)
+    (android.process.media,APP,6188,1176,5012,0.12282651845970623,0.09948392219134577,1.6344772545889865,19,905,updateOomAdj_meh)
+    (com.android.permissioncontroller,APP,3124,152,2972,0.06560819892473119,0.062415994623655914,1.3781965006729475,19,905,updateOomAdj_meh)
+    (com.android.dialer,APP,4112,720,3392,0.08452557145206381,0.06972537411609933,1.8113207547169812,19,905,updateOomAdj_meh)
+
+Last 20 Compactions Stats:
+    (ProcessName,Source,DeltaAnonRssKBs,ZramConsumedKBs,AnonMemFreedKBs,SwapEfficiency,CompactEfficiency,CompactCost(ms/MB),procState,oomAdj,oomAdjReason)
+    (com.android.federatedcompute.services,APP,2636,700,1936,0.05530379321920107,0.04061765693185633,2.115702479338843,19,905,updateOomAdj_meh)
+    (com.android.healthconnect.controller,APP,2952,960,1992,0.0613823504948848,0.041420610496548285,3.5983935742971886,19,905,updateOomAdj_meh)
+    (com.android.permissioncontroller,APP,5436,1868,3568,0.10887678256689633,0.0714629065854831,2.295964125560538,19,905,updateOomAdj_meh)
+    (com.android.managedprovisioning,APP,2820,924,1896,0.05873531617095726,0.03949012746813297,3.240506329113924,19,905,updateOomAdj_meh)
+    (com.android.ondevicepersonalization.services,APP,2816,816,2000,0.05891706418947192,0.04184450581638631,2.048,19,905,updateOomAdj_meh)
+    (com.android.packageinstaller,APP,2668,836,1832,0.05593291404612159,0.03840670859538784,2.2358078602620086,19,905,updateOomAdj_meh)
+    (com.android.providers.calendar,APP,3320,1020,2300,0.06913785922532278,0.04789670970428988,2.226086956521739,19,905,updateOomAdj_meh)
+    (com.android.rkpdapp,APP,7288,2352,4936,0.14109811817548207,0.09556261132192365,2.282009724473258,19,905,updateOomAdj_meh)
+    (com.android.shell,APP,2684,872,1812,0.056277782437306044,0.03799379350834522,2.260485651214128,19,905,updateOomAdj_meh)
+    (com.android.statementservice,APP,4976,1592,3384,0.0999839254139206,0.06799549911589776,3.0260047281323876,19,905,updateOomAdj_meh)
+    (com.android.messaging,APP,4984,1472,3512,0.10089885820714228,0.07109887440278564,2.3325740318906605,19,905,updateOomAdj_meh)
+    (android.process.acore,APP,8180,2732,5448,0.15689734540432715,0.1044959337118306,3.0073421439060204,19,905,updateOomAdj_meh)
+    (com.android.keychain,APP,2956,908,2048,0.061768639251086596,0.042795051822133064,2.5,19,905,updateOomAdj_meh)
+    (com.android.settings,APP,6372,2036,4336,0.1263082778306375,0.08594988899460831,2.5977859778597785,19,905,updateOomAdj_meh)
+    (com.android.dynsystem:dynsystem,APP,2592,792,1800,0.05444920594907991,0.03781194857574994,2.2755555555555556,19,905,updateOomAdj_meh)
+    (com.android.dynsystem,APP,2604,876,1728,0.05464159811985899,0.03625986234681887,2.3703703703703702,19,905,updateOomAdj_meh)
+    (com.android.localtransport,APP,2188,720,1468,0.04635986100516993,0.031104330875497924,2.092643051771117,19,915,updateOomAdj_meh)
+    (android.process.media,APP,6188,1176,5012,0.12282651845970623,0.09948392219134577,1.6344772545889865,19,905,updateOomAdj_meh)
+    (com.android.permissioncontroller,APP,3124,152,2972,0.06560819892473119,0.062415994623655914,1.3781965006729475,19,905,updateOomAdj_meh)
+    (com.android.dialer,APP,4112,720,3392,0.08452557145206381,0.06972537411609933,1.8113207547169812,19,905,updateOomAdj_meh)
+
+Freezer settings
+  use_freezer=true
+  freeze_statsd_sample_rate=0.1
+  freeze_debounce_timeout=10000
+  freeze_exempt_inst_pkg=false
+  freeze_binder_enabled=true
+  freeze_binder_threshold=1000
+  freeze_binder_divisor=4
+  freeze_binder_offset=500
+  freeze_binder_callback_enabled=true
+  freeze_binder_callback_throttle=10000
+  freeze_binder_async_threshold=1024
+  Apps frozen: 33
+    109742: 3116 com.android.settings
+    131352: 3206 com.android.permissioncontroller
+    109742: 3466 com.android.keychain
+    66560: 3481 com.android.printspooler
+    392426: 3505 android.process.acore
+    111875: 3547 android.process.media
+    65215: 3636 com.android.quicksearchbox
+    85607: 3664 com.android.traceur
+    392426: 3704 com.android.dialer
+    109742: 3725 com.android.localtransport
+    86854: 3792 .adservices
+    87920: 3824 com.android.cellbroadcastreceiver.module
+    88297: 3864 com.android.imsserviceentitlement
+    68418: 3883 com.android.carrierdefaultapp
+    88719: 3896 com.android.calendar
+    89111: 3910 com.android.camera2
+    89320: 3923 com.android.contacts
+    89547: 3937 com.android.devicediagnostics
+    109742: 3949 com.android.dynsystem
+    89723: 3962 com.android.federatedcompute.services
+    109742: 3963 com.android.dynsystem:dynsystem
+    89914: 3986 com.android.healthconnect.controller
+    90193: 3999 com.android.managedprovisioning
+    90305: 4011 com.android.ondevicepersonalization.services
+    90402: 4023 com.android.packageinstaller
+    90504: 4035 com.android.providers.calendar
+    90554: 4050 com.android.rkpdapp
+    90620: 4065 com.android.shell
+    90990: 4083 com.android.statementservice
+    71224: 4104 com.android.photopicker
+    84350: 4125 com.android.externalstorage
+    91640: 4137 com.android.messaging
+    84350: 4211 com.android.documentsui
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER ALLOWED ASSOCIATION STATE (dumpsys activity allowed-associations)
+  (No association restrictions)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER PENDING INTENTS (dumpsys activity intents)
+  * UID: 1000 total: 20
+  * UID: 1002 total: 1
+  * UID: 10063 total: 2
+  * UID: 10105 total: 1
+  * UID: 10114 total: 1
+  * UID: 10122 total: 1
+  * UID: 10124 total: 22
+  * UID: 10145 total: 1
+  * UID: 10151 total: 1
+  (nothing)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER BROADCAST STATE (dumpsys activity broadcasts)
+  
+  📋 Per-process queues:
+  
+  🧍 Runnable:
+    (none)
+  
+  🏃 Running:
+    　 (none)
+    　 (none)
+    　 (none)
+    　 (none)
+    　 (none)
+  
+  Broadcasts with ignored delivery group policies:
+    {}
+  
+  Foreground UIDs:
+    {10122=true}
+  
+  Broadcast parameters (key=bcast_fg_constants, observing=true):
+    bcast_timeout=+10s0ms 
+    bcast_allow_bg_activity_start_timeout=+10s0ms 
+  
+  Broadcast parameters (namespace=activity_manager_native_boot):
+    bcast_max_running_process_queues=4 
+    bcast_max_running_active_broadcasts=16 
+    bcast_max_core_running_blocking_broadcasts=16 
+    bcast_max_core_running_non_blocking_broadcasts=64 
+    bcast_max_pending_broadcasts=256 
+    bcast_max_pending_broadcasts_per_sender_uid=10000 
+    bcast_delay_normal_millis=+500ms 
+    bcast_delay_cached_millis=+2m0s0ms 
+    bcast_delay_urgent_millis=-2m0s0ms 
+    bcast_delay_foreground_proc_millis=-2m0s0ms 
+    bcast_delay_persistent_proc_millis=-2m0s0ms 
+    bcast_max_history_complete_size=256 
+    bcast_max_history_summary_size=1024 
+    bcast_max_consecutive_urgent_dispatches=3 
+    bcast_max_consecutive_normal_dispatches=10 
+    bcast_core_defer_until_active=true 
+    pending_cold_start_check_interval_millis=30000 
+    max_frozen_outgoing_broadcasts=32 
+    pending_cold_start_abandon_timeout_millis=300000 
+    excessive_pending_broadcasts=5000 
+  
+  Broadcast parameters (key=bcast_bg_constants, observing=true):
+    bcast_timeout=+1m0s0ms 
+    bcast_allow_bg_activity_start_timeout=+10s0ms 
+  
+  Broadcast parameters (namespace=activity_manager_native_boot):
+    bcast_max_running_process_queues=4 
+    bcast_max_running_active_broadcasts=16 
+    bcast_max_core_running_blocking_broadcasts=16 
+    bcast_max_core_running_non_blocking_broadcasts=64 
+    bcast_max_pending_broadcasts=256 
+    bcast_max_pending_broadcasts_per_sender_uid=10000 
+    bcast_delay_normal_millis=+500ms 
+    bcast_delay_cached_millis=+2m0s0ms 
+    bcast_delay_urgent_millis=-2m0s0ms 
+    bcast_delay_foreground_proc_millis=-2m0s0ms 
+    bcast_delay_persistent_proc_millis=-2m0s0ms 
+    bcast_max_history_complete_size=256 
+    bcast_max_history_summary_size=1024 
+    bcast_max_consecutive_urgent_dispatches=3 
+    bcast_max_consecutive_normal_dispatches=10 
+    bcast_core_defer_until_active=true 
+    pending_cold_start_check_interval_millis=30000 
+    max_frozen_outgoing_broadcasts=32 
+    pending_cold_start_abandon_timeout_millis=300000 
+    excessive_pending_broadcasts=5000 
+  
+    Frozen broadcasts:
+      <empty>
+    Pending broadcasts:
+      <empty>
+
+  Queue com.android.server.am.BroadcastQueueImpl@dbc946: 0 running
+  mHandler:
+    Handler (com.android.server.am.ActivityManagerService$MainHandler) {70c3707} @ 625716
+      Looper (ActivityManager, tid 30) {3984992}
+        (MessageQueue is using DeliQueue implementation)
+        Message 0: { when=+25s659ms what=4 target=android.os.Handler async=false heapIndex=0 }
+        Message 1: { when=+26s708ms what=27 target=com.android.server.am.ActivityManagerService$MainHandler async=true heapIndex=0 }
+        Message 2: { when=+10m29s375ms callback=com.android.server.am.ActivityManagerService$7$$ExternalSyntheticLambda0 target=com.android.server.am.ActivityManagerService$MainHandler async=true heapIndex=1 }
+        (Total messages: 3, polling=true, quitting=false)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER BROADCAST STATS STATE (dumpsys activity broadcast-stats)
+  Current stats (from -9m34s474ms to now, +9m34s474ms uptime):
+    (nothing)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER CONTENT PROVIDERS (dumpsys activity providers)
+  (nothing)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER URI PERMISSIONS (dumpsys activity permissions)
+  (nothing)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  (nothing)
+-------------------------------------------------------------------------------
+Memory limiter
+  disabled
+-------------------------------------------------------------------------------
+AnrTimer statistics
+  timer: BROADCAST_TIMEOUT
+    started:116 canceled:116 accepted:0 discarded:0 expired:0
+    extended:0 drained:53 error:0 running:0 maxRunning:3
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:33 canceled:33 accepted:0 discarded:0 expired:0
+    extended:0 drained:33 error:0 running:0 maxRunning:1
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:9 canceled:9 accepted:0 discarded:0 expired:0
+    extended:0 drained:9 error:0 running:0 maxRunning:1
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:10 canceled:10 accepted:0 discarded:0 expired:1
+    extended:0 drained:11 error:0 running:0 maxRunning:1
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:3 canceled:3 accepted:0 discarded:0 expired:0
+    extended:0 drained:3 error:0 running:0 maxRunning:1
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:17 canceled:17 accepted:0 discarded:0 expired:0
+    extended:0 drained:17 error:0 running:0 maxRunning:1
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: JobScheduler
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: SERVICE_FOREGROUND_TIMEOUT
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: SERVICE_TIMEOUT
+    started:83 canceled:83 accepted:0 discarded:0 expired:0
+    extended:0 drained:53 error:0 running:0 maxRunning:3
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  timer: SHORT_FGS_TIMEOUT
+    started:0 canceled:0 accepted:0 discarded:0 expired:0
+    extended:0 drained:0 error:0 running:0 maxRunning:0
+    ticker:0 ticking:0 maxTicking:7
+    restarted:0
+  AnrTimerEnd
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER RECENT TASKS (dumpsys activity recents)
+mRecentsUid=10122
+mRecentsComponent=ComponentInfo{com.android.launcher3/com.android.quickstep.RecentsActivity}
+mFreezeTaskListReordering=false
+mFreezeTaskListReorderingPendingTimeout=false
+  (nothing)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER LAST ANR (dumpsys activity lastanr)
+  <no ANR has occurred since boot>
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER STARTER (dumpsys activity starter)
+(nothing)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
+Display #0 (activities from top to bottom):
+  (nothing)
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER LRU PROCESSES (dumpsys activity start-info)
+Last Timestamp of Persistence Into Persistent Storage: 1/1/70, 12:00 AM
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER RUNNING PROCESSES (dumpsys activity processes)
+  OOM levels:
+    -900: SYSTEM_ADJ (   73,728K)
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+      0: FOREGROUND_APP_ADJ (   73,728K)
+     100: VISIBLE_APP_ADJ (   92,160K)
+     200: PERCEPTIBLE_APP_ADJ (  110,592K)
+     225: PERCEPTIBLE_MEDIUM_APP_ADJ (  129,024K)
+     250: PERCEPTIBLE_LOW_APP_ADJ (  129,024K)
+     300: BACKUP_APP_ADJ (  221,184K)
+     400: HEAVY_WEIGHT_APP_ADJ (  221,184K)
+     500: SERVICE_ADJ (  221,184K)
+     600: HOME_APP_ADJ (  221,184K)
+     700: PREVIOUS_APP_ADJ (  221,184K)
+     800: SERVICE_B_ADJ (  221,184K)
+     900: CACHED_APP_MIN_ADJ (  221,184K)
+     999: CACHED_APP_MAX_ADJ (  322,560K)
+
+  Process OOM control (44 total, non-act at 1, non-svc at 1):
+
+  mHomeProcess: ProcessRecord{55bbc6d 3164:com.android.launcher3/u0a122}
+  mPreviousProcess: null
+
+
+  Process LRU list (sorted by oom_adj, 44 total, non-act at 1, non-svc at 1):
+  mPreviousProcessVisibleTime: 0
+  mDeviceIdleAllowlist=[2000, 10063, 10071, 10075, 10119, 10140, 10141, 10147]
+  mDeviceIdleExceptIdleAllowlist=[2000, 10063, 10064, 10071, 10075, 10079, 10103, 10119, 10140, 10141, 10147]
+  mDeviceIdleTempAllowlist=[]
+  mFgsStartTempAllowList:
+  mForceBackgroundCheck=false
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER USERS (dumpsys activity users)
+  mStartedUsers:
+    User #0: state=RUNNING_UNLOCKED
+  mStartedUserArray: [0]
+  mUserLru: [0]
+  mCurrentProfileIds:[0]
+  mCurrentUserId:0
+  mTargetUserId:-10000
+  mPendingTargetUserIds:[]
+  mPendingLogoutTargetUser:false
+  mLastActiveUsersForDelayedLocking:[]
+  mDelayUserDataLocking:false
+  mAllowUserUnlocking:true
+  isStopUserOnSwitchEnabled():false
+  mStopUserOnSwitch:-1
+  mMaxRunningUsers:3
+  mBackgroundUserConsideredDispensableTimeSecs:93600
+  mUserSwitchUiEnabled:true
+  mInitialized:true
+  mIsBroadcastSentForSystemUserStarted:true
+  mIsBroadcastSentForSystemUserStarting:true
+  mSwitchingFromUserMessage:{}
+  mSwitchingToUserMessage:{}
+  mLastUserUnlockingUptime: 52491
+  mReady: true
+
+-------------------------------------------------------------------------------
+ACTIVITY MANAGER COMPONENT-ALIAS (dumpsys activity component-alias)
+  Enabled: false
+  Aliases:
+
+-------------------------------------------------------------------------------
+APP BACKGROUND RESTRICTIONS
+  BACKGROUND RESTRICTION LEVEL SETTINGS
+    #0 RestrictionLevel{97b33d2:com.android.dynsystem/1000} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_UID
+    #1 RestrictionLevel{9ab3ca3:com.android.stk/1001} exempted(d) levelChange=-9m29s255ms effectiveExemption=SYSTEM_UID
+    #2 RestrictionLevel{374aba0:com.android.providers.telephony/1001} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_UID
+    #3 RestrictionLevel{2b80359:com.android.bluetooth/1002} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_UID
+    #4 RestrictionLevel{934bb1e:com.android.nfc/1027} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_UID
+    #5 RestrictionLevel{3aaffff:com.android.se/1068} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_UID
+    #6 RestrictionLevel{808e1cc:com.android.networkstack/1073} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_UID
+    #7 RestrictionLevel{5c7c15:com.android.shell/2000} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_UID
+    #8 RestrictionLevel{26d6b2a:com.android.internal.emulation.pixel_7/u0a0} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #9 RestrictionLevel{bb99d1b:com.android.internal.display.cutout.emulation.double/u0a1} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #10 RestrictionLevel{9c84eb8:com.android.systemui.emulation.pixel_8/u0a2} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #11 RestrictionLevel{c95c491:com.android.systemui.emulation.pixel_6a/u0a3} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #12 RestrictionLevel{6cf0ff6:com.android.systemui.emulation.pixel_4_xl/u0a4} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #13 RestrictionLevel{b4aeff7:com.android.systemui.emulation.pixel_7_pro/u0a5} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #14 RestrictionLevel{40f9e64:com.android.internal.emulation.pixel_4a/u0a6} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #15 RestrictionLevel{24118cd:com.android.internal.emulation.pixel_4_xl/u0a7} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #16 RestrictionLevel{6d43582:com.android.internal.systemui.navbar.twobutton/u0a8} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #17 RestrictionLevel{5349493:com.android.systemui.emulation.pixel_3_xl/u0a9} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #18 RestrictionLevel{95a3cd0:com.android.internal.emulation.pixel_3a_xl/u0a10} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #19 RestrictionLevel{2d374c9:com.android.systemui.emulation.pixel_6_pro/u0a11} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #20 RestrictionLevel{e1427ce:com.android.internal.emulation.pixel_6_pro/u0a12} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #21 RestrictionLevel{a09e6ef:com.android.internal.emulation.pixel_8/u0a13} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #22 RestrictionLevel{66e55fc:com.android.internal.emulation.pixel_3_xl/u0a14} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #23 RestrictionLevel{8159485:com.android.internal.emulation.pixel_8a/u0a15} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #24 RestrictionLevel{84ef2da:com.android.uwb.resources.goldfish.overlay/u0a16} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #25 RestrictionLevel{638030b:com.android.internal.systemui.navbar.threebutton/u0a17} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #26 RestrictionLevel{c48d5e8:com.android.systemui.emulation.pixel_8a/u0a18} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #27 RestrictionLevel{59ff401:com.android.internal.emulation.pixel_2_xl/u0a19} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #28 RestrictionLevel{b3962a6:com.android.internal.emulation.pixel_6/u0a20} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #29 RestrictionLevel{5e1c4e7:com.android.internal.emulation.pixel_3a/u0a21} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #30 RestrictionLevel{cc96894:com.android.systemui.emulation.pixel_5/u0a22} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #31 RestrictionLevel{616cf3d:com.android.internal.display.cutout.emulation.tall/u0a23} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #32 RestrictionLevel{1090332:com.android.systemui.emulation.pixel_3/u0a24} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #33 RestrictionLevel{a7bc883:com.android.systemui.emulation.pixel_8_pro/u0a25} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #34 RestrictionLevel{61e7a00:com.android.phone.auto_generated_characteristics_rro/u0a26} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #35 RestrictionLevel{262239:android.auto_generated_characteristics_rro/u0a27} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #36 RestrictionLevel{fc0207e:com.android.internal.emulation.pixel_fold/u0a28} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #37 RestrictionLevel{e2869df:com.android.providers.telephony.auto_generated_characteristics_rro/u0a29} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #38 RestrictionLevel{8f1362c:com.android.role.notes.enabled/u0a30} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #39 RestrictionLevel{f3da8f5:com.android.systemui.emulation.pixel_7/u0a31} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #40 RestrictionLevel{939c68a:com.android.internal.display.cutout.emulation.emu01/u0a32} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #41 RestrictionLevel{d3c4fb:com.android.systemui.emulation.pixel_3a/u0a33} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #42 RestrictionLevel{5518918:com.android.systemui.emulation.pixel_4/u0a34} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #43 RestrictionLevel{c0cdf71:com.android.internal.display.cutout.emulation.waterfall/u0a35} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #44 RestrictionLevel{ff5c156:com.android.systemui.emulation.pixel_3a_xl/u0a36} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #45 RestrictionLevel{b0fb5d7:com.android.companiondevicemanager.auto_generated_characteristics_rro/u0a37} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #46 RestrictionLevel{a621ec4:com.android.internal.emulation.pixel_8_pro/u0a38} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #47 RestrictionLevel{bf01ad:com.android.internal.emulation.pixel_4/u0a39} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #48 RestrictionLevel{ca49ce2:com.android.internal.display.cutout.emulation.corner/u0a40} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #49 RestrictionLevel{2afd873:com.android.systemui.emulation.pixel_fold/u0a41} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #50 RestrictionLevel{4c46330:com.android.theme.font.notoserifsource/u0a42} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #51 RestrictionLevel{4f70ba9:com.android.internal.display.cutout.emulation.hole/u0a43} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #52 RestrictionLevel{73a52e:com.android.internal.emulation.pixel_3/u0a44} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #53 RestrictionLevel{d2588cf:com.android.internal.systemui.navbar.gestural/u0a45} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #54 RestrictionLevel{7c4825c:com.android.internal.emulation.pixel_5/u0a46} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #55 RestrictionLevel{d8bb965:com.android.networkstack.tethering.emulator/u0a47} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #56 RestrictionLevel{18e63a:com.android.systemui.emulation.pixel_4a/u0a48} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #57 RestrictionLevel{b9be2eb:com.android.internal.ranchu.commonoverlay/u0a49} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #58 RestrictionLevel{d456848:com.android.systemui.emulation.pixel_6/u0a50} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #59 RestrictionLevel{c0386e1:com.android.internal.emulation.pixel_7a/u0a51} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #60 RestrictionLevel{39f2c06:com.android.internal.emulation.pixel_6a/u0a52} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #61 RestrictionLevel{cd3c2c7:com.android.systemui.emulation.pixel_7a/u0a53} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #62 RestrictionLevel{86cc0f4:com.android.internal.emulation.pixel_7_pro/u0a54} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #63 RestrictionLevel{9d0b01d:com.android.internal.systemui.navbar.transparent/u0a55} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #64 RestrictionLevel{6f20292:com.android.phone.auto_generated_rro_vendor__/u0a56} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #65 RestrictionLevel{bfc463:com.android.systemui.auto_generated_rro_vendor__/u0a57} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #66 RestrictionLevel{70ef860:android.auto_generated_rro_vendor__/u0a58} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #67 RestrictionLevel{b4d3119:com.android.carrierconfig.auto_generated_rro_vendor__/u0a59} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #68 RestrictionLevel{729b5de:com.android.connectivity.resources.goldfish.overlay/u0a60} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #69 RestrictionLevel{9e043bf:com.android.wallpaper.livepicker/u0a62} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #70 RestrictionLevel{ddb3a8c:com.android.providers.calendar/u0a63} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #71 RestrictionLevel{676c5d5:com.android.calllogbackup/u0a64} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #72 RestrictionLevel{89751ea:com.android.eyedropper/u0a65} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #73 RestrictionLevel{85f5cdb:com.android.bips/u0a66} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #74 RestrictionLevel{b477378:com.android.apps.tag/u0a67} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #75 RestrictionLevel{96aea51:com.android.documentsui/u0a68} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #76 RestrictionLevel{190a2b6:com.android.packageinstaller/u0a69} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #77 RestrictionLevel{aecebb7:com.android.sharedstoragebackup/u0a70} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #78 RestrictionLevel{d3c4f24:com.android.cellbroadcastreceiver/u0a71} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #79 RestrictionLevel{ca2da8d:com.android.externalstorage/u0a72} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #80 RestrictionLevel{5fc3442:com.android.contactspicker/u0a73} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #81 RestrictionLevel{15a8c53:com.android.musicfx/u0a74} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #82 RestrictionLevel{5813990:com.android.providers.downloads/u0a75} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #83 RestrictionLevel{cef9289:com.android.intentresolver/u0a76} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #84 RestrictionLevel{f9d528e:com.android.backupconfirm/u0a77} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #85 RestrictionLevel{cf79aaf:com.android.credentialmanager/u0a78} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #86 RestrictionLevel{8e85ebc:com.android.proxyhandler/u0a79} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #87 RestrictionLevel{935ce45:com.android.managedprovisioning/u0a80} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #88 RestrictionLevel{f20099a:com.android.vpndialogs/u0a81} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #89 RestrictionLevel{aad32cb:com.android.devicediagnostics/u0a82} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #90 RestrictionLevel{53aaaa8:android.ext.shared/u0a83} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #91 RestrictionLevel{fea09c1:com.android.htmlviewer/u0a84} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #92 RestrictionLevel{1e52566:com.android.egg/u0a85} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #93 RestrictionLevel{2da30a7:com.android.certinstaller/u0a86} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #94 RestrictionLevel{9e3c954:com.android.dreams.basic/u0a87} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #95 RestrictionLevel{84c80fd:com.android.companiondevicemanager/u0a88} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #96 RestrictionLevel{88e31f2:com.android.printservice.recommendation/u0a89} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #97 RestrictionLevel{aef3043:com.android.captiveportallogin/u0a90} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #98 RestrictionLevel{f5e26c0:com.android.bluetoothmidiservice/u0a91} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #99 RestrictionLevel{3652ff9:com.android.providers.partnerbookmarks/u0a92} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #100 RestrictionLevel{a497b3e:com.android.appsearch.aiseal.config/u0a93} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #101 RestrictionLevel{4ca8d9f:com.android.traceur/u0a94} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #102 RestrictionLevel{95eeeec:com.android.carrierdefaultapp/u0a95} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #103 RestrictionLevel{bfd2b5:com.android.wallpaperbackup/u0a96} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #104 RestrictionLevel{de0d4a:com.android.pacprocessor/u0a97} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #105 RestrictionLevel{7d464bb:com.android.printspooler/u0a98} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #106 RestrictionLevel{fc20dd8:com.android.cameraextensions/u0a99} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #107 RestrictionLevel{2e7e531:com.android.simappdialog/u0a100} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #108 RestrictionLevel{977b416:com.android.bookmarkprovider/u0a101} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #109 RestrictionLevel{fda9197:com.android.statementservice/u0a102} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #110 RestrictionLevel{a362f84:com.android.imsserviceentitlement/u0a103} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #111 RestrictionLevel{fa4a36d:com.android.contacts/u0a104} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #112 RestrictionLevel{632fba2:com.android.dialer/u0a105} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=ROLE_DIALER
+    #113 RestrictionLevel{dacb033:com.android.settings.intelligence/u0a106} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #114 RestrictionLevel{aa8bff0:com.android.messaging/u0a107} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #115 RestrictionLevel{7f50969:com.android.music/u0a108} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #116 RestrictionLevel{c692fee:com.android.calendar/u0a109} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #117 RestrictionLevel{5781c8f:com.android.webview/u0a110} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #118 RestrictionLevel{271eb1c:org.chromium.webview_shell/u0a111} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #119 RestrictionLevel{3cbd325:com.android.inputmethod.latin/u0a112} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #120 RestrictionLevel{bbc5cfa:com.android.deskclock/u0a113} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #121 RestrictionLevel{6e3f2ab:com.android.quicksearchbox/u0a114} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #122 RestrictionLevel{e409d08:com.android.gallery3d/u0a115} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #123 RestrictionLevel{d8b7ca1:com.android.camera2/u0a116} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #124 RestrictionLevel{9e34ec6:com.android.dreams.phototable/u0a117} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #125 RestrictionLevel{aed0e87:com.android.modulemetadata/u0a118} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #126 RestrictionLevel{4c681b4:com.android.emergency/u0a119} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #127 RestrictionLevel{94241dd:com.android.wallpapercropper/u0a120} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #128 RestrictionLevel{f359152:com.android.wallpaper/u0a121} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #129 RestrictionLevel{3820c23:com.android.launcher3/u0a122} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #130 RestrictionLevel{4240520:com.android.storagemanager/u0a123} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=DENIED
+    #131 RestrictionLevel{3a61ed9:com.android.systemui/u0a124} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=PROC_STATE_PERSISTENT
+    #132 RestrictionLevel{ff7709e:com.android.carrierconfig/u0a125} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #133 RestrictionLevel{8df477f:com.android.sdksetup/u0a126} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #134 RestrictionLevel{a14534c:com.android.emulator.radio.config/u0a127} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #135 RestrictionLevel{4d0cf95:com.android.avatarpicker/u0a128} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=DENIED
+    #136 RestrictionLevel{e65f8aa:com.android.systemui.accessibility.accessibilitymenu/u0a129} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=DENIED
+    #137 RestrictionLevel{aadc9b:com.android.server.telecomui/u0a130} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_MODULE
+    #138 RestrictionLevel{2d95838:com.android.server.telecom.resources/u0a131} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_MODULE
+    #139 RestrictionLevel{2bbd011:com.android.adservices.api/u0a132} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_MODULE
+    #140 RestrictionLevel{182f576:com.android.sdksandbox/u0a133} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_MODULE
+    #141 RestrictionLevel{ad0a777:com.android.webapp.service/u0a134} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_MODULE
+    #142 RestrictionLevel{ae7bfe4:com.android.photopicker/u0a135} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_MODULE
+    #143 RestrictionLevel{f7c5c4d:com.android.providers.media.module/u0a136} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=PROC_STATE_PERSISTENT
+    #144 RestrictionLevel{ca0f302:com.android.wifi.resources/u0a137} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_MODULE
+    #145 RestrictionLevel{1e4413:com.android.wifi.dialog/u0a138} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_MODULE
+    #146 RestrictionLevel{f52f650:com.android.hotspot2.osulogin/u0a139} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_MODULE
+    #147 RestrictionLevel{f3f7049:com.android.rkpdapp/u0a140} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #148 RestrictionLevel{3af3d4e:com.android.devicelockcontroller/u0a141} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #149 RestrictionLevel{e9f0e6f:com.android.connectivity.resources/u0a142} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_MODULE
+    #150 RestrictionLevel{8f9277c:com.android.cts.priv.ctsshim/u0a143} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_MODULE
+    #151 RestrictionLevel{205c805:com.android.cts.ctsshim/u0a144} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_MODULE
+    #152 RestrictionLevel{845e05a:com.android.permissioncontroller/u0a145} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_MODULE
+    #153 RestrictionLevel{fb8228b:com.android.safetycenter.resources/u0a146} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_MODULE
+    #154 RestrictionLevel{e6f3f68:com.android.cellbroadcastreceiver.module/u0a147} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_ALLOW_LISTED
+    #155 RestrictionLevel{d1fdf81:com.android.virtualmachine.res/u0a148} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_MODULE
+    #156 RestrictionLevel{b71a826:com.android.ondevicepersonalization.services/u0a149} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_MODULE
+    #157 RestrictionLevel{4045c67:com.android.federatedcompute.services/u0a150} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_MODULE
+    #158 RestrictionLevel{8acea14:com.android.healthconnect.controller/u0a151} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_MODULE
+    #159 RestrictionLevel{69f2bd:com.android.health.connect.backuprestore/u0a152} adaptive_bucket(u-su) levelChange=-9m34s604ms effectiveExemption=SYSTEM_MODULE
+    #160 RestrictionLevel{4020b2:android.ext.services/u0a153} adaptive_bucket(u-su) levelChange=-9m34s603ms effectiveExemption=SYSTEM_MODULE
+    #161 RestrictionLevel{f05803:com.android.appsearch.apk/u0a154} adaptive_bucket(u-su) levelChange=-9m34s602ms effectiveExemption=SYSTEM_MODULE
+    #162 RestrictionLevel{6789380:com.android.uwb.resources/u0a155} adaptive_bucket(d) levelChange=-9m34s604ms effectiveExemption=SYSTEM_MODULE
+    BACKGROUND RESTRICTION POLICY SETTINGS:
+      bg_auto_restricted_bucket_on_bg_restricted=false
+      bg_auto_restrict_abusive_apps=true
+      bg_abusive_notification_minimal_interval=2592000000
+      bg_long_fgs_notification_minimal_interval=2592000000
+      bg_prompt_fgs_on_long_running=true
+      bg_prompt_fgs_with_noti_on_long_running=false
+      bg_prompt_fgs_with_noti_to_bg_restricted=false
+      bg_prompt_abusive_apps_to_bg_restricted=false
+      bg_restriction_exempted_packages=[]
+
+  APP BATTERY STATE TRACKER:
+      Last battery usage start=2026-11-30 13:25:03.894
+    Battery usage over last +11m14s56ms
+      0: [SYSTEM_UID] 0.000 0.000 0.002 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.002 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.002 0.000 0.000 mAh
+      1000: [SYSTEM_UID] 0.000 0.000 0.169 0.000 0.000 mAh (0.00% 0.00% 0.01% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.169 0.000 0.000 mAh (0.00% 0.00% 0.01% 0.00% 0.00%) | 0.000 0.000 0.169 0.000 0.000 mAh
+      1001: [SYSTEM_UID] 0.000 0.001 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.001 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.001 0.000 0.000 0.000 mAh
+      1002: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1010: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1013: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1017: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1020: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1021: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1036: [SYSTEM_UID] 0.000 0.000 0.001 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.001 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.001 0.000 0.000 mAh
+      1040: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1041: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1046: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1047: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1051: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1053: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1066: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1068: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1069: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1072: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1073: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1082: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1083: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1084: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1086: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      1092: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      2000: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      9999: [SYSTEM_UID] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a63: [SYSTEM_ALLOW_LISTED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a64: [SYSTEM_ALLOW_LISTED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a68: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a69: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a72: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a75: [SYSTEM_ALLOW_LISTED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a80: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a82: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a94: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a95: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a98: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a102: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a103: [SYSTEM_ALLOW_LISTED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a104: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a105: [ROLE_DIALER] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a107: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a109: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a112: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a114: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a116: [DENIED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a122: [DENIED] 0.000 0.000 0.000 0.002 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.002 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.002 0.000 mAh
+      u0a124: [PROC_STATE_PERSISTENT] 0.000 0.000 0.002 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.002 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.002 0.000 0.000 mAh
+      u0a135: [SYSTEM_MODULE] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a136: [PROC_STATE_PERSISTENT] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a140: [SYSTEM_ALLOW_LISTED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a145: [SYSTEM_MODULE] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a147: [SYSTEM_ALLOW_LISTED] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a149: [SYSTEM_MODULE] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a150: [SYSTEM_MODULE] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a151: [SYSTEM_MODULE] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a153: [SYSTEM_MODULE] 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh
+      u0a156: [DENIED] 0.000 0.004 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.000 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.004 0.000 0.000 0.000 mAh (0.00% 0.00% 0.00% 0.00% 0.00%) | 0.000 0.004 0.000 0.000 0.000 mAh
+    APP BATTERY TRACKER POLICY SETTINGS:
+      bg_current_drain_monitor_enabled=false
+
+  APP BATTERY EXEMPTION TRACKER POLICY SETTINGS:
+    bg_battery_exemption_enabled=false
+
+  APP FOREGROUND SERVICE TRACKER:
+    APPS WITH ACTIVE FOREGROUND SERVICES:
+      (none)
+    APP FOREGROUND SERVICE TRACKER POLICY SETTINGS:
+      bg_fgs_monitor_enabled=true
+      bg_fgs_long_running_window=86400000
+      bg_fgs_long_running_threshold=72000000
+      bg_fgs_media_playback_threshold=14400000
+      bg_fgs_location_threshold=14400000
+
+  APP MEDIA SESSION TRACKER:
+    APP MEDIA SESSION TRACKER POLICY SETTINGS:
+      bg_media_session_monitor_enabled=true
+      bg_media_session_monitor_max_tracking_duration=345600000
+
+  APP PERMISSIONS TRACKER:
+    android.permission.ACCESS_FINE_LOCATION+android:fine_location:
+      [1000,1001,1002,1073,2000,u0a88]
+    android.permission.CAMERA+android:camera:
+      [1000,2000,u0a124]
+    android.permission.RECORD_AUDIO+android:record_audio:
+      [1000,1001,2000,u0a124]
+    APP PERMISSION TRACKER POLICY SETTINGS:
+      bg_permission_monitor_enabled=true
+      bg_permission_in_monitor=[android.permission.ACCESS_FINE_LOCATION,android:fine_location,android.permission.CAMERA,android:camera,android.permission.RECORD_AUDIO,android:record_audio]
+
+  APP BROADCAST EVENT TRACKER:
+    APP BROADCAST EVENT TRACKER POLICY SETTINGS:
+      bg_broadcast_monitor_enabled=true
+      bg_broadcast_window=86400000
+      bg_ex_broadcast_threshold=10000
+      event_time_slot_size=900000
+
+  APP BIND SERVICE EVENT TRACKER:
+    APP BIND SERVICE EVENT TRACKER POLICY SETTINGS:
+      bg_bind_svc_monitor_enabled=true
+      bg_bind_svc_window=86400000
+      bg_ex_bind_svc_threshold=10000
+      event_time_slot_size=900000
+
+DUMP OF SERVICE meminfo:
+No process found for: de.ii.pdfsigner
+
+DUMP OF SERVICE procstats:
+CURRENT STATS:
+          Start time: 2026-11-30 15:10:35
+        Total uptime: +10m24s732ms
+  Total elapsed time: +10m24s732ms (partial) (swapped-out-pss) libart.so
+     Aggregated over: 1
+  Total procs: 0 shown of 45 total
+  Total UIDs: 0 shown of 38 total
+
+Process summary:
+
+Run time Stats:
+   SOn/Norm: +10m24s676ms (running)
+      TOTAL: +10m24s676ms
+
+Memory usage:
+  TOTAL  : 0.00
+
+PSS collection stats:
+  Internal Single: 0x over 0
+  Internal All Procs (Memory Change): 0x over 0
+  Internal All Procs (Polling): 0x over 0
+  External: 0x over 0
+  External Slow: 0x over 0
+
+AGGREGATED OVER LAST 24 HOURS:
+          Start time: 2026-11-30 15:10:35
+        Total uptime: +10m24s733ms
+  Total elapsed time: +10m24s733ms (partial) (swapped-out-pss) libart.so
+     Aggregated over: 1
+  Total procs: 0 shown of 45 total
+  Total UIDs: 0 shown of 38 total
+
+Process summary:
+
+Run time Stats:
+   SOn/Norm: +10m24s716ms
+      TOTAL: +10m24s716ms
+
+Memory usage:
+  TOTAL  : 0.00
+
+PSS collection stats:
+  Internal Single: 0x over 0
+  Internal All Procs (Memory Change): 0x over 0
+  Internal All Procs (Polling): 0x over 0
+  External: 0x over 0
+  External Slow: 0x over 0
+
+AGGREGATED OVER LAST 3 HOURS:
+          Start time: 2026-11-30 15:10:35
+        Total uptime: +10m24s936ms
+  Total elapsed time: +10m24s936ms (partial) (swapped-out-pss) libart.so
+     Aggregated over: 1
+  Total procs: 0 shown of 45 total
+  Total UIDs: 0 shown of 38 total
+
+Process summary:
+
+Run time Stats:
+   SOn/Norm: +10m24s919ms
+      TOTAL: +10m24s919ms
+
+Memory usage:
+  TOTAL  : 0.00
+
+PSS collection stats:
+  Internal Single: 0x over 0
+  Internal All Procs (Memory Change): 0x over 0
+  Internal All Procs (Polling): 0x over 0
+  External: 0x over 0
+  External Slow: 0x over 0
+
+DUMP OF SERVICE usagestats:
+user=0 
+  Last 24 hour events (timeRange="11/29/2026, 3:21 PM – 11/30/2026, 3:21 PM" )
+  In-memory daily stats
+  timeRange="11/30/2026, 10:39 AM – 3:11 PM" 
+    packages
+    
+    ChooserCounts
+  In-memory weekly stats
+  timeRange="11/30/2026, 10:39 AM – 3:11 PM" 
+    packages
+    
+    ChooserCounts
+  In-memory monthly stats
+  timeRange="11/30/2026, 10:39 AM – 3:11 PM" 
+    packages
+    
+    ChooserCounts
+  In-memory yearly stats
+  timeRange="11/30/2026, 10:39 AM – 3:11 PM" 
+    packages
+    
+    ChooserCounts
+  
+
+Usage Source=TASK_ROOT_ACTIVITY 
+
+  App Time Limits
+   User  userId=0
+ Currently Active:com.android.launcher3, 
+ Observed Entities:
+
+
+Broadcast response stats:
+  Broadcast events:
+  
+  Response stats:
+  
+  Role holders:
+  
+  Broadcast events (most recent first):
+  
+  Notification events (most recent first):
+    notification:+52s395ms; event=<posted>, pkg=android, usr=-1
+
+User 0 App Standby States:
+  package=de.ii.pdfsigner u=0 bucket=50 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s729ms lastInformedBucket=-1 idle=y
+  
+  totalElapsedTime=+10m24s79ms
+  totalScreenOnTime=+10m23s394ms
+
+DUMP OF SERVICE batterystats:
+Statistics since last charge:
+  System starts: 50, currently on battery: false
+  Estimated battery capacity: 2.00 mAh
+  Last learned battery capacity: 3000 mAh
+  Min learned battery capacity: 3000 mAh
+  Max learned battery capacity: 3000 mAh
+  Time on battery: 0ms (0.0%) realtime, 0ms (--%) uptime
+  Time on battery screen off: 0ms (--%) realtime, 0ms (--%) uptime
+  Time on battery screen doze: 0ms (--%)
+  Total run time: 15m 26s 427ms realtime, 15m 26s 427ms uptime
+  Discharge: 0 mAh
+  Screen off discharge: 0 mAh
+  Screen doze discharge: 0 mAh
+  Screen on discharge: 0 mAh
+  Device light doze discharge: 0 mAh
+  Device deep doze discharge: 0 mAh
+  Start clock time: 2026-11-30-13-25-03
+  Screen on: 0ms (--%) 0x, Interactive: 0ms (--%)
+  Screen brightnesses: (no activity)
+  Connectivity changes: 35
+
+  CONNECTIVITY POWER SUMMARY START
+  Logging duration for connectivity statistics: 0ms 
+  Cellular Statistics:
+     Cellular kernel active time: 0ms (--%)
+     Cellular Sleep time:  0ms (--%)
+     Cellular Idle time:   0ms (--%)
+     Cellular Rx time:     0ms (--%)
+     Cellular Tx time:     0ms (--%)
+     Active Cellular Radio Access Technology Breakdown:
+       (no activity)
+     Cellular data received: 0B
+     Cellular data sent: 0B
+     Cellular packets received: 0
+     Cellular packets sent: 0
+     Cellular Radio Access Technology: (no activity)
+     Cellular Rx signal strength (RSRP): (no activity)
+  Wifi Statistics:
+     Wifi kernel active time: 0ms (--%)
+     WiFi Scan time:  0ms (--%)
+     WiFi Sleep time:  0ms (--%)
+     WiFi Idle time:   0ms (--%)
+     WiFi Rx time:     0ms (--%)
+     WiFi Tx time:     0ms (--%)
+     Wifi data received: 0B
+     Wifi data sent: 0B
+     Wifi packets received: 0
+     Wifi packets sent: 0
+     Wifi states: (no activity)
+     Wifi supplicant states: (no activity)
+     Wifi Rx signal strength (RSSI): (no activity)
+  GPS Statistics:
+     GPS signal quality (Top 4 Average CN0):
+      poor (less than 20 dBHz): 0ms (--%) 
+      good (greater than 20 dBHz): 0ms (--%) 
+  CONNECTIVITY POWER SUMMARY END
+
+  Bluetooth total received: 0B, sent: 0B
+  Bluetooth scan time: 0ms 
+     Bluetooth Idle time:   0ms (--%)
+     Bluetooth Rx time:     0ms (--%)
+     Bluetooth Tx time:     0ms (--%)
+
+  Device battery use since last full charge
+    Amount discharged (lower bound): 0
+    Amount discharged (upper bound): 0
+    Amount discharged while screen on: 0
+    Amount discharged while screen off: 0
+    Amount discharged while screen doze: 0
+
+  PowerStatsStoreSize: 25KB, BatteryStatsFileSize: 46KB, BatteryStatsCheckinFileSize: 0, BatteryStatsDailyFileSize: 0
+  Estimated power use (mAh):
+    Capacity: 2.00, Computed drain: 0, actual drain: 0
+    Global
+    cpu: 0.0315 apps: 0.0313 duration: 18m 54s 130ms 
+    sensors: 0.638 apps: 0.638
+    GPU: 0.000916 apps: 0
+      (on battery, screen on)
+      cpu: 0.0187 apps: 0.0186 duration: 7m 39s 724ms 
+      sensors: 0.147 apps: 0.147
+      (on battery, screen off/doze)
+      cpu: 0.00127 apps: 0.00124 duration: 10s 168ms 
+      sensors: 0.0185 apps: 0.0185
+      (not on battery, screen on)
+      cpu: 0.00970 apps: 0.00963 duration: 10m 49s 282ms 
+      sensors: 0.446 apps: 0.446
+      GPU: 0.000916 apps: 0
+      (not on battery, screen off/doze)
+      cpu: 0.00186 apps: 0.00183 duration: 14s 956ms 
+      sensors: 0.0273 apps: 0.0273
+  UID 1000: 0.650 bg: 0.650
+      cpu=0.0114 cpu:bg=0.0114 sensors=0.638 sensors:bg=0.638
+      (on battery, screen on) cpu=0.00592 cpu:bg=0.00592 sensors=0.147 sensors:bg=0.147
+      (on battery, screen off/doze) cpu=0.000541 cpu:bg=0.000541 sensors=0.0185 sensors:bg=0.0185
+      (not on battery, screen on) cpu=0.00412 cpu:bg=0.00412 sensors=0.446 sensors:bg=0.446
+      (not on battery, screen off/doze) cpu=0.000796 cpu:bg=0.000796 sensors=0.0273 sensors:bg=0.0273
+  UID u0a156: 0.00445 fg: 0.00407 (16m 0s 626ms) bg: 0.000374 cached: 0.00000200 (257ms)
+      cpu=0.00445 cpu:fg=0.00407 cpu:bg=0.000374 cpu:cached=0.00000200
+      (on battery, screen on) cpu=0.00445 cpu:fg=0.00407 cpu:bg=0.000374 cpu:cached=0.00000200
+  UID 0: 0.00409 bg: 0.00409
+      cpu=0.00409 cpu:bg=0.00409
+      (on battery, screen on) cpu=0.00233 cpu:bg=0.00233
+      (on battery, screen off/doze) cpu=0.000148 cpu:bg=0.000148
+      (not on battery, screen on) cpu=0.00139 cpu:bg=0.00139
+      (not on battery, screen off/doze) cpu=0.000218 cpu:bg=0.000218
+  UID u0a124: 0.00352 bg: 0.00352
+      cpu=0.00352 cpu:bg=0.00352
+      (on battery, screen on) cpu=0.00168 cpu:bg=0.00168
+      (on battery, screen off/doze) cpu=0.000212 cpu:bg=0.000212
+      (not on battery, screen on) cpu=0.00132 cpu:bg=0.00132
+      (not on battery, screen off/doze) cpu=0.000312 cpu:bg=0.000312
+  UID u0a122: 0.00305 fg: 0.000892 (10m 58s 256ms) bg: 0.0000100 fgs: 0.00214 (5m 37s 791ms) cached: 0 (473ms)
+      cpu=0.00305 cpu:fg=0.000892 cpu:bg=0.0000100 cpu:fgs=0.00214
+      (on battery, screen on) cpu=0.00162 cpu:fg=0.000128 cpu:bg=0.0000100 cpu:fgs=0.00148
+      (on battery, screen off/doze) cpu=0.000131 cpu:fgs=0.000131
+      (not on battery, screen on) cpu=0.00110 cpu:fg=0.000764 cpu:fgs=0.000340
+      (not on battery, screen off/doze) cpu=0.000193 cpu:fgs=0.000193
+  UID 1036: 0.00129 bg: 0.00129
+      cpu=0.00129 cpu:bg=0.00129
+      (on battery, screen on) cpu=0.000607 cpu:bg=0.000607
+      (on battery, screen off/doze) cpu=0.0000730 cpu:bg=0.0000730
+      (not on battery, screen on) cpu=0.000499 cpu:bg=0.000499
+      (not on battery, screen off/doze) cpu=0.000107 cpu:bg=0.000107
+  UID 1001: 0.000911 fg: 0.000911 (16m 38s 841ms) cached: 0 (47ms)
+      cpu=0.000911 cpu:fg=0.000911
+      (on battery, screen on) cpu=0.000472 cpu:fg=0.000472
+      (on battery, screen off/doze) cpu=0.0000460 cpu:fg=0.0000460
+      (not on battery, screen on) cpu=0.000325 cpu:fg=0.000325
+      (not on battery, screen off/doze) cpu=0.0000680 cpu:fg=0.0000680
+  UID u0a112: 0.000435 bg: 0.000411 (16m 3s 760ms) fgs: 0.0000240 (31s 182ms) cached: 0 (483ms)
+      cpu=0.000435 cpu:bg=0.000411 cpu:fgs=0.0000240
+      (on battery, screen on) cpu=0.000365 cpu:bg=0.000341 cpu:fgs=0.0000240
+      (on battery, screen off/doze) cpu=0.00000800 cpu:bg=0.00000800
+      (not on battery, screen on) cpu=0.0000490 cpu:bg=0.0000490
+      (not on battery, screen off/doze) cpu=0.0000130 cpu:bg=0.0000130
+  UID 1002: 0.000277 fg: 0.000277 (16m 37s 325ms) cached: 0 (1s 589ms)
+      cpu=0.000277 cpu:fg=0.000277
+      (on battery, screen on) cpu=0.000107 cpu:fg=0.000107
+      (on battery, screen off/doze) cpu=0.0000250 cpu:fg=0.0000250
+      (not on battery, screen on) cpu=0.000108 cpu:fg=0.000108
+      (not on battery, screen off/doze) cpu=0.0000370 cpu:fg=0.0000370
+  UID u0a136: 0.000241 fg: 0.000240 (16m 31s 566ms) bg: 0.00000100 cached: 0 (3s 202ms)
+      cpu=0.000241 cpu:fg=0.000240 cpu:bg=0.00000100
+      (on battery, screen on) cpu=0.000146 cpu:fg=0.000145 cpu:bg=0.00000100
+      (on battery, screen off/doze) cpu=0.00000200 cpu:fg=0.00000200
+      (not on battery, screen on) cpu=0.0000890 cpu:fg=0.0000890
+      (not on battery, screen off/doze) cpu=0.00000400 cpu:fg=0.00000400
+  UID 1073: 0.000207 fg: 0.000207 (16m 38s 889ms)
+      cpu=0.000207 cpu:fg=0.000207
+      (on battery, screen on) cpu=0.000107 cpu:fg=0.000107
+      (on battery, screen off/doze) cpu=0.00000800 cpu:fg=0.00000800
+      (not on battery, screen on) cpu=0.0000810 cpu:fg=0.0000810
+      (not on battery, screen off/doze) cpu=0.0000110 cpu:fg=0.0000110
+  UID u0a145: 0.000174 fg: 0.00000300 (49s 989ms) bg: 0 (1s 733ms) cached: 0.000171 (15m 45s 930ms)
+      cpu=0.000174 cpu:fg=0.00000300 cpu:cached=0.000171
+      (on battery, screen on) cpu=0.0000660 cpu:fg=0.00000200 cpu:cached=0.0000640
+      (on battery, screen off/doze) cpu=0.0000150 cpu:cached=0.0000150
+      (not on battery, screen on) cpu=0.0000700 cpu:fg=0.00000100 cpu:cached=0.0000690
+      (not on battery, screen off/doze) cpu=0.0000230 cpu:cached=0.0000230
+  UID u0a75: 0.000124 bg: 0 (3s 995ms) fgs: 0.00000200 (27s 490ms) cached: 0.000122 (16m 2s 454ms)
+      cpu=0.000124 cpu:fgs=0.00000200 cpu:cached=0.000122
+      (on battery, screen on) cpu=0.0000770 cpu:fgs=0.00000200 cpu:cached=0.0000750
+      (on battery, screen off/doze) cpu=0.00000200 cpu:cached=0.00000200
+      (not on battery, screen on) cpu=0.0000420 cpu:cached=0.0000420
+      (not on battery, screen off/doze) cpu=0.00000300 cpu:cached=0.00000300
+  UID u0a64: 0.000116 bg: 0.00000300 (47s 970ms) fgs: 0.00000100 (17s 809ms) cached: 0.000112 (15m 28s 321ms)
+      cpu=0.000116 cpu:bg=0.00000300 cpu:fgs=0.00000100 cpu:cached=0.000112
+      (on battery, screen on) cpu=0.0000680 cpu:bg=0.00000200 cpu:fgs=0.00000100 cpu:cached=0.0000650
+      (on battery, screen off/doze) cpu=0.00000200 cpu:cached=0.00000200
+      (not on battery, screen on) cpu=0.0000430 cpu:bg=0.00000100 cpu:cached=0.0000420
+      (not on battery, screen off/doze) cpu=0.00000300 cpu:cached=0.00000300
+  UID u0a153: 0.0000830 fgs: 0.0000830 (16m 34s 786ms)
+      cpu=0.0000830 cpu:fgs=0.0000830
+      (on battery, screen on) cpu=0.0000400 cpu:fgs=0.0000400
+      (on battery, screen off/doze) cpu=0.00000400 cpu:fgs=0.00000400
+      (not on battery, screen on) cpu=0.0000320 cpu:fgs=0.0000320
+      (not on battery, screen off/doze) cpu=0.00000700 cpu:fgs=0.00000700
+  UID u0a147: 0.0000720 bg: 0 (1s 957ms) cached: 0.0000720 (16m 33s 326ms)
+      cpu=0.0000720 cpu:cached=0.0000720
+      (on battery, screen on) cpu=0.0000440 cpu:cached=0.0000440
+      (on battery, screen off/doze) cpu=0.00000300 cpu:cached=0.00000300
+      (not on battery, screen on) cpu=0.0000200 cpu:cached=0.0000200
+      (not on battery, screen off/doze) cpu=0.00000500 cpu:cached=0.00000500
+  UID 1066: 0.0000660 bg: 0.0000660
+      cpu=0.0000660 cpu:bg=0.0000660
+      (on battery, screen on) cpu=0.0000370 cpu:bg=0.0000370
+      (on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+      (not on battery, screen on) cpu=0.0000240 cpu:bg=0.0000240
+      (not on battery, screen off/doze) cpu=0.00000300 cpu:bg=0.00000300
+  UID u0a105: 0.0000590 fg: 0 (276ms) bg: 0.0000520 (11m 37s 244ms) cached: 0.00000700 (4m 54s 894ms)
+      cpu=0.0000590 cpu:bg=0.0000520 cpu:cached=0.00000700
+      (on battery, screen on) cpu=0.0000320 cpu:bg=0.0000320
+      (on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+      (not on battery, screen on) cpu=0.0000220 cpu:bg=0.0000150 cpu:cached=0.00000700
+      (not on battery, screen off/doze) cpu=0.00000300 cpu:bg=0.00000300
+  UID u0a140: 0.0000570 bg: 0.00000100 (9s 609ms) cached: 0.0000560 (16m 13s 631ms)
+      cpu=0.0000570 cpu:bg=0.00000100 cpu:cached=0.0000560
+      (on battery, screen on) cpu=0.0000350 cpu:bg=0.00000100 cpu:cached=0.0000340
+      (not on battery, screen on) cpu=0.0000220 cpu:cached=0.0000220
+  UID 1046: 0.0000500 bg: 0.0000500
+      cpu=0.0000500 cpu:bg=0.0000500
+      (on battery, screen on) cpu=0.0000200 cpu:bg=0.0000200
+      (on battery, screen off/doze) cpu=0.00000400 cpu:bg=0.00000400
+      (not on battery, screen on) cpu=0.0000210 cpu:bg=0.0000210
+      (not on battery, screen off/doze) cpu=0.00000500 cpu:bg=0.00000500
+  UID u0a107: 0.0000450 bg: 0 (422ms) cached: 0.0000450 (16m 24s 496ms)
+      cpu=0.0000450 cpu:cached=0.0000450
+      (on battery, screen on) cpu=0.0000270 cpu:cached=0.0000270
+      (not on battery, screen on) cpu=0.0000180 cpu:cached=0.0000180
+  UID 1013: 0.0000420 bg: 0.0000420
+      cpu=0.0000420 cpu:bg=0.0000420
+      (on battery, screen on) cpu=0.0000260 cpu:bg=0.0000260
+      (on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+      (not on battery, screen on) cpu=0.0000140 cpu:bg=0.0000140
+      (not on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+  UID u0a98: 0.0000340 fg: 0 (4s 248ms) bg: 0.0000240 (15ms) cached: 0.00001000 (11m 37s 617ms)
+      cpu=0.0000340 cpu:bg=0.0000240 cpu:cached=0.00001000
+      (on battery, screen on) cpu=0.0000210 cpu:bg=0.0000180 cpu:cached=0.00000300
+      (on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+      (not on battery, screen on) cpu=0.00001000 cpu:bg=0.00000300 cpu:cached=0.00000700
+      (not on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+  UID u0a102: 0.0000320 bg: 0 (206ms) cached: 0.0000320 (16m 22s 157ms)
+      cpu=0.0000320 cpu:cached=0.0000320
+      (on battery, screen on) cpu=0.0000220 cpu:cached=0.0000220
+      (not on battery, screen on) cpu=0.0000100 cpu:cached=0.0000100
+  UID 1084: 0.0000310 bg: 0.0000310
+      cpu=0.0000310 cpu:bg=0.0000310
+      (on battery, screen on) cpu=0.0000110 cpu:bg=0.0000110
+      (on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+      (not on battery, screen on) cpu=0.0000160 cpu:bg=0.0000160
+      (not on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+  UID 1086: 0.0000280 bg: 0.0000280
+      cpu=0.0000280 cpu:bg=0.0000280
+      (on battery, screen on) cpu=0.0000110 cpu:bg=0.0000110
+      (on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+      (not on battery, screen on) cpu=0.0000120 cpu:bg=0.0000120
+      (not on battery, screen off/doze) cpu=0.00000300 cpu:bg=0.00000300
+  UID u0a103: 0.0000280 bg: 0.0000170 (262ms) cached: 0.0000110 (12m 47s 733ms)
+      cpu=0.0000280 cpu:bg=0.0000170 cpu:cached=0.0000110
+      (on battery, screen on) cpu=0.0000140 cpu:bg=0.0000100 cpu:cached=0.00000400
+      (on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+      (not on battery, screen on) cpu=0.0000110 cpu:bg=0.00000400 cpu:cached=0.00000700
+      (not on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+  UID 1041: 0.0000280 bg: 0.0000280
+      cpu=0.0000280 cpu:bg=0.0000280
+      (on battery, screen on) cpu=0.0000140 cpu:bg=0.0000140
+      (on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+      (not on battery, screen on) cpu=0.0000110 cpu:bg=0.0000110
+      (not on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+  UID u0a94: 0.0000260 bg: 0 (374ms) cached: 0.0000260 (16m 32s 663ms)
+      cpu=0.0000260 cpu:cached=0.0000260
+      (on battery, screen on) cpu=0.0000160 cpu:cached=0.0000160
+      (on battery, screen off/doze) cpu=0.00000100 cpu:cached=0.00000100
+      (not on battery, screen on) cpu=0.00000800 cpu:cached=0.00000800
+      (not on battery, screen off/doze) cpu=0.00000100 cpu:cached=0.00000100
+  UID 1069: 0.0000240 bg: 0.0000240
+      cpu=0.0000240 cpu:bg=0.0000240
+      (on battery, screen on) cpu=0.0000190 cpu:bg=0.0000190
+      (not on battery, screen on) cpu=0.00000500 cpu:bg=0.00000500
+  UID u0a80: 0.0000210 bg: 0 (24ms) cached: 0.0000210 (16m 25s 633ms)
+      cpu=0.0000210 cpu:cached=0.0000210
+      (on battery, screen on) cpu=0.0000150 cpu:cached=0.0000150
+      (not on battery, screen on) cpu=0.00000600 cpu:cached=0.00000600
+  UID 1040: 0.0000200 bg: 0.0000200
+      cpu=0.0000200 cpu:bg=0.0000200
+      (on battery, screen on) cpu=0.0000110 cpu:bg=0.0000110
+      (not on battery, screen on) cpu=0.00000800 cpu:bg=0.00000800
+      (not on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+  UID u0a63: 0.0000200 bg: 0 (44ms) cached: 0.0000200 (16m 23s 410ms)
+      cpu=0.0000200 cpu:cached=0.0000200
+      (on battery, screen on) cpu=0.0000150 cpu:cached=0.0000150
+      (not on battery, screen on) cpu=0.00000500 cpu:cached=0.00000500
+  UID 1068: 0.0000190 fg: 0.0000190 (16m 38s 848ms) cached: 0 (42ms)
+      cpu=0.0000190 cpu:fg=0.0000190
+      (on battery, screen on) cpu=0.00000800 cpu:fg=0.00000800
+      (on battery, screen off/doze) cpu=0.00000100 cpu:fg=0.00000100
+      (not on battery, screen on) cpu=0.00000800 cpu:fg=0.00000800
+      (not on battery, screen off/doze) cpu=0.00000200 cpu:fg=0.00000200
+  UID u0a114: 0.0000190 bg: 0.0000130 (44ms) cached: 0.00000600 (11m 41s 109ms)
+      cpu=0.0000190 cpu:bg=0.0000130 cpu:cached=0.00000600
+      (on battery, screen on) cpu=0.00000900 cpu:bg=0.00000800 cpu:cached=0.00000100
+      (on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+      (not on battery, screen on) cpu=0.00000800 cpu:bg=0.00000300 cpu:cached=0.00000500
+      (not on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+  UID 2000: 0.0000180 bg: 0 (3ms) cached: 0.0000180 (16m 22s 477ms)
+      cpu=0.0000180 cpu:cached=0.0000180
+      (on battery, screen on) cpu=0.0000110 cpu:cached=0.0000110
+      (not on battery, screen on) cpu=0.00000600 cpu:cached=0.00000600
+      (not on battery, screen off/doze) cpu=0.00000100 cpu:cached=0.00000100
+  UID u0a151: 0.0000180 bg: 0 (31ms) cached: 0.0000180 (16m 26s 323ms)
+      cpu=0.0000180 cpu:cached=0.0000180
+      (on battery, screen on) cpu=0.0000120 cpu:cached=0.0000120
+      (not on battery, screen on) cpu=0.00000600 cpu:cached=0.00000600
+  UID 1010: 0.0000170 bg: 0.0000170
+      cpu=0.0000170 cpu:bg=0.0000170
+      (on battery, screen on) cpu=0.00000700 cpu:bg=0.00000700
+      (not on battery, screen on) cpu=0.0000100 cpu:bg=0.0000100
+  UID u0a69: 0.0000170 bg: 0 (13ms) cached: 0.0000170 (16m 23s 843ms)
+      cpu=0.0000170 cpu:cached=0.0000170
+      (on battery, screen on) cpu=0.0000130 cpu:cached=0.0000130
+      (not on battery, screen on) cpu=0.00000400 cpu:cached=0.00000400
+  UID u0a104: 0.0000170 bg: 0 (12ms) cached: 0.0000170 (16m 28s 140ms)
+      cpu=0.0000170 cpu:cached=0.0000170
+      (on battery, screen on) cpu=0.0000130 cpu:cached=0.0000130
+      (not on battery, screen on) cpu=0.00000400 cpu:cached=0.00000400
+  UID u0a135: 0.0000170 bg: 0 (7ms) cached: 0.0000170 (16m 21s 367ms)
+      cpu=0.0000170 cpu:cached=0.0000170
+      (on battery, screen on) cpu=0.0000120 cpu:cached=0.0000120
+      (not on battery, screen on) cpu=0.00000500 cpu:cached=0.00000500
+  UID 1053: 0.0000160 bg: 0.0000160
+      cpu=0.0000160 cpu:bg=0.0000160
+      (on battery, screen on) cpu=0.00000500 cpu:bg=0.00000500
+      (on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+      (not on battery, screen on) cpu=0.00000800 cpu:bg=0.00000800
+      (not on battery, screen off/doze) cpu=0.00000200 cpu:bg=0.00000200
+  UID u0a82: 0.0000150 bg: 0 (8ms) cached: 0.0000150 (16m 27s 754ms)
+      cpu=0.0000150 cpu:cached=0.0000150
+      (on battery, screen on) cpu=0.0000110 cpu:cached=0.0000110
+      (not on battery, screen on) cpu=0.00000400 cpu:cached=0.00000400
+  UID u0a116: 0.0000150 bg: 0 (2ms) cached: 0.0000150 (16m 28s 742ms)
+      cpu=0.0000150 cpu:cached=0.0000150
+      (on battery, screen on) cpu=0.0000110 cpu:cached=0.0000110
+      (not on battery, screen on) cpu=0.00000400 cpu:cached=0.00000400
+  UID u0a149: 0.0000140 bg: 0 (10ms) cached: 0.0000140 (16m 24s 97ms)
+      cpu=0.0000140 cpu:cached=0.0000140
+      (on battery, screen on) cpu=0.00000900 cpu:cached=0.00000900
+      (not on battery, screen on) cpu=0.00000500 cpu:cached=0.00000500
+  UID 9999: 0.0000130 bg: 0.0000130
+      cpu=0.0000130 cpu:bg=0.0000130
+      (on battery, screen on) cpu=0.00000800 cpu:bg=0.00000800
+      (not on battery, screen on) cpu=0.00000400 cpu:bg=0.00000400
+      (not on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+  UID u0a150: 0.0000130 bg: 0 (79ms) cached: 0.0000130 (16m 26s 458ms)
+      cpu=0.0000130 cpu:cached=0.0000130
+      (on battery, screen on) cpu=0.00000900 cpu:cached=0.00000900
+      (not on battery, screen on) cpu=0.00000400 cpu:cached=0.00000400
+  UID 1082: 0.0000120 bg: 0.0000120
+      cpu=0.0000120 cpu:bg=0.0000120
+      (not on battery, screen on) cpu=0.0000120 cpu:bg=0.0000120
+  UID u0a95: 0.0000120 bg: 0 (10ms) cached: 0.0000120 (16m 29s 384ms)
+      cpu=0.0000120 cpu:cached=0.0000120
+      (on battery, screen on) cpu=0.00000500 cpu:cached=0.00000500
+      (not on battery, screen on) cpu=0.00000600 cpu:cached=0.00000600
+      (not on battery, screen off/doze) cpu=0.00000100 cpu:cached=0.00000100
+  UID u0a109: 0.0000120 bg: 0 (4ms) cached: 0.0000120 (16m 29s 16ms)
+      cpu=0.0000120 cpu:cached=0.0000120
+      (on battery, screen on) cpu=0.00000900 cpu:cached=0.00000900
+      (not on battery, screen on) cpu=0.00000300 cpu:cached=0.00000300
+  UID u0a68: 0.0000100 bg: 0 (1ms) cached: 0.0000100 (10m 2s 40ms)
+      cpu=0.0000100 cpu:cached=0.0000100
+      (not on battery, screen on) cpu=0.0000100 cpu:cached=0.0000100
+  UID u0a72: 0.00000900 bg: 0 (388ms) cached: 0.00000900 (16m 20s 272ms)
+      cpu=0.00000900 cpu:cached=0.00000900
+      (on battery, screen on) cpu=0.00000500 cpu:cached=0.00000500
+      (not on battery, screen on) cpu=0.00000400 cpu:cached=0.00000400
+  UID 1020: 0.00000700 bg: 0.00000700
+      cpu=0.00000700 cpu:bg=0.00000700
+      (on battery, screen on) cpu=0.00000500 cpu:bg=0.00000500
+      (not on battery, screen on) cpu=0.00000200 cpu:bg=0.00000200
+  UID 1017: 0.00000700 bg: 0.00000700
+      cpu=0.00000700 cpu:bg=0.00000700
+      (on battery, screen on) cpu=0.00000400 cpu:bg=0.00000400
+      (not on battery, screen on) cpu=0.00000300 cpu:bg=0.00000300
+  UID 1021: 0.00000300 bg: 0.00000300
+      cpu=0.00000300 cpu:bg=0.00000300
+      (not on battery, screen on) cpu=0.00000200 cpu:bg=0.00000200
+      (not on battery, screen off/doze) cpu=0.00000100 cpu:bg=0.00000100
+  UID 1047: 0.00000200 bg: 0.00000200
+      cpu=0.00000200 cpu:bg=0.00000200
+      (on battery, screen on) cpu=0.00000200 cpu:bg=0.00000200
+  UID 1092: 0.00000200 bg: 0.00000200
+      cpu=0.00000200 cpu:bg=0.00000200
+      (on battery, screen on) cpu=0.00000200 cpu:bg=0.00000200
+  UID 1072: 0.00000100 bg: 0.00000100
+      cpu=0.00000100 cpu:bg=0.00000100
+      (on battery, screen on) cpu=0.00000100 cpu:bg=0.00000100
+  UID 1083: 0.00000100 bg: 0.00000100
+      cpu=0.00000100 cpu:bg=0.00000100
+      (on battery, screen on) cpu=0.00000100 cpu:bg=0.00000100
+
+  Resource Power Manager Stats
+
+  CPU scaling:  policy0: 1 2 policy1: 1 2 policy2: 1 2 policy3: 1 2
+
+  1000:
+    Wake lock UwbServiceCore:mUwbWakeLock realtime
+    Wake lock WiredAccessoryManager realtime
+    Wake lock *location*:GnssLocationProvider realtime
+    Wake lock *alarm* realtime
+    Wake lock time_detector realtime
+    Wake lock *job*r/android/com.android.server.notification.NotificationHistoryJobService realtime
+    Wake lock *location*:PsdsDownload realtime
+    Wake lock installer:packages realtime
+    Wake lock *launch* realtime
+    Wake lock NetworkStats realtime
+    Wake lock *job*r/com.android.settings/.sim.receivers.SimSlotChangeService realtime
+    Wake lock *job*r/com.android.settings/.safetycenter.WatchRangingJobService realtime
+    Wake lock *telephony-radio* realtime
+    Wake lock *job*r/@class com.android.server.healthconnect.migration.MigrationStateChangeJob@android/com.android.server.healthconnect.HealthConnectDailyService realtime
+    Wake lock *job*r/@com.android.server.appwidget.AppWidgetServiceImpl.ReportWidgetEventsJob@android/com.android.server.appwidget.ReportWidgetEventsJob realtime
+    Wake lock *job*r/DownloadManager:com.android.providers.downloads realtime
+    Wake lock NtpTimeHelper realtime
+    Wake lock NotificationManagerService:post:android realtime
+    Wake lock NetworkTimeUpdateService realtime
+    Wake lock GnssVisibilityControl realtime
+    Wake lock WindowManager/displayId:0 realtime
+    Wake lock SyncLoopWakeLock realtime
+    Wake lock *job*r/com.android.settings/.sim.PrimarySubscriptionListChangedService realtime
+    Job com.android.settings/.safetycenter.WatchRangingJobService: (not used)
+    Job @class com.android.server.healthconnect.migration.MigrationStateChangeJob@android/com.android.server.healthconnect.HealthConnectDailyService: (not used)
+    Job DownloadManager:com.android.providers.downloads: (not used)
+    Job android/com.android.server.notification.NotificationHistoryJobService: (not used)
+    Job @com.android.server.appwidget.AppWidgetServiceImpl.ReportWidgetEventsJob@android/com.android.server.appwidget.ReportWidgetEventsJob: (not used)
+    Job com.android.settings/.sim.receivers.SimSlotChangeService: (not used)
+    Job com.android.settings/.sim.PrimarySubscriptionListChangedService: (not used)
+    Sensor 0: (not used)
+    Apk com.android.location.fused:
+      Service com.android.location.fused.FusedLocationService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+    Apk com.android.settings:
+      (nothing executed)
+    Apk com.android.emulator.multidisplay:
+      Service com.android.emulator.multidisplay.MultiDisplayService:
+        Created for: 0ms uptime
+        Starts: 2, launches: 2
+    Apk com.android.localtransport:
+      (nothing executed)
+    Apk com.android.keychain:
+      (nothing executed)
+    Apk com.android.server.telecom:
+      Service com.android.server.telecom.components.TelecomService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+    Apk android:
+      (nothing executed)
+    Apk com.android.dynsystem:
+      (nothing executed)
+  u0a156:
+    Wake lock *launch* realtime
+
+Per process state tracking available: true
+Total cpu time reads: 0
+Batching Duration (min): 10
+All UID cpu time reads since the later of device start or stats reset: 12
+UIDs removed since the later of device start or stats reset: 0
+Currently mapped isolated uids:
+  1037->1000 (ref count = 1)
+
+BatteryStats constants:
+    track_cpu_active_cluster_time=true
+    kernel_uid_readers_throttle_time=1000
+    external_stats_collection_rate_limit_ms=600000
+    battery_level_collection_delay_ms=300000
+    procstate_change_collection_delay_ms=60000
+    max_history_size=4194304
+    max_history_buffer_kb=128
+    battery_charged_delay_ms=900000
+    battery_charging_enforce_level=90
+    per_uid_modem_power_model=modem_activity_info_rx_tx
+    phone_on_external_stats_collection=true
+    reset_while_plugged_in_minimum_duration_hours=47
+
+CPU power brackets; cluster/freq in MHz(avg current in mA):
+    0: 0/0(0.0), 0/0(0.0), 1/0(0.0), 1/0(0.0), 2/0(0.0), 2/0(0.0), 3/0(0.0), 3/0(0.0)
+x86_cpu_energy_attribution enabled: false
+
+CPU wakeup stats:
+  Config:
+    wakeup_stats_retention_ms=+1d0h0m0s0ms
+    wakeup_matching_window_ms=+1s0ms
+    waking_activity_retention_ms=+5m0s0ms
+  
+  Irq device map:
+    Loaded from xml resource: 0x117000d
+    Map:
+      rtc0: [Alarm]
+  
+  Recent waking activity:
+    Subsystem Alarm:
+      -10m2s355ms: 1000 [PER ], 
+      -10m9s36ms: u0a63 [CEM ], 
+      -10m12s115ms: 1073 [PER ], 
+      -10m13s85ms: 1073 [PER ], 
+      -10m17s72ms: 1073 [PER ], 
+  
+  Current proc-state map (38):
+    1000:PER , 1001:PER , 1002:PER , 1037:NONE, 1068:PER , 1073:PER , 2000:CEM , u0a63:CEM , u0a64:CEM , u0a68:CEM , u0a69:CEM , u0a72:CEM , u0a75:CEM , u0a80:CEM , u0a82:CEM , u0a94:CEM , u0a95:CEM , u0a98:CEM , u0a102:CEM , u0a103:CEM , u0a104:CEM , u0a105:CEM , u0a107:CEM , u0a109:CEM , u0a112:IMPB, u0a114:CEM , u0a116:CEM , u0a122:TOP , u0a124:PER , u0a135:CEM , u0a136:PER , u0a140:CEM , u0a145:CEM , u0a147:CEM , u0a149:CEM , u0a150:CEM , u0a151:CEM , u0a153:BFGS
+  
+  Wakeup events:
+  Attribution stats:
+    Total: 0
+

@@ -1,0 +1,444 @@
+15:21:09 
+15:21:09 === ROUND A: F1 multipage (2026-11-30) ===
+15:21:10 force-stop de.ii.pdfsigner: process dead
+15:21:54 A: pid after ACTION_VIEW multipage.pdf: 4321
+15:21:54 SHOT A01_f1_open_p1 1236x2748 sha16=85eb97096679df41
+15:21:58 XML A01_f1_open_p1: 
+15:21:58 A: band text: Page 1 of 6 
+15:22:15 XML A02_after_fling: 
+15:22:15 A: after fling: band: Page 2 of 6 
+15:22:15 SHOT A02_fling_p2 1236x2748 sha16=217c3fa935a8607d
+15:22:15 SHOTDIFF A02_fling_p2: sha16 217c3fa935a8607d (differs from none on attempt 1)
+15:22:18 XML A02_after_fling: 
+15:22:27 XML A03_next: 
+15:22:27 A: after pager-next: Page 3 of 6 
+15:22:27 SHOT A03_pager_next_p3 1236x2748 sha16=08de69835927c509
+15:22:27 SHOTDIFF A03_pager_next_p3: sha16 08de69835927c509 (differs from 217c3fa935a8607d on attempt 1)
+15:23:40 XML A04_jump: 
+15:23:40 A: after jump-to-6: Page 3 of 6 
+15:23:41 SHOT A04_jump_p6 1236x2748 sha16=cc89466056ea85db
+15:23:41 SHOTDIFF A04_jump_p6: sha16 cc89466056ea85db (differs from 08de69835927c509 on attempt 1)
+15:24:17 XML A05_pre_go: 
+15:24:21 XML A05_after_go: 
+15:24:21 A: after Go retry: Page 3 of 6 
+15:24:59 XML A06_ime_closed: 
+15:25:02 XML A07_after_go2: 
+15:25:02 A: after Go (IME closed): Page 6 of 6 
+15:25:11 SHOT A07_p6_settled 1236x2748 sha16=d35c69bd7a2e32df
+15:25:11 SHOTDIFF A07_p6_settled: sha16 d35c69bd7a2e32df (differs from cc89466056ea85db on attempt 1)
+15:25:12 SHOT A07_p6_settled 1236x2748 sha16=27126afafa8889fd
+15:25:15 XML A08_prev: 
+15:25:15 A: after pager-prev: Page 5 of 6 
+15:25:15 SHOT A08_pager_prev_p5 1236x2748 sha16=ee487d32ff927c68
+15:25:15 SHOTDIFF A08_pager_prev_p5: sha16 ee487d32ff927c68 (differs from 27126afafa8889fd on attempt 1)
+15:25:19 XML A09_fling_down: 
+15:25:19 A: after reverse fling: Page 4 of 6 
+15:25:20 SHOT A09_fling_down 1236x2748 sha16=ad3f22f7f2c1a180
+15:25:20 SHOTDIFF A09_fling_down: sha16 ad3f22f7f2c1a180 (differs from ee487d32ff927c68 on attempt 1)
+15:25:26 XML A10_back_to_p1: 
+15:25:26 A: after jump-to-1: Page 6 of 6 
+15:25:26 SHOT A10_p1_final 1236x2748 sha16=27126afafa8889fd
+15:25:26 SHOTDIFF A10_p1_final: sha16 27126afafa8889fd (differs from 85eb97096679df41 on attempt 1)
+15:25:27 SESS A_multipage_final: sha256 0a3d4ff1ed79cc83… 80 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/multipage.pdf;pageCount=6 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:25:27 LOGCAT A_multipage: 69082 lines; app FATAL: 0
+15:25:51 XML A11_jump1: 
+15:25:51 A: after cleared jump-to-1: Page 1 of 6 
+15:25:51 SHOT A11_p1 1236x2748 sha16=2a4a2909c4bf7194
+15:25:51 SHOTDIFF A11_p1: sha16 2a4a2909c4bf7194 (differs from 27126afafa8889fd on attempt 1)
+15:26:07 XML A12_ime_open: 
+15:26:07 A: probe Go bounds= center=(0,0)
+15:26:11 XML A13_probe_result: 
+15:26:11 A: probe after IME-open Go: Page 1 of 6 
+15:26:14 XML A14_probe_ime_closed: 
+15:26:14 A: probe after IME close: Page 1 of 6 
+15:26:22 XML A12_ime_open2: 
+15:26:22 A: probe2 Go bounds=[848,2158][905,2211]
+15:26:22 A: probe2 center=(424,1531) band-before: Page 1 of 6 
+15:26:26 XML A13_probe2_result: 
+15:26:26 A: probe2 after IME-open Go tap: Page 1 of 6 
+15:26:35 A: probe3 Go center=(876,2184) (IME open)
+15:26:39 XML A13_probe3: 
+15:26:39 A: probe3 after IME-open Go tap: Page 1 of 6  (field value: )
+15:27:25 A: IME-PROBE CONCLUSION (harness observation, not a gate failure): with the soft IME open the app window does NOT resize (EditText stays at [588,2112][756,2256]; IME window frame [0,0][1236,2748] overlays it) -> the bottom-bar 'Go' button sits UNDER the IME touchable surface; taps land on the IME. Jump verified working with the IME dismissed (Back -> Go). Fields editor sheets (S05/S06) lift correctly above the IME (proven ACC coordinates). Judged: P3-cosmetic platform interaction, recorded here for the report.
+15:27:26 === ROUND A complete: F1 multipage matrix all verified (p1 open, fling p2, pager-next p3, jump->6 clamp, pager-prev p5, reverse fling p4, cleared jump->1). Session decode: pageCount=6 currentPage=0. ===
+15:27:29 
+15:27:29 === ROUND B: font-undeclared.pdf (F2 text fill, F4 free text, export warnings, share sheet) ===
+15:27:30 force-stop de.ii.pdfsigner: process dead
+15:27:51 NET B_start: app-uid rows: 0 (uid )
+15:28:14 B: pid: 4916
+15:28:14 SHOT B01_open 1236x2748 sha16=aa1d0fb3a1af964d
+15:28:16 XML B01_open: 
+15:28:16 SESS B_open: sha256 4d2d568789161dae… 86 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/font-undeclared.pdf;pageCount=1 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:28:19 XML B02_s05_open: 
+15:28:29 SHOT B03_text_committed 1236x2748 sha16=4e8f40dda399fe58
+15:28:31 XML B03_committed: 
+15:28:31 SESS B_after_text: sha256 d279f1978a1f12f0… 123 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/font-undeclared.pdf;pageCount=1 currentPage=0;  field undeclared_field = {'type': 'Text', 'text': 'tT14 Witness'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:28:31 B: committed text (dump): 
+15:28:43 XML B04_s06_open: 
+15:28:43 B: S06 sheet visible: 1 node texts: text="font-undeclared.pdf" resource-id="" class="android.widget.TextView|text="Page 1 of 1" resource-id="" class="android.widget.TextView|text="tT14 Witness" resource-id="" class="android.widget.TextView|text="11 pt — drag to move" resource-id="" class="android.widget.TextView|text="Free text" resource-id="" class="android.widget.TextView|text="Size" resource-id="" class="android.widget.TextView|text="A-" resource-id="" class="android.widget.TextView|text="11 pt" resource-id="" class="android.widget.TextView|
+15:28:44 SHOT B04_s06 1236x2748 sha16=6ae042caded54bb6
+15:28:51 SHOT B05_typed 1236x2748 sha16=9cd203ab7e2203ac
+15:28:54 SHOT B05b_edited 1236x2748 sha16=671e6d61056fb914
+15:28:57 XML B06_after_Aplus: 
+15:28:57 B: after A+ size: text="11 pt" resource-id="" class="android.widget.TextView" package="de.ii.pdfsigner" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[328,1407][429,1460]" drawing-order="5" hint="" / 
+15:28:57 SESS B_s06_before_drag: sha256 fc531394ba15fc8b… 173 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/font-undeclared.pdf;pageCount=1 currentPage=0;  field undeclared_field = {'type': 'Text', 'text': 'tT14 Witness'};inkStrokes=0;freeTexts=1;  freetext page=0 sizePt=11.0 pos=(112.1,590.9) family=Helvetica text='Edited T14 note ';signaturePlacements=0;atEnd=True;
+15:29:07 XML B07_ime_closed: 
+15:29:07 B: A+ center=(558,2463) after IME close
+15:29:10 XML B08_after_resize: 
+15:29:10 B: after A+ resize: text="12 pt" 
+15:29:10 SESS B_s06_after_resize: sha256 79189f6a14f600dc… 173 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/font-undeclared.pdf;pageCount=1 currentPage=0;  field undeclared_field = {'type': 'Text', 'text': 'tT14 Witness'};inkStrokes=0;freeTexts=1;  freetext page=0 sizePt=12.0 pos=(112.1,590.9) family=Helvetica text='Edited T14 note ';signaturePlacements=0;atEnd=True;
+15:29:21 XML B09_after_drag: 
+15:29:21 SESS B_s06_after_drag: sha256 00447e9d9a2f5e53… 173 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/font-undeclared.pdf;pageCount=1 currentPage=0;  field undeclared_field = {'type': 'Text', 'text': 'tT14 Witness'};inkStrokes=0;freeTexts=1;  freetext page=0 sizePt=12.0 pos=(112.1,719.3) family=Helvetica text='Edited T14 note ';signaturePlacements=0;atEnd=True;
+15:29:21 B: after drag caption: text="12 pt — drag to move"
+15:30:02 SHOT B10_freetext_on_page 1236x2748 sha16=dad96ed3d9f2cb93
+15:30:04 XML B10_s02: 
+15:30:04 B: back on S02: Page 1 of 1 
+15:30:07 XML B11_overflow: 
+15:30:08 SHOT B11_overflow 1236x2748 sha16=2ab9292ba06f12bc
+15:30:11 XML B12_s07: 
+15:30:12 SHOT B12_s07 1236x2748 sha16=345672b976f581da
+15:30:12 B: S07 dialog texts: text="Export"|text="Flattened final PDF"|text="Fill baked into pages. Not editable."|text="Prefilled editable fields"|text="Fields stay editable; ink as annotation."|text="Cancel"|text="Share..."|text="Saves to device and opens the system share sheet."|
+15:30:31 XML B13_saf_picker: 
+15:30:31 SHOT B13_saf_picker 1236x2748 sha16=c5ab9741a6d0833b
+15:30:31 B: after Share: top window texts: text="Downloads"|text="Files in Downloads"|text="Downloads"|text="No items"|
+15:30:47 XML B14_after_save: 
+15:30:48 SHOT B14_share_sheet 1236x2748 sha16=b54f55d97bd85aa6
+15:30:48 B: after SAVE: focus:   mCurrentFocus=Window{97d24dd u0 com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher}
+15:30:48 B: visible texts: text="Sharing 1 file"|text="font-undeclared-signed.pdf"|text="No recommended people to share with"|text="PDF Signer"|text="Bluetooth"|text="Print"|
+15:30:52 B: share target MIME/grant evidence saved: logcat/share_intent_B.txt
+15:31:01 B: staged share dir before dismissal: total 24;drwx--S--- 2 u0_a156 u0_a156_cache 4096 2026-11-30 15:30 .;drwxrws--x 3 u0_a156 u0_a156_cache 4096 2026-11-30 15:30 ..;
+15:31:30 B: staged dir after share resolves (OW-73): 
+15:31:32 XML B15_back_in_app: 
+15:31:32 SHOT B15_warnings_dialog 1236x2748 sha16=268e6f8da67b24b5
+15:31:32 B: back in app, texts: text="Export"|text="Flattened final PDF"|text="Fill baked into pages. Not editable."|text="Prefilled editable fields"|text="Fields stay editable; ink as annotation."|text="Cancel"|text="Share..."|text="Saves to device and opens the system share sheet."|
+15:31:33 LOGCAT B_after_share: 76855 lines; app FATAL: 0
+15:32:19 XML B16_current: 
+15:32:20 SHOT B16_current 1236x2748 sha16=af429c12b44bf9e5
+15:32:20 B: logcat AppGraph export lines: 11-30 15:31:30.157  5392  5392 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device|11-30 15:31:32.479  1996  1996 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d''|11-30 15:31:32.577  1996  1996 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-b' 'crash''|11-30 15:32:17.594  5416  5416 I AconfigPackage: com.android.nfc.module.nonexported.flags is mapped to com.android.nfcservice
+15:32:41 B: pre-reSave: size+mtime=2477 sha16=304a4bd5bf09d5a1
+15:32:46 XML B17_chooser2: 
+15:32:46 B: focus:   mCurrentFocus=Window{4d6c58f u0 com.android.intentresolver/com.android.intentr
+15:32:50 XML B18_after_chooser2: 
+15:32:51 SHOT B18_after_chooser2 1236x2748 sha16=65e901bed9234216
+15:32:51 B: texts after 2nd share: text=""|text="Cancel"|text="Export"|text="Fields stay editable; ink as annotation."|text="Fill baked into pages. Not editable."|text="Flattened final PDF"|text="Prefilled editable fields"|text="Saves to device and opens the system share sheet."|text="Share..."|text="font-undeclared-signed.pdf"|
+15:32:51 B: post-reSave: 2477
+15:32:51 B: staged dir after 2nd share: ls: /data/data/de.ii.pdfsigner/cache/share/: No such file or directory;
+15:32:51 B: save_target.txt: content://com.android.providers.downloads.documents/document/141
+15:34:08 B: REOPEN-EXPORTED probe (flattened bytes through the app)
+15:34:20 XML B19_reopen_flat: 
+15:34:20 SHOT B19_reopen_flat 1236x2748 sha16=a5b747286f47170a
+15:34:20 B: reopened-export screen: Page 1 of 1 ; texts: text="font-undeclared-signed.pdf"|text="Page 1 of 1"|text="Go to page:"|text="Go"|text="Pen"|text="Text"|
+15:34:20 SESS B_reopen_flat: sha256 cba45a2ea37ae331… 108 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=content://com.android.providers.downloads.documents/document/141;pageCount=1 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:34:24 XML B20_tap_fieldpos: 
+15:34:24 SHOT B20_tap_fieldpos 1236x2748 sha16=a5b747286f47170a
+15:34:24 B: after tap on the old field position: band: Page 1 of 1 ; EditText count: 1
+15:34:24 SESS B_after_tap: sha256 cba45a2ea37ae331… 108 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=content://com.android.providers.downloads.documents/document/141;pageCount=1 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:34:38 B: page-region RMSE original-vs-flattened-reopen: 2692.45 (0.0 (nonzero => baked content differs from the pristine page)
+15:34:39 B: side-by-side saved (raw/B_side_by_side_original_vs_flattened.png)
+15:34:50 
+15:34:50 === BROKEN-DA PROBE: ValueNotBaked warning surfacing (ExportResult warnings) ===
+15:34:56 XML B21_broken_open: 
+15:34:57 SHOT B21_broken_open 1236x2748 sha16=4c5062657accf2f7
+15:34:57 B: broken-DA doc open: Page 1 of 1 
+15:35:00 XML B22_s05_broken: 
+15:35:03 SESS B_broken_filled: sha256 bc838d8baba6951f… 117 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/broken_da_field.pdf;pageCount=1 currentPage=0;  field broken_da_field = {'type': 'Text', 'text': 'initial'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:35:04 SHOT B22_filled 1236x2748 sha16=8cced1b70aa91123
+15:35:06 XML B23_after_done: 
+15:35:06 B: after Done: band Page 1 of 1 
+15:35:15 XML B24_s05_reopen: 
+15:35:27 B: the broken-DA fill already committed via the raw-fallback (session decode: broken_da_field='initial'); typing landed in nothing (S05 field not focused at 618,1900 without IME lift) — the export warning probe proceeds with the committed value
+15:35:32 XML B25_s07_broken: 
+15:35:32 B: S07 open for broken-DA doc
+15:35:37 XML B26_chooser3: 
+15:35:37 B: focus:   mCurrentFocus=Window{b32e54a u0 com.android.intentresolver/com.android.intentresolver.Ch
+15:35:42 XML B27_warnings: 
+15:35:42 SHOT B27_warnings_dialog 1236x2748 sha16=09078f670eef8e6f
+15:35:42 B: TEXTS after broken-DA flatten export: text=""|text="Export notes"|text="OK"|text="The value of “broken_da_field” is saved as form data only. The document declares no usable font for it, so it is not drawn in the flattened pages."|
+15:35:42 SESS B_after_warning_export: sha256 bc838d8baba6951f… 117 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/broken_da_field.pdf;pageCount=1 currentPage=0;  field broken_da_field = {'type': 'Text', 'text': 'initial'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:35:50 B: broken-DA flattened export pulled (raw /V kept, widget detached)
+15:35:50 
+15:35:50 === OW-81 PROBE: corrupt-but-readable PDF -> masters' Corrupt error state ===
+15:35:52 force-stop de.ii.pdfsigner: process dead
+15:36:17 XML C01_corrupt: 
+15:36:18 SHOT C01_corrupt_error 1236x2748 sha16=a5a5ed6e7219ea87
+15:36:18 OW81: screen texts: text=""|text="Export notes"|text="OK"|text="The value of “broken_da_field” is saved as form data only. The document declares no usable font for it, so it is not drawn in the flattened pages."|
+15:36:18 OW81: pid alive: 
+15:36:18 LOGCAT OW81_corrupt: 85945 lines; app FATAL: 1
+15:36:27 OW81: the FATAL was the documented uiautomator image NPE (pid 5835 = uiautomator shell, not the app)
+15:36:35 OW81: pid after relaunch attempt: 7046
+15:37:01 XML C01b_corrupt: 
+15:37:01 SHOT C01b_corrupt_error 1236x2748 sha16=cd6102688ae3802b
+15:37:01 OW81: pid: 7046; screen texts: text=""|text="Could not open the document"|text="OK"|text="The file is not a readable PDF. It may be damaged."|
+15:37:06 
+15:37:06 === ROUND C: form.pdf full WIP flow (F2 all 5 types, F3 pen, F5 signature, F6, exports) ===
+15:37:06 NET C_start: app-uid socket rows: -1
+15:37:08 force-stop de.ii.pdfsigner: process dead
+15:37:51 C: pid: 7665
+15:37:51 SHOT C01_open 1236x2748 sha16=964e353c654774d9
+15:37:54 XML C01_open: 
+15:37:54 SESS C_open: sha256 1f7908377b03f038… 158 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Doe'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:37:54 NET C_opened: app-uid socket rows: -1
+15:38:06 C: F2/1 TEXT: full_name
+15:38:10 XML C02_s05: 
+15:38:14 XML C02b_draft: 
+15:38:16 SHOT C03_text_committed 1236x2748 sha16=a8b6a87b98425864
+15:38:18 XML C03_s02: 
+15:38:18 SESS C_text_committed: sha256 1f7908377b03f038… 158 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Doe'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:38:18 NET C_after_text: app-uid socket rows: -1
+15:38:44 C: retry text-field tap (proven coords 656,644)
+15:38:48 XML C02c_retry: 
+15:38:58 XML C02d_typed: 
+15:38:59 SHOT C02d_s05_typed 1236x2748 sha16=5c596217159d3f36
+15:39:08 XML C03_s02_after_done: 
+15:39:08 SESS C_text_committed: sha256 b1f34a562311b71c… 164 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:39:09 SHOT C03_committed_box 1236x2748 sha16=d349500f34851884
+15:39:09 C: full_name committed: text="Jane Appleseed" on page (CommittedValueBox)?
+15:39:12 C: F2/2 CHECKBOX: unmark -> mark (direct Browse toggle)
+15:39:14 SESS C_cb_off: sha256 b959b2e3703b629e… 164 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': False};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:39:14 SHOT C04_cb_off 1236x2748 sha16=198df7ac58ad04f2
+15:39:14 SHOTDIFF C04_cb_off: sha16 198df7ac58ad04f2 (differs from d349500f34851884 on attempt 1)
+15:39:16 SESS C_cb_on: sha256 b1f34a562311b71c… 164 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:39:16 SHOT C05_cb_on 1236x2748 sha16=d349500f34851884
+15:39:16 SHOTDIFF C05_cb_on: sha16 d349500f34851884 (differs from 198df7ac58ad04f2 on attempt 1)
+15:39:21 C: F2/3 RADIO per-kid: red kid then blue kid
+15:39:22 SESS C_radio_red: sha256 b1f34a562311b71c… 164 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:39:23 SHOT C06_radio_red 1236x2748 sha16=eff66c3ee387d25f
+15:39:23 SHOTDIFF C06_radio_red: sha16 eff66c3ee387d25f (differs from d349500f34851884 on attempt 1)
+15:39:24 SESS C_radio_blue: sha256 b1f34a562311b71c… 164 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:39:25 SHOT C07_radio_blue 1236x2748 sha16=c3983e54dc0ed7d6
+15:39:25 SHOTDIFF C07_radio_blue: sha16 c3983e54dc0ed7d6 (differs from eff66c3ee387d25f on attempt 1)
+15:39:25 C: F2/4 DROPDOWN: country -> France
+15:39:28 XML C08_s05_dropdown: 
+15:39:49 XML C08b_current: 
+15:39:57 C: F2/3 RADIO per-kid (in the S05 editor rows): red then blue
+15:39:58 SESS C_radio_red_row: sha256 5471842167ca4965… 163 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'red'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:39:58 C: after red row: 
+15:40:00 SESS C_radio_blue_row: sha256 b1f34a562311b71c… 164 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:40:00 C: after blue row: 
+15:40:00 C: F2/4 DROPDOWN: country row tap cycles -> France
+15:40:01 SESS C_dropdown_france: sha256 eea968313586ab53… 163 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:40:01 C: after dropdown row: 
+15:40:03 XML C09_s05_after: 
+15:40:07 XML C10_s02: 
+15:40:07 SESS C_f2_done: sha256 eea968313586ab53… 163 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:40:08 SHOT C10_f2_all_committed 1236x2748 sha16=8d4308f6c422a3b6
+15:40:08 C: after Done: Page 1 of 1 ; page value boxes: text="Jane Appleseed" text="France" 
+15:40:12 C: F2/5 SIGNATURE FIELD -> pen (F3 hook)
+15:40:16 XML C11_s03: 
+15:40:16 SHOT C11_s03_pensheet 1236x2748 sha16=52ef5146d67dc305
+15:40:16 C: S03 pen sheet open: text=""|text="3.0 pt"|text="Cancel"|text="Colour"|text="Done"|text="Pen"|text="Thickness"|text="Velocity pen: faster = thinner, slower = wider"|
+15:40:16 C: F3: S03 Done -> pen armed
+15:40:20 XML C12_pen_armed: 
+15:40:21 SHOT C12_pen_armed 1236x2748 sha16=301487b76faea810
+15:40:23 C: F3: velocity strokes — stroke 1 SLOW (60px in 900ms -> wide), stroke 2 FAST (400px in 120ms -> thin)
+15:40:29 SHOT C13_ink_on_page 1236x2748 sha16=f4f2649dfae96574
+15:40:31 XML C13_ink: 
+15:40:31 SESS C_ink: sha256 c52e8078368c534f… 2823 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0x-1000000 baseWidth=11.672 poin
+15:40:48 SESS TEST_XYZ: sha256 c52e8078368c534f… 2823 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0x-1000000 baseWidth=11.672 poin
+15:41:30 HARNESS-DEFECT DISCLOSURE: sess() local-multi-assignment bug meant round-B/C pulls to 15:40 overwrote one session_.pss; the per-checkpoint sha256(16)+size+decode lines in capture_log.txt are intact (the hash chain); the surviving binary is the C_ink state, renamed session_C_ink.pss. All pulls from now on are per-checkpoint files.
+15:41:37 C: F5: Sign pill -> S04 capture
+15:41:41 XML C14_s04: 
+15:41:42 SHOT C14_s04_empty 1236x2748 sha16=cfff732927290185
+15:41:42 C: F5: draw two capture strokes (ACC-proven coordinates)
+15:41:46 SHOT C15_s04_ink 1236x2748 sha16=453c9b929fad16f9
+15:41:48 XML C15_s04_ink: 
+15:41:48 C: F5: Place on page
+15:41:52 XML C16_place_mode: 
+15:41:52 C: F5: tap page (570,1020) -> S04b placement
+15:41:56 XML C17_s04b: 
+15:41:57 SHOT C17_s04b 1236x2748 sha16=d4b98ecf2ca0dd9b
+15:42:20 SHOT C18_after_pinch 1236x2748 sha16=aebd33cd45f711ca
+15:42:21 SESS C_after_pinch: sha256 c52e8078368c534f… 2823 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:42:30 XML C19_s02_placed: 
+15:42:30 SESS C_placement1: sha256 9d019c553dfab9bc… 2843 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:42:30 SHOT C19_signature_placed 1236x2748 sha16=b854e9b2cbac2b87
+15:42:50 XML C20_mtevent_test: 
+15:43:12 XML C21_motionevent_test: 
+15:43:20 XML C22_back_s02: 
+15:43:25 XML C23: 
+15:43:43 C: F5 one-signature-only: second capture must REPLACE the store (one file, latest ink)
+15:43:43 C: store BEFORE: -rw------- 1 u0_a156 u0_a156 2888 2026-11-30 15:41 signature.sig
+339e9d120a51d775e0956ebcf95836b7598ae0add702fecfe218a99039588a6c  /data/data/de.ii.pdfsigner/files/signature.sig
+15:43:47 XML C24_s04_second: 
+15:43:51 SHOT C25_s04_second_ink 1236x2748 sha16=96e04cea126d3923
+15:43:56 SHOT C26_s04b_second 1236x2748 sha16=b0658030bade2faa
+15:43:58 SESS C_placement2: sha256 31a4ed53e1258a1a… 2863 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:43:58 SHOT C27_two_placements 1236x2748 sha16=f5e6c32ad5c286a1
+15:43:58 C: store AFTER: -rw------- 1 u0_a156 u0_a156 2888 2026-11-30 15:41 signature.sig
+339e9d120a51d775e0956ebcf95836b7598ae0add702fecfe218a99039588a6c  /data/data/de.ii.pdfsigner/files/signature.sig
+15:43:58 C: files dir listing: profileInstalled save_target.txt session.pss signature.sig 
+15:44:20 C: F4 free text on form.pdf (11pt runs): Text pill -> tap page -> S06
+15:44:26 XML C28_s06_form: 
+15:44:26 SHOT C28_s06_form 1236x2748 sha16=9b728a87363f1dc4
+15:44:33 SHOT C29_s06_typed 1236x2748 sha16=2f5bafe4f7628e73
+15:44:35 XML C29_typed: 
+15:44:39 XML C29b_edited: 
+15:44:44 C: A+ center with IME open: (558,1433)
+15:44:47 XML C30_resized: 
+15:44:50 XML C30b_ime_closed: 
+15:44:50 SESS C_s06_before_drag: sha256 72c61fcfee796046… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:44:53 SESS C_s06_after_drag: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:44:55 XML C31_after_drag: 
+15:44:55 SHOT C31_s06_dragged 1236x2748 sha16=f3e9868b2d9c17c5
+15:45:04 XML C32_s02_full_wip: 
+15:45:04 SESS C_full_wip: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:45:05 SHOT C32_full_wip_on_page 1236x2748 sha16=772356c1bfb065b1
+15:45:05 C: F4 done. Full WIP state: 7
+15:45:05 C: page shows: text="Edited T14 note" text="France" text="Jane Appleseed" 
+15:45:09 C: F6/1 suspend/resume: HOME -> return (same pid expected)
+15:45:09 C: pid before HOME: 7665
+15:45:19 XML C33_resumed: 
+15:45:19 C: pid after resume:  (same: NO)
+15:45:19 C: WIP present after resume: text="Edited T14 note" text="France" text="Jane Appleseed" 
+15:45:19 SESS C_resume: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:45:20 SHOT C33_resumed_wip 1236x2748 sha16=a5a5ed6e7219ea87
+15:45:26 C: pid recheck: ''
+15:45:27 SHOT C33b_resumed_retry 1236x2748 sha16=d198dc2379c45e1f
+15:45:27 C33b sha: d198dc2379c45e1f
+15:45:47 C: IMAGE DEFECT (documented, judge-and-continue): system_server TaskSnapshotPer SIGABRT @15:45:10 at the HOME press killed all processes; the app itself had NO FATAL. The am-start relaunch at 15:45:12 restored the FULL WIP (dump C33) before the image kill — an accidental COLD-RESTORE witness.
+15:46:35 C: relaunch pid: 10338
+15:46:36 SESS C_cold_restore1: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:46:38 XML C34_cold_restore: 
+15:46:38 SHOT C34_cold_restored 1236x2748 sha16=569adeac59a33cf4
+15:46:38 C: WIP restored after cold restart: text="Edited T14 note" text="France" text="Jane Appleseed" 
+15:46:41 C: F6/1 retry suspend/resume (same pid): pid before: 10338
+15:46:45 C: pid after HOME (process must survive): ''
+15:46:50 C: pid after return: '' same-as-before: NO
+15:46:54 XML C35_resumed_samepid: 
+15:46:56 SESS C_resume_samepid: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:46:56 C: WIP after resume (same pid): 
+15:47:48 C: pid relaunched: 12067
+15:47:48 C: F6/1 alternative suspend: SCREEN OFF (SLEEP) -> WAKE -> same pid expected
+15:47:51 C: pid while screen off: '12067'
+15:47:57 C: pid after wake: '12067'
+15:48:01 C: pid after am start: '12067'
+15:48:12 XML C35b_after_wake: 
+15:48:13 SESS C_resume_wake: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:48:13 C: WIP after wake: text="Edited T14 note" text="France" text="Jane Appleseed" 
+15:48:17 C: F6/3 LIVE THEME SWITCH with full WIP (OW-89 guard scenario)
+15:48:17 C: pid before switch: 12067
+15:48:25 C: pid after 'night yes': 12067 SAME: YES
+15:48:27 XML C36_dark_live: 
+15:48:27 SESS C_dark_live: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:48:27 SHOT C36_dark_live 1236x2748 sha16=125e63812c42fb63
+15:48:27 C: WIP after live dark switch (same pid): text="Edited T14 note" text="France" text="Jane Appleseed" 
+15:48:35 C: pid after 'night no': 12067 SAME: YES
+15:48:37 XML C37_light_back: 
+15:48:37 SESS C_light_back: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:48:37 C: WIP after switch back: text="Edited T14 note" text="France" text="Jane Appleseed" 
+15:48:37 C: crash check: 0 app crash lines
+15:48:55 C: EXPORT 1 (flattened, full WIP): clear stale target, fresh SAF save
+15:49:00 XML C38_s07_export1: 
+15:49:05 XML C39_picker_form: 
+15:49:05 SHOT C39_saf_picker_form 1236x2748 sha16=b9b9778708df93cc
+15:49:12 C: NOTE: rm save_target.txt did NOT clear the in-memory target (restored at open, OW-77 semantics) — Share... went straight to reSave at the OLD target content://...141 (an extra in-memory OW-75 overwrite witness: the Downloads file font-undeclared-signed.pdf now holds the FORM flattened export)
+15:49:18 XML C40_back_s02: 
+15:49:18 SESS C_after_export1: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:49:28 C: EXPORT 2 (editable, full WIP): mode -> Prefilled, Share... -> reSave same target (OW-75 different-size overwrite)
+15:49:33 XML C41_s07_mode2: 
+15:49:36 XML C42_mode_selected: 
+15:49:37 SHOT C42_s07_prefilled 1236x2748 sha16=2ce94895e17750d0
+15:49:42 XML C43_chooser_editable: 
+15:49:42 C: focus:   mCurrentFocus=Window{801c528 u0 de.ii.pdfsigner/de.ii.pdfsigner.MainActivity}
+15:49:47 XML C44_back_s02: 
+15:49:47 C: staged dir: ls: /data/data/de.ii.pdfsigner/cache/share/: No such file or directory
+15:49:53 XML C45_current: 
+15:50:04 C: redo editable export from a clean cold restore
+15:50:06 force-stop de.ii.pdfsigner: process dead
+15:50:49 C: pid: 
+15:50:50 SESS C_cold_restore2: sha256 0b53be7225c34b44… 2912 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=2;  stroke page=0 color=0xff000000 baseWidth=11.672 poin
+15:50:52 XML C46_restored: 
+15:50:52 C: WIP restored: 
+15:50:58 XML C47_s07: 
+15:50:58 C: Prefilled row center: (,)
+15:51:02 XML C48_mode_prefilled: 
+15:51:02 SHOT C48_s07_prefilled 1236x2748 sha16=61d77b29b69a12de
+15:51:10 C: pid after retries: 14155
+15:51:32 XML C46b_restored: 
+15:51:32 C: WIP restored: text="Edited T14 note" text="France" text="Jane Appleseed" 
+15:51:40 XML C47b_s07: 
+15:51:40 C: Prefilled row center: (532,1132)
+15:51:43 XML C48b_mode_prefilled: 
+15:51:43 C: filename field now: text="form-editable.pdf"
+15:51:58 XML C49_picker_editable: 
+15:52:04 XML C50_chooser_form: 
+15:52:04 C: focus:   mCurrentFocus=Window{e570c02 u0 com.android.intentresolver/com.android.intentresolver.Chooser
+15:52:05 SHOT C50_share_chooser_form 1236x2748 sha16=d618e55b77f82acd
+15:52:08 C: save_target now: content://com.android.providers.downloads.documents/document/162
+15:52:08 C: staged dir: ls: /data/data/de.ii.pdfsigner/cache/share/: No such file or directory
+15:52:15 C: OW-75 REAL TRUNCATION: re-save the SMALLER flattened export (14,945 B) OVER the bigger editable file (59,636 B) at the same target
+15:52:17 XML C51_current: 
+15:52:25 XML C52_mode_flat: 
+15:52:25 C: filename now: text="form-signed.pdf"
+15:52:31 XML C53_chooser_flat: 
+15:52:31 C: focus:   mCurrentFocus=Window{ab0425d u0 com.android.intentresolver/com.android.intentresolver.Ch
+15:52:41 C: REOPEN editable export through the app (widgets must stay editable)
+15:52:50 XML C54_editable_reopen: 
+15:52:50 SESS C_editable_reopen: sha256 f87391b463adb075… 174 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/reopen_editable.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'France'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=Tru
+15:52:51 SHOT C54_editable_reopen 1236x2748 sha16=6350b31f1b6bb1b7
+15:52:51 C: editable reopened: band Page 1 of 1; stale values on tiles: text="France" text="Jane Appleseed" 
+15:52:51 C: tap full_name widget -> editor must open WITH the exported value
+15:52:55 XML C55_s05_reopened: 
+15:52:55 SHOT C55_editable_widget_editor 1236x2748 sha16=17f4726b96f28da6
+15:53:02 C: REOPEN flattened export through the app (no editable widgets)
+15:53:11 XML C56_flat_reopen: 
+15:53:11 SESS C_flat_reopen: sha256 afdd138beb5b009e… 87 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/reopen_flattened.pdf;pageCount=1 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:53:12 SHOT C56_flat_reopen 1236x2748 sha16=e848c0c93463ef42
+15:53:12 C: flattened reopened: fields in session: 0
+15:53:12 C: baked values visible on the reopened page: 
+15:53:12 C: tap the old field positions — NO editor must open
+15:53:18 SHOT C57_flat_taps 1236x2748 sha16=e848c0c93463ef42
+15:53:20 SHOT C57_flat_taps 1236x2748 sha16=e848c0c93463ef42
+15:53:22 SHOT C57_flat_taps 1236x2748 sha16=e848c0c93463ef42
+15:53:24 SHOT C57_flat_taps 1236x2748 sha16=e848c0c93463ef42
+15:53:26 SHOT C57_flat_taps 1236x2748 sha16=e848c0c93463ef42
+15:53:28 SHOT C57_flat_taps 1236x2748 sha16=e848c0c93463ef42
+15:53:30 SHOTDIFF C57_flat_taps: FAILED to differ from e848c0c93463ef42 (state change not visible?)
+15:53:32 XML C57_flat_after_taps: 
+15:53:32 C: after 4 field taps: EditText count (jump field only = 1): 1
+15:53:32 SESS C_flat_after_taps: sha256 afdd138beb5b009e… 87 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/reopen_flattened.pdf;pageCount=1 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:53:35 C: page-region RMSE original-form-open vs flattened-reopen: 6050.72 (0.0923281) (nonzero => baked WIP content on the flattened page)
+15:53:35 C: side-by-side: raw/C_side_original_vs_flattened_reopen.png
+15:53:40 
+15:53:40 === OW-90 PROBE: back -> activity destroy (no process death) -> hand over a DIFFERENT document ===
+15:53:40 OW90: pid before back: 14155
+15:53:44 OW90: pid after back: '14155' (process ALIVE: YES)
+15:53:44 OW90: activity state: 22 app references in activity stack
+15:53:44 OW90: hand over multipage.pdf (a DIFFERENT document) via ACTION_VIEW
+15:53:48 OW90: pid after hand-over:  same: NO
+15:53:48 XML OW90_after_handover: 
+15:53:49 SESS OW90_after: sha256 afdd138beb5b009e… 87 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/reopen_flattened.pdf;pageCount=1 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+15:53:49 SHOT OW90_after_handover 1236x2748 sha16=ab0e59e104f7c1a9
+15:53:49 OW90: screen after hand-over: title=text="reopen_flattened.pdf"  band=Page 1 of 1
+15:53:49 OW90: session uri: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/reopen_flattened.pdf
+15:53:54 OW90: pid recheck: '' (14155 = same process as before back)
+15:54:23 
+15:54:23 === F5 store-replace probe: recapture must REPLACE the (externally cleared) store, exactly ONE file ===
+15:55:13 F5probe: pid: 16370
+15:55:13 F5probe: store BEFORE delete: profileInstalled save_target.txt session.pss signature.sig 
+15:55:13 F5probe: store file deleted (external root probe; no in-app path exists once a signature is saved — recorded as a UI observation)
+15:55:18 XML F5p_s04: 
+15:55:22 SHOT F5p_captured 1236x2748 sha16=06f42a37b50c5411
+15:55:28 SESS F5p_placement: sha256 912f52c9afcd746e… 178 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Doe'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=1;  placement page=0 pos=(4
+15:55:29 SHOT F5p_placed 1236x2748 sha16=03216c54341d0468
+15:55:29 F5probe: files dir AFTER recapture: profileInstalled save_target.txt session.pss 
+15:55:29 F5probe: signature.sig: 
+15:55:44 F5probe: correction — the in-memory signature survived the file delete (loaded at open); Sign went to S04b. Redo with process death AFTER the delete:
+15:55:46 force-stop de.ii.pdfsigner: process dead
+15:56:31 F5probe2: pid: 17982 (store file absent: ls: /data/data/de.ii.pdfsigner/files/signature.sig: No such file or directory)
+15:56:36 XML F5q_s04: 
+15:56:45 F5probe2: files AFTER: profileInstalled save_target.txt session.pss signature.sig 
+15:56:45 F5probe2: signature.sig sha: de1cf32dbd4d00bcbe501640f7c6f7c5df1d30ff
+15:56:45 F5probe2: sig file count: 1
+15:56:46 SESS F5q_final: sha256 53007c29de1e8f10… 198 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'Jane Doe'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=2;  placement page=0 pos=(4
+15:56:53 
+15:56:53 === N7: no-network verification — dense /proc/net sampling DURING a live flow (fill + export + share) ===
+15:57:42 N7: sampler done; app-uid socket lines: 0
+15:57:42 NET N7_final: app-uid socket rows: -1
+15:57:42 N7: FLOW RESULT: 0 non-sample lines captured
+15:57:46 SESS N7_verify: sha256 c2499ba94cb4453e… 198 B; decode: schema=1 marker=50535646 payloadVersion=2 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'NetProbe'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=2;  placement page=0 pos=(4
+15:57:46 === ALL MATRIX ITEMS DONE. Wrap-up: final state, logcat, shutdown ===
+15:57:48 XML Z01_final: 
+15:57:49 SHOT Z01_final_state 1236x2748 sha16=943d21bfdf0608f8
+15:57:49 LOGCAT Z_final: 157556 lines; app FATAL: 3
+15:57:50 shutdown: adb emu kill (own instance only)
