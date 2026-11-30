@@ -1,0 +1,81 @@
+# R3-RENDER — device defect lane DR-5 / DR-10 / DR-11
+
+START: base 79cd781 (branch lane/r3-render, worktree wt/r3render), 2026-12-01.
+
+Scope (D-R1 dossier `docs/delivery/DEVICE_DEFECTS_R1.md`, render/layout class only):
+- DR-5  free text invisible over the PDF on the client device.
+- DR-10 portrait, page 2+: page stack covers the top chrome (share unreachable).
+- DR-11 landscape: bottom menu covers the document → implement the accepted landscape
+  masters (S02/S03/S04b, `docs/design/*_landscape*.svg` + `R1_MASTERS_RATIONALE.md`).
+
+## Evidence trail (investigation, pre-fix)
+
+- DR-10 REPRODUCED on the prior emulator evidence: `reports/t14/raw/A02_fling_p2.png`
+  (pixel analysis, python/PIL): after the fling to page 2 the status bar, top bar and
+  page band rows (y 100–350 of 1236×2748) are covered by page-paper white across the
+  surface's x-range [112,1124], while `A01/A03/A07` (aligned page jumps) show intact
+  chrome. Mechanism: `DocumentSurface.onDraw` draws every page band intersecting the
+  viewport — including content ABOVE the viewport top (negative canvas y) — with no
+  clip; the Compose `AndroidView` holder does NOT clip its child view, so a page
+  straddling the viewport top paints out of the 340×480 dp page window over the band,
+  top bar and status bar. First visible when scrolling off page 1 ("from page 2
+  onward"); at exact page alignments of the A4 fixture the previous page is fully
+  above the viewport and skipped by the band check — why ACC#6/T14 frames at aligned
+  pages missed it.
+- DR-5 root cause (math): `DocumentStateOverlay`'s browse-mode free-text `Text`
+  (app/src/main/java/de/ii/pdfsigner/ui/app/PdfSignerApp.kt) sized itself
+  `with(density){ (fontSizePt * transform.scale / density.density).toSp() }` —
+  `Density.Float.toSp()` divides by `density` (and fontScale) AGAIN, so the on-screen
+  size is `fontSizePt * scale / density^2`: a density-SQUARED shrink. At the emulator
+  (density 3.0) a 12 pt item renders ~2.3 sp (~7 px ink — a speck that still "renders"
+  in dumps); at the client's ~3.5 density class it lands at the 1 sp floor ≈ 3.5 px
+  em — the text "does not appear over the PDF". Position/offsets are correct
+  (px through the single transform); the S06 editor frame overlay
+  (FreeTextFrameOverlay) converts ONCE and renders — matching the client's "typing +
+  size selection work in the editor".
+- DR-11: no landscape layout exists at all (suite ran portrait-only; the delivered
+  S02 bottom bar is 256 dp tall — at 411 dp landscape height it plus the portrait
+  page window cover everything). Accepted landscape masters exist for S02 (right
+  rail 256 = 28%, document 620 = 68%), S03/S04b (right side sheet 348 = 38%,
+  document 520 = 57%); rationale floors: document ≥55% width, controls ≤40%,
+  touch targets ≥44 dp, pills ≥48 dp tall, no control may overlay the page rect.
+
+## Steps
+
+1. [x] Step log START (this file). Commit the log early.
+2. [x] DR-5 fix: ONE px→sp conversion for the browse-overlay free-text size
+       (extracted pure `freeTextOverlayFontSizeSp`, PdfSignerApp.kt).
+3. [x] DR-5 witness: `FreeTextOverlayRenderWitnessTest` — density matrix
+       {2.6, 3.0, 3.3, 3.5} × client aspect; composed overlay (createComposeRule on
+       Robolectric) — measured frame == single-transform user-space rect (OW-9),
+       measured text height ≈ the on-screen em (not em/density), recomposition cycle
+       (pan → surfaceFrame bump → re-derived position, no stale skip) + pure-math
+       matrix of the conversion helper.
+4. [x] DR-10 fix: `DocumentSurface.onDraw` clips all content drawing to the view
+       bounds (DR-10: the holder does not clip; page stack above the viewport must
+       not escape the page window over the chrome).
+5. [x] DR-10 witness: `SurfaceClipWitnessTest` — real `fixtures/out/multipage.pdf`
+       (6 pages, A4), scroll-to-page-N matrix (N=0..5 + straddling mid-page positions),
+       view drawn into a canvas translated so the area ABOVE the viewport maps into
+       the bitmap: nothing painted above the viewport top (chrome stays clear), page
+       paint present in-viewport (no over-clip).
+6. [x] DR-11: landscape layout per the accepted masters:
+       - `PdfSignerDimensions`: landscape constants (each citing its SVG element).
+       - `DocumentScreenScaffold`: orientation branch — landscape: no band (page
+         indicator centered in the top bar), page window at (24, 104) 620/520×268,
+         `bottomBar` slot placed as the right rail (x 660..916, y 88..388),
+         `LandscapeScaffoldGeometry` pure helper = the single geometry source.
+       - `PdfSignerTopBar`: optional centered page indicator (S02/S04b landscape).
+       - `DocumentSideRail` (S02 landscape): prev/next 48×44 + progress track 104×8,
+         go-to row (field 56×48 + Go 64×48), three stacked mode pills 216×48.
+       - `SideSheetOverlay` + side-sheet container (S03/S04b landscape): sheet
+         348 wide, y 88..388, 28 dp rounded left corners, horizontal handle; S03
+         scrim, S04b no scrim; landscape button pair 142+8+142.
+       - Screens S02/S03/S04b choose the landscape variant; portrait untouched.
+7. [x] DR-11 witnesses: `LandscapeGeometryWitnessTest` (:ui, pure) — master ratios
+       (document ≥55%, controls ≤40%), no overlap with the page rect, touch floors
+       44/48/44, exact master coordinates at 916×412; `LandscapeScaffoldGeometry`
+       matrix incl. client class (892×411).
+8. [x] Standing gate: `:app:testDebugUnitTest :ui:testDebugUnitTest :core:test :ink:test`
+       all green + `:app:assembleDebug`.
+9. [x] Final report + DONE entry, pinned SHA.
