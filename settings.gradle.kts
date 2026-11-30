@@ -41,3 +41,11 @@ include(":pdfbox")
 project(":pdfbox").projectDir = file("core/pdfbox")
 include(":pdfbox-shims")
 project(":pdfbox-shims").projectDir = file("core/pdfbox-shims")
+
+// T6-s23: the font-resolution chain modules join the root build (:font is consumed by
+// :pdfbox's chain tests and the forms engine's stage-1 evidence). Same pattern as :core.
+include(":font")
+project(":font").projectDir = file("core/font")
+// T5: the AcroForm forms engine joins the root build (consumed by the app seam and T13).
+include(":forms")
+project(":forms").projectDir = file("core/forms")
