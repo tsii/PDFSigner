@@ -788,6 +788,15 @@ class DocumentSurface @JvmOverloads constructor(
     private fun penInkParameters(): InkParameters = InkParameters(
         baseThickness = penBaseWidthPx,
         color = penColorArgb,
+        // DR-6 (D-R1, client device report): the velocity curve's half-speed must sit
+        // in the PHYSICAL finger-signing band, density-normalised. The ink module's
+        // default (900 px/s) corresponds to only ~4.7 cm/s at density 3.0 — real
+        // signature strokes (8–25 cm/s) all landed far above it, so every stroke
+        // rendered near the thin end and the width looked speed-independent.
+        // 630 dp/s ≈ 10 cm/s (mid-band: slow deliberate strokes ≈ 300 dp/s → wide,
+        // fast flicks ≈ 2500 dp/s → thin). The S03 preview wedge is NOT affected: it
+        // constructs its own InkParameters at preview scale (AppGraph).
+        halfWidthSpeed = 630f * resources.displayMetrics.density,
     )
 
     private val restoredPaint = Paint().apply {

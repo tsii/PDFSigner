@@ -57,6 +57,10 @@
     <string name="ps_sheet_signature_title">Draw signature</string>
     <string name="ps_sheet_signature_hint">Sign with your finger inside the box.</string>
     <string name="ps_sheet_signature_note">A saved signature can be placed later from Sign.</string>
+    <string name="ps_sheet_signature_review_title">Your signature</string>
+    <string name="ps_sheet_signature_review_hint">Saved signature, shown as placed. Replace it below.</string>
+    <string name="ps_sheet_signature_review_note">Capturing a new signature replaces the one above.</string>
+    <string name="ps_action_capture_new">Capture new</string>
 
     <!-- Placed signature sheet (S04b) -->
     <string name="ps_sheet_placed_title">Placed signature</string>

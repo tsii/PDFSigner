@@ -35,11 +35,48 @@ class SignaturePlacementInput(
     private val gestureDetector = GestureDetector(context, PlacementGestureListener())
     private val scaleDetector = ScaleGestureDetector(context, PlacementScaleListener())
 
-    /** Feed one touch event; true when a placement gesture consumed it. */
+    /** Feed one touch event; true when a placement gesture consumed it.
+     *
+     * DR-3 arbitration (D-R1, R2 brief — probe-pinned on the real API-37 detectors):
+     * the framework's `ScaleGestureDetector.onTouchEvent` returns TRUE for
+     * `ACTION_POINTER_DOWN` even when `onScaleBegin` rejects (verified: a
+     * no-placement pointer-down reported scale=true) — the old
+     * `scaleConsumed || gestureConsumed` therefore CLAIMED-AND-DROPPED the pinch
+     * both with and without an active placement: no rescale ran, and the surface
+     * never saw the stream, so a pinch had NO effect at all (client: "place ✓,
+     * move ✓, resize ✗").
+     *
+     * The arbitration rule the R2 brief pins:
+     *  - **No active placement** → multi-pointer events are the SURFACE's zoom: the
+     *    router returns FALSE for them (never feeds its scale detector, never
+     *    claims) so `DocumentSurface`'s own pinch zooms the document. Single-pointer
+     *    events keep the tap-insert path (onDown claims the single-pointer stream).
+     *  - **Active placement** → the multi-pointer stream belongs to the placement:
+     *    claimed from the FIRST `ACTION_POINTER_DOWN` (before onScaleBegin's span
+     *    slop passes) so the surface's zoom never starts on the same gesture; the
+     *    scale detector rescales the placement once the span passes the framework's
+     *    begin conditions.
+     *  - `ACTION_CANCEL` is fed to the detectors (scale ends → `endRescale`) and not
+     *    claimed — cancel stays clean for both consumers. */
     fun onTouchEvent(event: MotionEvent): Boolean {
-        val scaleConsumed = scaleDetector.onTouchEvent(event)
-        val gestureConsumed = gestureDetector.onTouchEvent(event)
-        return scaleConsumed || gestureConsumed
+        // Cancel is never claimed: fed to the scale detector for cleanup
+        // (onScaleEnd -> endRescale; a no-op when no scale ran) and returned to
+        // the caller — clean for both consumers.
+        if (event.actionMasked == MotionEvent.ACTION_CANCEL) {
+            scaleDetector.onTouchEvent(event)
+            return false
+        }
+        val multiPointer = event.pointerCount > 1 || scaleDetector.isInProgress
+        if (controller.activePlacement == null) {
+            // No selection: hand multi-pointer events to the surface (doc zoom).
+            if (multiPointer) return false
+            return gestureDetector.onTouchEvent(event)
+        }
+        if (multiPointer) {
+            scaleDetector.onTouchEvent(event)
+            return true
+        }
+        return gestureDetector.onTouchEvent(event)
     }
 
     /** The pinch focus as a hit on the placement's page, or null (gap / other page). */
