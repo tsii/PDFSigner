@@ -47,3 +47,7 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-36 | REVIEW_T5_forms.md (`7421d2e`) | Checkbox-synthesis NO-OP path untested — all checkbox fixtures at the SHA were /AP-less; the pre-existing-/AP checkbox (post-T0a-fix form.pdf, now on main) is the missing witness | P3 | Next :forms touch — re-run against the stateful form.pdf |
 | OW-37 | REVIEW_T5_forms.md (`7421d2e`) | Dead elvis (`kidOn ?: OFF`) at PdfBoxFormEngine.kt:253 — compiler warning | P3 | Next :forms touch |
 | OW-38 | REVIEW_T5_forms.md (`7421d2e`) | FillReceipt does not distinguish the Tf-less-DA raw-/V fallback from a normal deferral — T9 info gap | P3 | **T9 export** — extend FillReceipt before consuming |
+| OW-39 | REVIEW_T6_stage23.md (`d849538`) | Stage-2 multi-column trap unfenced (single geometric metric, no reading-order/column guard) | P3 | Next :font touch — column guard or documented limitation |
+| OW-40 | REVIEW_T6_stage23.md (`d849538`) | Rotated-page caveat documented but not runtime-guarded (silent mis-resolution risk) | P3 | T13/T14: surface-transform policy wiring; runtime guard at next :font touch |
+| OW-41 | REVIEW_T6_stage23.md (`d849538`) | Rich stage-2/3 evidence (candidates, separations) dropped by resolve() — frozen contract carries only `stage` | P3 | Contract evolution decision at integration (versioned session schema hook exists) |
+| OW-42 | REVIEW_T6_stage23.md (`d849538`) | candidateRuns=0 for null-fieldRect conflates "not inspected" with "0 usable" | P3 | Next :font touch (cosmetic) |
