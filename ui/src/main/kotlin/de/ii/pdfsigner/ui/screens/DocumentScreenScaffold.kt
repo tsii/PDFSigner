@@ -11,6 +11,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.offset
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.Dp
+import de.ii.pdfsigner.ui.theme.LandscapeDimensions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,6 +35,12 @@ import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
  * (52 dp below the top bar, band included), x 36, 340×480. The S02 bottom bar
  * and scrim/sheet overlays are slots so each screen shows exactly its master's
  * chrome.
+ *
+ * Landscape (DR-11, accepted master set `S02/S03/S04b_landscape_{light,dark}.svg`,
+ * 916×412): the page window sits at (24, 104) sized [landscapePageWidth]×268
+ * (S02 620 = 68%; S03/S04b 520 = 57% — both ≥ the rationale's 55% floor); the
+ * page indicator centers in the TOP BAR (no band); the [bottomBar] slot renders
+ * as the right-side rail region (x 660–916 — the S02 rail; ≤40% controls floor).
  */
 @Composable
 internal fun DocumentScreenScaffold(
@@ -44,35 +55,70 @@ internal fun DocumentScreenScaffold(
     modifier: Modifier = Modifier,
     onBandClick: (() -> Unit)? = null,
     bottomBar: (@Composable () -> Unit)? = null,
+    landscapePageWidth: Dp = LandscapeDimensions.S02PageWidth,
     pageOverlay: @Composable BoxScope.() -> Unit = {},
     overlay: @Composable BoxScope.() -> Unit = {},
     pageContent: @Composable BoxScope.() -> Unit = {},
 ) {
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.fillMaxWidth().statusBarsPadding()) {
-            PdfSignerTopBar(
-                title = fileName,
-                chrome = chrome,
-                onBack = onBack,
-                onShare = onShare,
-                onMenuItem = onMenuItem,
-            )
-            if (showBand) {
-                PageIndicatorBand(page = page, pageCount = pageCount, onClick = onBandClick)
+        if (!landscape) {
+            Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+                PdfSignerTopBar(
+                    title = fileName,
+                    chrome = chrome,
+                    onBack = onBack,
+                    onShare = onShare,
+                    onMenuItem = onMenuItem,
+                )
+                if (showBand) {
+                    PageIndicatorBand(page = page, pageCount = pageCount, onClick = onBandClick)
+                }
+                Spacer(
+                    Modifier.height(
+                        PdfSignerDimensions.PageTopBelowTopBar - (if (showBand) PdfSignerDimensions.BandHeight else 0.dp),
+                    ),
+                )
+                Box(Modifier.padding(horizontal = PdfSignerDimensions.PageHorizontalInset)) {
+                    PlaceholderPage(content = pageContent)
+                    pageOverlay()
+                }
             }
-            Spacer(
-                Modifier.height(
-                    PdfSignerDimensions.PageTopBelowTopBar - (if (showBand) PdfSignerDimensions.BandHeight else 0.dp),
-                ),
-            )
-            Box(Modifier.padding(horizontal = PdfSignerDimensions.PageHorizontalInset)) {
-                PlaceholderPage(content = pageContent)
-                pageOverlay()
+            bottomBar?.let { bar ->
+                Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { bar() }
             }
+            overlay()
+        } else {
+            // Landscape (DR-11): window top y 104 = status 24 + top bar 64 + gap 16.
+            Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+                PdfSignerTopBar(
+                    title = fileName,
+                    chrome = chrome,
+                    onBack = onBack,
+                    onShare = onShare,
+                    onMenuItem = onMenuItem,
+                    pageIndicator = if (showBand) page to pageCount else null,
+                )
+                Spacer(Modifier.height(LandscapeDimensions.PageWindowY - PdfSignerDimensions.MasterStatusBar - PdfSignerDimensions.TopBarHeight))
+                Box(Modifier.padding(horizontal = LandscapeDimensions.PageWindowX)) {
+                    PlaceholderPage(
+                        width = landscapePageWidth,
+                        height = LandscapeDimensions.PageWindowHeight,
+                        content = pageContent,
+                    )
+                    pageOverlay()
+                }
+            }
+            // The S02 rail region: right edge, top = window top (y 88 − status 24).
+            bottomBar?.let { bar ->
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(y = LandscapeDimensions.RailY - PdfSignerDimensions.MasterStatusBar)
+                        .statusBarsPadding(),
+                ) { bar() }
+            }
+            overlay()
         }
-        bottomBar?.let { bar ->
-            Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { bar() }
-        }
-        overlay()
     }
 }

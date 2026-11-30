@@ -215,3 +215,73 @@ object PdfSignerDimensions {
     val HandleRadius = 10.dp
     val HandleDotRadius = 4.dp
 }
+
+/**
+ * Landscape geometry (DR-11, accepted master set `docs/design/S02/S03/S04b_landscape_{light,dark}.svg`,
+ * 916×412 viewport; rationale floors in `docs/design/R1_MASTERS_RATIONALE.md`:
+ * document ≥55% width, controls ≤40%, touch targets ≥44 dp, pills 48 dp).
+ * Every number cites its SVG element. y-values are relative to the sheet content
+ * origin (the status bar 0–24 is taken by `statusBarsPadding` in the scaffold).
+ */
+object LandscapeDimensions {
+
+    /** S02_landscape `<svg width='916' height='412'>`. */
+    val ViewportWidth = 916.dp
+    val ViewportHeight = 412.dp
+
+    // ---- page window (S02: 620 wide; S03/S04b: 520) --------------------------------
+    /** `<rect x='24' y='104' width='620' height='268'>` (S02) / `width='520'` (S03, S04b). */
+    val PageWindowX = 24.dp
+    val PageWindowY = 104.dp
+    val PageWindowHeight = 268.dp
+
+    /** S02 document share: 620/916 = 68% (≥55% floor). */
+    val S02PageWidth = 620.dp
+
+    /** S03/S04b document share: 520/916 = 57% (≥55% floor). */
+    val SheetPageWidth = 520.dp
+
+    // ---- S02 right rail `<rect x='660' y='88' width='256' height='300'>` -----------
+    val RailX = 660.dp
+    val RailY = 88.dp
+    val RailWidth = 256.dp
+    val RailHeight = 300.dp
+
+    /** Rail share: 256/916 = 28% (≤40% floor). */
+    val RailInset = 16.dp
+
+    /** Prev target x 676 (48×44); next x 844. */
+    val RailRowTop = 10.dp // y 98 = rail 88 + 10
+    val RailIconTargetWidth = 48.dp
+    val RailIconTargetHeight = 44.dp
+
+    /** Progress track `<rect x='736' y='116' width='104' height='8'>` + thumb r 10. */
+    val RailTrackWidth = 104.dp
+
+    /** Go-to row y 150–198: label x 676, field 56×48 x 766, "Go" 64×48 x 828. */
+    val GoRowTop = 62.dp // y 150 = rail 88 + 62
+
+    /** Pills `<rect x='676' y='206|262|318' width='216' height='48' rx='24'>`, 8 dp gaps. */
+    val PillsTop = 118.dp // y 206 = rail 88 + 118
+    val PillsWidth = 216.dp
+    val PillsGap = 8.dp
+
+    // ---- S03/S04b side sheet (path `M916 412 V88 H596 Q568 88 …` = x 568–916, y 88–388) ----
+    val SideSheetX = 568.dp
+    val SideSheetY = 88.dp
+    val SideSheetWidth = 348.dp
+    val SideSheetHeight = 300.dp
+
+    /** Left corners rounded 28 dp (path Q control 568,88 → 568,116); right edge square. */
+    val SideSheetCornerRadius = 28.dp
+
+    /** Sheet share: 348/916 = 38% (≤40% floor); content x 592 = 568 + 24. */
+    val SideSheetInset = 24.dp
+
+    /** Handle `<rect x='728' y='100' width='32' height='4'>` = top 12 inside the sheet. */
+    val SideSheetHandleTop = 12.dp
+
+    /** Landscape button pair 142×48, 8 dp apart (S03 y 316; S04b y 244; content x 592). */
+    val LandscapeButtonWidth = 142.dp
+    val LandscapeButtonGap = 8.dp
+}

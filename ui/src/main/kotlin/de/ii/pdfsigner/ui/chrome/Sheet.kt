@@ -20,6 +20,10 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import de.ii.pdfsigner.ui.theme.LandscapeDimensions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -154,6 +158,63 @@ fun SheetOverlay(
         ) {
             sheet()
             belowSheet()
+        }
+    }
+}
+
+/**
+ * Landscape side-sheet overlay (DR-11, accepted masters `S03/S04b_landscape_{light,dark}.svg`):
+ * the full-viewport [Scrim] (S03) or none (S04b — the placement stays draggable), and
+ * the sheet docked to the viewport's right edge — x 568–916 (348 wide, 38% ≤ the
+ * rationale's 40% controls floor; the document keeps 520/916 = 57%), y 88–388
+ * (300 tall), with the master path's 28 dp rounded LEFT corners
+ * (`M916 412 V88 H596 Q568 88 568 116 V360 Q568 388 596 388 H916 Z`), the
+ * 32×4 dp handle 12 dp below the sheet top, and content inset 24 dp (x 592).
+ *
+ * y-convention: the caller hosts this INSIDE the scaffold's content area which
+ * starts below the status bar, so the sheet's top offset here is 88 − 24 = 64 dp.
+ */
+@Composable
+fun SideSheetOverlay(
+    modifier: Modifier = Modifier,
+    onDismissRequest: (() -> Unit)? = null,
+    scrim: Boolean = true,
+    sheet: @Composable () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Box(modifier.fillMaxSize()) {
+        if (scrim) Scrim(onDismissRequest = onDismissRequest)
+        Column(
+            Modifier
+                .align(Alignment.TopEnd)
+                .offset(y = LandscapeDimensions.SideSheetY - PdfSignerDimensions.MasterStatusBar)
+                .width(LandscapeDimensions.SideSheetWidth)
+                .height(LandscapeDimensions.SideSheetHeight)
+                .background(
+                    colors.surfaceContainerLow,
+                    RoundedCornerShape(
+                        topStart = LandscapeDimensions.SideSheetCornerRadius,
+                        bottomStart = LandscapeDimensions.SideSheetCornerRadius,
+                    ),
+                )
+                // Same dead-area consumption as the portrait overlay (ACC4 R4).
+                .pointerInput(onDismissRequest) { detectTapGestures { } },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(
+                Modifier
+                    .padding(top = LandscapeDimensions.SideSheetHandleTop)
+                    .size(PdfSignerDimensions.SheetHandleWidth, PdfSignerDimensions.SheetHandleHeight)
+                    .background(colors.outlineVariant, PdfSignerShape.pill),
+            )
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = LandscapeDimensions.SideSheetInset)
+                    .imePadding(),
+            ) {
+                sheet()
+            }
         }
     }
 }
