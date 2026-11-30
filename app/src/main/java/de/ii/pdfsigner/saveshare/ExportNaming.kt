@@ -68,6 +68,22 @@ object ExportNaming {
     }
 
     /**
+     * The user-edited S07 file name as the ACTUAL export name (OW-93): sanitized (a
+     * name must never smuggle a path into the SAF `EXTRA_TITLE` or the FileProvider
+     * staging dir), the `.pdf` extension ensured (case-insensitive), an empty/blank
+     * edit falling back to [DEFAULT_STEM]. No mode suffix is appended — the S07 field
+     * edits the FULL name (its prefill already carries the suffix).
+     */
+    fun editedFileName(name: String): String {
+        val cleaned = sanitize(name).trim().ifEmpty { DEFAULT_STEM }
+        return if (cleaned.lowercase().endsWith(PDF_EXTENSION)) {
+            cleaned
+        } else {
+            cleaned + PDF_EXTENSION
+        }
+    }
+
+    /**
      * Strips what a picked share file name must never contain: path separators
      * (a name must not carry directory structure into the SAF `EXTRA_TITLE` or the
      * FileProvider staging dir) and characters illegal on Android file systems.

@@ -13,11 +13,13 @@ import de.ii.pdfsigner.ui.placeholder.SampleData
  * dialog: top bar with back + overflow (NO share action), "Page 3 of 12" band dimmed
  * under the full-viewport scrim, NO bottom bar (plain surface below the dialog);
  * "Flattened final PDF" selected, file name `contract-signed.pdf` with the trailing
- * edit icon, Cancel / Share..., single save-and-share caption.
+ * edit icon, Cancel / Save / Share... (OW-92: the save-to-SAF entry slots into the
+ * master's action row), single save-and-share caption.
  */
 @Composable
 fun ExportShareScreen(
     onCancel: () -> Unit = {},
+    onSave: () -> Unit = {},
     onShare: () -> Unit = {},
     onBack: () -> Unit = {},
     onOpenPdf: () -> Unit = {},
@@ -61,6 +63,7 @@ fun ExportShareScreen(
                 fileName = exportFileName,
                 onFileNameChange = onExportFileNameChange,
                 onCancel = onCancel,
+                onSave = onSave,
                 onShare = onShare,
                 onDismissRequest = onDismissRequest,
             )

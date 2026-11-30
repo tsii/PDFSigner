@@ -148,13 +148,26 @@ private fun ExportShareHost(graph: AppGraph, openPdf: () -> Unit) {
         ActivityResultContracts.StartActivityForResult(),
     ) { graph.onShareCompleted() }
 
+    // OW-92 (R-EXPORT): the Save entry's SAF create-document picker — the ONLY launcher
+    // that arms [AppGraph.pendingSave] (via exportForSave below). Save NEVER arms a
+    // share; the Share button below NEVER arms this picker (DR-8 decoupling).
+    val saveLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(de.ii.pdfsigner.saveshare.ExportNaming.PDF_MIME),
+    ) { uri -> graph.onSaveTargetPicked(uri) }
+
     ExportShareScreen(
         onCancel = graph::exitToBrowse,
+        // OW-92: Save saves — export (EDITED name, OW-93), then the SAF picker; the
+        // returned Uri writes through the engine's replace-truncation SAF write.
+        // NEVER arms a share.
+        onSave = {
+            graph.exportForSave { payload -> saveLauncher.launch(payload.suggestedFileName) }
+        },
         // DR-8 untangling: Share SHARES — export, then the system share sheet
         // (ACTION_SEND + application/pdf + the T10 grant). The share path NEVER
         // detours through a SAF CreateDocument save (the delivered build armed a
         // pending save from THIS button — the reported "Share saves" crossing);
-        // the save leg stays a separate engine capability (SaveShareWitnessTest).
+        // the save leg is the Save button's own path above.
         onShare = { shareOut(graph, shareLauncher) },
         onBack = graph::exitToBrowse,
         onOpenPdf = openPdf,
@@ -278,7 +291,9 @@ private fun SurfaceHostScreen(graph: AppGraph, openPdf: () -> Unit) {
         // DR-12: document → S01; armed tool → cleared (one source with BackHandler).
         onBack = graph.backAction() ?: {},
         // DR-7: the top-bar share icon shares the edited document (dead in the
-        // delivered build — the S02 wiring never passed onShare).
+        // delivered build — the S02 wiring never passed onShare). No name editor on
+        // this entry: the engine's ExportNaming suggestion stays the share name
+        // (the S07 sheet edit is cleared on sheet exit; OW-93).
         onShare = { shareOut(graph, shareLauncher) },
         fileName = graph.fileName,
         page = graph.page + 1, // the chrome reports 1-based pages (S02: 3 of 12)

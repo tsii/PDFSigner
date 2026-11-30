@@ -39,8 +39,11 @@ enum class ExportMode(val labelRes: Int, val captionRes: Int) {
 /**
  * Export / share dialog of S07 (x 36, y 240, 340×392, r 28, `surfaceContainerHigh`):
  * title, both export modes as radio rows, the file-name field with a trailing edit
- * icon, Cancel / Share... (140 dp each) and the single save-and-share caption.
- * Scrim included; anchored 216 dp below the status band as in the master.
+ * icon, Cancel / Save / Share... (R-EXPORT OW-92: the master shows Cancel + Share...
+ * — the wallclock-mandated save-to-SAF entry slots between them as a third pill of
+ * the master's row idiom; the row keeps its master y-position and the filled
+ * Share... primary) and the single save-and-share caption. Scrim included; anchored
+ * 216 dp below the status band as in the master.
  *
  * Layout from S07: "Export" baseline 290, option 1 cy 330, option 2 cy 386,
  * field 430–478, buttons 494–542, caption 576.
@@ -52,6 +55,7 @@ fun ExportShareDialog(
     fileName: String,
     onFileNameChange: (String) -> Unit,
     onCancel: () -> Unit,
+    onSave: () -> Unit,
     onShare: () -> Unit,
     modifier: Modifier = Modifier,
     onDismissRequest: (() -> Unit)? = null,
@@ -79,6 +83,15 @@ fun ExportShareDialog(
                     onClick = onCancel,
                     modifier = Modifier.weight(1f),
                     style = PdfSignerButtonStyle.Outlined,
+                )
+                Spacer(Modifier.width(PdfSignerDimensions.DialogButtonGap))
+                // OW-92 (R-EXPORT): the save-to-SAF entry — a peer pill of the master
+                // row idiom between Cancel and Share...; the master's labels, y-row
+                // and the filled Share... primary stay untouched.
+                PdfSignerButton(
+                    text = stringResource(R.string.ps_action_save),
+                    onClick = onSave,
+                    modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(PdfSignerDimensions.DialogButtonGap))
                 PdfSignerButton(
