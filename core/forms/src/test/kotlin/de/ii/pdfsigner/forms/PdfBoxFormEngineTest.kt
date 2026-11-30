@@ -164,7 +164,13 @@ class PdfBoxFormEngineTest {
             // Current values (T0a-fix stateful fixture, sha256 64b1b1c2…): `subscribe`
             // checked by default (/V /Yes), radio `colour` pre-selected /blue (/V /blue);
             // signature never a FieldValue.
+            // T0a-fix custody update (b49fab4): the merged stateful form.pdf ships the
+            // checkbox PRE-SELECTED (/V /Yes /AS /Yes — "renders checkbox (checked)",
+            // reports/T0a-fix.md). The old Checkbox(false) expectation described the
+            // superseded OW-22 state-less fixture; found red by T7's regression battery.
             assertEquals(FieldValue.Checkbox(true), fields.first { it.qualifiedName == "subscribe" }.value)
+            // Same custody update: the stateful radio ships PRE-SELECTED blue
+            // (fixture bytes: `/V /blue`, blue kid `/AS /blue`).
             assertEquals(FieldValue.Radio("blue"), fields.first { it.qualifiedName == "colour" }.value)
             assertNull(fields.first { it.qualifiedName == "signature" }.value)
         }

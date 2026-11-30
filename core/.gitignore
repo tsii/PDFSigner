@@ -6,6 +6,7 @@ font/build/
 pdfbox/build/
 pdfbox-shims/build/
 forms/build/
+freetext/build/
 
 # T6 stages 2-3: SDK location for the AGP build (T9R pattern, never committed)
 local.properties

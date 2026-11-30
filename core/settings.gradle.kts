@@ -7,15 +7,16 @@
 // depends on :core only; stages 2–3 deferred), ":pdfbox" (engine, T2R) and ":pdfbox-shims"
 // (test-only Android API shims, T2R).
 //
-// INTEGRATION NOTE (merge into the scaffolded tree, updated by T2R, union at engine merge):
-// the modules live at core/core, core/font, core/pdfbox and core/pdfbox-shims — hoist all
-// four up one level into core/, font/, pdfbox/ and pdfbox-shims/ (pure `git mv`), delete the
-// harness files (core/settings.gradle.kts, core/gradlew*, core/gradle/) and add
-// `include(":core")`, `include(":font")`, `include(":pdfbox")` and `include(":pdfbox-shims")`
-// to the repository-root settings.gradle.kts. The repository-root build already declares the
-// google() repository (T1 scaffold) which ":pdfbox" needs as an Android library module;
-// ":pdfbox-shims" is a plain Kotlin/JVM module with no dependencies. Module scripts need no
-// changes. Hoist-time .gitignore adjustment per docs/OWED_ITEMS.md OW-3 remains owed.
+// INTEGRATION NOTE (merge into the scaffolded tree, updated by T2R/T5/T7, union at merge):
+// the modules live at core/core, core/font, core/pdfbox, core/pdfbox-shims, core/forms
+// and core/freetext — hoist all of them up one level into the tree root (pure `git mv`),
+// delete the harness files (core/settings.gradle.kts, core/gradlew*, core/gradle/) and add
+// one `include` per module to the repository-root settings.gradle.kts (T3R's :core hoist
+// pattern — the root build already includes :core, and since T7 also :font + :freetext,
+// exactly this way). The repository-root build already declares the google() repository
+// (T1 scaffold) which ":pdfbox" needs as an Android library module; ":pdfbox-shims" is a
+// plain Kotlin/JVM module with no dependencies. Module scripts need no changes.
+// Hoist-time .gitignore adjustment per docs/OWED_ITEMS.md OW-3 remains owed.
 rootProject.name = "pdfsigner-contract"
 
 pluginManagement {
@@ -60,3 +61,8 @@ include(":forms")
 // suspend/cold-restart) is T13's app-seam task. Merge integration: see the INTEGRATION NOTE
 // above — module hoists to session/ at the same time as the other core modules.
 include(":session")
+// T7 — ":freetext" free-text engine (Lane C · forms, D-F4-freetext): tap-to-place
+// FreeTextItems with the merged 3-stage default-size resolution (:font stages) over an
+// injected run provider; pure JVM like :font, so the repository-root build can include
+// it via the T3R hoist pattern (see root settings.gradle.kts).
+include(":freetext")

@@ -113,4 +113,7 @@ dependencies {
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test:core:1.6.1")
     androidTestImplementation(kotlin("test"))
+    // T7 (D-F4-freetext): the free-text engine for the test-only tap hook + Robolectric
+    // tap-type witness; T13 wires the production UI affordances and the surface routing.
+    testImplementation(project(":freetext"))
 }
