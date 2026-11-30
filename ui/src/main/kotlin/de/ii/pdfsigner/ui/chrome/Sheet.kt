@@ -6,13 +6,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -68,8 +74,12 @@ fun Scrim(modifier: Modifier = Modifier, onDismissRequest: (() -> Unit)? = null)
  *   gesture inset.
  * - Content-sized ([minHeight] = 0, S05): as tall as its content plus
  *   [bottomPadding] under the last control (the master's 18 dp above the IME).
+ * - Content-sized ([minHeight] = 0, S05): as tall as its content plus
+ *   [bottomPadding] under the last control (the master's 18 dp above the IME).
  * [navigationBarInset] adds the gesture inset inside the sheet (the sheet paints
- * behind it as in the masters) unless an IME covers it.
+ * behind it as in the masters) unless an IME covers it — ACC3 F7: the nav-bar inset
+ * is EXCLUDED under a visible IME so the lifted sheet never double-pads (the S05
+ * master keeps 18 dp between Done and the IME, not 18 + 24).
  *
  * In-tree (not a window): the scrim is a sibling drawn by [SheetOverlay], so
  * everything stays in one Compose hierarchy above the document surface.
@@ -90,7 +100,7 @@ fun PdfSignerSheet(
             .heightIn(min = minHeight)
             .background(colors.surfaceContainerLow, PdfSignerShape.sheet)
             .then(if (paneTitle != null) Modifier.semantics { this.paneTitle = paneTitle } else Modifier)
-            .then(if (navigationBarInset) Modifier.navigationBarsPadding() else Modifier),
+            .then(if (navigationBarInset) Modifier.windowInsetsPadding(WindowInsets.navigationBars.exclude(WindowInsets.ime)) else Modifier),
     ) {
         Box(
             Modifier
@@ -111,6 +121,11 @@ fun PdfSignerSheet(
  * what bounds the sheet from below in a matching state (S05: the system IME
  * area); it is empty in production where `imePadding` resizes the window.
  * S04b uses [scrim] = false: the placed signature stays directly draggable.
+ *
+ * ACC3 F7 (binding): the sheet column carries `imePadding` — with the real IME
+ * open the sheet (and Done) lifts ABOVE it; the scrim stays full-viewport as in
+ * the masters (the IME draws over it). Preview/matching renders have no IME inset
+ * → geometry unchanged.
  */
 @Composable
 fun SheetOverlay(
@@ -122,7 +137,12 @@ fun SheetOverlay(
 ) {
     Box(modifier.fillMaxSize()) {
         if (scrim) Scrim(onDismissRequest = onDismissRequest)
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+        Column(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .imePadding()
+                .fillMaxWidth(),
+        ) {
             sheet()
             belowSheet()
         }

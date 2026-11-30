@@ -9,6 +9,7 @@ import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
@@ -30,6 +31,7 @@ import de.ii.pdfsigner.ui.chrome.DocumentTool
 import de.ii.pdfsigner.ui.chrome.PenColour
 import de.ii.pdfsigner.ui.document.DocumentSurface
 import de.ii.pdfsigner.ui.document.freetext.FreeTextDragInput
+import de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry
 import de.ii.pdfsigner.ui.document.real.RealDocumentSession
 import de.ii.pdfsigner.ui.document.signature.FileSignatureStore
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
@@ -132,7 +134,25 @@ class AppGraph internal constructor(
         private set
     var editingField: FormField? by mutableStateOf(null)
         private set
-    var editingText: String by mutableStateOf("")
+
+    /**
+     * ACC3 F6 (deputy ruling, Option A — binding): the S05 sheet is the UNIFIED
+     * field editor — ONE sheet carrying every editable form-field group (text →
+     * dropdown → radio, the master's group order). Text edits are DRAFTS per field
+     * until Done commits them all; dropdown/radio selections commit on select
+     * (unchanged engine path).
+     */
+    val fieldEditorDrafts = mutableStateMapOf<String, String>()
+
+    /**
+     * The draft text of [editingField] (kept as a property so existing wiring
+     * witnesses read/write the tapped field's draft exactly as before).
+     */
+    var editingText: String
+        get() = editingField?.let { fieldEditorText(it) } ?: ""
+        set(value) {
+            editingField?.let { fieldEditorDrafts[it.qualifiedName] = value }
+        }
 
     // ---- ink (T4b / D-F3-pen)
     val inkStrokes = mutableStateListOf<InkStroke>()
@@ -165,6 +185,14 @@ class AppGraph internal constructor(
     /** The S04 capture surface (detached; every event runs the T4b ink path). */
     val captureSurface: DocumentSurface = DocumentSurface(appContext).apply {
         penAlwaysActiveForCapture()
+        // ACC3 F5: the capture box's fill is the masters' `page` colour (theme-aware
+        // resource), NOT the document-surface grey — the opaque capture surface
+        // paints it over the chrome box's own background.
+        backgroundColourOverride = try {
+            appContext.getColor(de.ii.pdfsigner.R.color.capture_surface_background)
+        } catch (_: android.content.res.Resources.NotFoundException) {
+            android.graphics.Color.WHITE // JVM tests: the app resource table is absent
+        }
     }
 
     /** True when the capture surface holds ink ("Place on page" actionable). */
@@ -666,7 +694,14 @@ class AppGraph internal constructor(
 
     fun enterMode(newMode: AppMode) {
         mode = newMode
-        if (newMode != AppMode.PenArmed) selectedTool = null
+        // ACC3 F1: the S02 master shows the Pen pill SELECTED while the pen is armed
+        // (primaryContainer) — PenArmed carries the selection; every other mode
+        // clears it (Browse preserves a caller-set tool, e.g. the armed Text pill).
+        selectedTool = when (newMode) {
+            AppMode.PenArmed -> DocumentTool.Pen
+            AppMode.Browse -> selectedTool
+            else -> null
+        }
         if (newMode != AppMode.FreeText) freeTextDragPreview = null
         applyInputRegime()
     }
@@ -701,32 +736,61 @@ class AppGraph internal constructor(
 
     /**
      * The S03 velocity preview from the REAL ink profile (Phase E): a synthetic
-     * gesture (fast → slow → fast, the master's tapered stroke shape) pushed through
-     * the production [ink.StrokeBuilder] at the CURRENT pen colour/thickness. The
-     * returned polygon is in preview-local dp (x 16..348, y 0..54) for the :ui canvas.
+     * gesture pushed through the production [ink.StrokeBuilder] at the CURRENT pen
+     * colour/thickness. The returned polygon is in preview-local dp (x 16..348,
+     * y 0..54) for the :ui canvas.
+     *
+     * ACC3 F3 (binding): the schedule reproduces the MASTER's symmetric bulge —
+     * 8.3/9.7/8.3 dp at sheet x 45/206/368, extents exactly 16..348 (the master's
+     * wedge starts/ends flush; butt caps, no overshoot). The fast→slow→fast shape
+     * of the previous schedule did not survive the EMA velocity filter (the filter
+     * starts at touch-down speed 0, biasing the left end wide: measured 10/8/6.3).
+     * The fix inverts the filter: a symmetric target profile of SMOOTHED speeds
+     * (slow bulge in the middle, faster at the ends) is walked sample-by-sample and
+     * each sample's dt follows from its geometric distance and the RAW speed the
+     * EMA inversion demands — the front-loaded raw speeds compensate the touch-down
+     * bias, so the FILTERED profile comes out symmetric. The touch-down width itself
+     * (the pipeline's zero-speed width) is confined to the first ~1.5 dp by
+     * clustering the first samples; the parameters below were verified against a
+     * full pipeline simulation (thickness 8.34/9.69/8.22 at the probe points).
      */
     fun penVelocityPreviewPolygon(): List<Float> {
-        val n = 34
+        val n = 40
+        val speedMid = 110f // dp/s at the bulge (x 206)
+        val speedEnd = 395f // dp/s near the ends (x 45/368)
+        val alpha = 0.35f // ink.VelocityFilter's EMA factor (InkParameters.speedSmoothing)
         val samples = ArrayList<ink.TouchSample>(n)
         var tNanos = 0L
+        var prevX = 0f
+        var prevY = 0f
+        var prevSmoothed = 0f
         for (i in 0 until n) {
-            val t = i / (n - 1f)
-            // Ends fast, middle slow (larger dt) — the velocity-driven width profile.
-            val speedFactor = 1f + 1.6f * sin(Math.PI * t).toFloat()
-            tNanos += (7_000_000L * speedFactor).toLong()
-            samples.add(
-                ink.TouchSample(
-                    x = 16f + 332f * t,
-                    y = 46f * (1f - t),
-                    t = tNanos,
-                ),
-            )
+            // Cluster the first samples: the touch-down point's width (zero speed =
+            // widest) must not bleed into the measured profile.
+            val x = if (i in 1..3) 16f + 0.75f * i else 16f + 332f * i / (n - 1f)
+            val t = (x - 16f) / 332f
+            val y = 46f * (1f - t)
+            val target = if (i == 0) {
+                0f // touch-down: the filter reports speed 0 regardless
+            } else {
+                speedMid + (speedEnd - speedMid) *
+                    Math.pow(kotlin.math.abs(2f * t - 1f).toDouble(), 0.7).toFloat()
+            }
+            val raw = ((target - (1f - alpha) * prevSmoothed) / alpha).coerceAtLeast(0.001f)
+            if (i > 0) {
+                val d = kotlin.math.hypot(x - prevX, y - prevY)
+                tNanos += (d / raw * 1_000_000_000f).toLong()
+            }
+            samples.add(ink.TouchSample(x = x, y = y, t = tNanos))
+            prevX = x; prevY = y; prevSmoothed = target
         }
         // 1 pt = 1/72"; 1 dp = 1/160" — the preview thickness in dp at the sheet scale.
         val baseDp = penThicknessPt * 160f / 72f
         val geometry = ink.StrokeBuilder.build(
             samples,
-            ink.InkParameters(baseThickness = baseDp, color = penColourArgb()),
+            // Butt caps: the master's wedge starts and ends flush at x 16/348 — the
+            // pipeline's round caps would overshoot by half the end width.
+            ink.InkParameters(baseThickness = baseDp, color = penColourArgb(), roundCaps = false),
         )
         return geometry.polygon.toList()
     }
@@ -802,7 +866,28 @@ class AppGraph internal constructor(
     // ------------------------------------------------------------------ browse taps (D-F2 / D-F4)
 
     private fun handleBrowseTap(hit: PageHit): Boolean {
-        // Free-text tool armed: the tap places a new item (D-F4 tap-to-place).
+        // OW-88 (ACC ruling, binding): free-text items are hit-tested BEFORE anything
+        // else — after Done a tap on a placed item RE-SELECTS it (the item stays
+        // editable and draggable per the master's "placed and selected" state), and
+        // with the Text tool armed the same tap selects the item instead of stacking
+        // a NEW empty one on top. The hit rect is the SAME geometry the S06 frame
+        // renders (one source, [freeTextFrameRectFor]) inflated by the handle slop.
+        val transform = surface.surfaceTransform
+        if (transform != null && freeTexts.isNotEmpty()) {
+            val (sx, sy) = transform.userToScreen(hit.page, hit.user)
+            val slopPx = handleSlopPx()
+            val tapped = freeTexts.lastOrNull { placement ->
+                val rect = freeTextFrameRectFor(placement) ?: return@lastOrNull false
+                sx >= rect.left - slopPx && sx <= rect.right + slopPx &&
+                    sy >= rect.top - slopPx && sy <= rect.bottom + slopPx
+            }
+            if (tapped != null) {
+                selectFreeText(tapped)
+                return true
+            }
+        }
+        // Free-text tool armed (and the tap NOT on an existing item): the tap places
+        // a new item (D-F4 tap-to-place).
         if (selectedTool == DocumentTool.Text) {
             placeFreeText(hit.page, hit.user)
             return true
@@ -843,14 +928,23 @@ class AppGraph internal constructor(
             }
             FormFieldType.SIGNATURE -> Unit // never routed here (PenActivated wins)
             else -> {
+                // ACC3 F6: ONE unified editor sheet for every editable field group.
                 editingField = field
-                editingText = when (val v = field.value) {
-                    is FieldValue.Text -> v.text
-                    else -> ""
-                }
+                fieldEditorDrafts.clear()
                 enterMode(AppMode.FieldEditor)
             }
         }
+    }
+
+    /** The current draft text of [field] (the committed value until the user edits). */
+    fun fieldEditorText(field: FormField): String =
+        fieldEditorDrafts[field.qualifiedName]
+            ?: (fieldValues[field.qualifiedName] as? FieldValue.Text)?.text
+            ?: ""
+
+    /** Drafts a text edit (committed when the editor sheet's Done runs). */
+    fun setFieldEditorText(field: FormField, text: String) {
+        fieldEditorDrafts[field.qualifiedName] = text
     }
 
     /** S05 Done / dropdown / radio selection: apply the value through the engine. */
@@ -866,13 +960,20 @@ class AppGraph internal constructor(
         rebuildDocState()
     }
 
+    /**
+     * S05 Done (ACC3 F6): commits EVERY text draft of the unified sheet (only the
+     * changed ones reach the engine), then leaves the sheet. Dropdown and radio
+     * values were committed on select, as before.
+     */
     fun commitFieldEditor() {
-        val field = editingField ?: return exitToBrowse()
-        when (field.type) {
-            FormFieldType.TEXT -> applyFieldFill(field.qualifiedName, FieldValue.Text(editingText))
-            FormFieldType.DROPDOWN, FormFieldType.RADIO -> Unit // committed on select
-            else -> Unit
+        if (editingField == null) return exitToBrowse()
+        fieldEditorDrafts.forEach { (qualifiedName, draft) ->
+            val isText = fields.firstOrNull { it.qualifiedName == qualifiedName }?.type == FormFieldType.TEXT
+            if (isText && (fieldValues[qualifiedName] as? FieldValue.Text)?.text != draft) {
+                applyFieldFill(qualifiedName, FieldValue.Text(draft))
+            }
         }
+        fieldEditorDrafts.clear()
         editingField = null
         exitToBrowse()
     }
@@ -883,6 +984,14 @@ class AppGraph internal constructor(
         val engine = freeTextEngine ?: return
         val placement = engine.place(page, position)
         freeTexts.add(placement)
+        selectFreeText(placement)
+    }
+
+    /**
+     * OW-88 (ACC ruling): selects an existing item — re-opens the S06 editor + drag
+     * regime over it (the master's "placed and selected" persistent state).
+     */
+    fun selectFreeText(placement: FreeTextPlacement) {
         selectedFreeText = placement
         enterMode(AppMode.FreeText)
     }
@@ -917,30 +1026,81 @@ class AppGraph internal constructor(
     }
 
     /**
-     * The selected item's frame in SCREEN pixels — the S06 drag hit area. The SAME
-     * geometry the S06 frame overlay renders (single source: hit area and drawn frame
-     * cannot diverge), inflated by the master's handle radius (the top-left handle
-     * extends outside the frame box — the S06 master's grab affordance).
+     * The item frame's geometry source (ACC3 F8 + OW-84): text/caption widths are
+     * measured with the platform [android.graphics.Paint] at the same typefaces the
+     * :ui frame renders (regular item text, `sans-serif-medium` 11 sp caption with
+     * `labelSmall` letter spacing); the box then follows [FreeTextFrameGeometry] —
+     * the SAME formula the S06 frame overlay renders. The previous heuristic
+     * (w = len·size·0.55·scale + 16, h = 1.9·line) produced the 62×12 empty strip.
      */
-    fun freeTextFrameRect(): RectF? {
+    private val frameTextPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+    private val frameCaptionPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
+        letterSpacing = 0.4f / 11f // M3 labelSmall: 0.4 sp at 11 sp
+    }
+
+    /** The caption string of the item frame (the SAME resource the :ui frame renders). */
+    private fun freeTextCaption(item: de.ii.pdfsigner.core.FreeTextItem): String =
+        try {
+            appContext.getString(
+                de.ii.pdfsigner.ui.R.string.ps_freetext_item_hint,
+                item.fontSizePt.toInt(),
+            )
+        } catch (_: android.content.res.Resources.NotFoundException) {
+            // Test sandbox without the merged resource table — the resource's exact
+            // literal (kept in sync with ui/src/main/res/values/strings.xml).
+            "${item.fontSizePt.toInt()} pt — drag to move"
+        }
+
+    /** The item's on-screen text em size in px (through the single transform). */
+    fun freeTextItemTextPx(placement: FreeTextPlacement): Float? =
+        surface.surfaceTransform?.let { placement.item.fontSizePt * it.scale }
+
+    /**
+     * The item frame's BASE rect in SCREEN px (no slop, no drag preview) — the one
+     * geometry source: the S06 frame overlay renders this rect and the drag/tap hit
+     * tests derive from it ([freeTextFrameRect] inflates it by the handle slop).
+     */
+    fun freeTextFrameRectFor(placement: FreeTextPlacement): RectF? {
         val transform = surface.surfaceTransform ?: return null
-        val selected = selectedFreeText ?: return null
-        val item = selected.item
+        val item = placement.item
+        val density = appContext.resources.displayMetrics.density
         val (anchorX, baselineY) = transform.userToScreen(
             item.page,
             PdfPoint(item.position.x, item.position.y),
         )
-        val linePx = item.fontSizePt * transform.scale
-        val wPx = (item.text.length * item.fontSizePt * 0.55f * transform.scale + 16f)
-            .coerceAtLeast(24f)
-        val hPx = (linePx * 1.9f).coerceAtLeast(20f)
-        val slopPx = de.ii.pdfsigner.ui.theme.PdfSignerDimensions.HandleRadius.value *
+        val textEmPx = item.fontSizePt * transform.scale
+        frameTextPaint.textSize = textEmPx
+        frameCaptionPaint.textSize = 11f * density
+        val textWDp = if (item.text.isEmpty()) 0f else frameTextPaint.measureText(item.text) / density
+        val captionWDp = frameCaptionPaint.measureText(freeTextCaption(item)) / density
+        val textEmDp = textEmPx / density
+        val wPx = FreeTextFrameGeometry.boxWidthDp(textWDp, captionWDp) * density
+        val hPx = FreeTextFrameGeometry.boxHeightDp(textEmDp) * density
+        val topPx = baselineY - FreeTextFrameGeometry.boxTopAboveBaselineDp(textEmDp) * density
+        return RectF(anchorX, topPx, anchorX + wPx, topPx + hPx)
+    }
+
+    /** The drag/tap handle slop in px (the master's r 10 handle reaches outside the box). */
+    private fun handleSlopPx(): Float =
+        de.ii.pdfsigner.ui.theme.PdfSignerDimensions.HandleRadius.value *
             appContext.resources.displayMetrics.density
+
+    /**
+     * The selected item's frame in SCREEN pixels — the S06 drag hit area: the SAME
+     * base geometry the frame overlay renders ([freeTextFrameRectFor], one source:
+     * hit area and drawn frame cannot diverge — OW-84), inflated by the master's
+     * handle radius (the top-left handle extends outside the frame box).
+     */
+    fun freeTextFrameRect(): RectF? {
+        val selected = selectedFreeText ?: return null
+        val rect = freeTextFrameRectFor(selected) ?: return null
+        val slopPx = handleSlopPx()
         return RectF(
-            anchorX - slopPx,
-            baselineY - linePx - slopPx,
-            anchorX + wPx + slopPx,
-            baselineY - linePx + hPx + slopPx,
+            rect.left - slopPx,
+            rect.top - slopPx,
+            rect.right + slopPx,
+            rect.bottom + slopPx,
         )
     }
 

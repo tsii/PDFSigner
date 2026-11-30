@@ -6,4 +6,8 @@
 
     <!-- Placeholder background of the empty document surface (dark). -->
     <color name="document_surface_background">#FF101010</color>
+
+    <!-- ACC3 F5: the S04 capture surface paints the masters' `page` colour (dark:
+         PdfSignerDarkPalette.page #2B2930), not the document-surface grey. -->
+    <color name="capture_surface_background">#FF2B2930</color>
 </resources>

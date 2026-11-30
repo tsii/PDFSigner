@@ -106,7 +106,9 @@ fun FieldEditorsScreen(
     /**
      * OW-60 (T13 preview harness): focus the first text editor after composition so
      * the CARET renders as the S05 master shows it — used by the :ui-preview capture
-     * harness (capture within 500 ms of focus); production leaves it false.
+     * harness (capture within 500 ms of focus). ACC3 F7: production passes `true` as
+     * well — the master's S05 state is the focused field with the IME OPEN (the
+     * sheet lifts above it via the overlay's `imePadding`; the user never types blind).
      */
     requestFieldFocus: Boolean = false,
 ) {

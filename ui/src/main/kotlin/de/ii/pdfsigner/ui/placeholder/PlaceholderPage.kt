@@ -17,9 +17,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -63,6 +65,14 @@ object SampleData {
 }
 
 /**
+ * ACC3 F11: the masters annotate the page frame with the "PDF page" label — a spec
+ * annotation of the same class as "System IME — reference only". Preview/matching
+ * renders keep it (default `true`); the wired app provides `false` so the annotation
+ * never lands on the user's document.
+ */
+val LocalPageAnnotationVisible = staticCompositionLocalOf { true }
+
+/**
  * PDF page frame of the masters (x 36, y 140, 340×480, rx 4, `page` fill, 1 dp
  * `outlineVariant`) with the "PDF page" label on its top edge and three text-line
  * placeholder bars. Page content is a placeholder: the tiled PDF surface (T3) will
@@ -91,14 +101,16 @@ fun PlaceholderPage(
             }
             content()
         }
-        Text(
-            text = stringResource(R.string.ps_placeholder_page),
-            style = MaterialTheme.typography.tiny,
-            color = colors.onSurfaceVariant,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .offset(y = (-10).dp), // baseline on the frame's top edge (S02 <text x='206' y='140'>)
-        )
+        if (LocalPageAnnotationVisible.current) {
+            Text(
+                text = stringResource(R.string.ps_placeholder_page),
+                style = MaterialTheme.typography.tiny,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = (-10).dp), // baseline on the frame's top edge (S02 <text x='206' y='140'>)
+            )
+        }
     }
 }
 
@@ -169,6 +181,13 @@ fun PlaceholderCheckbox(modifier: Modifier = Modifier) {
 /**
  * Signature capture box of S04: 364×180, `page` fill, dotted `primary` 2 dp (8/6),
  * rx 12. [content] hosts the ink surface — here a sample stroke.
+ *
+ * ACC3 F4 layering choice (binding, documented): the production capture surface is
+ * an OPAQUE `AndroidView` that covers everything drawn BEHIND content — so the fill
+ * stays a background modifier, but the dotted border is drawn in FRONT via
+ * `drawWithContent` (content first, border on top). The border is therefore visible
+ * over the surface; the fill remains the box's own background for the transparent/
+ * placeholder case.
  */
 @Composable
 fun SignatureCaptureBox(
@@ -179,10 +198,31 @@ fun SignatureCaptureBox(
     Box(
         modifier
             .background(PdfSignerTheme.palette.page, PdfSignerShape.captureBox)
-            .drawDashed(colors.primary, 2.dp, 8.dp, 6.dp, 12.dp),
+            .drawWithContent {
+                drawContent()
+                drawDashedBorderInFront(colors.primary, 2.dp, 8.dp, 6.dp, 12.dp)
+            },
     ) {
         content()
     }
+}
+
+/** The S04 dotted border, drawn ON TOP of the content (see [SignatureCaptureBox]). */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawDashedBorderInFront(
+    colour: Color,
+    width: Dp,
+    dashOn: Dp,
+    dashOff: Dp,
+    corner: Dp,
+) {
+    val w = width.toPx()
+    drawRoundRect(
+        color = colour,
+        topLeft = Offset(w / 2f, w / 2f),
+        size = Size(size.width - w, size.height - w),
+        cornerRadius = CornerRadius(corner.toPx(), corner.toPx()),
+        style = Stroke(w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dashOn.toPx(), dashOff.toPx()))),
+    )
 }
 
 /** The two ink strokes the masters draw (page content placeholders for the ink lane). */

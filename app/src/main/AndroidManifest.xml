@@ -18,9 +18,19 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PDFSigner">
 
+        <!--
+          ACC3 X1 (functional P1): ACTION_VIEW/ACTION_SEND into a RUNNING instance used to
+          crash ("The specified child already has a parent") — launchMode standard created a
+          SECOND activity whose composition re-parented the singleton DocumentSurface view.
+          singleTask keeps ONE activity instance: a hand-over into the running task routes
+          through onNewIntent -> AppGraph.handleIntent (the SAME open path as the cold
+          start; the graph re-opens the handed document and exits all modes first).
+          Keep singleTask — the app is single-document by contract (one DocState per process).
+        -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
 
             <!-- Launcher entry. -->

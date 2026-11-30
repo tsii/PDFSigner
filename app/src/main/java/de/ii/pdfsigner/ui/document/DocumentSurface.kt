@@ -76,6 +76,18 @@ class DocumentSurface @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr), SurfaceLayer {
 
+    /**
+     * ACC3 F5: optional background colour override — the S04 capture surface paints
+     * the masters' `page` colour (theme-aware resource) instead of the document-surface
+     * grey; `null` (default) keeps the standard document surface background.
+     */
+    var backgroundColourOverride: Int? = null
+        set(value) {
+            field = value
+            backgroundPaint.color = resolveBackgroundColor()
+            invalidate()
+        }
+
     /** Bounded LRU tile cache (N2) over drawable tiles — bound + rationale: reports/T3R.md. */
     private val tileCache = TileCache<CachedTile>(
         TileCache.DEFAULT_MAX_BYTES,
@@ -358,7 +370,7 @@ class DocumentSurface @JvmOverloads constructor(
         }
     }
 
-    private fun resolveBackgroundColor(): Int = try {
+    private fun resolveBackgroundColor(): Int = backgroundColourOverride ?: try {
         context.getColor(R.color.document_surface_background)
     } catch (_: android.content.res.Resources.NotFoundException) {
         // Sandbox without the app resource table (JVM unit tests) — same light grey as
