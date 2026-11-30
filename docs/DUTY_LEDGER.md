@@ -43,3 +43,7 @@ verify against the ledger duty, not the brief's restatement of it. A FAIL-2 re-i
   synthetic probe; one bounded harness/provider-log correlation attempt. Stop the affected
   lane if its retry also aborts; pause new dispatches and re-plan at ≥3 aborts in any rolling
   10 seat starts. Applied to T10-a2 and future watchdog/dispatch handling.
+- 2026-11-30 07:01 UTC: CD-25-64 deputy ruling for S05 F6 selects Option A: rebuild the
+  per-field sheet as the accepted master's unified three-group editor (text, size, colour;
+  top 430 dp). Folded into the running S04/S05/S06 repair round; acceptance requires a
+  whole-screen comparison beside the master.
