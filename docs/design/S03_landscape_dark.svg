@@ -22,11 +22,11 @@
 <rect x='728' y='100' width='32' height='4' rx='2' fill='#49454F'/>
 <text x='592' y='134' font-size='20' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>Pen</text>
 <text x='592' y='160' font-size='13' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>Colour</text>
-<circle cx='614' cy='188' r='18' fill='#000000' stroke='#D0BCFF' stroke-width='3'/>
-<circle cx='662' cy='188' r='18' fill='#1D4ED8' stroke='#49454F'/>
-<circle cx='710' cy='188' r='18' fill='#DC2626' stroke='#49454F'/>
-<circle cx='758' cy='188' r='18' fill='#047857' stroke='#49454F'/>
-<circle cx='806' cy='188' r='18' fill='#7C3AED' stroke='#49454F'/>
+<circle cx='614' cy='188' r='22' fill='#000000' stroke='#D0BCFF' stroke-width='3'/>
+<circle cx='670' cy='188' r='22' fill='#1D4ED8' stroke='#49454F'/>
+<circle cx='726' cy='188' r='22' fill='#DC2626' stroke='#49454F'/>
+<circle cx='782' cy='188' r='22' fill='#047857' stroke='#49454F'/>
+<circle cx='838' cy='188' r='22' fill='#7C3AED' stroke='#49454F'/>
 <text x='592' y='230' font-size='13' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>Thickness</text>
 <rect x='592' y='240' width='180' height='8' rx='4' fill='#37343E'/>
 <rect x='592' y='240' width='90' height='8' rx='4' fill='#D0BCFF'/>
@@ -34,10 +34,10 @@
 <text x='786' y='250' font-size='13' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>3.0 pt</text>
 <path d='M606 282 C690 266, 770 266, 870 250 L870 257 C770 275, 690 275, 606 289 Z' fill='#E6E0E9'/>
 <text x='592' y='308' font-size='11' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>Velocity pen: faster = thinner, slower = wider</text>
-<rect x='592' y='320' width='142' height='44' rx='22' fill='none' stroke='#938F99'/>
-<text x='663.0' y='348' font-size='15' fill='#D0BCFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Cancel</text>
-<rect x='742' y='320' width='142' height='44' rx='22' fill='#D0BCFF'/>
-<text x='813.0' y='348' font-size='15' fill='#381E72' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Done</text>
+<rect x='592' y='316' width='142' height='48' rx='24' fill='none' stroke='#938F99'/>
+<text x='663.0' y='346' font-size='15' fill='#D0BCFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Cancel</text>
+<rect x='742' y='316' width='142' height='48' rx='24' fill='#D0BCFF'/>
+<text x='813.0' y='346' font-size='15' fill='#381E72' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Done</text>
 <text x='738' y='382' font-size='11' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>side sheet 348/916 = 38%</text>
 <rect x='230' y='396' width='108' height='4' rx='2' fill='#938F99'/>
 <!-- system gesture inset 388-412: exempt surface -->

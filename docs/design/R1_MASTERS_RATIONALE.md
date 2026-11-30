@@ -14,8 +14,10 @@ Design seat only. No acceptance, review, or validation judgement is expressed he
 ## S04c — signature recapture (portrait, same sheet geometry as S04)
 
 - Sheet starts at y=328, identical path/handle/title metrics to S04.
-- The dashed capture box shows the SAVED signature drawn with the masters' placed-ink
-  stroke (#1D4ED8, 3.5, round caps) — visually "the current signature, as placed".
+- The dashed capture box shows the SAVED signature drawn as placed ink
+  (#1D4ED8, 2.5, no cap — the same stroke as the placed signature in S04b).
+  The S04/S04c capture-box stroke (3.5, round caps) is the live-capture stroke
+  and is not used for saved/placed ink.
 - Title changes Draw signature -> Your signature; hint reads
   "Saved signature, shown as placed. Replace it below."
 - Action row keeps the masters' pill idiom: outlined "Capture new" (left, replaces
@@ -26,8 +28,11 @@ Design seat only. No acceptance, review, or validation judgement is expressed he
 
 ## Landscape idiom (viewport 916x412)
 
-Landscape rule: the DOCUMENT is always the dominant area (>= 57% of viewport width);
-chrome/controls never exceed ~38%. Proportions are drawn as spec labels inside each SVG.
+Landscape rule: the DOCUMENT is always the dominant area (minimum 55% of viewport
+width — drawn 57% for S03/S04b, 68% for S02); chrome/controls never exceed 40%
+of viewport width (drawn 28% for the S02 rail, 38% for the S03/S04b side sheets).
+The proportion labels inside each SVG (e.g. "document 520/916 = 57%") are spec
+annotations, not UI, and are exempt from the touch-target floors below.
 
 | Screen | Document | Control surface | Document share |
 |---|---|---|---|
@@ -36,19 +41,25 @@ chrome/controls never exceed ~38%. Proportions are drawn as spec labels inside e
 | S04b | 520 wide with handles | right side sheet 348 wide (38%) | 57% |
 
 - S02: the portrait bottom stack (page nav + go-to + Pen/Text/Sign) becomes a vertical
-  rail: prev/next 48dp targets flanking the progress bar, a condensed go-to row (h40),
-  then the three mode pills stacked full-rail-width (h48 each, same selected/unselected
-  fills as portrait). Page indicator moves into the app bar. This makes the DR-11
-  failure ("menu so large that no document is visible") structurally impossible:
-  the rail is width-capped at 28% and the document keeps 68%.
-- S03/S04b: bottom sheets become RIGHT side sheets (same surface fill, scrim
-  rgba(0,0,0,0.32), handle kept horizontal at sheet top for idiom continuity).
-  Controls keep portrait order and shapes: swatch row r18 (fits 300 inner width),
-  slider + value, velocity preview, Cancel/Done pills side by side (h44, rx22 —
-  proportionally identical to h48 pills on the narrower portrait sheet).
-- S04b side sheet adds a full-width outlined "Capture new signature" pill below
-  Delete/Done, binding the DR-4 re-capture entry to the placement state too.
-- Minimums the implementation must respect: document width >= 0.55 * viewport width
-  in landscape; rail/sheet width <= 0.40 * viewport width; all touch targets >= 40dp
-  (48dp where the portrait master uses 48dp); document content height fully visible
-  (no control may overlay the page rect).
+  rail: prev/next 48x44dp targets flanking the progress bar, a condensed go-to row
+  (field h44, Go pill h44), then the three mode pills stacked full-rail-width
+  (h48 each, same selected/unselected fills as portrait). Page indicator moves
+  into the app bar. This makes the DR-11 failure ("menu so large that no document
+  is visible") structurally impossible: the rail is width-capped at 28% and the
+  document keeps 68%.
+- S03: the bottom sheet becomes a RIGHT side sheet (same surface fill, scrim
+  rgba(0,0,0,0.32) as the portrait sheet, handle kept horizontal at sheet top for
+  idiom continuity). Controls keep portrait order and shapes: swatch row r22
+  (44dp touch diameter, 56dp pitch — 268 of 300 inner width), slider + value,
+  velocity preview, Cancel/Done pills side by side (h48, rx24, as portrait).
+- S04b: the bottom sheet becomes a RIGHT side sheet with its own surface fill but
+  NO scrim — the placed signature stays directly draggable, as in the accepted
+  portrait S04b. Controls match portrait S04b exactly: Delete/Done pills side by
+  side (h48, rx24). No re-capture control here — re-capture is served by S04c in
+  both orientations, so orientation adds no affordances.
+- Floors the implementation must respect (single rule, used consistently): every
+  touch target is at least 44dp in each dimension; buttons (pills, Go) are at
+  least 48dp tall; colour swatches are 44dp in diameter. Document content height
+  is fully visible: no control may overlay the page rect (the document's visible
+  page bounds — the white/dark page rectangle, 620x268 on S02, 520x268 on
+  S03/S04b landscape).

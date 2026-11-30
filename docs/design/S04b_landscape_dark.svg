@@ -27,18 +27,15 @@
 <circle cx='80' cy='290' r='10' fill='#D0BCFF'/><circle cx='80' cy='290' r='4' fill='#381E72'/>
 <circle cx='280' cy='290' r='10' fill='#D0BCFF'/><circle cx='280' cy='290' r='4' fill='#381E72'/>
 <text x='284' y='364' font-size='11' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>document 520/916 = 57% of viewport width</text>
-<rect x='0' y='0' width='916' height='412' fill='rgba(0,0,0,0.32)'/>
 <path d='M916 412 V88 H596 Q568 88 568 116 V360 Q568 388 596 388 H916 Z' fill='#1D1B20'/>
 <rect x='728' y='100' width='32' height='4' rx='2' fill='#49454F'/>
 <text x='592' y='140' font-size='20' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>Placed signature</text>
 <text x='592' y='166' font-size='12' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>Drag to move, pinch a corner</text>
 <text x='592' y='182' font-size='12' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif'>handle to rescale.</text>
-<rect x='592' y='248' width='142' height='44' rx='22' fill='none' stroke='#938F99'/>
-<text x='663.0' y='276' font-size='15' fill='#D0BCFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Delete</text>
-<rect x='742' y='248' width='142' height='44' rx='22' fill='#D0BCFF'/>
-<text x='813.0' y='276' font-size='15' fill='#381E72' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Done</text>
-<rect x='592' y='312' width='292' height='44' rx='22' fill='none' stroke='#938F99'/>
-<text x='738.0' y='340' font-size='14' fill='#D0BCFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Capture new signature</text>
+<rect x='592' y='244' width='142' height='48' rx='24' fill='none' stroke='#938F99'/>
+<text x='663.0' y='274' font-size='15' fill='#D0BCFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Delete</text>
+<rect x='742' y='244' width='142' height='48' rx='24' fill='#D0BCFF'/>
+<text x='813.0' y='274' font-size='15' fill='#381E72' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Done</text>
 <text x='738' y='382' font-size='11' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>side sheet 348/916 = 38%</text>
 <rect x='230' y='396' width='108' height='4' rx='2' fill='#938F99'/>
 <!-- system gesture inset 388-412: exempt surface -->
