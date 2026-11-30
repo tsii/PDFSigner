@@ -1,0 +1,417 @@
+# measure_r1.py run on the ROUND-1 renders (reports/reviews/renders_t13a, full-height sheet) for reference: the same checks FAIL there as the ACC found.
+
+== S01 light
+  PASS title ink 'PDF Signer' (bar-centred)         master (np.int64(54), np.int64(145), np.int64(371), np.int64(206)) render (np.int64(54), np.int64(144), np.int64(369), np.int64(204))
+  PASS headline + body ink                          master (np.int64(343), np.int64(1331), np.int64(893), np.int64(1532)) render (np.int64(344), np.int64(1332), np.int64(894), np.int64(1534))
+       pixels differing > 24 (text AA only)         master —                           render 0.7540%
+== S02 light
+       app bar rows @x2dp                           master 24-124                     render 24-124
+       band rows @x2dp (bar colour)                 master 88-124                     render 88-124
+       bottom bar rows @x2dp                        master 636-892                    render 636-892
+       gesture inset rows @x2dp (surface)           master 892-916                    render 892-916
+       page frame (page colour)                     master x37-375 y141-619 (338.7x478.7) render x37-375 y141-619 (338.0x478.0)
+       band text ink                                master x171-242 y102-115 (71.3x12.3) render x171-242 y101-113 (71.7x12.3)
+       prev pager glyph ink                         master x37-45 y664-676 (7.7x11.3) render x37-45 y664-676 (7.7x11.3)
+       next pager glyph ink                         master x355-363 y664-676 (7.7x11.3) render x355-363 y664-676 (7.7x11.3)
+       slider active track (primary)                master x88-157 y666-686 (68.3x19.3) render x88-157 y666-686 (68.3x19.3)
+       slider inactive (highest)                    master x156-324 y672-680 (167.7x8.0) render x156-324 y672-680 (167.7x8.0)
+       slider thumb rows (primary @cx)              master 666-686                    render 666-686
+  FAIL F4 back glyph ink y44-60                     master (np.int64(73), np.int64(133), np.int64(120), np.int64(179)) render (np.int64(73), np.int64(145), np.int64(120), np.int64(191))
+  FAIL F4 share glyph ink y42-62                    master (np.int64(957), np.int64(126), np.int64(1011), np.int64(186)) render (np.int64(957), np.int64(138), np.int64(1011), np.int64(198))
+  FAIL F4 overflow glyph ink y44-60                 master (np.int64(1134), np.int64(132), np.int64(1146), np.int64(180)) render (np.int64(1134), np.int64(144), np.int64(1146), np.int64(192))
+  FAIL F3 jump field (outline) x196-252             master (np.int64(587), np.int64(2111), np.int64(757), np.int64(2257)) render None
+  FAIL F3 Go button (primary) x260-324              master (np.int64(780), np.int64(2112), np.int64(972), np.int64(2256)) render (np.int64(973), np.int64(2112), np.int64(1163), np.int64(2256))
+  FAIL F8 Pen pill (primaryContainer) x36-140       master (np.int64(108), np.int64(2292), np.int64(420), np.int64(2436)) render (np.int64(108), np.int64(2292), np.int64(424), np.int64(2436))
+  FAIL F8 Text pill (highest) x152-256              master (np.int64(456), np.int64(2292), np.int64(768), np.int64(2436)) render (np.int64(460), np.int64(2292), np.int64(776), np.int64(2436))
+  FAIL F8 Sign pill (highest) x268-372              master (np.int64(804), np.int64(2292), np.int64(1116), np.int64(2436)) render (np.int64(812), np.int64(2292), np.int64(1128), np.int64(2436))
+== S07 light
+       dialog box (high)                            master x36-376 y240-632 (340.0x392.0) render x36-376 y240-632 (340.0x392.0)
+       title ink 'Export'                           master x62-117 y280-294 (55.3x14.0) render x62-117 y280-294 (55.0x13.7)
+       radio 2 ring (outline)                       master x70-80 y375-383 (10.3x8.3) render x70-80 y376-383 (10.0x7.0)
+       filename field (page colour)                 master x61-351 y431-477 (290.7x46.7) render x61-351 y431-477 (290.0x46.0)
+       filename text ink                            master x77-197 y449-463 (120.7x13.3) render x77-198 y448-461 (121.0x13.3)
+       Cancel ring (outline)                        master x60-200 y497-542 (140.7x45.7) render x60-200 y497-542 (140.0x45.0)
+       Share button (primary)                       master x212-352 y497-542 (140.0x45.3) render x212-352 y497-542 (139.3x45.0)
+  FAIL F6 edit glyph ink x319-337 y441-459          master (np.int64(957), np.int64(1323), np.int64(1011), np.int64(1377)) render (np.int64(921), np.int64(1322), np.int64(975), np.int64(1376))
+  FAIL F7 caption ink x60-352 one line              master (np.int64(179), np.int64(1699), np.int64(1056), np.int64(1736)) render (np.int64(236), np.int64(1698), np.int64(1000), np.int64(1781))
+  FAIL F4 back glyph ink y44-60 (under scrim)       master (np.int64(72), np.int64(132), np.int64(120), np.int64(180)) render (np.int64(72), np.int64(144), np.int64(120), np.int64(192))
+  FAIL F4 overflow glyph ink y44-60 (under scrim)   master (np.int64(1133), np.int64(131), np.int64(1147), np.int64(181)) render (np.int64(1133), np.int64(144), np.int64(1147), np.int64(192))
+  FAIL F7 caption line count                        master 1  render 2
+  FAIL F2 Cancel fill @ (70,530) = container        master (236, 230, 240)            render (0, 0, 0)
+== S03 light
+  FAIL F1 sheet top (corner arc @x2dp)              master 480.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (172, 168, 173)            render (247, 242, 250)
+  FAIL F1 scrim: top bar @(10,86)                   master (168, 164, 170)            render (247, 242, 250)
+  FAIL F1 scrim: page @(206,380)                    master (173, 173, 173)            render (247, 242, 250)
+  PASS F1 sheet runs to the bottom edge @(2,915)    master (247, 242, 250)            render (247, 242, 250)
+  FAIL content swatch 0 d=44 (sheet-relative)       master (np.int64(95), np.int64(287), np.int64(217), np.int64(409)) render (np.int64(75), np.int64(0), np.int64(597), np.int64(660))
+                                                    master x32-72 y96-136             render x25-199 y0-220
+  FAIL content swatch 1 d=44 (sheet-relative)       master (np.int64(260), np.int64(284), np.int64(388), np.int64(412)) render (np.int64(260), np.int64(0), np.int64(388), np.int64(78))
+                                                    master x87-129 y95-137            render x87-129 y0-26
+  FAIL content swatch 2 d=44 (sheet-relative)       master (np.int64(428), np.int64(284), np.int64(556), np.int64(412)) render (np.int64(428), np.int64(0), np.int64(556), np.int64(78))
+                                                    master x143-185 y95-137           render x143-185 y0-26
+  FAIL content swatch 3 d=44 (sheet-relative)       master (np.int64(596), np.int64(284), np.int64(724), np.int64(412)) render (np.int64(596), np.int64(0), np.int64(724), np.int64(78))
+                                                    master x199-241 y95-137           render x199-241 y0-26
+  FAIL content swatch 4 d=44 (sheet-relative)       master (np.int64(764), np.int64(284), np.int64(892), np.int64(412)) render (np.int64(763), np.int64(0), np.int64(893), np.int64(79))
+                                                    master x255-297 y95-137           render x254-298 y0-26
+  FAIL content swatch 0 selected ring (primary, 3 dp) (sheet-relative) master (np.int64(86), np.int64(278), np.int64(226), np.int64(418)) render None
+                                                    master x29-75 y93-139             render none
+  FAIL content swatch 1 ring (outlineVariant, 1 dp) (sheet-relative) master (np.int64(257), np.int64(281), np.int64(391), np.int64(415)) render (np.int64(255), np.int64(270), np.int64(393), np.int64(460))
+                                                    master x86-130 y94-138            render x85-131 y90-153
+  FAIL content slider active+thumb (sheet-relative) master (np.int64(73), np.int64(511), np.int64(455), np.int64(569)) render (np.int64(271), np.int64(519), np.int64(900), np.int64(600))
+                                                    master x24-152 y170-190           render x90-300 y173-200
+  FAIL content secondary button ring (outline) (sheet-relative) master (np.int64(71), np.int64(218), np.int64(600), np.int64(997)) render (np.int64(72), np.int64(263), np.int64(600), np.int64(663))
+                                                    master x24-200 y73-332            render x24-200 y88-221
+  FAIL content primary button (primary) (sheet-relative) master (np.int64(636), np.int64(852), np.int64(1164), np.int64(996)) render (np.int64(637), np.int64(519), np.int64(1163), np.int64(663))
+                                                    master x212-388 y284-332          render x212-388 y173-221
+  PASS F2 secondary fill @(40,682) = sheet          master (247, 242, 250)            render (247, 242, 250)
+       velocity stroke ink (sheet-relative)         master x40-372 y186-244           render x25-199 y186-220
+  FAIL F5 stroke x extent 40-372                    master (np.int64(120), 0, np.int64(1116), 0) render (np.int64(75), 0, np.int64(597), 0)
+  FAIL F5 stroke y extent 190-244 (rel.)            master (0, np.int64(558), 0, np.int64(732)) render (0, np.int64(558), 0, np.int64(660))
+  FAIL F5 stroke thickness @x45 (dp)                master 8.0                        render 34.0
+  FAIL F5 stroke thickness @x206 (dp)               master 9.3                        render 0.0
+  FAIL F5 stroke thickness @x368 (dp)               master 7.7                        render 0.0
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(72), np.int64(132), np.int64(120), np.int64(180)) render (np.int64(75), np.int64(110), np.int64(168), np.int64(251))
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1133), np.int64(131), np.int64(1147), np.int64(181)) render None
+== S04 light
+  FAIL F1 sheet top (corner arc @x2dp)              master 300.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (172, 168, 173)            render (247, 242, 250)
+  FAIL F1 scrim: top bar @(10,86)                   master (168, 164, 170)            render (247, 242, 250)
+  FAIL F1 scrim: page @(206,380)                    master (255, 255, 255)            render (247, 242, 250)
+  PASS F1 sheet runs to the bottom edge @(2,915)    master (247, 242, 250)            render (247, 242, 250)
+  FAIL content secondary button ring (outline) (sheet-relative) master (np.int64(71), np.int64(783), np.int64(600), np.int64(1003)) render (np.int64(72), np.int64(448), np.int64(600), np.int64(779))
+                                                    master x24-200 y261-334           render x24-200 y149-260
+  FAIL content primary button (primary) (sheet-relative) master (np.int64(606), np.int64(189), np.int64(1167), np.int64(1002)) render (np.int64(605), np.int64(197), np.int64(1164), np.int64(667))
+                                                    master x202-389 y63-334           render x202-388 y66-222
+  FAIL content capture box dotted border (primary) (sheet-relative) master (np.int64(69), np.int64(189), np.int64(1167), np.int64(735)) render (np.int64(72), np.int64(168), np.int64(1164), np.int64(667))
+                                                    master x23-389 y63-245            render x24-388 y56-222
+  PASS F2 secondary fill @(40,598) = sheet          master (247, 242, 250)            render (247, 242, 250)
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(72), np.int64(132), np.int64(120), np.int64(180)) render (np.int64(77), np.int64(109), np.int64(168), np.int64(152))
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1133), np.int64(131), np.int64(1147), np.int64(181)) render None
+== S04b light
+  FAIL F1 sheet top (corner arc @x2dp)              master 640.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (254, 247, 255)            render (247, 242, 250)
+  PASS F1 scrim: top bar @(10,86)                   master (247, 242, 250)            render (247, 242, 250)
+  FAIL F1 scrim: page @(206,250)                    master (255, 255, 255)            render (247, 242, 250)
+  PASS F1 sheet runs to the bottom edge @(2,915)    master (247, 242, 250)            render (247, 242, 250)
+  FAIL content secondary button ring (outline) (sheet-relative) master (np.int64(71), np.int64(200), np.int64(600), np.int64(433)) render None
+                                                    master x24-200 y67-144            render none
+  FAIL content primary button (primary) (sheet-relative) master (np.int64(636), np.int64(288), np.int64(1164), np.int64(432)) render None
+                                                    master x212-388 y96-144           render none
+  PASS F2 secondary fill @(40,745) = sheet          master (247, 242, 250)            render (247, 242, 250)
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(73), np.int64(133), np.int64(120), np.int64(179)) render (np.int64(76), np.int64(107), np.int64(168), np.int64(235))
+  FAIL F4 share glyph ink (under scrim)             master (np.int64(957), np.int64(126), np.int64(1011), np.int64(186)) render None
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1134), np.int64(132), np.int64(1146), np.int64(180)) render None
+  FAIL frame handle disc @(83,300)                  master (103, 80, 164)             render (247, 242, 250)
+  FAIL frame handle disc @(297,300)                 master (103, 80, 164)             render (247, 242, 250)
+  FAIL frame handle disc @(83,380)                  master (103, 80, 164)             render (247, 242, 250)
+  FAIL frame handle disc @(297,380)                 master (103, 80, 164)             render (247, 242, 250)
+  FAIL frame + handles extent (x80-300, y290-390)   master (np.int64(240), np.int64(870), np.int64(900), np.int64(1170)) render (np.int64(120), np.int64(810), np.int64(1116), np.int64(1200))
+== S05 light
+  FAIL F1 sheet top (corner arc @x2dp)              master 430.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (172, 168, 173)            render (247, 242, 250)
+  FAIL F1 scrim: top bar @(10,86)                   master (168, 164, 170)            render (247, 242, 250)
+  FAIL F1 scrim: page @(206,380)                    master (173, 173, 173)            render (247, 242, 250)
+  FAIL F1 sheet runs to the bottom edge @(2,915)    master (230, 224, 233)            render (247, 242, 250)
+  FAIL content Done button (primary) (sheet-relative) master (np.int64(72), np.int64(850), np.int64(1164), np.int64(984)) render None
+                                                    master x24-388 y283-328           render none
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(72), np.int64(132), np.int64(120), np.int64(180)) render (np.int64(73), np.int64(107), np.int64(168), np.int64(264))
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1133), np.int64(131), np.int64(1147), np.int64(181)) render None
+== S06 light
+  FAIL F1 sheet top (corner arc @x2dp)              master 640.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (172, 168, 173)            render (247, 242, 250)
+  FAIL F1 scrim: top bar @(10,86)                   master (168, 164, 170)            render (247, 242, 250)
+  FAIL F1 scrim: page @(206,250)                    master (173, 173, 173)            render (247, 242, 250)
+  PASS F1 sheet runs to the bottom edge @(2,915)    master (247, 242, 250)            render (247, 242, 250)
+  FAIL content Done button (primary) (sheet-relative) master (np.int64(900), np.int64(468), np.int64(1164), np.int64(612)) render None
+                                                    master x300-388 y156-204          render none
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(72), np.int64(132), np.int64(120), np.int64(180)) render (np.int64(77), np.int64(109), np.int64(168), np.int64(264))
+  FAIL F4 share glyph ink (under scrim)             master (np.int64(957), np.int64(126), np.int64(1011), np.int64(186)) render None
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1133), np.int64(131), np.int64(1147), np.int64(181)) render None
+  FAIL frame handle disc @(83,300)                  master (70, 54, 111)              render (247, 242, 250)
+  FAIL frame + handles extent (x80-300, y290-390)   master (np.int64(240), np.int64(870), np.int64(933), np.int64(1095)) render (np.int64(120), np.int64(810), np.int64(1116), np.int64(1200))
+  FAIL item fill extent @y335 (x90-310)             master (np.int64(270), 1005, np.int64(930), 1008) render None
+  FAIL item text ink (17 sp)                        master (np.int64(334), np.int64(952), np.int64(720), np.int64(997)) render None
+== S01 dark
+  PASS title ink 'PDF Signer' (bar-centred)         master (np.int64(53), np.int64(144), np.int64(371), np.int64(206)) render (np.int64(53), np.int64(143), np.int64(370), np.int64(205))
+  PASS headline + body ink                          master (np.int64(343), np.int64(900), np.int64(894), np.int64(1700)) render (np.int64(343), np.int64(900), np.int64(894), np.int64(1700))
+       pixels differing > 24 (text AA only)         master —                           render 0.7545%
+== S02 dark
+       app bar rows @x2dp                           master 24-124                     render 24-124
+       band rows @x2dp (bar colour)                 master 88-124                     render 88-124
+       bottom bar rows @x2dp                        master 636-892                    render 636-892
+       gesture inset rows @x2dp (surface)           master 892-916                    render 892-916
+       page frame (page colour)                     master x35-377 y132-621 (341.3x488.7) render x37-376 y133-619 (339.3x485.7)
+       band text ink                                master x171-242 y102-115 (71.3x12.3) render x170-242 y101-113 (72.0x12.3)
+       prev pager glyph ink                         master x37-45 y664-676 (7.7x11.3) render none
+       next pager glyph ink                         master x355-363 y664-676 (7.7x11.3) render none
+       slider active track (primary)                master x88-157 y666-686 (68.3x19.3) render x88-157 y666-686 (68.3x19.3)
+       slider inactive (highest)                    master x156-324 y672-680 (167.7x8.0) render x142-324 y667-685 (182.0x18.0)
+       slider thumb rows (primary @cx)              master 666-686                    render 666-686
+  FAIL F4 back glyph ink y44-60                     master (np.int64(72), np.int64(132), np.int64(120), np.int64(180)) render (np.int64(72), np.int64(144), np.int64(120), np.int64(192))
+  FAIL F4 share glyph ink y42-62                    master (np.int64(957), np.int64(126), np.int64(1011), np.int64(186)) render (np.int64(957), np.int64(138), np.int64(1011), np.int64(198))
+  FAIL F4 overflow glyph ink y44-60                 master (np.int64(1133), np.int64(131), np.int64(1147), np.int64(181)) render (np.int64(1133), np.int64(143), np.int64(1147), np.int64(193))
+  FAIL F3 jump field (outline) x196-252             master (np.int64(587), np.int64(2111), np.int64(757), np.int64(2257)) render None
+  FAIL F3 Go button (primary) x260-324              master (np.int64(780), np.int64(2112), np.int64(972), np.int64(2256)) render (np.int64(973), np.int64(2112), np.int64(1163), np.int64(2256))
+  FAIL F8 Pen pill (primaryContainer) x36-140       master (np.int64(108), np.int64(2292), np.int64(420), np.int64(2436)) render (np.int64(108), np.int64(2292), np.int64(424), np.int64(2436))
+  FAIL F8 Text pill (highest) x152-256              master (np.int64(456), np.int64(2292), np.int64(768), np.int64(2436)) render (np.int64(460), np.int64(2292), np.int64(776), np.int64(2436))
+  FAIL F8 Sign pill (highest) x268-372              master (np.int64(804), np.int64(2292), np.int64(1116), np.int64(2436)) render (np.int64(812), np.int64(2292), np.int64(1128), np.int64(2436))
+== S07 dark
+       dialog box (high)                            master x36-376 y104-632 (340.0x528.0) render x36-376 y102-632 (340.0x530.3)
+       title ink 'Export'                           master x62-117 y280-294 (55.3x14.0) render x62-117 y280-294 (55.0x13.7)
+       radio 2 ring (outline)                       master x70-80 y375-383 (10.3x8.3) render x70-80 y376-383 (10.0x7.0)
+       filename field (page colour)                 master x50-360 y427-480 (310.0x53.3) render x50-360 y427-480 (310.0x53.3)
+       filename text ink                            master x77-197 y449-463 (120.7x13.3) render x77-198 y448-462 (121.0x13.7)
+       Cancel ring (outline)                        master x60-200 y497-542 (140.7x45.7) render x60-200 y497-542 (140.0x45.0)
+       Share button (primary)                       master x212-352 y497-542 (140.0x45.3) render x212-352 y497-542 (139.3x45.0)
+  FAIL F6 edit glyph ink x319-337 y441-459          master (np.int64(957), np.int64(1323), np.int64(1011), np.int64(1377)) render (np.int64(921), np.int64(1322), np.int64(975), np.int64(1376))
+  FAIL F7 caption ink x60-352 one line              master (np.int64(179), np.int64(1699), np.int64(1056), np.int64(1736)) render (np.int64(236), np.int64(1698), np.int64(1000), np.int64(1781))
+  FAIL F4 back glyph ink y44-60 (under scrim)       master (np.int64(73), np.int64(133), np.int64(120), np.int64(179)) render (np.int64(73), np.int64(145), np.int64(120), np.int64(191))
+  FAIL F4 overflow glyph ink y44-60 (under scrim)   master (np.int64(1134), np.int64(132), np.int64(1146), np.int64(180)) render (np.int64(1134), np.int64(144), np.int64(1146), np.int64(192))
+  FAIL F7 caption line count                        master 1  render 2
+  FAIL F2 Cancel fill @ (70,530) = container        master (43, 41, 48)               render (0, 0, 0)
+== S03 dark
+  FAIL F1 sheet top (corner arc @x2dp)              master 480.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (14, 12, 16)               render (29, 27, 32)
+  FAIL F1 scrim: top bar @(10,86)                   master (20, 18, 22)               render (29, 27, 32)
+  PASS F1 scrim: page @(206,380)                    master (29, 28, 33)               render (29, 27, 32)
+  PASS F1 sheet runs to the bottom edge @(2,915)    master (29, 27, 32)               render (29, 27, 32)
+  FAIL content swatch 0 d=44 (sheet-relative)       master (np.int64(95), np.int64(287), np.int64(217), np.int64(409)) render (np.int64(75), np.int64(0), np.int64(597), np.int64(660))
+                                                    master x32-72 y96-136             render x25-199 y0-220
+  FAIL content swatch 1 d=44 (sheet-relative)       master (np.int64(260), np.int64(284), np.int64(388), np.int64(412)) render (np.int64(260), np.int64(0), np.int64(388), np.int64(78))
+                                                    master x87-129 y95-137            render x87-129 y0-26
+  FAIL content swatch 2 d=44 (sheet-relative)       master (np.int64(428), np.int64(284), np.int64(556), np.int64(412)) render (np.int64(428), np.int64(0), np.int64(556), np.int64(78))
+                                                    master x143-185 y95-137           render x143-185 y0-26
+  FAIL content swatch 3 d=44 (sheet-relative)       master (np.int64(596), np.int64(284), np.int64(724), np.int64(412)) render (np.int64(595), np.int64(0), np.int64(725), np.int64(79))
+                                                    master x199-241 y95-137           render x198-242 y0-26
+  FAIL content swatch 4 d=44 (sheet-relative)       master (np.int64(764), np.int64(284), np.int64(892), np.int64(412)) render (np.int64(764), np.int64(0), np.int64(892), np.int64(78))
+                                                    master x255-297 y95-137           render x255-297 y0-26
+  FAIL content swatch 0 selected ring (primary, 3 dp) (sheet-relative) master (np.int64(86), np.int64(278), np.int64(226), np.int64(418)) render None
+                                                    master x29-75 y93-139             render none
+  FAIL content swatch 1 ring (outlineVariant, 1 dp) (sheet-relative) master (np.int64(257), np.int64(281), np.int64(391), np.int64(415)) render (np.int64(259), np.int64(270), np.int64(391), np.int64(460))
+                                                    master x86-130 y94-138            render x86-130 y90-153
+  FAIL content slider active+thumb (sheet-relative) master (np.int64(73), np.int64(511), np.int64(455), np.int64(569)) render (np.int64(271), np.int64(519), np.int64(900), np.int64(600))
+                                                    master x24-152 y170-190           render x90-300 y173-200
+  FAIL content secondary button ring (outline) (sheet-relative) master (np.int64(71), np.int64(220), np.int64(600), np.int64(997)) render (np.int64(72), np.int64(263), np.int64(600), np.int64(663))
+                                                    master x24-200 y73-332            render x24-200 y88-221
+  FAIL content primary button (primary) (sheet-relative) master (np.int64(636), np.int64(852), np.int64(1164), np.int64(996)) render (np.int64(637), np.int64(519), np.int64(1163), np.int64(663))
+                                                    master x212-388 y284-332          render x212-388 y173-221
+  PASS F2 secondary fill @(40,683) = sheet          master (29, 27, 32)               render (29, 27, 32)
+       velocity stroke ink (sheet-relative)         master x40-372 y186-244           render x24-388 y186-221
+  FAIL F5 stroke x extent 40-372                    master (np.int64(120), 0, np.int64(1116), 0) render (np.int64(72), 0, np.int64(1164), 0)
+  FAIL F5 stroke y extent 190-244 (rel.)            master (0, np.int64(558), 0, np.int64(732)) render (0, np.int64(558), 0, np.int64(663))
+  FAIL F5 stroke thickness @x45 (dp)                master 8.0                        render 0.7
+  FAIL F5 stroke thickness @x206 (dp)               master 9.7                        render 0.0
+  FAIL F5 stroke thickness @x368 (dp)               master 8.3                        render 34.7
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(73), np.int64(133), np.int64(120), np.int64(179)) render (np.int64(74), np.int64(109), np.int64(168), np.int64(252))
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1134), np.int64(132), np.int64(1146), np.int64(180)) render None
+== S04 dark
+  FAIL F1 sheet top (corner arc @x2dp)              master 300.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (14, 12, 16)               render (29, 27, 32)
+  FAIL F1 scrim: top bar @(10,86)                   master (20, 18, 22)               render (29, 27, 32)
+  FAIL F1 scrim: page @(206,380)                    master (43, 41, 48)               render (29, 27, 32)
+  PASS F1 sheet runs to the bottom edge @(2,915)    master (29, 27, 32)               render (29, 27, 32)
+  FAIL content secondary button ring (outline) (sheet-relative) master (np.int64(71), np.int64(784), np.int64(600), np.int64(1003)) render (np.int64(72), np.int64(448), np.int64(600), np.int64(776))
+                                                    master x24-200 y261-334           render x24-200 y149-259
+  FAIL content primary button (primary) (sheet-relative) master (np.int64(606), np.int64(189), np.int64(1167), np.int64(1002)) render (np.int64(605), np.int64(197), np.int64(1164), np.int64(667))
+                                                    master x202-389 y63-334           render x202-388 y66-222
+  FAIL content capture box dotted border (primary) (sheet-relative) master (np.int64(69), np.int64(189), np.int64(1167), np.int64(735)) render (np.int64(72), np.int64(168), np.int64(1164), np.int64(667))
+                                                    master x23-389 y63-245            render x24-388 y56-222
+  PASS F2 secondary fill @(40,598) = sheet          master (29, 27, 32)               render (29, 27, 32)
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(73), np.int64(133), np.int64(120), np.int64(179)) render (np.int64(72), np.int64(109), np.int64(168), np.int64(264))
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1134), np.int64(132), np.int64(1146), np.int64(180)) render (np.int64(1068), np.int64(194), np.int64(1164), np.int64(264))
+== S04b dark
+  FAIL F1 sheet top (corner arc @x2dp)              master 640.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (20, 18, 24)               render (29, 27, 32)
+  PASS F1 scrim: top bar @(10,86)                   master (29, 27, 32)               render (29, 27, 32)
+  FAIL F1 scrim: page @(206,250)                    master (43, 41, 48)               render (29, 27, 32)
+  PASS F1 sheet runs to the bottom edge @(2,915)    master (29, 27, 32)               render (29, 27, 32)
+  FAIL content secondary button ring (outline) (sheet-relative) master (np.int64(71), np.int64(200), np.int64(600), np.int64(433)) render None
+                                                    master x24-200 y67-144            render none
+  FAIL content primary button (primary) (sheet-relative) master (np.int64(636), np.int64(288), np.int64(1164), np.int64(432)) render None
+                                                    master x212-388 y96-144           render none
+  PASS F2 secondary fill @(40,745) = sheet          master (29, 27, 32)               render (29, 27, 32)
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(72), np.int64(132), np.int64(120), np.int64(180)) render (np.int64(75), np.int64(107), np.int64(168), np.int64(235))
+  FAIL F4 share glyph ink (under scrim)             master (np.int64(957), np.int64(126), np.int64(1011), np.int64(186)) render None
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1133), np.int64(131), np.int64(1147), np.int64(181)) render None
+  FAIL frame handle disc @(83,300)                  master (208, 188, 255)            render (29, 27, 32)
+  FAIL frame handle disc @(297,300)                 master (208, 188, 255)            render (29, 27, 32)
+  FAIL frame handle disc @(83,380)                  master (208, 188, 255)            render (29, 27, 32)
+  FAIL frame handle disc @(297,380)                 master (208, 188, 255)            render (29, 27, 32)
+  FAIL frame + handles extent (x80-300, y290-390)   master (np.int64(240), np.int64(870), np.int64(900), np.int64(1170)) render (np.int64(120), np.int64(810), np.int64(1116), np.int64(1200))
+== S05 dark
+  FAIL F1 sheet top (corner arc @x2dp)              master 430.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (14, 12, 16)               render (29, 27, 32)
+  FAIL F1 scrim: top bar @(10,86)                   master (20, 18, 22)               render (29, 27, 32)
+  PASS F1 scrim: page @(206,380)                    master (29, 28, 33)               render (29, 27, 32)
+  FAIL F1 sheet runs to the bottom edge @(2,915)    master (55, 52, 62)               render (29, 27, 32)
+  FAIL content Done button (primary) (sheet-relative) master (np.int64(72), np.int64(850), np.int64(1164), np.int64(984)) render None
+                                                    master x24-388 y283-328           render none
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(73), np.int64(133), np.int64(120), np.int64(179)) render (np.int64(72), np.int64(107), np.int64(168), np.int64(264))
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1134), np.int64(132), np.int64(1146), np.int64(180)) render (np.int64(1068), np.int64(194), np.int64(1164), np.int64(264))
+== S06 dark
+  FAIL F1 sheet top (corner arc @x2dp)              master 640.0                      render 112.4
+  FAIL F1 scrim: surface @(2,200)                   master (14, 12, 16)               render (29, 27, 32)
+  FAIL F1 scrim: top bar @(10,86)                   master (20, 18, 22)               render (29, 27, 32)
+  PASS F1 scrim: page @(206,250)                    master (29, 28, 33)               render (29, 27, 32)
+  PASS F1 sheet runs to the bottom edge @(2,915)    master (29, 27, 32)               render (29, 27, 32)
+  FAIL content Done button (primary) (sheet-relative) master (np.int64(900), np.int64(468), np.int64(1164), np.int64(612)) render None
+                                                    master x300-388 y156-204          render none
+  FAIL F4 back glyph ink (under scrim)              master (np.int64(73), np.int64(133), np.int64(120), np.int64(179)) render (np.int64(77), np.int64(109), np.int64(168), np.int64(264))
+  FAIL F4 share glyph ink (under scrim)             master (np.int64(957), np.int64(126), np.int64(1011), np.int64(186)) render None
+  FAIL F4 overflow glyph ink (under scrim)          master (np.int64(1134), np.int64(132), np.int64(1146), np.int64(180)) render None
+  FAIL frame handle disc @(83,300)                  master (141, 128, 173)            render (29, 27, 32)
+  FAIL frame + handles extent (x80-300, y290-390)   master (np.int64(240), np.int64(870), np.int64(933), np.int64(1095)) render None
+  FAIL item fill extent @y335 (x90-310)             master (np.int64(270), 1005, np.int64(930), 1008) render None
+  FAIL item text ink (17 sp)                        master (np.int64(334), np.int64(952), np.int64(720), np.int64(997)) render None
+
+== RESULT: FAIL x149
+   FAIL S02 light F4 back glyph ink y44-60
+   FAIL S02 light F4 share glyph ink y42-62
+   FAIL S02 light F4 overflow glyph ink y44-60
+   FAIL S02 light F3 jump field (outline) x196-252
+   FAIL S02 light F3 Go button (primary) x260-324
+   FAIL S02 light F8 Pen pill (primaryContainer) x36-140
+   FAIL S02 light F8 Text pill (highest) x152-256
+   FAIL S02 light F8 Sign pill (highest) x268-372
+   FAIL S07 light F6 edit glyph ink x319-337 y441-459
+   FAIL S07 light F7 caption ink x60-352 one line
+   FAIL S07 light F4 back glyph ink y44-60 (under scrim)
+   FAIL S07 light F4 overflow glyph ink y44-60 (under scrim)
+   FAIL S07 light F2 Cancel fill @ (70,530) = container
+   FAIL S03 light F1 sheet top (corner arc @x2dp)
+   FAIL S03 light F1 scrim: surface @(2,200)
+   FAIL S03 light F1 scrim: top bar @(10,86)
+   FAIL S03 light F1 scrim: page @(206,380)
+   FAIL S03 light content swatch 0 d=44 (sheet-relative)
+   FAIL S03 light content swatch 1 d=44 (sheet-relative)
+   FAIL S03 light content swatch 2 d=44 (sheet-relative)
+   FAIL S03 light content swatch 3 d=44 (sheet-relative)
+   FAIL S03 light content swatch 4 d=44 (sheet-relative)
+   FAIL S03 light content swatch 0 selected ring (primary, 3 dp) (sheet-relative)
+   FAIL S03 light content swatch 1 ring (outlineVariant, 1 dp) (sheet-relative)
+   FAIL S03 light content slider active+thumb (sheet-relative)
+   FAIL S03 light content secondary button ring (outline) (sheet-relative)
+   FAIL S03 light content primary button (primary) (sheet-relative)
+   FAIL S03 light F5 stroke x extent 40-372
+   FAIL S03 light F5 stroke y extent 190-244 (rel.)
+   FAIL S03 light F5 stroke thickness @x45 (dp)
+   FAIL S03 light F5 stroke thickness @x206 (dp)
+   FAIL S03 light F5 stroke thickness @x368 (dp)
+   FAIL S03 light F4 back glyph ink (under scrim)
+   FAIL S03 light F4 overflow glyph ink (under scrim)
+   FAIL S04 light F1 sheet top (corner arc @x2dp)
+   FAIL S04 light F1 scrim: surface @(2,200)
+   FAIL S04 light F1 scrim: top bar @(10,86)
+   FAIL S04 light F1 scrim: page @(206,380)
+   FAIL S04 light content secondary button ring (outline) (sheet-relative)
+   FAIL S04 light content primary button (primary) (sheet-relative)
+   FAIL S04 light content capture box dotted border (primary) (sheet-relative)
+   FAIL S04 light F4 back glyph ink (under scrim)
+   FAIL S04 light F4 overflow glyph ink (under scrim)
+   FAIL S04b light F1 sheet top (corner arc @x2dp)
+   FAIL S04b light F1 scrim: surface @(2,200)
+   FAIL S04b light F1 scrim: page @(206,250)
+   FAIL S04b light content secondary button ring (outline) (sheet-relative)
+   FAIL S04b light content primary button (primary) (sheet-relative)
+   FAIL S04b light F4 back glyph ink (under scrim)
+   FAIL S04b light F4 share glyph ink (under scrim)
+   FAIL S04b light F4 overflow glyph ink (under scrim)
+   FAIL S04b light frame handle disc @(83,300)
+   FAIL S04b light frame handle disc @(297,300)
+   FAIL S04b light frame handle disc @(83,380)
+   FAIL S04b light frame handle disc @(297,380)
+   FAIL S04b light frame + handles extent (x80-300, y290-390)
+   FAIL S05 light F1 sheet top (corner arc @x2dp)
+   FAIL S05 light F1 scrim: surface @(2,200)
+   FAIL S05 light F1 scrim: top bar @(10,86)
+   FAIL S05 light F1 scrim: page @(206,380)
+   FAIL S05 light F1 sheet runs to the bottom edge @(2,915)
+   FAIL S05 light content Done button (primary) (sheet-relative)
+   FAIL S05 light F4 back glyph ink (under scrim)
+   FAIL S05 light F4 overflow glyph ink (under scrim)
+   FAIL S06 light F1 sheet top (corner arc @x2dp)
+   FAIL S06 light F1 scrim: surface @(2,200)
+   FAIL S06 light F1 scrim: top bar @(10,86)
+   FAIL S06 light F1 scrim: page @(206,250)
+   FAIL S06 light content Done button (primary) (sheet-relative)
+   FAIL S06 light F4 back glyph ink (under scrim)
+   FAIL S06 light F4 share glyph ink (under scrim)
+   FAIL S06 light F4 overflow glyph ink (under scrim)
+   FAIL S06 light frame handle disc @(83,300)
+   FAIL S06 light frame + handles extent (x80-300, y290-390)
+   FAIL S06 light item fill extent @y335 (x90-310)
+   FAIL S06 light item text ink (17 sp)
+   FAIL S02 dark F4 back glyph ink y44-60
+   FAIL S02 dark F4 share glyph ink y42-62
+   FAIL S02 dark F4 overflow glyph ink y44-60
+   FAIL S02 dark F3 jump field (outline) x196-252
+   FAIL S02 dark F3 Go button (primary) x260-324
+   FAIL S02 dark F8 Pen pill (primaryContainer) x36-140
+   FAIL S02 dark F8 Text pill (highest) x152-256
+   FAIL S02 dark F8 Sign pill (highest) x268-372
+   FAIL S07 dark F6 edit glyph ink x319-337 y441-459
+   FAIL S07 dark F7 caption ink x60-352 one line
+   FAIL S07 dark F4 back glyph ink y44-60 (under scrim)
+   FAIL S07 dark F4 overflow glyph ink y44-60 (under scrim)
+   FAIL S07 dark F2 Cancel fill @ (70,530) = container
+   FAIL S03 dark F1 sheet top (corner arc @x2dp)
+   FAIL S03 dark F1 scrim: surface @(2,200)
+   FAIL S03 dark F1 scrim: top bar @(10,86)
+   FAIL S03 dark content swatch 0 d=44 (sheet-relative)
+   FAIL S03 dark content swatch 1 d=44 (sheet-relative)
+   FAIL S03 dark content swatch 2 d=44 (sheet-relative)
+   FAIL S03 dark content swatch 3 d=44 (sheet-relative)
+   FAIL S03 dark content swatch 4 d=44 (sheet-relative)
+   FAIL S03 dark content swatch 0 selected ring (primary, 3 dp) (sheet-relative)
+   FAIL S03 dark content swatch 1 ring (outlineVariant, 1 dp) (sheet-relative)
+   FAIL S03 dark content slider active+thumb (sheet-relative)
+   FAIL S03 dark content secondary button ring (outline) (sheet-relative)
+   FAIL S03 dark content primary button (primary) (sheet-relative)
+   FAIL S03 dark F5 stroke x extent 40-372
+   FAIL S03 dark F5 stroke y extent 190-244 (rel.)
+   FAIL S03 dark F5 stroke thickness @x45 (dp)
+   FAIL S03 dark F5 stroke thickness @x206 (dp)
+   FAIL S03 dark F5 stroke thickness @x368 (dp)
+   FAIL S03 dark F4 back glyph ink (under scrim)
+   FAIL S03 dark F4 overflow glyph ink (under scrim)
+   FAIL S04 dark F1 sheet top (corner arc @x2dp)
+   FAIL S04 dark F1 scrim: surface @(2,200)
+   FAIL S04 dark F1 scrim: top bar @(10,86)
+   FAIL S04 dark F1 scrim: page @(206,380)
+   FAIL S04 dark content secondary button ring (outline) (sheet-relative)
+   FAIL S04 dark content primary button (primary) (sheet-relative)
+   FAIL S04 dark content capture box dotted border (primary) (sheet-relative)
+   FAIL S04 dark F4 back glyph ink (under scrim)
+   FAIL S04 dark F4 overflow glyph ink (under scrim)
+   FAIL S04b dark F1 sheet top (corner arc @x2dp)
+   FAIL S04b dark F1 scrim: surface @(2,200)
+   FAIL S04b dark F1 scrim: page @(206,250)
+   FAIL S04b dark content secondary button ring (outline) (sheet-relative)
+   FAIL S04b dark content primary button (primary) (sheet-relative)
+   FAIL S04b dark F4 back glyph ink (under scrim)
+   FAIL S04b dark F4 share glyph ink (under scrim)
+   FAIL S04b dark F4 overflow glyph ink (under scrim)
+   FAIL S04b dark frame handle disc @(83,300)
+   FAIL S04b dark frame handle disc @(297,300)
+   FAIL S04b dark frame handle disc @(83,380)
+   FAIL S04b dark frame handle disc @(297,380)
+   FAIL S04b dark frame + handles extent (x80-300, y290-390)
+   FAIL S05 dark F1 sheet top (corner arc @x2dp)
+   FAIL S05 dark F1 scrim: surface @(2,200)
+   FAIL S05 dark F1 scrim: top bar @(10,86)
+   FAIL S05 dark F1 sheet runs to the bottom edge @(2,915)
+   FAIL S05 dark content Done button (primary) (sheet-relative)
+   FAIL S05 dark F4 back glyph ink (under scrim)
+   FAIL S05 dark F4 overflow glyph ink (under scrim)
+   FAIL S06 dark F1 sheet top (corner arc @x2dp)
+   FAIL S06 dark F1 scrim: surface @(2,200)
+   FAIL S06 dark F1 scrim: top bar @(10,86)
+   FAIL S06 dark content Done button (primary) (sheet-relative)
+   FAIL S06 dark F4 back glyph ink (under scrim)
+   FAIL S06 dark F4 share glyph ink (under scrim)
+   FAIL S06 dark F4 overflow glyph ink (under scrim)
+   FAIL S06 dark frame handle disc @(83,300)
+   FAIL S06 dark frame + handles extent (x80-300, y290-390)
+   FAIL S06 dark item fill extent @y335 (x90-310)
+   FAIL S06 dark item text ink (17 sp)

@@ -1,0 +1,120 @@
+== S02 light
+  app bar rows @x2dp                 master 24-124                                           render 24-124
+  band rows @x2dp (bar colour)       master 88-124                                           render 88-124
+  bottom bar rows @x2dp              master 636-892                                          render 636-892
+  gesture inset rows @x2dp (surface) master 892-916                                          render 892-916
+  page frame (page colour)           master x37-375 y141-619 (339x479)                       render x37-375 y141-619 (338x478)
+  back glyph ink                     master x24-40 y44-60 (16x15)                            render x24-40 y48-64 (16x15)
+  title ink                          master x65-183 y47-68 (118x21)                          render x65-184 y47-68 (119x21)
+  share glyph ink                    master x319-337 y42-62 (18x20)                          render x319-337 y46-66 (18x20)
+  overflow glyph ink                 master x378-382 y44-60 (4x16)                           render x378-382 y48-64 (4x16)
+  band text ink                      master x171-242 y102-115 (71x12)                        render x171-242 y101-113 (72x12)
+  prev pager glyph ink               master x37-45 y664-676 (8x11)                           render x37-45 y664-676 (8x11)
+  next pager glyph ink               master x355-363 y664-676 (8x11)                         render x355-363 y664-676 (8x11)
+  slider active track (primary)      master x88-157 y666-686 (68x19)                         render x88-157 y666-686 (68x19)
+  slider inactive (highest)          master x156-324 y672-680 (168x8)                        render x156-324 y672-680 (168x8)
+  slider thumb rows (primary @cx)    master 666-686                                          render 666-686
+  jump field (outline)               master x196-252 y704-752 (57x49)                        render none
+  Go button (primary)                master x260-324 y704-752 (64x48)                        render x324-388 y704-752 (63x48)
+  Pen pill (primaryContainer)        master x36-140 y764-812 (104x48)                        render x36-141 y764-812 (105x48)
+  Text pill (highest)                master x152-256 y764-812 (104x48)                       render x153-259 y764-812 (105x48)
+  Sign pill (highest)                master x268-372 y764-812 (104x48)                       render x271-376 y764-812 (105x48)
+== S07 light
+  dialog box (high)                  master x36-376 y240-632 (340x392)                       render x36-376 y240-632 (340x392)
+  dialog corner radius               master 28.0 dp                                          render 28.0 dp
+  radio 1 disc (primary)             master none                                             render none
+  radio 2 ring (outline)             master x70-80 y375-383 (10x8)                           render x70-80 y376-383 (10x7)
+  filename field (page colour)       master x61-351 y431-477 (291x47)                        render x61-351 y431-477 (290x46)
+  edit glyph ink (x>=300dp)          master x319-337 y441-459 (18x18)                        render x307-325 y441-459 (18x18)
+  filename text ink                  master x77-197 y449-463 (121x13)                        render x77-198 y448-461 (121x13)
+  Cancel ring (outline)              master x60-200 y497-542 (141x46)                        render x60-200 y497-542 (140x45)
+  Cancel fill @centre (page/transparent) master (np.int64(236), np.int64(230), np.int64(240))    render (np.int64(0), np.int64(0), np.int64(0))
+  Share button (primary)             master x212-352 y497-542 (140x45)                       render x212-352 y497-542 (139x45)
+  caption ink (variant)              master x60-352 y566-579 (292x12)                        render x79-333 y566-594 (255x28)
+  title ink 'Export'                 master x62-117 y280-294 (55x14)                         render x62-117 y280-294 (55x14)
+== S03 light
+  sheet top (dp, corner arc @x2dp)    master 480 (arc row 495.0)                         render 0.0 (arc row 17.666666666666668)
+  swatch 0 d=44 @+114                  master x32-72 y96-136                       render x31-73 y96-138
+  swatch 1 d=44 @+114                  master x87-129 y95-137                      render x87-129 y96-138
+  swatch 2 d=44 @+114                  master x143-185 y95-137                     render x143-185 y96-138
+  swatch 3 d=44 @+114                  master x199-241 y95-137                     render x199-241 y96-138
+  swatch 4 d=44 @+114                  master x255-297 y95-137                     render x254-298 y95-139
+  slider active+thumb                  master x24-152 y170-190                     render x24-152 y172-191
+  velocity stroke ink                  master x0-412 y200-267                      render x24-291 y200-267
+  secondary button ring (outline)      master x24-200 y217-300                     render x24-200 y256-300
+  primary button (primary)             master x214-386 y284-300                    render x214-386 y285-300
+== S04 light
+  sheet top (dp, corner arc @x2dp)    master 300 (arc row 315.0)                         render 0.0 (arc row 17.666666666666668)
+  secondary button ring (outline)      master x25-200 y261-300                     render x25-199 y262-300
+  primary button (primary)             master x202-389 y221-300                    render x202-388 y220-300
+  capture box border (primary)         master x23-389 y63-187                      render x24-388 y65-187
+== S04b light
+  sheet top (dp, corner arc @x2dp)    master 640 (arc row 654.6666666666666)                         render 0.0 (arc row 17.333333333333332)
+  secondary button ring (outline)      master x152-200 y262-266                    render none
+  primary button (primary)             master none                                 render none
+== S05 light
+  sheet top (dp, corner arc @x2dp)    master 430 (arc row 445.0)                         render 0.0 (arc row 17.666666666666668)
+  Done button (primary)                master x24-388 y283-328                     render x24-388 y283-329
+== S06 light
+  sheet top (dp, corner arc @x2dp)    master 640 (arc row 655.0)                         render 0.0 (arc row 17.666666666666668)
+  Done button (primary)                master x300-377 y156-160                    render x300-375 y157-160
+== S02 dark
+  app bar rows @x2dp                 master 24-124                                           render 24-124
+  band rows @x2dp (bar colour)       master 88-124                                           render 88-124
+  bottom bar rows @x2dp              master 636-892                                          render 636-892
+  gesture inset rows @x2dp (surface) master 892-916                                          render 892-916
+  page frame (page colour)           master x35-377 y132-621 (341x489)                       render x37-376 y133-619 (339x486)
+  back glyph ink                     master x24-40 y44-60 (16x15)                            render x24-40 y48-64 (16x15)
+  title ink                          master x65-183 y47-68 (118x21)                          render x65-184 y47-68 (119x21)
+  share glyph ink                    master x319-337 y42-62 (18x20)                          render x319-337 y46-66 (18x20)
+  overflow glyph ink                 master x378-382 y44-60 (4x16)                           render x378-382 y48-64 (4x16)
+  band text ink                      master x171-242 y102-115 (71x12)                        render x170-242 y101-113 (72x12)
+  prev pager glyph ink               master x37-45 y664-676 (8x11)                           render none
+  next pager glyph ink               master x355-363 y664-676 (8x11)                         render none
+  slider active track (primary)      master x88-157 y666-686 (68x19)                         render x88-157 y666-686 (68x19)
+  slider inactive (highest)          master x156-324 y672-680 (168x8)                        render x142-324 y667-685 (182x18)
+  slider thumb rows (primary @cx)    master 666-686                                          render 666-686
+  jump field (outline)               master x196-252 y704-752 (57x49)                        render none
+  Go button (primary)                master x260-324 y704-752 (64x48)                        render x324-388 y704-752 (63x48)
+  Pen pill (primaryContainer)        master x36-140 y764-812 (104x48)                        render x36-141 y764-812 (105x48)
+  Text pill (highest)                master x152-256 y764-812 (104x48)                       render x153-259 y764-812 (105x48)
+  Sign pill (highest)                master x268-372 y764-812 (104x48)                       render x271-376 y764-812 (105x48)
+== S07 dark
+  dialog box (high)                  master x36-376 y104-632 (340x528)                       render x36-376 y102-632 (340x530)
+  dialog corner radius               master 27.333333333333332 dp                            render 27.666666666666668 dp
+  radio 1 disc (primary)             master none                                             render none
+  radio 2 ring (outline)             master x70-80 y375-383 (10x8)                           render x70-80 y376-383 (10x7)
+  filename field (page colour)       master x50-360 y427-480 (310x53)                        render x50-360 y427-480 (310x53)
+  edit glyph ink (x>=300dp)          master x319-337 y441-459 (18x18)                        render x307-325 y441-459 (18x18)
+  filename text ink                  master x77-197 y449-463 (121x13)                        render x77-198 y448-462 (121x14)
+  Cancel ring (outline)              master x60-200 y497-542 (141x46)                        render x60-200 y497-542 (140x45)
+  Cancel fill @centre (page/transparent) master (np.int64(43), np.int64(41), np.int64(48))       render (np.int64(0), np.int64(0), np.int64(0))
+  Share button (primary)             master x212-352 y497-542 (140x45)                       render x212-352 y497-542 (139x45)
+  caption ink (variant)              master x60-352 y566-579 (292x12)                        render x79-333 y566-594 (255x28)
+  title ink 'Export'                 master x62-117 y280-294 (55x14)                         render x62-117 y280-294 (55x14)
+== S03 dark
+  sheet top (dp, corner arc @x2dp)    master 480 (arc row 495.0)                         render 0.0 (arc row 17.333333333333332)
+  swatch 0 d=44 @+114                  master x32-72 y96-136                       render x31-73 y96-138
+  swatch 1 d=44 @+114                  master x87-129 y95-137                      render x87-129 y96-138
+  swatch 2 d=44 @+114                  master x143-185 y95-137                     render x143-185 y96-138
+  swatch 3 d=44 @+114                  master x199-241 y95-137                     render x198-242 y95-139
+  swatch 4 d=44 @+114                  master x255-297 y95-137                     render x255-297 y96-138
+  slider active+thumb                  master x24-152 y170-190                     render x24-152 y172-191
+  velocity stroke ink                  master x24-363 y200-267                     render x24-290 y200-267
+  secondary button ring (outline)      master x24-200 y217-300                     render x24-200 y257-300
+  primary button (primary)             master x214-386 y284-300                    render x214-386 y285-300
+== S04 dark
+  sheet top (dp, corner arc @x2dp)    master 300 (arc row 315.0)                         render 0.0 (arc row 17.333333333333332)
+  secondary button ring (outline)      master x25-199 y261-300                     render x25-199 y262-300
+  primary button (primary)             master x202-389 y221-300                    render x202-388 y220-300
+  capture box border (primary)         master x23-389 y53-187                      render x24-388 y50-187
+== S04b dark
+  sheet top (dp, corner arc @x2dp)    master 640 (arc row 654.6666666666666)                         render 0.0 (arc row 17.333333333333332)
+  secondary button ring (outline)      master x152-200 y262-266                    render none
+  primary button (primary)             master none                                 render none
+== S05 dark
+  sheet top (dp, corner arc @x2dp)    master 430 (arc row 445.0)                         render 0.0 (arc row 17.333333333333332)
+  Done button (primary)                master x24-388 y283-328                     render x24-388 y283-329
+== S06 dark
+  sheet top (dp, corner arc @x2dp)    master 640 (arc row 655.0)                         render 0.0 (arc row 17.333333333333332)
+  Done button (primary)                master x300-377 y156-160                    render x300-375 y157-160

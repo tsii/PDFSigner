@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PDF Signer — :ui library manifest (T13a).
+
+  Permission policy (ledger duty D-N7-permissions): minimal permission set, NO
+  NETWORK PERMISSION AT ALL. This library declares no <uses-permission> and no
+  components; it is pure Jetpack Compose.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />

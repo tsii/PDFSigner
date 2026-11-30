@@ -63,3 +63,7 @@ project(":forms").projectDir = file("core/forms")
 // T11: the session persistence module joins the root build (wired into the app by T13).
 include(":session")
 project(":session").projectDir = file("core/session")
+
+// T13a (ACC ACCEPTED, iteration 2/3): the UI chrome modules join the root build —
+// the design-standard M3 chrome the app seam consumes (T13 wires it).
+include(":ui", ":ui-preview")

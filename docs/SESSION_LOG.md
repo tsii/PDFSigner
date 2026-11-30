@@ -45,3 +45,13 @@ Not done in T1 (out of scope): no emulator, no system image, no PDF library.
 | 23:11–23:14 | **Both instrumented tests GREEN** | draw test: passed in 2 connected runs (XML) + solo `am instrument` "OK (1 test)"; frame test: passed in 1 connected run (XML) + solo "OK (1 test)". |
 | 23:12 | Environment defect documented (not app code): API-37 emulator `system_server` SIGABRT in `TaskSnapshotPer` thread → `GoldfishMapper::readFromHost` (gralloc readback at activity-close snapshots) — flaky, kills combined invocations at teardown; reproduced with 2 GB and 4 GB RAM; crash trace captured in logcat (`-b crash`). | Workarounds tried: `FLAG_SECURE` (ineffective), 4 GB guest RAM (no fix), method ordering (mitigates). Per-method runs are clean. |
 
+
+## T13a lane (2026-11-29, wt/ui — from the lane's own session log)
+
+# Session log — toolchain / environment actions
+
+| UTC | Lane | Action | Evidence |
+|---|---|---|---|
+| 2026-11-29 22:19 | T13a (wt/ui, lane/t13a-chrome) | First build in this worktree resolved the `com.android.library:com.android.library.gradle.plugin:8.13.2` marker ONLINE (not in the offline Gradle cache; only the application marker 8.5.2/8.13.2 was). dl.google.com reachable (HTTP 200). All other artifacts came from the cache. | reports/T13a.md step log 22:19Z |
+| 2026-11-29 22:31 | T13a | Created AVD `t13a_ui_a37` (pixel_7, system-images;android-37.0;default;x86_64, 2 GB) for self-check renders; emulator 37.2.12.0 headless (`-no-window -gpu swangle`). Not deleted; no build impact. | reports/T13a.md "Emulator findings" |
+| 2026-11-29 23:12 | T13a | Emulator instance killed (own process only); AVD settings reset (wm size/density, font scale, policy_control, SystemUI re-enabled). | — |

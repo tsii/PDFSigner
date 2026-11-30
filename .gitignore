@@ -5,6 +5,8 @@
 /build/
 /app/build/
 core/build/
+/ui/build/
+/ui-preview/build/
 /local.properties
 
 # IDE
