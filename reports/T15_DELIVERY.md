@@ -30,3 +30,8 @@
 - Delivery: 26.5 MB in 3.1 s → **250 queued as BD2C6838023** (log: artifacts/t15/smtp_log_attempt3_zip.txt).
 - Budget accounting (R10, ≤3 attempts): attempt 1 = the original 44 MB send (250 accepted server-side; failed client-side due to chain truncation — counted), attempt 2 = this zip re-delivery. One attempt remains in reserve.
 - If the ZIP ALSO arrives damaged: fallback = minified release build (new SHA → new T14 suite run, deputy-ruled same-SHA rule) — prepared as the contingency plan.
+
+## Re-delivery v1 (client-directed: the sister project's proven encoding)
+- **Root cause of both failures:** my hand-rolled serialization (Python EmailMessage → as_bytes → manual normalization) produced payloads the recipient chain could not decode intact (first: 21.83 of 44.09 MB arrived; zip attempt: reported damaged). The client directed me to the sister project's proven mechanism (Garmin Nav Data Updater, tools/smtp_delivery.py — multiple previously-successful APK deliveries to the same mailbox).
+- **Ported 1:1** into `tools/smtp_delivery.py`: sequential ESMTP, single connection, every reply code-checked, multi-line replies fully consumed, text part 8bit + MAIL FROM BODY=8BITMIME (advertised, no silent downgrade), attachments base64 wrapped at exactly 76 chars with CRLF, dot-stuffing on the final payload, sendall + ". CRLF". Message: `docs/delivery/MAIL_v1.md`; attachment: the ORIGINAL 44,089,297-B APK (client confirmed no size limit).
+- **Result:** 60,334,870 octets on the wire → **250 2.0.0 Ok: queued as 9AB09838023** (attempt 1 of the re-opened budget — the client's re-delivery instruction supersedes the exhausted original 3-attempt count; logged per R10 transparency). Full transcript: `artifacts/t15/ESMTP_SEND_v1.log`.
