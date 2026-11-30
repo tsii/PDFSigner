@@ -88,3 +88,7 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-77 | REVIEW_T10_saveshare.md (`b6f1bb76`) | savedTarget lost on cold start (re-save overwrite needs the picker again after process death) | P3 | **T13 session wiring** — persist the save target with the session |
 | OW-78 | REVIEW_FTMOVE.md (`e330742`) | Wrapper `family` remains a writable second face field (inert — no consumer reads it) | P3 | Next :freetext touch — derive, drop, or init-require equality |
 | OW-79 | REVIEW_FTMOVE.md (`e330742`) | FTMOVE.md redacted timestamps + ambiguous witness count | P3 | Report polish at next touch |
+| OW-80 | REVIEW_T13R1_wiring.md (`7287943`) | Pinned APK sha `96cd8634…` not reproducible — two rerun builds give `5b691695…` (debug APK nondeterminism) | P3 | **T15**: pin the actual built artifact's sha256 at delivery (or configure reproducible build); never promise cross-build reproducibility for the candidate |
+| OW-81 | REVIEW_T13R1_wiring.md (`7287943`) | The new prepare-failure→Corrupt branch is untested | P3 | T14 suite |
+| OW-82 | REVIEW_T13R1_wiring.md (`7287943`) | The on-device "bytes untouched d6740a53…" claim has no preserved artifact; "over S01" is sequence-inferred | P3 | T14: preserve the pulled session bytes as artifacts |
+| OW-83 | REVIEW_T13R1_wiring.md (`7287943`) | Pre-existing: superseded opens drop RealDocumentSession without close() | P3 | Next :app touch — close on discard |
