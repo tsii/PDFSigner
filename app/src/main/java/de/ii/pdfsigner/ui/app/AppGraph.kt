@@ -3,6 +3,7 @@ package de.ii.pdfsigner.ui.app
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.RectF
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
@@ -10,6 +11,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import de.ii.pdfsigner.core.DocState
 import de.ii.pdfsigner.core.FieldValue
 import de.ii.pdfsigner.core.InkStroke
@@ -27,6 +29,7 @@ import de.ii.pdfsigner.pdfbox.freeTextDefaults
 import de.ii.pdfsigner.ui.chrome.DocumentTool
 import de.ii.pdfsigner.ui.chrome.PenColour
 import de.ii.pdfsigner.ui.document.DocumentSurface
+import de.ii.pdfsigner.ui.document.freetext.FreeTextDragInput
 import de.ii.pdfsigner.ui.document.real.RealDocumentSession
 import de.ii.pdfsigner.ui.document.signature.FileSignatureStore
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
@@ -35,6 +38,7 @@ import de.ii.pdfsigner.ui.document.signature.SignaturePlacementController
 import de.ii.pdfsigner.ui.document.signature.SignaturePlacementInput
 import de.ii.pdfsigner.ui.document.signature.commitSignaturePlacement
 import de.ii.pdfsigner.ui.document.surface.PageHit
+import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 import java.io.File
 import kotlin.math.sin
 
@@ -138,6 +142,17 @@ class AppGraph internal constructor(
     var selectedFreeText: FreeTextPlacement? by mutableStateOf(null)
         private set
     private var freeTextEngine: FreeTextEngine? = null
+
+    /**
+     * The live S06 drag preview (T13-R2, FTMOVE §7): the selected item's frame offset
+     * in SCREEN pixels while a drag runs — pure screen-space preview, no conversion and
+     * no engine call mid-drag; `null` when no drag is in flight (the frame renders at
+     * its anchor).
+     */
+    var freeTextDragPreview: Offset? by mutableStateOf(null)
+        private set
+    private var freeTextDragInput: FreeTextDragInput? = null
+    private var freeTextDragTransform: SurfaceTransform? = null
 
     // ---- signature (S04/S04b / D-F3-store)
     val signatureStore = FileSignatureStore(File(appContext.filesDir, "signature.sig"))
@@ -587,7 +602,32 @@ class AppGraph internal constructor(
                     }
                 }
             }
-            AppMode.FreeText, AppMode.FieldEditor, AppMode.SignCapture, AppMode.ExportShare -> {
+            AppMode.FreeText -> {
+                surface.deactivatePen()
+                surface.onSingleTap = null
+                // S06 "drag to move" (T13-R2, FTMOVE §7 — binding): the drag router is
+                // the ONLY extra touch consumer in this mode — every event not
+                // starting on the selected item's frame falls through to the pan/zoom
+                // regime. The transform is recreated per attach; the drag input binds to
+                // the CURRENT one (the single conversion, OW-9).
+                val transform = surface.surfaceTransform
+                if (transform != null && transform !== freeTextDragTransform) {
+                    freeTextDragTransform = transform
+                    freeTextDragInput = FreeTextDragInput(
+                        transform = transform,
+                        frameRect = ::freeTextFrameRect,
+                        onPreview = { dx, dy -> freeTextDragPreview = Offset(dx, dy) },
+                        onDragStart = ::onFreeTextDragStart,
+                        onRelease = ::onFreeTextDragRelease,
+                        onDragEnd = { freeTextDragPreview = null },
+                    )
+                }
+                val dragInput = freeTextDragInput
+                surface.touchRouter = dragInput?.let { input ->
+                    { event -> input.onTouchEvent(event) }
+                }
+            }
+            AppMode.FieldEditor, AppMode.SignCapture, AppMode.ExportShare -> {
                 surface.deactivatePen()
                 surface.touchRouter = null
                 surface.onSingleTap = null
@@ -605,6 +645,7 @@ class AppGraph internal constructor(
         surface.touchRouter = null
         surface.onSingleTap = null
         activePlacement = null
+        freeTextDragPreview = null
         mode = AppMode.Browse
     }
 
@@ -626,6 +667,7 @@ class AppGraph internal constructor(
     fun enterMode(newMode: AppMode) {
         mode = newMode
         if (newMode != AppMode.PenArmed) selectedTool = null
+        if (newMode != AppMode.FreeText) freeTextDragPreview = null
         applyInputRegime()
     }
 
@@ -864,6 +906,91 @@ class AppGraph internal constructor(
         if (index >= 0) freeTexts[index] = new
         selectedFreeText = new
         rebuildDocState()
+    }
+
+    /** Removes a free-text placement from the live list (and the selection). */
+    private fun removeFreeText(placement: FreeTextPlacement) {
+        val index = freeTexts.indexOfFirst { it === placement || it.item == placement.item }
+        if (index >= 0) freeTexts.removeAt(index)
+        if (selectedFreeText === placement) selectedFreeText = null
+        rebuildDocState()
+    }
+
+    /**
+     * The selected item's frame in SCREEN pixels — the S06 drag hit area. The SAME
+     * geometry the S06 frame overlay renders (single source: hit area and drawn frame
+     * cannot diverge), inflated by the master's handle radius (the top-left handle
+     * extends outside the frame box — the S06 master's grab affordance).
+     */
+    fun freeTextFrameRect(): RectF? {
+        val transform = surface.surfaceTransform ?: return null
+        val selected = selectedFreeText ?: return null
+        val item = selected.item
+        val (anchorX, baselineY) = transform.userToScreen(
+            item.page,
+            PdfPoint(item.position.x, item.position.y),
+        )
+        val linePx = item.fontSizePt * transform.scale
+        val wPx = (item.text.length * item.fontSizePt * 0.55f * transform.scale + 16f)
+            .coerceAtLeast(24f)
+        val hPx = (linePx * 1.9f).coerceAtLeast(20f)
+        val slopPx = de.ii.pdfsigner.ui.theme.PdfSignerDimensions.HandleRadius.value *
+            appContext.resources.displayMetrics.density
+        return RectF(
+            anchorX - slopPx,
+            baselineY - linePx - slopPx,
+            anchorX + wPx + slopPx,
+            baselineY - linePx + hPx + slopPx,
+        )
+    }
+
+    /**
+     * Drag bookkeeping (FTMOVE §7): the grab hit of the running drag — the release
+     * anchor is expressed relative to it (the item never jumps under the finger).
+     */
+    private var freeTextGrabHit: PageHit? = null
+
+    /** The drag START (FTMOVE §7): records the grab hit (ONE conversion, at DOWN). */
+    private fun onFreeTextDragStart(grabHit: PageHit) {
+        freeTextGrabHit = grabHit
+    }
+
+    /**
+     * The drag release (FTMOVE §7 — binding): the release point was converted ONCE
+     * (in [FreeTextDragInput], at ACTION_UP, through the single transform) and
+     * resolved the page. The new anchor = release hit + grab offset (the anchor's
+     * position relative to the grab point, from the drag's single start conversion).
+     *
+     * - Intra-page: ONE [FreeTextEngine.move] — position ONLY, no re-resolution; the
+     *   placement-time default (size/stage/evidence), the resolved family and any user
+     *   size override ride along verbatim. [FreeTextEngine.place] is NEVER called for
+     *   an intra-page drag (it would re-resolve the default — the exact wrong
+     *   behaviour).
+     * - Cross-page: remove + place at the new anchor (the CONSCIOUS re-resolve of the
+     *   spec — the new item gets the placement-time resolution of its NEW position);
+     *   the typed text is content, not resolution, so it is re-applied through the
+     *   engine's edit path ([FreeTextEngine.commitText]).
+     * - A gap release never reaches here (the drag input drops it — nothing happens).
+     */
+    private fun onFreeTextDragRelease(releaseHit: PageHit) {
+        val engine = freeTextEngine ?: return
+        val selected = selectedFreeText ?: return
+        val grabHit = freeTextGrabHit ?: return
+        freeTextGrabHit = null
+        val item = selected.item
+        val newAnchor = PdfPoint(
+            item.position.x + (releaseHit.user.x - grabHit.user.x),
+            item.position.y + (releaseHit.user.y - grabHit.user.y),
+        )
+        if (releaseHit.page == item.page) {
+            val moved = engine.move(selected, newAnchor)
+            replaceFreeText(selected, moved)
+        } else {
+            val text = item.text
+            removeFreeText(selected)
+            placeFreeText(releaseHit.page, newAnchor)
+            if (text.isNotEmpty()) editSelectedFreeText(text)
+        }
     }
 
     /** S06 Done: leave the edit sheet (the item stays in the document). */
