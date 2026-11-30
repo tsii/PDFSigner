@@ -1,0 +1,75 @@
+# fixture /home/dev/PDFSigner/wt/wiring/fixtures/out/form.pdf: /Rect {} ; labels (text, baseline y pt) [('Full name \\(text field\\', 705.0), ('Subscribe \\(checkbox\\', 655.0), ('Colour \\(radio group\\', 605.0), ('Country \\(dropdown / choice\\', 545.0), ('Sign here \\(signature field\\', 455.0)]
+[S02_light_fresh_open] light 1236x2748; s_code=1.71349 px/pt (viewport 1020 px); baked-label fit: s=1.71151 x0=108.2 y0=420.4 px (n=5, baseline residuals -0.1 +0.3 -0.3 +0.0 +0.0 px)
+  full_name  widget 240x22 pt -> float 136.9x12.6 dp at (150.2,208.5); expected rounded px (451, 626, 862, 664); MEASURED box px (451, 625, 862, 663) = 137.0x12.7 dp at (150.3,208.3) -> edges d(l,r,t,b)=(0,0,-1,-1) px delta; code model (451, 625, 862, 663) EXACT
+             fill px (457, 631, 856, 657); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 27.0x4.7 dp (px x 464-545, y 637-651); left inset 4.3 dp; right margin 99.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+  country    widget 160x22 pt -> float 91.3x12.6 dp at (150.2,299.8); expected rounded px (451, 899, 725, 937); MEASURED box px (451, 900, 725, 938) = 91.3x12.7 dp at (150.3,300.0) -> edges d(l,r,t,b)=(0,0,1,1) px delta; code model (451, 900, 725, 938) EXACT
+             fill px (457, 906, 719, 932); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 26.0x6.0 dp (px x 465-543, y 912-930); left inset 4.7 dp; right margin 54.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+[S02_light_after_done] light 1236x2748; s_code=1.71349 px/pt (viewport 1020 px); baked-label fit: s=1.71151 x0=108.2 y0=420.4 px (n=5, baseline residuals -0.1 +0.3 -0.3 +0.0 +0.0 px)
+  full_name  widget 240x22 pt -> float 136.9x12.6 dp at (150.2,208.5); expected rounded px (451, 626, 862, 664); MEASURED box px (451, 625, 862, 663) = 137.0x12.7 dp at (150.3,208.3) -> edges d(l,r,t,b)=(0,0,-1,-1) px delta; code model (451, 625, 862, 663) EXACT
+             fill px (457, 631, 856, 657); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 47.0x6.3 dp (px x 464-605, y 636-655); left inset 4.3 dp; right margin 79.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+  country    widget 160x22 pt -> float 91.3x12.6 dp at (150.2,299.8); expected rounded px (451, 899, 725, 937); MEASURED box px (451, 900, 725, 938) = 91.3x12.7 dp at (150.3,300.0) -> edges d(l,r,t,b)=(0,0,1,1) px delta; code model (451, 900, 725, 938) EXACT
+             fill px (457, 906, 719, 932); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 18.7x4.7 dp (px x 465-521, y 912-926); left inset 4.7 dp; right margin 62.0 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+[S02_light_cold_restore] light 1236x2748; s_code=1.71349 px/pt (viewport 1020 px); baked-label fit: s=1.71151 x0=108.2 y0=420.4 px (n=5, baseline residuals -0.1 +0.3 -0.3 +0.0 +0.0 px)
+  full_name  widget 240x22 pt -> float 136.9x12.6 dp at (150.2,208.5); expected rounded px (451, 626, 862, 664); MEASURED box px (451, 625, 862, 663) = 137.0x12.7 dp at (150.3,208.3) -> edges d(l,r,t,b)=(0,0,-1,-1) px delta; code model (451, 625, 862, 663) EXACT
+             fill px (457, 631, 856, 657); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 47.0x6.3 dp (px x 464-605, y 636-655); left inset 4.3 dp; right margin 79.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+  country    widget 160x22 pt -> float 91.3x12.6 dp at (150.2,299.8); expected rounded px (451, 899, 725, 937); MEASURED box px (451, 900, 725, 938) = 91.3x12.7 dp at (150.3,300.0) -> edges d(l,r,t,b)=(0,0,1,1) px delta; code model (451, 900, 725, 938) EXACT
+             fill px (457, 906, 719, 932); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 18.7x4.7 dp (px x 465-521, y 912-926); left inset 4.7 dp; right margin 62.0 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+[S02_dark_fresh_open] dark 1236x2748; s_code=1.71349 px/pt (viewport 1020 px); baked-label fit: s=1.71151 x0=108.2 y0=420.4 px (n=5, baseline residuals -0.1 +0.3 -0.3 +0.0 +0.0 px)
+  full_name  widget 240x22 pt -> float 136.9x12.6 dp at (150.2,208.5); expected rounded px (451, 626, 862, 664); MEASURED box px (451, 625, 862, 663) = 137.0x12.7 dp at (150.3,208.3) -> edges d(l,r,t,b)=(0,0,-1,-1) px delta; code model (451, 625, 862, 663) EXACT
+             fill px (457, 631, 856, 657); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 27.0x4.7 dp (px x 464-545, y 637-651); left inset 4.3 dp; right margin 99.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+  country    widget 160x22 pt -> float 91.3x12.6 dp at (150.2,299.8); expected rounded px (451, 899, 725, 937); MEASURED box px (451, 900, 725, 938) = 91.3x12.7 dp at (150.3,300.0) -> edges d(l,r,t,b)=(0,0,1,1) px delta; code model (451, 900, 725, 938) EXACT
+             fill px (457, 906, 719, 932); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 26.0x6.0 dp (px x 465-543, y 912-930); left inset 4.7 dp; right margin 54.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+[S02_dark_after_done] dark 1236x2748; s_code=1.71349 px/pt (viewport 1020 px); baked-label fit: s=1.71151 x0=108.2 y0=420.4 px (n=5, baseline residuals -0.1 +0.3 -0.3 +0.0 +0.0 px)
+  full_name  widget 240x22 pt -> float 136.9x12.6 dp at (150.2,208.5); expected rounded px (451, 626, 862, 664); MEASURED box px (451, 625, 862, 663) = 137.0x12.7 dp at (150.3,208.3) -> edges d(l,r,t,b)=(0,0,-1,-1) px delta; code model (451, 625, 862, 663) EXACT
+             fill px (457, 631, 856, 657); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 47.0x6.3 dp (px x 464-605, y 636-655); left inset 4.3 dp; right margin 79.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+  country    widget 160x22 pt -> float 91.3x12.6 dp at (150.2,299.8); expected rounded px (451, 899, 725, 937); MEASURED box px (451, 900, 725, 938) = 91.3x12.7 dp at (150.3,300.0) -> edges d(l,r,t,b)=(0,0,1,1) px delta; code model (451, 900, 725, 938) EXACT
+             fill px (457, 906, 719, 932); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 18.7x4.7 dp (px x 465-521, y 912-926); left inset 4.7 dp; right margin 62.0 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+[S02_dark_cold_restore] dark 1236x2748; s_code=1.71349 px/pt (viewport 1020 px); baked-label fit: s=1.71151 x0=108.2 y0=420.4 px (n=5, baseline residuals -0.1 +0.3 -0.3 +0.0 +0.0 px)
+  full_name  widget 240x22 pt -> float 136.9x12.6 dp at (150.2,208.5); expected rounded px (451, 626, 862, 664); MEASURED box px (451, 625, 862, 663) = 137.0x12.7 dp at (150.3,208.3) -> edges d(l,r,t,b)=(0,0,-1,-1) px delta; code model (451, 625, 862, 663) EXACT
+             fill px (457, 631, 856, 657); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 47.0x6.3 dp (px x 464-605, y 636-655); left inset 4.3 dp; right margin 79.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+  country    widget 160x22 pt -> float 91.3x12.6 dp at (150.2,299.8); expected rounded px (451, 899, 725, 937); MEASURED box px (451, 900, 725, 938) = 91.3x12.7 dp at (150.3,300.0) -> edges d(l,r,t,b)=(0,0,1,1) px delta; code model (451, 900, 725, 938) EXACT
+             fill px (457, 906, 719, 932); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 18.7x4.7 dp (px x 465-521, y 912-926); left inset 4.7 dp; right margin 62.0 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+[S02_dark_long_value_probe] dark 1236x2748; s_code=1.71349 px/pt (viewport 1020 px); baked-label fit: s=1.71151 x0=108.2 y0=420.4 px (n=5, baseline residuals -0.1 +0.3 -0.3 +0.0 +0.0 px)
+  full_name  widget 240x22 pt -> float 136.9x12.6 dp at (150.2,208.5); expected rounded px (451, 626, 862, 664); MEASURED box px (451, 625, 862, 663) = 137.0x12.7 dp at (150.3,208.3) -> edges d(l,r,t,b)=(0,0,-1,-1) px delta; code model (451, 625, 862, 663) EXACT
+             fill px (457, 631, 856, 657); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 125.0x6.3 dp (px x 465-840, y 636-655); left inset 4.7 dp; right margin 1.3 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+  country    widget 160x22 pt -> float 91.3x12.6 dp at (150.2,299.8); expected rounded px (451, 899, 725, 937); MEASURED box px (451, 900, 725, 938) = 91.3x12.7 dp at (150.3,300.0) -> edges d(l,r,t,b)=(0,0,1,1) px delta; code model (451, 900, 725, 938) EXACT
+             fill px (457, 906, 719, 932); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 26.0x6.0 dp (px x 465-543, y 912-930); left inset 4.7 dp; right margin 54.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+[S02_light_regression_entry] light 1236x2748; s_code=1.71349 px/pt (viewport 1020 px); baked-label fit: s=1.71151 x0=108.2 y0=420.4 px (n=5, baseline residuals -0.1 +0.3 -0.3 +0.0 +0.0 px)
+  full_name  widget 240x22 pt -> float 136.9x12.6 dp at (150.2,208.5); expected rounded px (451, 626, 862, 664); MEASURED box px (451, 625, 862, 663) = 137.0x12.7 dp at (150.3,208.3) -> edges d(l,r,t,b)=(0,0,-1,-1) px delta; code model (451, 625, 862, 663) EXACT
+             fill px (457, 631, 856, 657); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 27.0x4.7 dp (px x 464-545, y 637-651); left inset 4.3 dp; right margin 99.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+  country    widget 160x22 pt -> float 91.3x12.6 dp at (150.2,299.8); expected rounded px (451, 899, 725, 937); MEASURED box px (451, 900, 725, 938) = 91.3x12.7 dp at (150.3,300.0) -> edges d(l,r,t,b)=(0,0,1,1) px delta; code model (451, 900, 725, 938) EXACT
+             fill px (457, 906, 719, 932); stroke thickness (l,r,t,b) (6, 6, 6, 6) px
+             ink 26.0x6.0 dp (px x 465-543, y 912-930); left inset 4.7 dp; right margin 54.7 dp; inside the fill: yes
+             halo (3 px outside the box) clean: yes
+
+CHECKS: 104 PASS / 0 FAIL

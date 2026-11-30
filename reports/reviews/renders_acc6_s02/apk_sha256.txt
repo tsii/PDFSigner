@@ -1,0 +1,9 @@
+# ACC #6 APK pin (own gate build; the brief allows "verify APK sha or pin yours")
+candidate commit: 97acfe9d82326dfce0f359d9c466cc66e76d5351 (app/ source identical at HEAD 9deb4d1, verified by git diff)
+gate: ./gradlew --console=plain --offline :app:assembleDebug --rerun-tasks -> BUILD SUCCESSFUL in 27s, 133 actionable tasks: 133 executed (gate_gradle.log)
+app-debug.apk size: 44089297 B
+OWN  sha256: d51ae5ba3a5bd9e7eb9f16b0b2b8b1717dcb43fea762614e0c8f1d227ecad15b   <- PINNED, installed on the device for every frame
+LANE sha256: af42c2245eeca11d37d8a7bcdd888226f806c770dcdfd75a6da16c6c82dc11bc   <- NOT reproduced
+reproducibility probe: second --rerun-tasks build on this seat -> d51ae5ba… (byte-identical to the first; tmp/gate_gradle_build2.log)
+same size as the lane's claim; no VCS-info block in the APK; lane's binary not on disk for an entry-level diff -> cause not evidenced.
+DEVICE APK = PINNED BUILD (byte-identical)
