@@ -56,3 +56,7 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-45 | REVIEW_T3_surface.md (`0b38270`) | pfd leak on partial-open failure (opened before session construction; catch closes only source) | P3 | Next :surface touch |
 | OW-46 | REVIEW_T3_surface.md (`0b38270`) | Heavy open on main thread (readBytes + PdfRenderer ctor at ACTION_VIEW) — N2 deferral documented | P3 | T13 wiring: move to a background dispatcher |
 | OW-47 | REVIEW_T3_surface.md (`0b38270`) | Doc gap (reviewer P3-1): T3's KDoc points at a PLAN_CONSOLIDATED OPEN_QUESTIONS entry that did not exist; also reviewer saw stale OWED_ITEMS (branch predated OW-28..42 — OW-40 exists on main) | P3 (closed by this booking + the OPEN_QUESTIONS addition) | Closed |
+| OW-48 | REVIEW_T11_session.md (`50e5347`) | Negative string-length escapes as StringIndexOutOfBoundsException instead of SessionFormatException | P3 | **T13 reader-hardening patch** (reviewer suggestion) |
+| OW-49 | REVIEW_T11_session.md (`50e5347`) | Counts preallocated without bounding against remaining bytes (OOM path on crafted input) | P3 | **T13 reader-hardening patch** |
+| OW-50 | REVIEW_T11_session.md (`50e5347`) | No integrity check in the envelope — a structure-preserving bit flip decodes silently | P3 | T13/T14: decide checksum vs. accept (offline threat model) |
+| OW-51 | REVIEW_T11_session.md (`50e5347`) | reports/T11.md:39 pins the superseded SHA 09d4012 instead of 50e5347 | P3 | Report polish at next touch |
