@@ -66,6 +66,13 @@ android {
     }
 }
 
+// Unit tests run Robolectric (heavy sandbox state) AND byte-accurate LRU fixtures with
+// 2×16 MiB tiles (TileCacheTest) on one shared worker JVM — the Gradle default heap
+// makes that flaky (T8 saw a spurious OOM in an untouched, previously green test).
+tasks.withType<Test>().configureEach {
+    maxHeapSize = "2g"
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)

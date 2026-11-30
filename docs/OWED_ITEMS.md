@@ -5,7 +5,7 @@ the next seam touch). Each item names the owner lane and when it must close.
 
 | ID | Source (pin) | Finding | Class | Owed by / when |
 |---|---|---|---|---|
-| OW-1 | REVIEW_T0b_contract.md (`1fd9dc2`) | `SignaturePlacement.scale` is relative to a "natural size" no declaration pins | P2 | T8 (store/placement) must pin the natural-size definition; T9 export must consume it |
+| OW-1 | REVIEW_T0b_contract.md (`1fd9dc2`) | `SignaturePlacement.scale` is relative to a "natural size" no declaration pins | P2 | **PINNED — T8** (comment-only contract KDoc in `SignaturePlacement.kt` — not purely additive: rewrites 2 existing `scale` KDoc lines, no code change, signature bit-identical; + `reports/T8.md`: natural size = the saved signature's capture-time ink bounding box in PDF user space, round-cap point extents; `scale=1.0` = capture scale). T9 export must consume it |
 | OW-2 | REVIEW_T0b_contract.md (`1fd9dc2`) | `Exporter.export(uri,state,mode)` carries no signature-store handle; T9 would need an out-of-band path | P2 | T9: extend the Exporter signature or document the store hand-over on the contract |
 | OW-3 | REVIEW_T0b_contract.md (`1fd9dc2`) | Hoist-at-merge step deletes `core/.gitignore`; root `.gitignore` now EXISTS on main (T1 merge) but its `/build/` pattern is root-anchored and would NOT cover `core/build/` after the hoist; T0b report's old claim corrected | P2 | **Integration lane (Lane F), at hoist time**: extend the root `.gitignore` to cover `core/build/` (unanchored `build/` or explicit entry) |
 | OW-4 | REVIEW_T0b_contract.md (`1fd9dc2`) | "Single surface matrix" is prose-only, no declarative anchor | P3 | T3/T4b: keep the surface as ONE view subtree; consider a contract-level anchor if it proves load-bearing |
