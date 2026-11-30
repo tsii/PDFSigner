@@ -44,3 +44,6 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 | OW-33 | REVIEW_T0a-fix.md (`b49fab4`) | Report wording on OW-24 slightly off vs. implementation | P3 | Next fixture touch |
 | OW-34 | REVIEW_T0a-fix.md (`b49fab4`) | Fill round-trip witness covers only unCheck + radio→red (not the full type set) | P3 | T5/T9 witnesses extend the round-trip coverage |
 | OW-35 | REVIEW_T0a-fix.md (`b49fab4`) | Staged deletion of a watchdog_log row found in the fixtures worktree — NOT committed; restored by the orchestrator (verified: main log intact, 63 rows) | P3 (closed) | Closed by restoration; log-integrity check noted |
+| OW-36 | REVIEW_T5_forms.md (`7421d2e`) | Checkbox-synthesis NO-OP path untested — all checkbox fixtures at the SHA were /AP-less; the pre-existing-/AP checkbox (post-T0a-fix form.pdf, now on main) is the missing witness | P3 | Next :forms touch — re-run against the stateful form.pdf |
+| OW-37 | REVIEW_T5_forms.md (`7421d2e`) | Dead elvis (`kidOn ?: OFF`) at PdfBoxFormEngine.kt:253 — compiler warning | P3 | Next :forms touch |
+| OW-38 | REVIEW_T5_forms.md (`7421d2e`) | FillReceipt does not distinguish the Tf-less-DA raw-/V fallback from a normal deferral — T9 info gap | P3 | **T9 export** — extend FillReceipt before consuming |
