@@ -47,3 +47,9 @@ include(":font")
 // ":pdfbox-shims" (test-only Android API surface the port touches; never production).
 include(":pdfbox")
 include(":pdfbox-shims")
+
+// T5 — ":forms" AcroForm field engine (Lane C · forms): enumeration of all field types
+// into the frozen FieldValue contract, per-type fill (with stage-1 font evidence from
+// :font), unbracketed choice seam, signature-field tap hook onto SurfaceLayer.activatePen
+// (D-F2-fields + D-F2-sigfield), and FieldValue write-back for the T9 exporter.
+include(":forms")
