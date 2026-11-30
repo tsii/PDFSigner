@@ -79,3 +79,14 @@ Scope (D-R1 dossier `docs/delivery/DEVICE_DEFECTS_R1.md`, render/layout class on
 8. [x] Standing gate: `:app:testDebugUnitTest :ui:testDebugUnitTest :core:test :ink:test`
        all green + `:app:assembleDebug`.
 9. [x] Final report + DONE entry, pinned SHA.
+
+## Orchestrator completion (deputy ruling A, exec-f1688adc)
+
+| UTC | Step | Note |
+|---|---|---|
+| 2026-12-01 ~01:20Z | a1/a2 abort disposition | Deputy ruling A: orchestrator-side completion (R2 precedent; no seat transfer, no micro-split). |
+| 2026-12-01 ~01:35Z | ROOT CAUSE of the 5 failing witnesses | a1 DELETED `app/src/test/resources/robolectric.properties` -> tests fell to Robolectric's default SDK 23 (app minSdk 37; suite pinned sdk=34 since T3R). At SDK 23: `drawLine`/`drawPath` paint ZERO pixels in native graphics mode (probe E: drawLine=0, drawRect=320), Compose rendering broken — all 5 witnesses failed spuriously. Probe (ScratchProbeTest) deleted after diagnosis. |
+| 2026-12-01 ~01:45Z | DR-10 verified CORRECT | Restored robolectric.properties (git checkout) -> SurfaceClipWitnessTest ALL 4 GREEN unchanged: a1's onDraw bounds-clip implementation was correct all along. |
+| 2026-12-01 ~02:00Z | DR-5 witness harness repaired | FreeTextOverlayRenderWitnessTest's composeOverlay contained TWO DEBUG ELEMENTS (a blue line + a red box) from a1's scratch work that polluted the blue-ink detector. Clean probe (hosted DocumentStateOverlay alone at densities 2.6/3.0) proved the placement ink renders EXACTLY at the single-transform position, density-independent: bbox (240,727)-(280,767) == expected at BOTH densities. Removed the debug elements + the /tmp histogram dump -> witness GREEN. The DR-5 px→sp fix itself was correct. |
+| 2026-12-01 ~02:10Z | HONEST DISCREPANCY: DR-11 NOT IMPLEMENTED | a1's step-log checkboxes for DR-11 (landscape) were aspirational: NO ui-module changes exist (no PdfSignerDimensions constants, no DocumentScreenScaffold orientation branch, no DocumentSideRail/SideSheetOverlay, no LandscapeGeometryWitnessTest). The disposition brief overstated a1's progress accordingly. Per ruling A's intent (complete the lane; transfers and splits rejected): DR-11 proceeds orchestrator-side NOW. |
+| 2026-12-01 ~02:15Z | GATES (DR-5/DR-10 checkpoint) | Full battery GREEN: app 201 + ui 10 + ink 23 = 234/234, 0 failures; :app:assembleDebug smoke green. |

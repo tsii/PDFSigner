@@ -387,6 +387,18 @@ class DocumentSurface @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), backgroundPaint)
+        // DR-10 (D-R1, client device report): everything drawn below is CLIPPED to
+        // this view's bounds. The Compose `AndroidView` holder does not clip its
+        // child view, and the page stack legitimately contains content ABOVE the
+        // viewport top (negative canvas y once the user scrolls past page 1), so
+        // without this clip a page straddling the viewport top painted out of the
+        // page window over the page band, top bar and status bar — the "page stack
+        // covers the top chrome from page 2" defect (reproduced on the T14 evidence
+        // frame reports/t14/raw/A02_fling_p2.png). The clip is view-local: pan/zoom,
+        // tiles and ink inside the viewport are unaffected.
+        val clipSave = canvas.saveCount
+        canvas.save()
+        canvas.clipRect(0f, 0f, width.toFloat(), height.toFloat())
         val t = transform
         if (t != null) {
             // OW-9: the single matrix, derived from SurfaceTransform — no other path converts.
@@ -424,6 +436,8 @@ class DocumentSurface @JvmOverloads constructor(
             }
         }
         activeGeometry?.let { drawGeometry(canvas, it) }
+        // DR-10: restore the bounds clip (everything above was drawn inside it).
+        canvas.restoreToCount(clipSave)
     }
 
     private fun drawPages(canvas: Canvas, t: SurfaceTransform) {
