@@ -5,6 +5,7 @@
 /build/
 /app/build/
 core/build/
+core/export/build/
 /ui/build/
 /ui-preview/build/
 /local.properties

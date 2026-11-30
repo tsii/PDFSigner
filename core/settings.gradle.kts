@@ -7,9 +7,9 @@
 // depends on :core only; stages 2–3 deferred), ":pdfbox" (engine, T2R) and ":pdfbox-shims"
 // (test-only Android API shims, T2R).
 //
-// INTEGRATION NOTE (merge into the scaffolded tree, updated by T2R/T5/T7, union at merge):
-// the modules live at core/core, core/font, core/pdfbox, core/pdfbox-shims, core/forms
-// and core/freetext — hoist all of them up one level into the tree root (pure `git mv`),
+// INTEGRATION NOTE (merge into the scaffolded tree, updated by T2R/T5/T7/T9, union at merge):
+// the modules live at core/core, core/font, core/pdfbox, core/pdfbox-shims, core/forms,
+// core/freetext, core/session and core/export — hoist all of them up one level into the tree root (pure `git mv`),
 // delete the harness files (core/settings.gradle.kts, core/gradlew*, core/gradle/) and add
 // one `include` per module to the repository-root settings.gradle.kts (T3R's :core hoist
 // pattern — the root build already includes :core, and since T7 also :font + :freetext,
@@ -61,6 +61,14 @@ include(":forms")
 // suspend/cold-restart) is T13's app-seam task. Merge integration: see the INTEGRATION NOTE
 // above — module hoists to session/ at the same time as the other core modules.
 include(":session")
+
+// T9 — ":export" §F5 export engine (Lane D · export, duties D-F5-export-flat/-form):
+// PdfBoxExporter implements the frozen :core Exporter additively (ExportResult on the
+// implementation); fills go through :forms' PdfBoxFormEngine, content embedding through
+// the port (raw-COS annotations with hand-built /AP in editable mode, page-content bake +
+// appearance flatten in final mode). Consumed via :pdfbox/:forms seams — module hoists to
+// export/ at merge (see the INTEGRATION NOTE).
+include(":export")
 // T7 — ":freetext" free-text engine (Lane C · forms, D-F4-freetext): tap-to-place
 // FreeTextItems with the merged 3-stage default-size resolution (:font stages) over an
 // injected run provider; pure JVM like :font, so the repository-root build can include
