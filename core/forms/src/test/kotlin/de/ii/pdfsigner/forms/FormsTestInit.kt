@@ -32,7 +32,8 @@ object FormsTestInit {
             .also { check(it.isDirectory) { "run tools/pdfbox_port_assets.sh first (missing ${it.path})" } }
     }
 
-    /** The T0a all-types fixture (reports/T0a.md; sha256 e215603a… — OW-22 state-less set). */
+    /** The T0a-fix stateful all-types fixture (reports/T0a-fix.md; sha256 64b1b1c2… —
+     * `subscribe` checked by default /V /Yes with a real /AP, radio `colour` /V /blue). */
     val formPdf: ByteArray by lazy {
         Path(worktreeRoot.path, "fixtures", "out", "form.pdf").toFile().readBytes()
     }

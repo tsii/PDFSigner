@@ -2,6 +2,7 @@ package de.ii.pdfsigner.forms
 
 import com.tom_roush.pdfbox.cos.COSDictionary
 import com.tom_roush.pdfbox.cos.COSName
+import com.tom_roush.pdfbox.cos.COSStream
 import com.tom_roush.pdfbox.cos.COSString
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
@@ -30,17 +31,17 @@ import kotlin.test.assertTrue
 /**
  * T5 — AcroForm field engine witness battery (duties D-F2-fields + D-F2-sigfield).
  *
- * Fixture attribution (the form.pdf caveat: T0a's checkbox `subscribe` and radio
- * `colour` are state-less — no /AP, /V null — until the T0a-fix lane lands, RV-S
- * finding OW-22; the brief routes checkbox/radio fill witnesses to T2R's cross-author
- * fixture in :pdfbox test resources):
+ * Fixture attribution (T0a-fix landed, reports/T0a-fix.md: form.pdf is the STATEFUL
+ * project fixture now, sha256 64b1b1c2… — checkbox `subscribe` checked by default
+ * (/V /Yes, real /AP states Off/Yes), radio `colour` /V /blue; OW-22 closed). All
+ * expectations below are aligned to that fixture's actual state (OW-36 re-anchor):
  *
  * | Witness | Fixture | Why |
  * |---|---|---|
- * | all-types enumeration; text/dropdown read-fill-read-back; sig detection + tap hook; write-back | `fixtures/out/form.pdf` (T0a, sha256 e215603a…) | the real project fixture; its text/dropdown/signature fields are state-ful |
- * | checkbox fill+clear; radio select on /D-state dict | `TestPdfs.acroFormAllTypes` (T2R, cross-author hand-written) | form.pdf checkbox/radio are OW-22 state-less; the cross-author fixture carries /V /Off + /MK CA (checkbox) and full /AP on/off states under /D (radio) |
+ * | all-types enumeration; text/dropdown read-fill-read-back; sig detection + tap hook; write-back; pre-existing-/AP checkbox fill (OW-36 witness) | `fixtures/out/form.pdf` (T0a-fix, sha256 64b1b1c2…) | the real project fixture; its text/dropdown/signature fields are state-ful and, since T0a-fix, its checkbox `subscribe` ships a real /AP — the only committed fixture that does |
+ * | checkbox fill+clear; radio select on /D-state dict | `TestPdfs.acroFormAllTypes` (T2R, cross-author hand-written) | cross-author evidence: /V /Off + /MK CA (checkbox) and full /AP on/off states under /D (radio) |
  * | radio 3-kid per-option select | `PortForms.newAllTypesDoc` (T2R, port-authored in-test) | only fixture with a multi-kid radio group (Red/Green/Blue) |
- * | checkbox /AP synthesis (T9R trap 2) | `form.pdf` state-less `subscribe` | proves the engine repairs the OW-22 defect at fill time (fixture bytes on disk untouched — T0a-fix owns those) |
+ * | checkbox /AP synthesis (T9R trap 2) | `PortForms.newAllTypesDoc` checkbox `Agreed` (port-authored, /AP-less) | form.pdf's `subscribe` grew a real /AP with T0a-fix, so the synthesis branch needs the /AP-less port-authored checkbox; proves the engine repairs the state-less defect at fill time |
  * | stage-1-unresolved text deferral | port-authored in-test doc, no /DA | no committed AcroForm fixture declares a stage-1-unresolvable font (T6's font fixtures are not form fixtures) |
  *
  * Emulator tap tests (tap → fill per type, tap sig → pen on the real surface) land with
@@ -92,6 +93,15 @@ class PdfBoxFormEngineTest {
         return (widget.cosObject.getDictionaryObject(COSName.AS) as? COSName)?.name ?: ""
     }
 
+    /** Decoded bytes of an /AP state's appearance stream in [states] under name [state]. */
+    private fun stateStreamBytes(states: COSDictionary, state: String): ByteArray {
+        val stream = assertNotNull(
+            states.getDictionaryObject(COSName.getPDFName(state)) as? COSStream,
+            "state '$state' must name an appearance stream",
+        )
+        return ByteArrayOutputStream().also { stream.createInputStream().copyTo(it) }.toByteArray()
+    }
+
     /** On-state names in an /AP state dict, looking at /N then /D. */
     private fun onStatesOf(ap: COSDictionary?): List<String> {
         for (key in listOf(COSName.N, COSName.D)) {
@@ -105,9 +115,10 @@ class PdfBoxFormEngineTest {
     // ------------------------------------------------------------------ 1. enumeration
 
     /**
-     * D-F2-fields witness — enumeration on the T0a project fixture `form.pdf`: all five
-     * field types read with qualified-name keys, correct types, user-space widget
-     * geometry (cross-checked against the fixture's object layout) and options.
+     * D-F2-fields witness — enumeration on the project fixture `form.pdf` (T0a-fix
+     * stateful set, sha256 64b1b1c2…): all five field types read with qualified-name
+     * keys, correct types, user-space widget geometry (cross-checked against the
+     * fixture's object layout) and options.
      */
     @Test
     fun `enumeration reads all five field types from the project fixture form pdf`() {
@@ -150,10 +161,11 @@ class PdfBoxFormEngineTest {
                 fields.first { it.qualifiedName == "colour" }.options,
             )
 
-            // Current values (T0a fixture): checkbox off, radio unset (state-less /V),
+            // Current values (T0a-fix stateful fixture, sha256 64b1b1c2…): `subscribe`
+            // checked by default (/V /Yes), radio `colour` pre-selected /blue (/V /blue);
             // signature never a FieldValue.
-            assertEquals(FieldValue.Checkbox(false), fields.first { it.qualifiedName == "subscribe" }.value)
-            assertNull(fields.first { it.qualifiedName == "colour" }.value)
+            assertEquals(FieldValue.Checkbox(true), fields.first { it.qualifiedName == "subscribe" }.value)
+            assertEquals(FieldValue.Radio("blue"), fields.first { it.qualifiedName == "colour" }.value)
             assertNull(fields.first { it.qualifiedName == "signature" }.value)
         }
     }
@@ -301,32 +313,83 @@ class PdfBoxFormEngineTest {
     }
 
     /**
-     * T9R trap-2 witness (fixture `form.pdf`, the OW-22 state-less checkbox
-     * `subscribe`): the engine synthesizes the on/off appearance states at fill time —
-     * the checked state no longer vanishes in a later flatten. Fixture bytes on disk
-     * are untouched (T0a-fix owns those); the repair happens on the loaded document.
+     * T9R trap-2 witness (the /AP-less checkbox `Agreed` of the port-authored
+     * `PortForms.newAllTypesDoc` — form.pdf's `subscribe` grew a real /AP with
+     * T0a-fix, so the synthesis branch needs an /AP-less fixture; RV-C T5 finding,
+     * OW-36): the engine synthesizes the on/off appearance states at fill time —
+     * the checked state no longer vanishes in a later flatten.
      */
     @Test
-    fun `checkbox fill on state-less form pdf synthesizes appearance states`() {
-        withForm(FormsTestInit.formPdf) { doc ->
-            engine.fill(doc, "subscribe", FieldValue.Checkbox(true))
+    fun `checkbox fill on an AP-less port fixture synthesizes appearance states`() {
+        withForm(PortFormBytes.allTypes()) { doc ->
+            // Fixture pre-state: the port-authored checkbox ships without /AP.
+            assertNull(appearanceDict(doc.pdf, PortForms.CHECK),
+                "the synthesis witness needs an /AP-less checkbox fixture")
 
-            assertEquals(FieldValue.Checkbox(true), engine.readFieldValues(doc)["subscribe"])
-            val ap = assertNotNull(appearanceDict(doc.pdf, "subscribe"),
+            engine.fill(doc, PortForms.CHECK, FieldValue.Checkbox(true))
+
+            assertEquals(FieldValue.Checkbox(true), engine.readFieldValues(doc)[PortForms.CHECK])
+            val ap = assertNotNull(appearanceDict(doc.pdf, PortForms.CHECK),
                 "state-less checkbox must gain a synthesized /AP")
             val normal = assertNotNull(ap.getDictionaryObject(COSName.N) as? COSDictionary,
                 "synthesized /AP /N must exist")
             assertTrue(normal.keySet().any { it.name != "Off" }, "must carry an on-state")
             assertTrue(normal.keySet().any { it.name == "Off" }, "must carry the Off state")
-            val asName = currentState(doc.pdf, "subscribe")
+            val asName = currentState(doc.pdf, PortForms.CHECK)
             assertContains(normal.keySet().map { it.name }, asName,
                 "/AS must name a synthesized state")
 
             // Clear also works on the repaired field.
-            engine.fill(doc, "subscribe", FieldValue.Checkbox(false))
+            engine.fill(doc, PortForms.CHECK, FieldValue.Checkbox(false))
 
+            assertEquals(FieldValue.Checkbox(false), engine.readFieldValues(doc)[PortForms.CHECK])
+            assertEquals("Off", currentState(doc.pdf, PortForms.CHECK))
+        }
+    }
+
+    /**
+     * OW-36 pre-existing-/AP checkbox witness (RV-C T5 finding: at T5's pin every
+     * checkbox fixture was /AP-less, so only the synthesis branch was tested — the
+     * no-synthesis fill path had no witness). form.pdf's `subscribe` NOW carries a
+     * real /AP (T0a-fix, sha256 64b1b1c2…: /V /Yes checked by default, /N states
+     * Off/Yes), so this proves the engine RESPECTS an existing /AP: fills only move
+     * /V and /AS — the fixture's own /AP dictionary, state names and appearance
+     * stream bytes survive untouched (no synthesis path taken).
+     */
+    @Test
+    fun `checkbox fill on a pre-existing AP keeps the fixture appearance without synthesis`() {
+        withForm(FormsTestInit.formPdf) { doc ->
+            // Fixture pre-state: checked, with the fixture's own appearance states.
+            assertEquals(FieldValue.Checkbox(true), engine.readFieldValues(doc)["subscribe"])
+            val apBefore = assertNotNull(appearanceDict(doc.pdf, "subscribe"))
+            val normalBefore = assertNotNull(apBefore.getDictionaryObject(COSName.N) as? COSDictionary)
+            assertEquals(setOf("Off", "Yes"), normalBefore.keySet().map { it.name }.toSet(),
+                "the T0a-fix fixture ships its own Off/Yes states")
+            assertEquals("Yes", currentState(doc.pdf, "subscribe"))
+            val onStreamBefore = stateStreamBytes(normalBefore, "Yes")
+
+            // Fill both ways — every fill must take the no-synthesis path.
+            engine.fill(doc, "subscribe", FieldValue.Checkbox(false))
             assertEquals(FieldValue.Checkbox(false), engine.readFieldValues(doc)["subscribe"])
             assertEquals("Off", currentState(doc.pdf, "subscribe"))
+
+            engine.fill(doc, "subscribe", FieldValue.Checkbox(true))
+            assertEquals(FieldValue.Checkbox(true), engine.readFieldValues(doc)["subscribe"])
+            assertEquals("Yes", currentState(doc.pdf, "subscribe"))
+
+            // No synthesis: the fixture's /AP is the SAME COS object with the SAME
+            // state names and stream bytes — only /V and /AS moved.
+            val apAfter = assertNotNull(appearanceDict(doc.pdf, "subscribe"))
+            val normalAfter = assertNotNull(apAfter.getDictionaryObject(COSName.N) as? COSDictionary)
+            assertTrue(apAfter === apBefore,
+                "a pre-existing /AP must be preserved, not replaced by a synthesized one")
+            assertTrue(normalAfter === normalBefore,
+                "the fixture's /N state dict must be the same COS object after the fill")
+            assertEquals(setOf("Off", "Yes"), normalAfter.keySet().map { it.name }.toSet())
+            assertTrue(
+                onStreamBefore.contentEquals(stateStreamBytes(normalAfter, "Yes")),
+                "the fixture's own on-state stream bytes must survive the fills",
+            )
         }
     }
 
