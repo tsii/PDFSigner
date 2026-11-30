@@ -14,10 +14,9 @@ Design seat only. No acceptance, review, or validation judgement is expressed he
 ## S04c — signature recapture (portrait, same sheet geometry as S04)
 
 - Sheet starts at y=328, identical path/handle/title metrics to S04.
-- The dashed capture box shows the SAVED signature drawn as placed ink
-  (#1D4ED8, 2.5, no cap — the same stroke as the placed signature in S04b).
-  The S04/S04c capture-box stroke (3.5, round caps) is the live-capture stroke
-  and is not used for saved/placed ink.
+- The dashed capture box shows the SAVED signature drawn with the S04 capture
+  stroke (#1D4ED8, 3.5, round caps). The 2.5 no-cap stroke is the placed ink
+  used once the signature sits on the page (S04b, portrait + landscape).
 - Title changes Draw signature -> Your signature; hint reads
   "Saved signature, shown as placed. Replace it below."
 - Action row keeps the masters' pill idiom: outlined "Capture new" (left, replaces
@@ -42,7 +41,7 @@ annotations, not UI, and are exempt from the touch-target floors below.
 
 - S02: the portrait bottom stack (page nav + go-to + Pen/Text/Sign) becomes a vertical
   rail: prev/next 48x44dp targets flanking the progress bar, a condensed go-to row
-  (field h44, Go pill h44), then the three mode pills stacked full-rail-width
+  (field h48, Go pill h48 — portrait parity 64x48 rx24), then the three mode pills stacked full-rail-width
   (h48 each, same selected/unselected fills as portrait). Page indicator moves
   into the app bar. This makes the DR-11 failure ("menu so large that no document
   is visible") structurally impossible: the rail is width-capped at 28% and the

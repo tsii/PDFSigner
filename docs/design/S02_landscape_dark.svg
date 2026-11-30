@@ -33,18 +33,18 @@
 <circle cx='762' cy='120' r='10' fill='#D0BCFF'/>
 <rect x='844' y='98' width='48' height='44' fill='none'/>
 <g transform='translate(850,108)'><path d='M9 6 l8 6 -8 6 z' fill='#E6E0E9'/></g>
-<text x='676' y='164' font-size='14' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>Go to page:</text>
-<rect x='772' y='134' width='56' height='44' rx='4' fill='none' stroke='#938F99'/>
-<text x='800' y='163' font-size='15' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>3</text>
-<rect x='832' y='134' width='60' height='44' rx='22' fill='#D0BCFF'/>
-<text x='862.0' y='163' font-size='15' fill='#381E72' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Go</text>
-<rect x='676' y='184' width='216' height='48' rx='24' fill='#4F378B'/>
-<text x='784' y='214' font-size='14' fill='#EADDFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Pen</text>
-<rect x='676' y='240' width='216' height='48' rx='24' fill='#37343E'/>
-<text x='784' y='270' font-size='14' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>Text</text>
-<rect x='676' y='296' width='216' height='48' rx='24' fill='#37343E'/>
-<text x='784' y='326' font-size='14' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>Sign</text>
-<text x='788' y='364' font-size='11' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>rail 256/916 = 28%</text>
+<text x='676' y='180' font-size='14' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif'>Go to page:</text>
+<rect x='766' y='150' width='56' height='48' rx='4' fill='none' stroke='#938F99'/>
+<text x='794' y='180' font-size='15' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>3</text>
+<rect x='828' y='150' width='64' height='48' rx='24' fill='#D0BCFF'/>
+<text x='860.0' y='180' font-size='15' fill='#381E72' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Go</text>
+<rect x='676' y='206' width='216' height='48' rx='24' fill='#4F378B'/>
+<text x='784' y='236' font-size='14' fill='#EADDFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Pen</text>
+<rect x='676' y='262' width='216' height='48' rx='24' fill='#37343E'/>
+<text x='784' y='292' font-size='14' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>Text</text>
+<rect x='676' y='318' width='216' height='48' rx='24' fill='#37343E'/>
+<text x='784' y='348' font-size='14' fill='#E6E0E9' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>Sign</text>
+<text x='788' y='382' font-size='11' fill='#CAC4D0' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>rail 256/916 = 28%</text>
 <rect x='0' y='388' width='916' height='24' fill='#141218'/>
 <rect x='404' y='396' width='108' height='4' rx='2' fill='#938F99'/>
 <!-- system gesture inset 388-412: exempt surface -->
