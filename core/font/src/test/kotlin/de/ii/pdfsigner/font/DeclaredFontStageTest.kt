@@ -76,4 +76,17 @@ class DeclaredFontStageTest {
         val ctx = FontResolutionContext(page = 2, fieldRect = null, declaredFont = null)
         assertTrue(stage.attempt(ctx) is Stage1Outcome.Unresolved)
     }
+
+    @Test
+    fun `declared size without a name resolves with a null family (OW-15 guard)`() {
+        // Unreachable via AcroFormDaParser (a Tf without a name is not a declaration), but
+        // direct context callers can construct it — the guard resolves instead of letting
+        // a null family masquerade as a declared name.
+        val outcome = stage.attempt(context(de.ii.pdfsigner.core.DeclaredFont(null, 11f)))
+        val resolved = outcome as Stage1Outcome.Resolved
+        assertEquals(ResolutionStage.DECLARED, resolved.font.stage)
+        assertEquals(11f, resolved.font.sizePt, 0f)
+        assertNull(resolved.font.family) // implementation default face
+        assertTrue(resolved.evidence.contains("OW-15"))
+    }
 }

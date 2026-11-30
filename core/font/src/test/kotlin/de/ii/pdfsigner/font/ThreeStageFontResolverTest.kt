@@ -63,15 +63,96 @@ class ThreeStageFontResolverTest {
     }
 
     @Test
-    fun `production stubs throw loudly while stages 2 and 3 are deferred`() {
+    fun `production stubs throw loudly when stages are not wired`() {
         val resolver = ThreeStageFontResolver() // default = stub stage 2/3
         val thrown = assertThrows(NotImplementedError::class.java) {
             resolver.resolve(context(null))
         }
         assertEquals(
-            "T6 stub: stage 2 (surrounding text runs) is deferred behind T2R/T4b/T3R",
+            "stage 2 (surrounding text runs) is not wired — compose the chain with a run provider " +
+                "(SurroundingTextRuns / PdfBoxTextRuns)",
             thrown.message,
         )
+    }
+
+    // ---- OW-18: hand-off test gaps closed (context equality + stage-3 stub throws) ----
+
+    @Test
+    fun `stage-2 hand-off receives the original context (OW-18)`() {
+        var received: FontResolutionContext? = null
+        val resolver = ThreeStageFontResolver(
+            surroundingTextStage = { ctx, _ ->
+                received = ctx
+                null
+            },
+            heuristicFallbackStage = { _, partialFamily ->
+                ResolvedFont(10f, partialFamily, ResolutionStage.HEURISTIC_FALLBACK)
+            },
+        )
+        val input = context(null)
+        resolver.resolve(input)
+        org.junit.Assert.assertSame(input, received) // the very context object, unmodified
+    }
+
+    @Test
+    fun `stage-3 production stub throws when stage 2 finds nothing (OW-18)`() {
+        val resolver = ThreeStageFontResolver(
+            surroundingTextStage = { _, _ -> null }, // stage 3 left at the default stub
+        )
+        val thrown = assertThrows(NotImplementedError::class.java) {
+            resolver.resolve(context(null))
+        }
+        assertEquals(
+            "stage 3 (heuristic fallback) is not wired — compose the chain with " +
+                "FieldFitHeuristicFallback",
+            thrown.message,
+        )
+    }
+
+    // ---- OW-17: /DA resource-name -> face mapping applies to every stage result ----
+
+    @Test
+    fun `faceMapper maps a DECLARED resource name to the real face (OW-17)`() {
+        val resolver = ThreeStageFontResolver(
+            faceMapper = { if (it == "Helv") "Helvetica" else null },
+        )
+        val font = resolver.resolve(context(DeclaredFont("Helv", 11f)))
+        assertEquals(ResolutionStage.DECLARED, font.stage)
+        assertEquals("Helvetica", font.family)
+        assertEquals(11f, font.sizePt, 0f)
+    }
+
+    @Test
+    fun `unmapped resource name stays raw (lenient, evidence-preserving)`() {
+        val resolver = ThreeStageFontResolver(
+            faceMapper = { null }, // e.g. no /DR entry — T9R: appearance-less widget
+        )
+        val font = resolver.resolve(context(DeclaredFont("ZaDb", 9f)))
+        assertEquals("ZaDb", font.family)
+    }
+
+    @Test
+    fun `faceMapper maps SURROUNDING_TEXT results too`() {
+        val resolver = ThreeStageFontResolver(
+            surroundingTextStage = { _, partialFamily ->
+                ResolvedFont(9f, partialFamily, ResolutionStage.SURROUNDING_TEXT)
+            },
+            faceMapper = { if (it == "Helv") "Helvetica" else null },
+        )
+        val font = resolver.resolve(context(DeclaredFont("Helv", 0f)))
+        assertEquals(ResolutionStage.SURROUNDING_TEXT, font.stage)
+        assertEquals("Helvetica", font.family)
+    }
+
+    @Test
+    fun `null family and absent mapper pass through untouched`() {
+        val resolver = ThreeStageFontResolver(
+            surroundingTextStage = { _, _ -> null },
+            heuristicFallbackStage = { _, _ -> ResolvedFont(12f, null, ResolutionStage.HEURISTIC_FALLBACK) },
+        )
+        val font = resolver.resolve(context(null))
+        assertNull(font.family)
+        assertEquals(12f, font.sizePt, 0f)
     }
 
 }
