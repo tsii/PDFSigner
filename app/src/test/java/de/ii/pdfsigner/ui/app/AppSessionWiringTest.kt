@@ -273,6 +273,10 @@ class AppSessionWiringTest {
         val result = graph.sessionStore.loadResult()
         assertTrue(result is de.ii.pdfsigner.session.LoadResult.UnreadableVersion)
         assertNotNull("notice must be surfaced", graph.sessionNotice)
+        // T13-R1 (review P2-2): the cold start shows S01 (Empty) WITH the notice —
+        // the app-root SessionNoticeDialog renders it over the empty state at launch
+        // (render witness: the on-device dump, see the report evidence paths).
+        assertTrue("a cold start with an unreadable WIP stays on S01", graph.openState == OpenState.Empty)
         // Refuse + inform, never wipe:
         assertTrue("WIP must stay on storage", sessionFile.isFile)
     }

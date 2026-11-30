@@ -14,11 +14,12 @@ import java.util.concurrent.atomic.AtomicInteger
  * the platform `PdfRenderer` construction — runs OFF the main thread on ONE
  * background dispatcher (single-thread executor; opens are serialized so two rapid
  * picks cannot interleave parser state). The per-document preparation (forms
- * enumeration, field values, engine wiring) also runs there ([prepare]); results land
- * on the main thread through a handler; a stale open (superseded by a newer pick) is
- * discarded via a generation token, so only the newest requested document can ever
- * reach [onOpened]. The surface attach (cheap view wiring) happens on the main
- * thread in the callback — all renderer/parse work is already done by then.
+ * enumeration, field values, engine wiring) also runs there ([prepare] — inside the
+ * executor block, T13-R1 review P2-1); results land on the main thread through a
+ * handler; a stale open (superseded by a newer pick) is discarded via a generation
+ * token, so only the newest requested document can ever reach [onOpened]. The
+ * surface attach (cheap view wiring) happens on the main thread in the callback —
+ * all renderer/parse/preparation work is already done by then.
  */
 class DocumentOpener<P>(
     private val context: Context,
@@ -38,28 +39,47 @@ class DocumentOpener<P>(
     private val generation = AtomicInteger(0)
 
     /**
-     * Opens [uri] on the background dispatcher. Safe to call repeatedly; only the
-     * newest call's outcome is delivered.
-     */
+ * Opens [uri] on the background dispatcher. Safe to call repeatedly; only the
+ * newest call's outcome is delivered.
+ *
+ * T13-R1 (review P2-1): [prepare] runs HERE — inside the executor block, on the SAME
+ * background dispatcher as [open] — never inside the main-handler delivery. The
+ * generation token is re-checked AFTER prepare returns (a newer pick may have
+ * superseded this open while preparation ran), so a stale prepared document can
+ * never reach [onOpened]; a prepare failure surfaces as Corrupt (also token-checked).
+ */
     fun open(uri: Uri) {
         val token = generation.incrementAndGet()
         executor.execute {
             val outcome = open(context, uri)
-            main.post {
-                if (token != generation.get()) return@post // superseded by a newer open
-                when (outcome) {
-                    is DocumentEngine.Outcome.Opened -> {
-                        val prepared = try {
-                            prepare(outcome.session)
-                        } catch (e: Exception) {
-                            android.util.Log.w(TAG, "document preparation failed: ${e.message}")
-                            onFailed(OpenState.Failed.Reason.Corrupt)
-                            return@post
+            when (outcome) {
+                is DocumentEngine.Outcome.Opened -> {
+                    // P2-1 (T13-R1): forms enumeration + field reads + freeTextDefaults
+                    // stage-2 font resolution run on THIS background thread, not on main.
+                    val prepared = try {
+                        prepare(outcome.session)
+                    } catch (e: Exception) {
+                        android.util.Log.w(TAG, "document preparation failed: ${e.message}")
+                        if (token != generation.get()) return@execute // superseded — stay silent
+                        main.post {
+                            if (token == generation.get()) {
+                                onFailed(OpenState.Failed.Reason.Corrupt)
+                            }
                         }
+                        return@execute
+                    }
+                    // Re-check the token before the main-handler delivery.
+                    if (token != generation.get()) return@execute
+                    main.post {
+                        if (token != generation.get()) return@post // superseded by a newer open
                         onOpened(outcome.session, uri, prepared)
                     }
-                    DocumentEngine.Outcome.Missing -> onFailed(OpenState.Failed.Reason.Missing)
-                    DocumentEngine.Outcome.Corrupt -> onFailed(OpenState.Failed.Reason.Corrupt)
+                }
+                DocumentEngine.Outcome.Missing -> main.post {
+                    if (token == generation.get()) onFailed(OpenState.Failed.Reason.Missing)
+                }
+                DocumentEngine.Outcome.Corrupt -> main.post {
+                    if (token == generation.get()) onFailed(OpenState.Failed.Reason.Corrupt)
                 }
             }
         }

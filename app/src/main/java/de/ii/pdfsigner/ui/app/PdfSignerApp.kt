@@ -97,6 +97,13 @@ fun PdfSignerApp(graph: AppGraph) {
 
             OpenState.Opened -> OpenedHost(graph, openPdf)
         }
+
+        // T13-R1 (review P2-2): the UnreadableVersion notice surfaces at the APP ROOT —
+        // a cold start over a newer-schema session shows the dialog over S01 (and over
+        // any other open state/mode), not only inside the S07 export host. Refuse holds
+        // (bytes untouched); inform holds at the point of refusal — right at launch,
+        // per the masters' dialog idiom (same AlertDialog shape as the open errors).
+        SessionNoticeDialog(graph)
     }
 }
 
@@ -153,7 +160,6 @@ private fun ExportShareHost(graph: AppGraph, openPdf: () -> Unit) {
     )
 
     if (graph.exportWarnings.isNotEmpty()) ExportWarningsDialog(graph)
-    SessionNoticeDialog(graph)
 }
 
 /** Launches the system share sheet (T10 ShareSender); OW-73 cleanup runs on return. */
@@ -196,7 +202,11 @@ private fun ExportWarningsDialog(graph: AppGraph) {
     )
 }
 
-/** UnreadableVersion UX (Phase C): refuse + inform, never wipe. */
+/**
+ * UnreadableVersion UX (Phase C): refuse + inform, never wipe. Composed at the app
+ * root (T13-R1, review P2-2) — the notice is visible from launch (over S01), not
+ * only while the S07 export host is open.
+ */
 @Composable
 private fun SessionNoticeDialog(graph: AppGraph) {
     val notice = graph.sessionNotice ?: return
