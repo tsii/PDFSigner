@@ -23,6 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.ii.pdfsigner.ui.screens.PreviewScreen
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
+import de.ii.pdfsigner.ui.theme.LandscapeDimensions
 import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
 import de.ii.pdfsigner.ui.theme.PdfSignerTheme
 import java.io.File
@@ -48,11 +51,20 @@ class PreviewActivity : ComponentActivity() {
         setContent {
             PdfSignerTheme(darkTheme = darkTheme ?: isSystemInDarkTheme()) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+                    // ACC R4 (DR-11): the preview box must follow the ACTUAL
+                    // orientation — at a landscape wm size the box is the accepted
+                    // landscape master viewport (916x412 dp), so the screens'
+                    // orientation branches engage on a correctly-shaped canvas.
+                    // (Iteration 1 of Group B rendered the landscape layout inside
+                    // the fixed 412x916 portrait box: rail painted out of the box,
+                    // document stayed column-width — a harness defect, not app.)
+                    val landscape =
+                        LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
                     Box(
                         Modifier
                             .align(Alignment.TopCenter)
-                            .width(PdfSignerDimensions.ViewportWidth)
-                            .height(PdfSignerDimensions.ViewportHeight),
+                            .width(if (landscape) LandscapeDimensions.ViewportWidth else PdfSignerDimensions.ViewportWidth)
+                            .height(if (landscape) LandscapeDimensions.ViewportHeight else PdfSignerDimensions.ViewportHeight),
                     ) {
                         screen.Content()
                     }
