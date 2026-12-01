@@ -18,3 +18,4 @@
 | 2026-12-01T08:42:36Z (source: clock) | ACC PASS (13/13 accepts) -> READY_ORCHESTRATOR (T14R phase) | Reports: reports/ACC_R4_groupA.md, groupB.md, groupC.md; commits 66bb758/ac37155/290e20a/a2c8105 |
 | 2026-12-01T09:04:13Z (source: clock) | T14R interim booked (DR-4/10/11 on-device green; F1/F2 findings) -> READY_ORCHESTRATOR (T14R continuation) | wake armed |
 | 2026-12-01T10:16:51Z (source: clock) | F1 repair merged -> READY_ORCHESTRATOR (T14R final series) | wake armed |
+| 2026-12-01T11:54:56Z (source: clock) | F1+F2 device-closed on ce36c1c -> READY_ORCHESTRATOR (T14R remaining rounds: A/D/G re-run + C/B/F/H/N on this sha) | wake armed |
