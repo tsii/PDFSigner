@@ -213,9 +213,11 @@ fun SideSheetOverlay(
                     .background(colors.outlineVariant, PdfSignerShape.pill),
             )
             Column(
+                // ACC R4 Group B iter-2: the CONTENT owns its insets (the portrait
+                // content composables carry ContentInset 24; a second built-in pad
+                // doubled it to 48 and shrank the button pair to 120 dp).
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = LandscapeDimensions.SideSheetInset)
                     .imePadding(),
             ) {
                 sheet()

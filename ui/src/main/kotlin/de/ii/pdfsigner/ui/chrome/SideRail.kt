@@ -59,11 +59,18 @@ fun DocumentSideRail(
     modifier: Modifier = Modifier,
 ) {
     val range = 0f..pageCount.toFloat().coerceAtLeast(1f)
+    val colors = MaterialTheme.colorScheme
+    // ACC R4 Group B iter-2 P1: the icon buttons must inherit the theme's onSurface
+    // (the top bar wraps its own LocalContentColor; the rail must too — untinted
+    // icons rendered #000000 on the dark rail, contrast 1.2:1).
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.material3.LocalContentColor provides colors.onSurface,
+    ) {
     Column(
         modifier
             .width(LandscapeDimensions.RailWidth)
             .height(LandscapeDimensions.RailHeight)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow),
+            .background(colors.surfaceContainerLow),
     ) {
         Spacer(Modifier.height(LandscapeDimensions.RailRowTop))
         Row(
@@ -160,5 +167,6 @@ fun DocumentSideRail(
                 }
             }
         }
+    }
     }
 }

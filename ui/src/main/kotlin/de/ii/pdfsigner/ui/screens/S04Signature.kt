@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +32,10 @@ import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
 import de.ii.pdfsigner.ui.theme.hint
 import de.ii.pdfsigner.ui.theme.sheetTitle
 import de.ii.pdfsigner.ui.theme.caption
+import de.ii.pdfsigner.ui.chrome.PdfSignerButton
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalConfiguration
 import de.ii.pdfsigner.ui.chrome.SideSheetOverlay
@@ -214,7 +219,11 @@ fun SignaturePlacementScreen(
             // DR-11 (S04b_landscape master): the placement sheet docks right (348,
             // 38%), NO scrim (the signature stays directly draggable); the document
             // keeps 520/916 = 57%.
-            val sheetBody: @Composable () -> Unit = {
+            // ACC R4 Group B iter-2: the portrait body's fraction button pair renders
+            // 120+12+120 inside the 348-dp sheet; the landscape branch uses the
+            // master's fixed geometry (S04b_landscape: Delete/Done rects 142+8+142
+            // at x 592/742, y 244-292 — content insets 24 start / 32 end).
+            val sheetBodyPortrait: @Composable () -> Unit = {
                 Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
                     Spacer(Modifier.height(PdfSignerDimensions.SheetTitleGap))
                     Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
@@ -229,14 +238,27 @@ fun SignaturePlacementScreen(
                     onPrimaryClick = onDone,
                 )
             }
+            val sheetBodyLandscape: @Composable () -> Unit = {
+                Column(Modifier.padding(start = 24.dp, end = 32.dp)) {
+                    Spacer(Modifier.height(10.dp)) // title baseline 140 = sheet 88 + 52
+                    Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.ps_sheet_placed_hint), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
+                    Spacer(Modifier.height(24.dp)) // buttons y 244-292
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PdfSignerButton(text = stringResource(R.string.ps_action_delete), onClick = onDelete, modifier = Modifier.width(142.dp))
+                        PdfSignerButton(text = stringResource(R.string.ps_action_done), onClick = onDone, modifier = Modifier.width(142.dp))
+                    }
+                }
+            }
             if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-                SideSheetOverlay(scrim = false) { sheetBody() }
+                SideSheetOverlay(scrim = false) { sheetBodyLandscape() }
             } else {
                 SheetOverlay(scrim = false) {
                     PdfSignerSheet(
                         minHeight = PdfSignerDimensions.PlacedSignatureSheetHeight,
                         paneTitle = title,
-                    ) { sheetBody() }
+                    ) { sheetBodyPortrait() }
                 }
             }
         },
