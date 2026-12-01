@@ -30,3 +30,9 @@
    25 min stalled. Gradle per tree: 20-min renewable lease, recycle after 10 min without
    output. Emulator: keep one warm, 120-s boot timeout, 20-min renewable shard lease, recycle
    after 5 min without adb/test output.
+
+## FR chain (FR-1..FR-6) — wallclock consultation exec-a7dd0775, 2026-12-01T15:49:34Z
+- L1 review pass → **L1.5 ∥ L2 parallel** (only if L1.5 fenced to ink/Core+WidthProfile+penInkParameters+tests; else serial); saves 45–100 min.
+- L2→L3 stay serial (shared interaction/surface files). Review-batch L1.5+L2; ONE ACC + ONE final T14R on the frozen SHA; no per-lane emulator matrices.
+- ETA band (ruling): clean-run 24:00Z; realistic **01:00–04:00Z**; two-strike escalation up to 12–15h from 16:00Z.
+- Autonomy: green reviews/P2-P3/routine abort salvage; REPORT at: L1 verdict (parallel go/no-go), any P0/P1 fail (revised ETA), 2nd-pass escalation, ACC start/result, final-SHA/T14R start, post-delivery APK hash.
