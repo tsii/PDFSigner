@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import de.ii.pdfsigner.ui.R
 import de.ii.pdfsigner.ui.theme.InkBlue
@@ -212,16 +213,23 @@ fun VelocityPreview(
     modifier: Modifier = Modifier,
     polygon: List<Float>? = null,
     strokeColour: Color? = null,
+    /**
+     * ACC R4 (S03 landscape): the side-sheet preview slot is the master's 39 dp
+     * (portrait 54); the path scales vertically proportionally — default 54 keeps
+     * every portrait render byte-identical.
+     */
+    heightDp: Dp = 54.dp,
 ) {
     val colour = MaterialTheme.colorScheme.onSurface
-    Canvas(modifier.fillMaxWidth().height(54.dp)) {
+    Canvas(modifier.fillMaxWidth().height(heightDp)) {
         // Master content width 364 dp (412 − 2 × 24); the factor is 1 on the master viewport.
         val sx = size.width / 364.dp.toPx()
+        val sy = size.height / 54.dp.toPx()
         if (polygon != null && polygon.size >= 6) {
             val path = Path().apply {
-                moveTo(polygon[0].dp.toPx() * sx, polygon[1].dp.toPx())
+                moveTo(polygon[0].dp.toPx() * sx, polygon[1].dp.toPx() * sy)
                 for (i in 2 until polygon.size - 1 step 2) {
-                    lineTo(polygon[i].dp.toPx() * sx, polygon[i + 1].dp.toPx())
+                    lineTo(polygon[i].dp.toPx() * sx, polygon[i + 1].dp.toPx() * sy)
                 }
                 close()
             }
@@ -229,7 +237,7 @@ fun VelocityPreview(
             return@Canvas
         }
         val x = { v: Float -> v.dp.toPx() * sx }
-        val y = { v: Float -> v.dp.toPx() }
+        val y = { v: Float -> v.dp.toPx() * sy }
         val path = Path().apply {
             moveTo(x(16f), y(46f))
             cubicTo(x(126f), y(24f), x(236f), y(24f), x(348f), y(0f))

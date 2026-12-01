@@ -244,9 +244,12 @@ fun SignaturePlacementScreen(
                     Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
                     Spacer(Modifier.height(8.dp))
                     Text(stringResource(R.string.ps_sheet_placed_hint), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
-                    Spacer(Modifier.height(24.dp)) // buttons y 244-292
+                    // ACC R4 iteration 4 (deputy exec-8f8aa9c0): iteration 3 measured the
+                    // row at y 185-233 (master 244-292 = +59 dp) — the spacer is measured
+                    // accordingly; Delete is the master's OUTLINED secondary.
+                    Spacer(Modifier.height(83.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PdfSignerButton(text = stringResource(R.string.ps_action_delete), onClick = onDelete, modifier = Modifier.width(142.dp))
+                        PdfSignerButton(text = stringResource(R.string.ps_action_delete), onClick = onDelete, modifier = Modifier.width(142.dp), style = de.ii.pdfsigner.ui.chrome.PdfSignerButtonStyle.Outlined)
                         PdfSignerButton(text = stringResource(R.string.ps_action_done), onClick = onDone, modifier = Modifier.width(142.dp))
                     }
                 }

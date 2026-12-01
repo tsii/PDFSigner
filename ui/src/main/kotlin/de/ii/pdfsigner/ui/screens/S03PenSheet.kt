@@ -148,16 +148,21 @@ private fun PenSheetSideContent(
 ) {
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().padding(horizontal = PdfSignerDimensions.ContentInset)) {
-        // Title baseline 134 = handle bottom (100) + 34 -> spacer 6 + 20 sp line.
-        Spacer(Modifier.height(6.dp))
+        // ACC R4 Group B iteration-4 (deputy-authorized exec-8f8aa9c0): the rhythm is
+        // MASTER-SLOT-EXACT (S03_landscape: title baseline 134, Colour 160, swatches
+        // 76-126, Thickness 230, track 240-248, preview 250-289 (39 dp), hint 308,
+        // buttons 316-364 — iteration 3 drifted +44 dp and clipped the buttons at the
+        // sheet bottom 388; the velocity preview renders in its master 39 dp slot via
+        // a vertical scale of the portrait component's 54 dp canvas).
+        Spacer(Modifier.height(11.dp)) // title top 27 inside the sheet
         Text(stringResource(R.string.ps_sheet_pen_title), style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
-        Spacer(Modifier.height(14.dp)) // Colour baseline 160
+        Spacer(Modifier.height(5.dp)) // Colour top 58
         Text(stringResource(R.string.ps_sheet_pen_colour), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(2.dp)) // swatches top 76
         ColourSwatchRow(selected = selectedColour, onSelect = onColourSelect)
-        Spacer(Modifier.height(14.dp)) // Thickness baseline 230
+        Spacer(Modifier.height(2.dp)) // Thickness top 128
         Text(stringResource(R.string.ps_sheet_pen_thickness), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp)) // track top 152 (240-248)
         // Track 592-772 = 180 dp wide with the "3.0 pt" value right of it (x 786).
         Row(verticalAlignment = Alignment.CenterVertically) {
             PdfSignerSlider(
@@ -169,17 +174,16 @@ private fun PenSheetSideContent(
             Spacer(Modifier.width(10.dp))
             Text(stringResource(R.string.ps_thickness_pt, thicknessPt), style = MaterialTheme.typography.caption, color = colors.onSurface)
         }
-        Spacer(Modifier.height(4.dp))
-        // Preview 606-870 (38-302 inside): proportional canvas at padding start 14.
+        Spacer(Modifier.height(2.dp)) // preview top 162 (250-289 = 39 dp)
         Box(Modifier.padding(start = 14.dp).width(289.dp)) {
-            VelocityPreview(polygon = velocityInkPolygon)
+            VelocityPreview(polygon = velocityInkPolygon, heightDp = 39.dp)
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(10.dp)) // hint top 211 (baseline 308-88=220)
         Text(stringResource(R.string.ps_sheet_pen_velocity_hint), style = MaterialTheme.typography.hint, color = colors.onSurfaceVariant)
-        Spacer(Modifier.height(12.dp))
-        // Buttons 592..884 = 142+8+142 (master rects y 316-364).
+        Spacer(Modifier.height(2.dp)) // buttons top 228 (316-364)
+        // Buttons 592..884 = 142+8+142; Cancel OUTLINED (the master's secondary).
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PdfSignerButton(text = stringResource(R.string.ps_action_cancel), onClick = onCancel, modifier = Modifier.width(142.dp))
+            PdfSignerButton(text = stringResource(R.string.ps_action_cancel), onClick = onCancel, modifier = Modifier.width(142.dp), style = de.ii.pdfsigner.ui.chrome.PdfSignerButtonStyle.Outlined)
             PdfSignerButton(text = stringResource(R.string.ps_action_done), onClick = onDone, modifier = Modifier.width(142.dp))
         }
     }
