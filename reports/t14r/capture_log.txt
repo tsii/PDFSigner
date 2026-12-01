@@ -1,0 +1,26 @@
+ROUND A START 08:51:39Z
+SHOTS A01  / 8a8c92975f9d4a63
+3226d232cc71e8f6
+3226d232cc71e8f6
+3226d232cc71e8f6
+text="Page 1 of 6"
+text="Page 2 of 6"
+text="Page 2 of 6"
+text=""
+text="2"
+text="Go to page:"
+text="Go"
+text="Page 2 of 6"
+text="Pen"
+text="Sign"
+text="Text"
+sig-before=adb70f769a2605fd capture-new@[211,1806][462,1859]
+sig-after=f1c47edfc3393c77
+=== D ROUND DONE: recapture REPLACED the store (adb70f76->f1c47edf), S04c review live, place+Done flow ok
+
+=== T14R INTERIM 2026-12-01T09:04:07Z (source: clock) ===
+GREEN so far: A-open/multipage (p1->p2 aligned + straddle: chrome pixel-clear y150/y330 = DR-10 emulator evidence); G-landscape (XML bounds: rail pills x2311 = 660-916dp band, indicator centered x1275-1474 = DR-11 on-device); D-recapture END-TO-END (capture->place->Done; Sign again -> S04c review live with master strings; Capture new -> draw -> Place -> signature.sig REPLACED adb70f76->f1c47edf = DR-4 on-device, one-signature invariant held); E-free-text COMMIT (session bytes contained the text).
+FINDINGS (need investigation next turn):
+F1 (P1-suspect) WIP LOSS: after Done(+suspected re-tap)+BACK the app showed S01 EMPTY in-process (same window token); a warm ACTION_VIEW over the EMPTY state re-opened the SAME URI fresh; the persisted free text was NOT restored (cold-restore only) and session.pss was REWRITTEN without it (decode: freeTexts=0; the pre-hand-over session contained it). Same-URI warm hand-over discards committed WIP -> D-F6-class suspect.
+F2 (transient) one Corrupt classification on a valid form.pdf (sha pinned 64b1b1c2 on both sides) during the hand-over; NOT reproduced (cold green, warm green immediately after).
+TODO next: E-visibility re-verify (clean flow), rounds B/C/F/H/N, F1 root-cause.
