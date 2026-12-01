@@ -10,6 +10,7 @@ import de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource
 import de.ii.pdfsigner.pdfbox.UriStreamOpener
 import java.io.FileNotFoundException
 import java.io.InputStream
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * T3 wiring seam (D-F1-import): one open document = one [RealDocumentSession]
@@ -71,6 +72,14 @@ object DocumentEngine {
                     ?: throw FileNotFoundException("not seekable: $androidUri")
             val mediaBoxes = (0 until document.pageCount).map { document.mediaBox(it) }
             val session = RealDocumentSession(document, mediaBoxes, pfd)
+            // F2 (R-F2-DOCLOSE loop-1): this close() may re-close a session that
+            // AppGraph.releaseDocument() already closed — release closes `session`
+            // but never clears OUR `current`, so the stale reference lands here on
+            // the next open. RealDocumentSession.close() is IDEMPOTENT (closed-flag),
+            // so this is a silent no-op for such a session, never a second
+            // document.pdf.close() (the on-device "Document already closed" throw,
+            // logcat 12-01 10:23:25.086, acc3_a37 — which aborted this fresh open
+            // and was classified Corrupt before the fix).
             close()
             current = session
             Outcome.Opened(session)
@@ -121,8 +130,25 @@ class RealDocumentSession(
         mediaBoxes,
     )
 
-    /** Releases renderer, descriptor and engine document. Idempotent. */
+    /**
+     * F2 fix (R-F2-DOCLOSE review loop 1): guards [close] so the SECOND and later
+     * close calls are silent no-ops. Production DOES double-close a session:
+     * `AppGraph.releaseDocument()` closes it but never clears `DocumentEngine.current`,
+     * so the next open's engine close re-closes the stale session.
+     */
+    private val closed = AtomicBoolean(false)
+
+    /**
+     * Releases renderer, descriptor and engine document — IDEMPOTENT (F2 fix, review
+     * loop 1): the second and later calls are silent no-ops via the [closed] flag.
+     * Before the fix the second call re-ran `document.pdf.close()` on the already-closed
+     * engine document — the on-device "Document already closed" throw that aborted
+     * the next open and surfaced as the Corrupt classification (logcat 12-01 10:23:25.086,
+     * acc3_a37). The flag guards the whole release (renderer shutdown + descriptor +
+     * engine document), so no component is released twice on any tier.
+     */
     fun close() {
+        if (!closed.compareAndSet(false, true)) return
         try {
             (tileSource as? PdfRendererTileSource)?.shutdown()
         } finally {
