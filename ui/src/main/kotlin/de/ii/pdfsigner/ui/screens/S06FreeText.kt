@@ -108,8 +108,16 @@ fun FreeTextScreen(
         onBandClick = onBandClick,
         pageContent = pageContent,
         pageOverlay = {
-            val overlay = itemOverlay
-            if (overlay == null) {
+            // ACC FR iteration-2 (board P1): while the PLACEMENT PREVIEW is active
+            // (previewState != null) the ghost REPLACES the final item rendering —
+            // the master S06_preview shows ONLY the ghost above the scrim (no
+            // handle ring, 50% text), so the final item frame must NOT draw under
+            // it. Done commits the item back at exactly the ghost's rect.
+            val overlay = if (previewState != null) null else itemOverlay
+            if (previewState != null) {
+                // Ghost active: NOTHING under it (neither the wired item overlay nor
+                // the sample fallback) — the ghost is the only item visual.
+            } else if (overlay == null) {
                 Box(Modifier.offset(54.dp, 160.dp).size(220.dp, 64.dp)) {
                     FreeTextItemFrame(text = text, sizePt = sizePt, modifier = Modifier.fillMaxSize())
                 }
