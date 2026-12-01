@@ -3,18 +3,20 @@ package de.ii.pdfsigner.ui.document.signature
 import de.ii.pdfsigner.core.InkStroke
 import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
+import de.ii.pdfsigner.core.PlacementInk
 import de.ii.pdfsigner.core.SignaturePlacement
 import de.ii.pdfsigner.core.StrokePoint
 import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Pure placement math for the saved signature (D-F3-store; OW-1 natural-size pin).
- * No Android types — fully JVM-unit-testable, exactly like the surface's
- * [de.ii.pdfsigner.ui.document.surface.SurfaceTransform] math.
+ * Pure placement math for the placed signature ink (D-F3-store; OW-1 natural-size pin;
+ * FR-3 per-placement snapshots). No Android types — fully JVM-unit-testable, exactly
+ * like the surface's [de.ii.pdfsigner.ui.document.surface.SurfaceTransform] math.
  *
- * **Model:** a placement renders the stored strokes transformed about the natural
- * centre `c0` ([SavedSignature.naturalCenter]) onto the placement position `p`
+ * **Model:** a placement renders its OWN ink snapshot ([SignaturePlacement.ink],
+ * stamped at insertion — FR-3) transformed about the snapshot's natural centre `c0`
+ * ([PlacementInk.naturalCenter]) onto the placement position `p`
  * ([SignaturePlacement.position]):
  *
  * `rendered = p + scale · R(rotation) · (strokePoint − c0)`
@@ -22,6 +24,10 @@ import kotlin.math.sin
  * where `R(θ)` is the **clockwise** rotation (as seen on the page, y-up) by
  * [SignaturePlacement.rotationDegrees]. Stroke widths and base widths scale by
  * `scale`; rotation never distorts them (uniform scale only).
+ *
+ * The [SavedSignature]-based overloads remain as backward-compatible bridges (they
+ * wrap the signature as a [PlacementInk]); the placement-snapshot overloads are the
+ * FR-3 path every production call site must use.
  */
 object SignatureGeometry {
 
@@ -50,11 +56,14 @@ object SignatureGeometry {
     }
 
     /**
-     * Maps one stroke point of [signature] into the user space of [placement]'s page
-     * (the placement render transform above). Stroke widths are scaled uniformly.
+     * Maps one stroke point of the placement's OWN ink snapshot ([placement.ink])
+     * into the user space of [placement]'s page (the placement render transform
+     * above). Stroke widths are scaled uniformly. FR-3: the snapshot's geometry is
+     * the ONLY input — the live saved signature never participates.
+     * @throws IllegalStateException the placement carries no ink snapshot (legacy).
      */
-    fun mapPoint(point: StrokePoint, signature: SavedSignature, placement: SignaturePlacement): StrokePoint {
-        val c0 = signature.naturalCenter
+    fun mapPoint(point: StrokePoint, ink: PlacementInk, placement: SignaturePlacement): StrokePoint {
+        val c0 = ink.naturalCenter
         val dx = point.x - c0.x
         val dy = point.y - c0.y
         val rad = Math.toRadians(placement.rotationDegrees.toDouble())
@@ -70,18 +79,24 @@ object SignatureGeometry {
         )
     }
 
+    /** Backward-compatible bridge (pre-FR-3 shape): the signature's ink as a snapshot. */
+    fun mapPoint(point: StrokePoint, signature: SavedSignature, placement: SignaturePlacement): StrokePoint =
+        mapPoint(point, signature.asPlacementInk(), placement)
+
     /**
-     * The ink bounding box of [signature] **as rendered by [placement]**: the natural
-     * bounds' four corners pushed through the placement transform, axis-aligned bbox.
-     * (Hit-testing and T13's visual handle layout consume this.)
+     * The ink bounding box of the placement's OWN ink snapshot **as rendered by
+     * [placement]**: the snapshot's natural bounds' four corners pushed through the
+     * placement transform, axis-aligned bbox. (Hit-testing and T13's visual handle
+     * layout consume this.)
+     * @throws IllegalStateException the placement carries no ink snapshot (legacy).
      */
-    fun placedBounds(signature: SavedSignature, placement: SignaturePlacement): PdfRect {
-        val c0 = signature.naturalCenter
+    fun placedBounds(ink: PlacementInk, placement: SignaturePlacement): PdfRect {
+        val c0 = ink.naturalCenter
         val corners = listOf(
-            PdfPoint(signature.naturalBounds.left, signature.naturalBounds.bottom),
-            PdfPoint(signature.naturalBounds.right, signature.naturalBounds.bottom),
-            PdfPoint(signature.naturalBounds.right, signature.naturalBounds.top),
-            PdfPoint(signature.naturalBounds.left, signature.naturalBounds.top),
+            PdfPoint(ink.naturalBounds.left, ink.naturalBounds.bottom),
+            PdfPoint(ink.naturalBounds.right, ink.naturalBounds.bottom),
+            PdfPoint(ink.naturalBounds.right, ink.naturalBounds.top),
+            PdfPoint(ink.naturalBounds.left, ink.naturalBounds.top),
         )
         var minX = Float.MAX_VALUE
         var minY = Float.MAX_VALUE
@@ -90,7 +105,7 @@ object SignatureGeometry {
         for (corner in corners) {
             val mapped = mapPoint(
                 StrokePoint(corner.x, corner.y, 0f),
-                signature,
+                ink,
                 placement,
             )
             if (mapped.x < minX) minX = mapped.x
@@ -101,24 +116,34 @@ object SignatureGeometry {
         return PdfRect(left = minX, bottom = minY, top = maxY, right = maxX)
     }
 
+    /** Backward-compatible bridge (pre-FR-3 shape): the signature's ink as a snapshot. */
+    fun placedBounds(signature: SavedSignature, placement: SignaturePlacement): PdfRect =
+        placedBounds(signature.asPlacementInk(), placement)
+
     /**
-     * **Export-readiness (T9 hand-over):** the stored vector ink set as rendered by
-     * [placement], as contract [InkStroke]s in the **target page's user space** —
-     * page re-stamped to [SignaturePlacement.page], points transformed about the
-     * natural centre, widths and base widths scaled by [SignaturePlacement.scale],
-     * colour unchanged. T9 embeds exactly this shape as a raw-COS ink annotation with
-     * a hand-built /AP; the placement's position/scale/rotation are already baked in,
-     * so no signature-store knowledge leaks into the export lane.
+     * **Export-readiness (T9 hand-over; FR-3):** the placement's OWN vector ink
+     * snapshot as rendered by [placement], as contract [InkStroke]s in the **target
+     * page's user space** — page re-stamped to [SignaturePlacement.page], points
+     * transformed about the snapshot's natural centre, widths and base widths scaled
+     * by [SignaturePlacement.scale], colour unchanged. T9 embeds exactly this shape
+     * as a raw-COS ink annotation with a hand-built /AP; the placement's
+     * position/scale/rotation are already baked in, so no signature-store knowledge
+     * leaks into the export lane — and a recapture can never reach an already placed
+     * signature (FR-3).
      */
-    fun placedStrokes(signature: SavedSignature, placement: SignaturePlacement): List<InkStroke> =
-        signature.strokes.map { stroke ->
+    fun placedStrokes(ink: PlacementInk, placement: SignaturePlacement): List<InkStroke> =
+        ink.strokes.map { stroke ->
             InkStroke(
                 page = placement.page,
-                points = stroke.points.map { mapPoint(it, signature, placement) },
+                points = stroke.points.map { mapPoint(it, ink, placement) },
                 colorArgb = stroke.colorArgb,
                 baseWidth = stroke.baseWidth * placement.scale,
             )
         }
+
+    /** Backward-compatible bridge (pre-FR-3 shape): the signature's ink as a snapshot. */
+    fun placedStrokes(signature: SavedSignature, placement: SignaturePlacement): List<InkStroke> =
+        placedStrokes(signature.asPlacementInk(), placement)
 
     /**
      * The new placement **position** that keeps the ink point under [focus] fixed
@@ -126,14 +151,15 @@ object SignatureGeometry {
      * the same contract as the surface's own `zoomAt`): `p_f = c0 + R(θ)⁻¹(focus −
      * position)/scale`, then `position' = focus − newScale · R(θ)(p_f − c0)`.
      * With no rotation this collapses to `focus − (newScale/scale)·(focus − position)`.
+     * FR-3: anchored on the placement's OWN ink snapshot.
      */
     fun anchoredPosition(
-        signature: SavedSignature,
+        ink: PlacementInk,
         placement: SignaturePlacement,
         newScale: Float,
         focus: PdfPoint,
     ): PdfPoint {
-        val c0 = signature.naturalCenter
+        val c0 = ink.naturalCenter
         val rad = Math.toRadians(placement.rotationDegrees.toDouble())
         val cos = cos(rad).toFloat()
         val sin = sin(rad).toFloat()
@@ -154,4 +180,23 @@ object SignatureGeometry {
             y = focus.y - newScale * ry,
         )
     }
+
+    /** Backward-compatible bridge (pre-FR-3 shape): the signature's ink as a snapshot. */
+    fun anchoredPosition(
+        signature: SavedSignature,
+        placement: SignaturePlacement,
+        newScale: Float,
+        focus: PdfPoint,
+    ): PdfPoint = anchoredPosition(signature.asPlacementInk(), placement, newScale, focus)
 }
+
+/**
+ * FR-3 bridge: the saved signature's ink as a placement snapshot — used by the
+ * backward-compatible [SignatureGeometry] overloads and by the restore path that
+ * snapshots LEGACY placements once. The stroke list is copied (immutable ink).
+ */
+fun SavedSignature.asPlacementInk(): PlacementInk =
+    PlacementInk(
+        strokes = strokes.toList(),
+        naturalBounds = naturalBounds,
+    )

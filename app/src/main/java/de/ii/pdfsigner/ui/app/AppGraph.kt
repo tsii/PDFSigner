@@ -38,6 +38,7 @@ import de.ii.pdfsigner.ui.document.signature.SavedSignature
 import de.ii.pdfsigner.ui.document.signature.SignatureGeometry
 import de.ii.pdfsigner.ui.document.signature.SignaturePlacementController
 import de.ii.pdfsigner.ui.document.signature.SignaturePlacementInput
+import de.ii.pdfsigner.ui.document.signature.asPlacementInk
 import de.ii.pdfsigner.ui.document.signature.commitSignaturePlacement
 import de.ii.pdfsigner.ui.document.surface.PageHit
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
@@ -321,6 +322,7 @@ class AppGraph internal constructor(
         inkStrokes.clear()
         freeTexts.clear()
         signaturePlacements.clear()
+        inklessPlacementCount = 0
         selectedFreeText = null
         selectedTool = null
         saveShare = buildSaveShareEngine(uri)
@@ -385,9 +387,17 @@ class AppGraph internal constructor(
             val exporter = de.ii.pdfsigner.export.PdfBoxExporter(
                 opener = de.ii.pdfsigner.saveshare.resolverOpener(appContext),
                 signatureInk = de.ii.pdfsigner.export.SignatureInkProvider { placement ->
-                    val sig = savedSignature
-                        ?: error("no saved signature for placement on page ${placement.page} — refusing ink-less export")
-                    de.ii.pdfsigner.ui.document.signature.SignatureGeometry.placedStrokes(sig, placement)
+                    // FR-3: the export reads the placement's OWN ink snapshot — a
+                    // recapture after placement can never alter the exported ink.
+                    // Fail closed (OW-38 precedent): a placement WITHOUT a snapshot
+                    // (legacy, unsnapshotable at restore) is refused loudly, never
+                    // silently substituted from the live store nor silently dropped.
+                    val ink = placement.ink
+                        ?: error(
+                            "placement on page ${placement.page} carries no ink snapshot — " +
+                                "refusing ink-less export (FR-3)",
+                        )
+                    de.ii.pdfsigner.ui.document.signature.SignatureGeometry.placedStrokes(ink, placement)
                 },
             )
             de.ii.pdfsigner.saveshare.SaveShareEngine(
@@ -982,9 +992,13 @@ class AppGraph internal constructor(
         exitToBrowse()
     }
 
-    /** The active placement's rendered bounds (overlay layout; null = none). */
+    /** The active placement's rendered bounds (overlay layout; null = none).
+     *
+     * FR-3: the bounds derive from the placement's OWN ink snapshot — the live saved
+     * signature never participates (a recapture cannot move/resize a placed signature).
+     */
     fun activePlacementBounds() = activePlacement?.let { placement ->
-        savedSignature?.let { SignatureGeometry.placedBounds(it, placement) }
+        placement.ink?.let { SignatureGeometry.placedBounds(it, placement) }
     }
 
     // ------------------------------------------------------------------ browse taps (D-F2 / D-F4)
@@ -1320,11 +1334,29 @@ class AppGraph internal constructor(
     }
 
     /**
+     * FR-3: committed placements whose ink snapshot could NOT be restored — legacy
+     * (pre-FR-3) session placements with no saved signature available at restore.
+     * The placements are PRESERVED (never dropped) but carry no ink: rendering draws
+     * nothing for them, export REFUSES them (fail-closed, [saveShareFactory]) and this
+     * count is the browse-time warning seam (the UI lane surfaces it; the recoverable
+     * action is deleting the ghost placement or recapturing + replacing it).
+     */
+    var inklessPlacementCount: Int by mutableStateOf(0)
+        private set
+
+    /**
      * Cold-restart rehydration (Phase C): restores every input of the persisted WIP —
      * field values, ink, free texts and signature placements — into the live views.
      * Free-text defaults are RE-RESOLVED through the engine at the restored position
      * (honest evidence, never guessed); a differing restored size becomes the user
      * override via the engine's resize.
+     *
+     * FR-3 migration (binding): placements restored from a LEGACY session payload
+     * (v1/v2 — geometry only, no ink snapshot) are snapshotted ONCE here from the
+     * signature stored at restore time — the documented migration substitute, never a
+     * per-render re-substitution. When no saved signature exists, the placement is
+     * preserved without ink ([inklessPlacementCount] warns; export refuses). The next
+     * save writes the snapshotted placements in the v3 payload (lazy upgrade).
      */
     private fun applyWip(doc: DocState) {
         fieldValues = doc.fieldValues
@@ -1343,7 +1375,17 @@ class AppGraph internal constructor(
                 freeTexts.add(placement)
             }
         }
-        signaturePlacements.addAll(doc.signaturePlacements)
+        // FR-3: legacy placements (no own snapshot) get their ink snapshot ONCE from
+        // the signature stored at restore time; without a stored signature they stay
+        // ink-less (preserved + warned + export-refused, never silently re-stamped).
+        val restored = doc.signaturePlacements.map { placement ->
+            if (placement.ink != null) return@map placement
+            val sig = savedSignature
+                ?: return@map placement // ink-less legacy placement — preserved
+            placement.copy(ink = sig.asPlacementInk())
+        }
+        inklessPlacementCount = restored.count { it.ink == null }
+        signaturePlacements.addAll(restored)
         // Page: reopen on the persisted page.
         if (doc.currentPage != page) surface.scrollToPage(doc.currentPage, smooth = false)
         rebuildDocState()

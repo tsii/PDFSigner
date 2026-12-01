@@ -5,6 +5,8 @@ import de.ii.pdfsigner.core.FieldValue
 import de.ii.pdfsigner.core.FreeTextItem
 import de.ii.pdfsigner.core.InkStroke
 import de.ii.pdfsigner.core.PdfPoint
+import de.ii.pdfsigner.core.PdfRect
+import de.ii.pdfsigner.core.PlacementInk
 import de.ii.pdfsigner.core.SessionState
 import de.ii.pdfsigner.core.SignaturePlacement
 import de.ii.pdfsigner.core.StrokePoint
@@ -45,15 +47,25 @@ interface SessionCodec {
  * marker "PSVF" + int32 payload version, which cannot collide with a legacy
  * (pre-family) payload — its first four bytes are a URI byte length, and a length
  * of `0x50535646` (~1.3 GB) is structurally impossible (refused as truncated, never
- * guessed). Legacy payloads decode through the codec-internal migration branch:
- * every free-text item gets `family = null` — the pre-OW-55 behaviour, so consumers
- * keep their existing fallback. The next save re-writes the payload in the current
- * format (load-time migration, lazy upgrade).
+ * guessed). Legacy payloads decode through codec-internal migration branches. The
+ * next save re-writes the payload in the current format (load-time migration, lazy
+ * upgrade).
+ *
+ * **Payload history (explicit readers per version — FR-3):**
+ * - v1 (pre-OW-55, no marker): free texts without `family`; signature placements
+ *   are GEOMETRY-ONLY — they decode with `ink = null` (legacy). The app's restore
+ *   path snapshots them ONCE from the then-stored signature (the binding FR-3
+ *   migration); ink-less leftovers are preserved + warned + export-refused.
+ * - v2 (OW-55): adds the marker + version prefix and the free-text `family`; the
+ *   placement records are STILL geometry-only (`ink = null`, same legacy semantics).
+ * - v3 (FR-3): every placement record carries its OWN ink snapshot — presence tag,
+ *   then the full stroke set + natural bounds — so placements persist independent of
+ *   the signature store (recapture cannot alter previously placed signatures).
  *
  * **Payload layout** (all integers big-endian):
  * ```
- * payload marker         : 4 bytes "PSVF" (current format only; absent = legacy v1)
- * payload version        : int32 = 2 (current format only)
+ * payload marker         : 4 bytes "PSVF" (v2+ only; absent = legacy v1)
+ * payload version        : int32 = 3 (current format; v2/v1 historical)
  * documentUri            : string
  * pageCount              : int32
  * currentPage            : int32
@@ -63,12 +75,20 @@ interface SessionCodec {
  *                            int32 pointCount, pointCount × (float x, float y, float width))
  * freeTexts              : list = int32 count, then count × (int32 page, string text,
  *                            float fontSizePt, float position.x, float position.y,
- *                            byte familyTag, [string family] — current format only;
+ *                            byte familyTag, [string family] — v2+ only;
  *                            familyTag 0 = null (unresolved), 1 = family follows.
- *                            Legacy records have no familyTag — family = null.)
+ *                            v1 records have no familyTag — family = null.)
  * signaturePlacements    : list = int32 count, then count × (int32 page,
  *                            float position.x, float position.y, float scale,
- *                            float rotationDegrees)
+ *                            float rotationDegrees,
+ *                            byte inkTag, [ink] — v3 only;
+ *                            inkTag 0 = no snapshot (legacy/ink-less),
+ *                            inkTag 1 = int32 strokeCount, strokeCount × (int32 page,
+ *                            int32 colorArgb, float baseWidth, int32 pointCount,
+ *                            pointCount × (float x, float y, float width)),
+ *                            float naturalLeft, naturalBottom, naturalTop,
+ *                            float naturalRight.
+ *                            v1/v2 records have no inkTag — ink = null.)
  * string                 = int32 UTF-8 byte length + UTF-8 bytes
  * value                  = tag byte (0=Text: string, 1=Checkbox: bool byte,
  *                            2=Radio: string, 3=Dropdown: string)
@@ -130,6 +150,31 @@ class PssCodec : SessionCodec {
             w.float(p.position.y)
             w.float(p.scale)
             w.float(p.rotationDegrees)
+            // FR-3 (v3): the placement's OWN ink snapshot persists with the placement
+            // — a recapture of the single saved signature cannot alter it. Tag 0 =
+            // no snapshot (legacy/ink-less placement, preserved honestly).
+            val ink = p.ink
+            if (ink == null) {
+                w.byte(PLACEMENT_INK_ABSENT)
+            } else {
+                w.byte(PLACEMENT_INK_PRESENT)
+                w.int(ink.strokes.size)
+                for (s in ink.strokes) {
+                    w.int(s.page)
+                    w.int(s.colorArgb)
+                    w.float(s.baseWidth)
+                    w.int(s.points.size)
+                    for (pt in s.points) {
+                        w.float(pt.x)
+                        w.float(pt.y)
+                        w.float(pt.width)
+                    }
+                }
+                w.float(ink.naturalBounds.left)
+                w.float(ink.naturalBounds.bottom)
+                w.float(ink.naturalBounds.top)
+                w.float(ink.naturalBounds.right)
+            }
         }
 
         return StoredSession(state.schemaVersion, w.bytes())
@@ -137,18 +182,27 @@ class PssCodec : SessionCodec {
 
     override fun deserialize(stored: StoredSession): SessionState {
         val r = Source(stored.payload)
-        // Codec-internal migration branch (OW-56): a payload without the marker is a
-        // legacy pre-family payload — it decodes with family = null (the pre-OW-55
-        // behaviour, the existing fallback); a payload with the marker must carry a
-        // payload version this codec knows (newer formats are refused, never guessed).
-        val legacyFormat = r.peekInt() != PSSE_PAYLOAD_MARKER_AS_INT
-        if (!legacyFormat) {
+        // Codec-internal migration branches (OW-56 + FR-3): a payload without the
+        // marker is a LEGACY v1 payload (free texts without family, geometry-only
+        // placements); a payload with the marker carries a payload version this codec
+        // knows — v2 (family, geometry-only placements) or v3 (per-placement ink
+        // snapshots). Newer/unknown formats are refused, never guessed.
+        val payloadVersion: Int
+        if (r.peekInt() != PSSE_PAYLOAD_MARKER_AS_INT) {
+            payloadVersion = LEGACY_PAYLOAD_VERSION
+        } else {
             r.int() // consume the marker
-            val version = r.int()
-            if (version != PSSE_PAYLOAD_VERSION) {
+            payloadVersion = r.int()
+            if (payloadVersion > PSSE_PAYLOAD_VERSION) {
                 throw SessionFormatException(
-                    "payload format version $version is newer than this codec knows " +
+                    "payload format version $payloadVersion is newer than this codec knows " +
                         "($PSSE_PAYLOAD_VERSION) — refusing to guess",
+                )
+            }
+            if (payloadVersion < MIN_MARKED_PAYLOAD_VERSION) {
+                throw SessionFormatException(
+                    "payload format version $payloadVersion cannot follow the PSVF marker " +
+                        "(v1 payloads are unmarked) — refusing to guess",
                 )
             }
         }
@@ -186,8 +240,8 @@ class PssCodec : SessionCodec {
             val fontSizePt = r.float()
             val position = PdfPoint(r.float(), r.float())
             // Legacy (pre-family) records carry no family bytes — null is the honest
-            // decode; the current format carries a presence tag (+ string when present).
-            val family = if (legacyFormat) {
+            // decode; v2+ records carry a presence tag (+ string when present).
+            val family = if (payloadVersion == LEGACY_PAYLOAD_VERSION) {
                 null
             } else {
                 when (val tag = r.byte()) {
@@ -204,7 +258,22 @@ class PssCodec : SessionCodec {
         repeat(placementCount) {
             val page = r.int()
             val position = PdfPoint(r.float(), r.float())
-            placements.add(SignaturePlacement(page, position, r.float(), r.float()))
+            val scale = r.float()
+            val rotationDegrees = r.float()
+            // FR-3: v1/v2 placement records are GEOMETRY-ONLY — they decode with
+            // ink = null (the legacy state; the app's restore path snapshots them
+            // ONCE from the then-stored signature). v3 records carry the placement's
+            // OWN ink snapshot behind a presence tag.
+            val ink = if (payloadVersion < PSSE_PAYLOAD_VERSION) {
+                null
+            } else {
+                when (val tag = r.byte()) {
+                    PLACEMENT_INK_ABSENT -> null
+                    PLACEMENT_INK_PRESENT -> readPlacementInk(r)
+                    else -> throw SessionFormatException("unknown placement ink tag $tag")
+                }
+            }
+            placements.add(SignaturePlacement(page, position, scale, rotationDegrees, ink))
         }
 
         if (!r.atEnd()) {
@@ -243,6 +312,71 @@ class PssCodec : SessionCodec {
                 w.byte(TAG_DROPDOWN)
                 w.string(value.option)
             }
+        }
+    }
+
+    /** Reads one v3 placement ink snapshot: strokes + natural bounds (FR-3).
+     *
+     * Hardened like the signature store's payload: non-finite floats refused, empty
+     * strokes refused, and the stored natural bounds must agree with the geometry's
+     * own ink bounds (OW-1 is a derived property, never a free-form field).
+     */
+    private fun readPlacementInk(r: Source): PlacementInk {
+        val strokeCount = r.nonNegativeCount("placementInk.strokes")
+        if (strokeCount < 1) throw SessionFormatException("a placement ink snapshot needs at least one stroke")
+        val strokes = ArrayList<InkStroke>(strokeCount)
+        repeat(strokeCount) {
+            val page = r.int()
+            val colorArgb = r.int()
+            val baseWidth = r.float()
+            requireFinite(baseWidth, "placementInk baseWidth")
+            val pointCount = r.nonNegativeCount("placementInk.points")
+            if (pointCount < 2) throw SessionFormatException("placement ink stroke with fewer than 2 points")
+            val points = ArrayList<StrokePoint>(pointCount)
+            repeat(pointCount) {
+                val x = r.float()
+                val y = r.float()
+                val width = r.float()
+                requireFinite(x, "placementInk point x")
+                requireFinite(y, "placementInk point y")
+                requireFinite(width, "placementInk point width")
+                points.add(StrokePoint(x, y, width))
+            }
+            strokes.add(InkStroke(page, points, colorArgb, baseWidth))
+        }
+        val bounds = PdfRect(
+            left = r.float(),
+            bottom = r.float(),
+            top = r.float(),
+            right = r.float(),
+        )
+        requireFinite(bounds.left, "placementInk naturalBounds.left")
+        requireFinite(bounds.bottom, "placementInk naturalBounds.bottom")
+        requireFinite(bounds.top, "placementInk naturalBounds.top")
+        requireFinite(bounds.right, "placementInk naturalBounds.right")
+        val ink = try {
+            PlacementInk(strokes, bounds)
+        } catch (e: IllegalArgumentException) {
+            throw SessionFormatException(e.message ?: "invalid placement ink snapshot")
+        }
+        // OW-1 integrity (same discipline as the signature store payload): the
+        // stored natural size must be the geometry's own ink extent.
+        val recomputed = PlacementInk.inkBounds(strokes)
+        if (kotlin.math.abs(recomputed.left - bounds.left) > NATURAL_BOUNDS_TOLERANCE ||
+            kotlin.math.abs(recomputed.bottom - bounds.bottom) > NATURAL_BOUNDS_TOLERANCE ||
+            kotlin.math.abs(recomputed.top - bounds.top) > NATURAL_BOUNDS_TOLERANCE ||
+            kotlin.math.abs(recomputed.right - bounds.right) > NATURAL_BOUNDS_TOLERANCE
+        ) {
+            throw SessionFormatException(
+                "stored placement ink natural bounds $bounds disagree with stroke geometry $recomputed",
+            )
+        }
+        return ink
+    }
+
+    private fun requireFinite(value: Float, name: String) {
+        if (!value.isFinite()) {
+            throw SessionFormatException("non-finite $name: $value — refused, never decoded")
         }
     }
 
@@ -363,11 +497,25 @@ class PssCodec : SessionCodec {
 
         /**
          * The codec-internal payload format version (OW-56): v2 adds the payload
-         * marker + version prefix and the free-text `family` field. Independent of
-         * the envelope's schema version — bumping THIS never touches
+         * marker + version prefix and the free-text `family` field; v3 (FR-3) adds
+         * each signature placement's OWN ink snapshot. Independent of the envelope's
+         * schema version — bumping THIS never touches
          * [de.ii.pdfsigner.core.SESSION_SCHEMA_VERSION].
          */
-        const val PSSE_PAYLOAD_VERSION = 2
+        const val PSSE_PAYLOAD_VERSION = 3
+
+        /** The lowest payload version that can follow the PSVF marker (v2, OW-56). */
+        const val MIN_MARKED_PAYLOAD_VERSION = 2
+
+        /** The pre-OW-55 legacy payload (no marker) — decoded by the v1 reader. */
+        const val LEGACY_PAYLOAD_VERSION = 1
+
+        /** FR-3 placement-record ink tags (v3): 0 = no snapshot, 1 = snapshot follows. */
+        const val PLACEMENT_INK_ABSENT = 0
+        const val PLACEMENT_INK_PRESENT = 1
+
+        /** OW-1 natural-bounds integrity tolerance (mirrors the signature store). */
+        private const val NATURAL_BOUNDS_TOLERANCE = 0.01f
 
         /** "PSVF" — PDF Signer payload format marker; absent on legacy (v1) payloads. */
         val PSSE_PAYLOAD_MARKER = byteArrayOf(0x50, 0x53, 0x56, 0x46)
