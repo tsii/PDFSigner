@@ -45,8 +45,10 @@ import org.robolectric.RuntimeEnvironment
  *    signature; the store keeps the one-signature invariant (save replaces).
  *  - DR-6: the velocity curve's half-speed is density-normalised into the physical
  *    signing band (the app's surface wiring), so real finger speeds produce a
- *    VISIBLE width spread; the S03 preview's own InkParameters stay at the module
- *    default (wedge unchanged).
+ *    VISIBLE width spread; FR-6 (exec-89d4eda1) sharpens the same curve (min 0.22 /
+ *    max 1.90 / exponent 1.5 / EMA 0.50) — the S03 preview wedge renders the SAME
+ *    curve at preview scale (AppGraph.penPreviewInkParameters; the master is NOT
+ *    amended, the wedge stays illustrative).
  */
 @RunWith(RobolectricTestRunner::class)
 class R2GestureWitnessTest {

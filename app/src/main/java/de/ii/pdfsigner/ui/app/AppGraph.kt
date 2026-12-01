@@ -895,10 +895,42 @@ class AppGraph internal constructor(
      * full pipeline simulation (thickness 8.34/9.69/8.22 at the probe points).
      */
     fun penVelocityPreviewPolygon(): List<Float> {
+        val params = penPreviewInkParameters()
+        val geometry = ink.StrokeBuilder.build(penVelocityPreviewSamples(params), params)
+        return geometry.polygon.toList()
+    }
+
+    /**
+     * FR-6: the S03 preview's ink parameters — the SAME expressive curve the wired
+     * pen renders ([DocumentSurface.penInkParameters]: min 0.22 / max 1.90 / exponent
+     * 1.5 / EMA 0.50), expressed in the preview's dp coordinate space: the wedge's
+     * samples are dp, so the half-speed is the density-free 630 dp/s — the same
+     * physical signing band (DR-6) the surface renders at 630 dp/s × density. Butt
+     * caps: the master's wedge starts and ends flush at x 16/348 — the pipeline's
+     * round caps would overshoot by half the end width. (1 pt = 1/72"; 1 dp = 1/160"
+     * — the preview thickness in dp at the sheet scale.)
+     */
+    fun penPreviewInkParameters(): ink.InkParameters = ink.InkParameters(
+        baseThickness = penThicknessPt * 160f / 72f,
+        color = penColourArgb(),
+        minWidthRatio = 0.22f,
+        maxWidthRatio = 1.90f,
+        contrastExponent = 1.5f,
+        speedSmoothing = 0.50f,
+        halfWidthSpeed = 630f,
+        roundCaps = false,
+    )
+
+    /**
+     * The preview's sample schedule (the ACC3 F3 symmetric-bulge inversion, kept):
+     * the alpha of the EMA inversion is [params]'s [ink.InkParameters.speedSmoothing]
+     * — the parameter object's own EMA, never a hardcoded constant (FR-6 witness).
+     */
+    internal fun penVelocityPreviewSamples(params: ink.InkParameters): List<ink.TouchSample> {
         val n = 40
         val speedMid = 110f // dp/s at the bulge (x 206)
         val speedEnd = 395f // dp/s near the ends (x 45/368)
-        val alpha = 0.35f // ink.VelocityFilter's EMA factor (InkParameters.speedSmoothing)
+        val alpha = params.speedSmoothing
         val samples = ArrayList<ink.TouchSample>(n)
         var tNanos = 0L
         var prevX = 0f
@@ -924,15 +956,7 @@ class AppGraph internal constructor(
             samples.add(ink.TouchSample(x = x, y = y, t = tNanos))
             prevX = x; prevY = y; prevSmoothed = target
         }
-        // 1 pt = 1/72"; 1 dp = 1/160" — the preview thickness in dp at the sheet scale.
-        val baseDp = penThicknessPt * 160f / 72f
-        val geometry = ink.StrokeBuilder.build(
-            samples,
-            // Butt caps: the master's wedge starts and ends flush at x 16/348 — the
-            // pipeline's round caps would overshoot by half the end width.
-            ink.InkParameters(baseThickness = baseDp, color = penColourArgb(), roundCaps = false),
-        )
-        return geometry.polygon.toList()
+        return samples
     }
 
     // ------------------------------------------------------------------ capture surface (S04)
