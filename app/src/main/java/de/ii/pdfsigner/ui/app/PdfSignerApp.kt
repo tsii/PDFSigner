@@ -783,6 +783,10 @@ private fun BoxScope.SavedInkPreview(signature: SavedSignature?) {
 @Composable
 private fun SignPlaceHost(graph: AppGraph, openPdf: () -> Unit) {
     SignaturePlacementScreen(
+        // FR-4 (S04b_cancel, wiring): the Cancel pill's abort-without-commit path —
+        // the AppGraph seam (L2): an EXISTING placement's edit rolls back to its
+        // committed original, a NEW draft is discarded, the mode returns to Browse.
+        onCancel = graph::cancelPlacementEdit,
         onDelete = graph::deleteActivePlacement,
         onDone = graph::finalizePlacement,
         onBack = graph::exitToBrowse,
@@ -922,6 +926,10 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
         // selected item's frame, never a sheet dismissal (S06 master idiom; a tap is
         // a zero-delta drag and does nothing). Done and Back dismiss the sheet.
         onDismissRequest = null,
+        // FR-5 (S06_preview, wiring): the placement-preview ghost — the selected
+        // item's target rect + text + size from the AppGraph seam (the SAME geometry
+        // the final item overlay renders; null when nothing is selected).
+        previewState = graph.freeTextPreviewState(),
         pageContent = {
             SurfaceHost(graph)
             DocumentStateOverlay(graph)

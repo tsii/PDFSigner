@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.dp
 import de.ii.pdfsigner.core.DocState
 import de.ii.pdfsigner.core.FieldValue
 import de.ii.pdfsigner.core.InkStroke
@@ -1375,6 +1376,32 @@ class AppGraph internal constructor(
         val hPx = FreeTextFrameGeometry.boxHeightDp(textEmDp) * density
         val topPx = baselineY - FreeTextFrameGeometry.boxTopAboveBaselineDp(textEmDp) * density
         return RectF(anchorX, topPx, anchorX + wPx, topPx + hPx)
+    }
+
+    /**
+     * FR-5 (S06_preview wiring): the placement-preview ghost's state while the S06
+     * free-text editor is open — the SELECTED item's target rect + text + size,
+     * derived from the ONE frame geometry seam ([freeTextFrameRectFor] plus the live
+     * drag preview offset — the SAME geometry the final item overlay renders), so
+     * the ghost's rect IS the final item's rect (the fidelity requirement: Done lands
+     * the text exactly where the preview showed). `null` when nothing is selected
+     * (the pre-FR-5 behaviour).
+     */
+    fun freeTextPreviewState(): de.ii.pdfsigner.ui.screens.FreeTextPreviewState? {
+        val selected = selectedFreeText ?: return null
+        val base = freeTextFrameRectFor(selected) ?: return null
+        val drag = freeTextDragPreview ?: Offset.Zero
+        val density = appContext.resources.displayMetrics.density
+        return de.ii.pdfsigner.ui.screens.FreeTextPreviewState(
+            offsetX = ((base.left + drag.x) / density).dp,
+            offsetY = ((base.top + drag.y) / density).dp,
+            width = (base.width() / density).dp,
+            height = (base.height() / density).dp,
+            text = selected.item.text,
+            // The ghost mirrors the FINAL item frame (FreeTextItemFrame is fed the
+            // item's own fontSizePt) — same caption, same source.
+            sizePt = selected.item.fontSizePt.toInt(),
+        )
     }
 
     /** The drag/tap handle slop in px (the master's r 10 handle reaches outside the box). */
