@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -79,6 +80,24 @@ fun SignaturePlacementFrame(modifier: Modifier = Modifier) {
 val FreeTextItemTextStyle = TextStyle(fontSize = 17.sp, lineHeight = 22.sp)
 
 /**
+ * FR-5 fidelity metrics — the ONE source of the item's content geometry, shared by
+ * the FINAL [FreeTextItemFrame] and the PLACEMENT PREVIEW [FreeTextPreviewFrame]:
+ * the preview's anchor/baseline is byte-identical to the final state BY
+ * CONSTRUCTION (same paddings, same text style, same caption rhythm). Master:
+ * content at x+20 / y+14 (110/330 = 90+20 / 300+30), caption gap 8, rx 6.
+ */
+object FreeTextFrameMetrics {
+    val contentPaddingStart = 20.dp
+    val contentPaddingTop = 14.dp
+    val captionGap = 8.dp
+    val cornerRadius = 6.dp
+    val previewAlpha = 0.5f
+    val strokeWidth = 2.dp
+    val dashOn = 6.dp
+    val dashOff = 4.dp
+}
+
+/**
  * Free-text item of S06: 220×64 `primaryContainer` box, dashed `primary` 2 dp (6/4),
  * rx 6, one top-left handle, the text (17 sp) and the "18 pt — drag to move" caption
  * (11 sp) at x +20 / y +14. Sized and positioned by the caller (master: page offset
@@ -102,13 +121,56 @@ fun FreeTextItemFrame(
             .background(colors.primaryContainer, PdfSignerShape.frame)
             .drawBehind {
                 val width = 2.dp.toPx()
-                drawDashedFrame(colors.primary, width, floatArrayOf(6.dp.toPx(), 4.dp.toPx()), 6.dp.toPx())
+                drawDashedFrame(colors.primary, width, floatArrayOf(FreeTextFrameMetrics.dashOn.toPx(), FreeTextFrameMetrics.dashOff.toPx()), FreeTextFrameMetrics.cornerRadius.toPx())
                 drawHandle(Offset(0f, 0f), colors.primary, colors.onPrimary)
             },
     ) {
-        Column(Modifier.padding(start = 20.dp, top = 14.dp)) {
+        Column(Modifier.padding(start = FreeTextFrameMetrics.contentPaddingStart, top = FreeTextFrameMetrics.contentPaddingTop)) {
             Text(text, style = textStyle, color = colors.onPrimaryContainer, maxLines = 1)
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(FreeTextFrameMetrics.captionGap))
+            Text(
+                text = stringResource(R.string.ps_freetext_item_hint, sizePt),
+                style = MaterialTheme.typography.tiny,
+                color = colors.onPrimaryContainer,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+/**
+ * FR-5 (S06_preview amendment, board-accepted): the free-text PLACEMENT PREVIEW —
+ * the same box content as the final [FreeTextItemFrame] at the SAME anchor/baseline
+ * (the fidelity requirement: Done lands the text exactly where the preview showed),
+ * but: background at 50% alpha, text + caption at 50% alpha, the dashed border at
+ * FULL alpha, and NO handle (non-interactive ghost). Master: x90 y300 w220 h64,
+ * rx6, fill #EADDFF at fill-opacity 0.5, stroke #6750A4 2dp dash 6/4; text x110
+ * y330 17sp #21005D at opacity 0.5; caption y352 11sp 0.5. Drawn ABOVE the scrim.
+ */
+@Composable
+fun FreeTextPreviewFrame(
+    text: String,
+    sizePt: Int,
+    modifier: Modifier = Modifier,
+    textStyle: TextStyle = FreeTextItemTextStyle,
+) {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier
+            .drawBehind {
+                val width = 2.dp.toPx()
+                // 50% background first, then the FULL-alpha dashed border on top.
+                drawRoundRect(
+                    color = colors.primaryContainer.copy(alpha = 0.5f),
+                    cornerRadius = CornerRadius(6.dp.toPx()),
+                    size = size,
+                )
+                drawDashedFrame(colors.primary, width, floatArrayOf(FreeTextFrameMetrics.dashOn.toPx(), FreeTextFrameMetrics.dashOff.toPx()), FreeTextFrameMetrics.cornerRadius.toPx())
+            },
+    ) {
+        Column(Modifier.padding(start = FreeTextFrameMetrics.contentPaddingStart, top = FreeTextFrameMetrics.contentPaddingTop).alpha(FreeTextFrameMetrics.previewAlpha)) {
+            Text(text, style = textStyle, color = colors.onPrimaryContainer, maxLines = 1)
+            Spacer(Modifier.height(FreeTextFrameMetrics.captionGap))
             Text(
                 text = stringResource(R.string.ps_freetext_item_hint, sizePt),
                 style = MaterialTheme.typography.tiny,

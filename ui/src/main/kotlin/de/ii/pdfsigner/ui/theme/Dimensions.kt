@@ -285,3 +285,17 @@ object LandscapeDimensions {
     val LandscapeButtonWidth = 142.dp
     val LandscapeButtonGap = 8.dp
 }
+
+/** FR-4 (S04b_cancel amendment, board-accepted): the Cancel pill row geometry. */
+object S04bCancelDimensions {
+    /** Portrait action row: 24..388 = 113 + 12 + 114 + 12 + 113 (master S04b_cancel_light). */
+    val portraitCancelWidth = 113.dp
+    val portraitDeleteWidth = 114.dp
+    val portraitDoneWidth = 113.dp
+    val rowGap = 12.dp
+    /** Landscape: three full-width stacked pills x592 w292, y204/264/324 (12 gaps), ends y372. */
+    val landscapePillWidth = 292.dp
+    val landscapeStackGap = 12.dp
+    /** 204 = the accepted Delete row's y244 minus 40 (the stack starts where the row ended minus the third pill's budget). */
+    val landscapeSpacer = 43.dp
+}

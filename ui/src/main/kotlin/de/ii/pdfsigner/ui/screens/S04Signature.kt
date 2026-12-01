@@ -160,6 +160,8 @@ fun SignatureCaptureScreen(
  */
 @Composable
 fun SignaturePlacementScreen(
+    /** FR-4 (S04b_cancel, board-accepted): null hides the Cancel pill (accepted pre-FR-4 states); non-null renders it (abort-without-commit semantics, wired app-side by L2's cancelPlacementEdit). */
+    onCancel: (() -> Unit)? = null,
     onDelete: () -> Unit = {},
     onDone: () -> Unit = {},
     onBack: () -> Unit = {},
@@ -231,12 +233,41 @@ fun SignaturePlacementScreen(
                     Text(stringResource(R.string.ps_sheet_placed_hint), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
                     Spacer(Modifier.height(17.dp))
                 }
-                PdfSignerSheetButtonPair(
-                    secondaryText = stringResource(R.string.ps_action_delete),
-                    primaryText = stringResource(R.string.ps_action_done),
-                    onSecondaryClick = onDelete,
-                    onPrimaryClick = onDone,
-                )
+                val cancel = onCancel
+                if (cancel == null) {
+                    PdfSignerSheetButtonPair(
+                        secondaryText = stringResource(R.string.ps_action_delete),
+                        primaryText = stringResource(R.string.ps_action_done),
+                        onSecondaryClick = onDelete,
+                        onPrimaryClick = onDone,
+                    )
+                } else {
+                    // FR-4 (S04b_cancel master): Cancel/Delete/Done row 24..388 =
+                    // 113 + 12 + 114 + 12 + 113, y736 h48; Cancel in the S03 idiom
+                    // (outlined pill, primary label); Delete/Done styles unchanged.
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = PdfSignerDimensions.ContentInset),
+                        horizontalArrangement = Arrangement.spacedBy(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.rowGap),
+                    ) {
+                        PdfSignerButton(
+                            text = stringResource(R.string.ps_action_cancel),
+                            onClick = cancel,
+                            modifier = Modifier.width(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.portraitCancelWidth),
+                            style = de.ii.pdfsigner.ui.chrome.PdfSignerButtonStyle.Outlined,
+                        )
+                        PdfSignerButton(
+                            text = stringResource(R.string.ps_action_delete),
+                            onClick = onDelete,
+                            modifier = Modifier.width(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.portraitDeleteWidth),
+                            style = de.ii.pdfsigner.ui.chrome.PdfSignerButtonStyle.Outlined,
+                        )
+                        PdfSignerButton(
+                            text = stringResource(R.string.ps_action_done),
+                            onClick = onDone,
+                            modifier = Modifier.width(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.portraitDoneWidth),
+                        )
+                    }
+                }
             }
             val sheetBodyLandscape: @Composable () -> Unit = {
                 Column(Modifier.padding(start = 24.dp, end = 32.dp)) {
@@ -247,10 +278,38 @@ fun SignaturePlacementScreen(
                     // ACC R4 iteration 4 (deputy exec-8f8aa9c0): iteration 3 measured the
                     // row at y 185-233 (master 244-292 = +59 dp) — the spacer is measured
                     // accordingly; Delete is the master's OUTLINED secondary.
-                    Spacer(Modifier.height(83.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PdfSignerButton(text = stringResource(R.string.ps_action_delete), onClick = onDelete, modifier = Modifier.width(142.dp), style = de.ii.pdfsigner.ui.chrome.PdfSignerButtonStyle.Outlined)
-                        PdfSignerButton(text = stringResource(R.string.ps_action_done), onClick = onDone, modifier = Modifier.width(142.dp))
+                    val cancel = onCancel
+                    if (cancel == null) {
+                        Spacer(Modifier.height(83.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PdfSignerButton(text = stringResource(R.string.ps_action_delete), onClick = onDelete, modifier = Modifier.width(142.dp), style = de.ii.pdfsigner.ui.chrome.PdfSignerButtonStyle.Outlined)
+                            PdfSignerButton(text = stringResource(R.string.ps_action_done), onClick = onDone, modifier = Modifier.width(142.dp))
+                        }
+                    } else {
+                        // FR-4 (S04b_cancel landscape master): three full-width stacked
+                        // pills x592 w292, y204/264/324 (12 gaps), ends y372 — 43dp
+                        // spacer (204 = 244 - 40 + the accepted 83dp rhythm minus the
+                        // row's own shift).
+                        Spacer(Modifier.height(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.landscapeSpacer))
+                        Column(verticalArrangement = Arrangement.spacedBy(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.landscapeStackGap)) {
+                            PdfSignerButton(
+                                text = stringResource(R.string.ps_action_cancel),
+                                onClick = cancel,
+                                modifier = Modifier.width(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.landscapePillWidth),
+                                style = de.ii.pdfsigner.ui.chrome.PdfSignerButtonStyle.Outlined,
+                            )
+                            PdfSignerButton(
+                                text = stringResource(R.string.ps_action_delete),
+                                onClick = onDelete,
+                                modifier = Modifier.width(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.landscapePillWidth),
+                                style = de.ii.pdfsigner.ui.chrome.PdfSignerButtonStyle.Outlined,
+                            )
+                            PdfSignerButton(
+                                text = stringResource(R.string.ps_action_done),
+                                onClick = onDone,
+                                modifier = Modifier.width(de.ii.pdfsigner.ui.theme.S04bCancelDimensions.landscapePillWidth),
+                            )
+                        }
                     }
                 }
             }
