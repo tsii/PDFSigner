@@ -32,7 +32,16 @@ class SignaturePlacementInput(
     private val controller: SignaturePlacementController,
 ) {
 
-    private val gestureDetector = GestureDetector(context, PlacementGestureListener())
+    private val gestureDetector = GestureDetector(context, PlacementGestureListener()).apply {
+        // FR-1 fix (found via the L2 salvage debugging): SimpleOnGestureListener
+        // implements OnDoubleTapListener, so the detector ran double-tap detection:
+        // a drag starting at the placing tap's position within DOUBLE_TAP_TIMEOUT
+        // was classified as a double tap — every MOVE went to onDoubleTapEvent
+        // (no-op) and onScroll NEVER fired ("place then immediately adjust" died).
+        // Placement mode has no double-tap semantic (a second tap = another insert,
+        // via onSingleTapUp, which fires regardless) — detection is disabled.
+        setOnDoubleTapListener(null)
+    }
     private val scaleDetector = ScaleGestureDetector(context, PlacementScaleListener())
 
     /**
