@@ -184,3 +184,4 @@ find / -name pdfbox-3.0.8.jar
 | 2026-12-01T12:30:17Z (source: clock) | Watchdog tick — PAUSED on client decision (DR-13 plan presented) | state=PAUSED (explicit, per §4.3a terminal-turn rule); no wake (client gate, not trigger starvation). All books current on 8b1e30d+. |
 | 2026-12-01T12:40:15Z (source: clock) | Watchdog tick — state=PAUSED (client decision pending), log only | Rule 3 applies: no wake while PAUSED. DR-13 plan presented; options a/b/c with the client. |
 | 2026-12-01T12:50:17Z (source: clock) | Watchdog tick — state=PAUSED (client decision pending on the DR-13 plan), log only, no wake | Nothing changed since the last tick; all books current. |
+| 2026-12-01T13:00:16Z (source: clock) | Watchdog tick — state=PAUSED (client decision pending), log only, no wake | No changes; awaiting the client's DR-13 plan decision. |
