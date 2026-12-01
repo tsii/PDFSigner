@@ -70,15 +70,17 @@ class PdfBoxDocumentSource(
         } catch (e: IOException) {
             throw DocumentOpenException("Document at ${uri.value} is not a readable PDF", e)
         }
-        // Best-effort replacement cleanup (lane R-F2-DOCLOSE, deputy exec-14bea20a):
-        // RealDocumentSession.close() closes document.pdf DIRECTLY while
-        // currentDocument still references it, so this close can hit an
-        // already-closed document. On-device the port's PDDocument.close then
-        // throws "Document already closed" (logcat 12-01 10:23:25.086, acc3_a37,
-        // reports/t14r/capture_log.txt), aborting the fresh open -> classified
-        // Corrupt (F2: every re-open after a BACK-release). The NEW document is
-        // already loaded above and must never be sacrificed for the old one's
-        // cleanup — hence tolerant close, failure swallowed.
+        // Defense-in-depth best-effort replacement cleanup (R-F2-DOCLOSE, review loop 1
+        // honest re-labelling): production NEVER reaches this close with a stale handle
+        // — DocumentEngine.openWithOutcome builds a FRESH PdfBoxDocumentSource per open
+        // (DocumentEngine.kt:66), so `currentDocument` is always null here on entry. The
+        // on-device F2 double-close was NOT here (the original lane a2 misdiagnosis): it
+        // was the SECOND RealDocumentSession.close() on the stale DocumentEngine.current
+        // — releaseDocument closes the session without clearing the engine reference —
+        // fixed at the session (closed-flag, DocumentEngine.kt). This runCatching stays
+        // as harmless tolerance for SAME-SOURCE reuse only (JVM witnesses, D-F6-era
+        // wiring): a stale already-closed previous document may never abort a fresh open
+        // (the new document is already loaded above).
         runCatching { currentDocument?.pdf?.close() }
         val document = PdfBoxDocument(uri, pdf)
         currentDocument = document
