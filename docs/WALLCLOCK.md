@@ -42,3 +42,7 @@
 - Gradle: daemon -Xmx4g, kotlin -Xmx3g, workers.max=8, Test maxParallelForks=2. T14R: TWO AVDs (A: open/D-recapture+FR1/2/G/H/N; B: picker/E+FR5/F/C), same APK hash-verified on both, 25-40s settles inside each, staggered, serial fallback on instability.
 - Prep NOW: T14R runner scripts, AVD-B clone+fixtures, density sheet, ACC tooling rehearsal on old SHA (not evidence), SMTP dry-run. Critical-path saving 75-120 min; clean ~23:15Z, realistic 23:45-02:00Z, reserve 03:30Z.
 - Never: L2||L3-app, multi-editor AppGraph, ACC||T14R-final, gates before freeze, delivery before all gates.
+
+## Stability ruling exec-2a0bed42, 2026-12-01T21:19:36Z (after machine crashes #1/#2)
+- **Revert to SERIAL** for the FR chain (overrides the 18:20Z parallelism where host load is implicated): one lane seat at a time; T14R on ONE AVD at a time; sequential Gradle build→install→verify; no concurrent heavy host jobs; enable host memory/swap/kernel-crash logging for the T14R phase; parallelism reconsidered only after a clean serial T14R.
+- Orchestrator transition ruling (logged): the two in-flight API-bound seats (L2 completion, L3-UI instance 1) are allowed to LAND (near-finished, near-zero host load; killing them wastes work); everything after = serial.
