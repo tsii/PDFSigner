@@ -1,4 +1,6 @@
 package de.ii.pdfsigner.ui.screens
+import de.ii.pdfsigner.ui.placeholder.SampleData
+import androidx.compose.ui.unit.dp
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,7 +22,11 @@ import de.ii.pdfsigner.ui.theme.PdfSignerTheme
 enum class PreviewScreen(val id: String) {
     S01("S01"), S02("S02"), S03("S03"), S04("S04"), S04b("S04b"),
     /** DR-4/S04c: the recapture review variant (accepted master `S04c_signature_recapture_{light,dark}.svg`). */
-    S04c("S04c"), S05("S05"), S06("S06"), S07("S07");
+    S04c("S04c"), S05("S05"), S06("S06"), S07("S07"),
+    /** FR-4: S04b + the visible Cancel pill (accepted amendment master `S04b_cancel_*`). */
+    S04bc("S04bc"),
+    /** FR-5: S06 + the 50% placement preview ghost (accepted amendment master `S06_preview_*`). */
+    S06p("S06p");
 
     @Composable
     fun Content() {
@@ -39,6 +45,17 @@ enum class PreviewScreen(val id: String) {
             S05 -> FieldEditorsScreen(requestFieldFocus = true) // OW-60: caret renders as the master shows
             S06 -> FreeTextScreen()
             S07 -> ExportShareScreen()
+            // FR-4 (S04b_cancel): the accepted amendment matching state — Cancel
+            // wired (portrait triple row / landscape stacked pills).
+            S04bc -> SignaturePlacementScreen(onCancel = {}, onDelete = {}, onDone = {})
+            // FR-5 (S06_preview): the accepted amendment matching state — the ghost
+            // at the master's sample rect (x90 y300 220x64), text + caption 50%.
+            S06p -> FreeTextScreen(
+                previewState = FreeTextPreviewState(
+                    offsetX = 90.dp, offsetY = 300.dp, width = 220.dp, height = 64.dp,
+                    text = SampleData.ReceivedThanks, sizePt = SampleData.SampleTextSizePt,
+                ),
+            )
         }
     }
 

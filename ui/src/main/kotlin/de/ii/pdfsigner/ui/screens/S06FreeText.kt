@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.unit.Dp
+import de.ii.pdfsigner.ui.chrome.FreeTextPreviewFrame
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -76,6 +78,14 @@ fun FreeTextScreen(
      * (frame at page offset (54, 160), 220×64).
      */
     itemOverlay: (@Composable BoxScope.() -> Unit)? = null,
+    /**
+     * FR-5 (S06_preview amendment, board-accepted): the placement-preview ghost —
+     * the target rect + text at 50% alpha, drawn ABOVE the scrim so the user sees
+     * where the text will land; after Done the final item appears EXACTLY there
+     * (same anchor/baseline by construction: [FreeTextPreviewFrame] mirrors
+     * [FreeTextItemFrame]). `null` = no preview (the accepted pre-FR-5 states).
+     */
+    previewState: FreeTextPreviewState? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val title = stringResource(R.string.ps_sheet_freetext_title)
@@ -154,10 +164,26 @@ fun FreeTextScreen(
                     }
                 }
             }
+            // FR-5: the preview ghost draws AFTER SheetOverlay = ABOVE its scrim
+            // (S06_preview master: preview above the rgba(0,0,0,0.32) scrim).
+            previewState?.let { p ->
+                Box(Modifier.offset(p.offsetX, p.offsetY).size(p.width, p.height)) {
+                    FreeTextPreviewFrame(text = p.text, sizePt = p.sizePt, modifier = Modifier.fillMaxSize())
+                }
+            }
         },
     )
 }
 
+/** FR-5: the placement-preview ghost's state (target rect + text). */
+data class FreeTextPreviewState(
+    val offsetX: Dp,
+    val offsetY: Dp,
+    val width: Dp,
+    val height: Dp,
+    val text: String,
+    val sizePt: Int,
+)
 /** Default free-text size range in points (the master shows 18 pt; not specified by the masters — open question in reports/T13a.md). */
 val FreeTextSizeRange: ClosedRange<Int> = 6..72
 
