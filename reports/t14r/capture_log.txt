@@ -158,3 +158,4 @@ H-warm-reopen pid=9505 (same=YES)
 H-cold pid=9656 (fresh=YES)
 N-permissions: 0 INTERNET entries (expect 0)
 N-sockets: 0 ESTABLISHED (expect 0)
+3b52ce97b90c1325cdd0dff61cf86f73057db3718147593f00c49dcc86ec17dd  artifacts/redelivery/PDFSigner-release-candidate-ce36c1c.apk
