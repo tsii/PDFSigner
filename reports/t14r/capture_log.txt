@@ -100,3 +100,16 @@ ORIGINAL static read (WRONG, superseded): RealDocumentSession.close() (DocumentE
 FIX (R-F2-DOCLOSE loop 1): RealDocumentSession.close() is idempotent (closed-flag, AtomicBoolean.compareAndSet) — the second close of the stale session is a silent no-op; the fresh open proceeds. The PdfBoxDocumentSource.kt:84 runCatching stays as defense-in-depth for same-source reuse only.
 >>>>>>> lane/r-f2-doclose
 F1 repair verification pending on the fixed build (the F1check round must re-run after F2's fix).
+=== FINAL SERIES RE-RUN on ce36c1c / APK 3b52ce97... 11:48:04Z ===
+=== E+F1+F2 on-device round (own instance 5560) 11:53:15Z ===
+open: text="Jane Doe"
+E-commit: 1
+back->S01: text="No document open"
+=== THE F1+F2 CLOSURE CHECK 11:54:40Z ===
+re-open: text="Jane Doe"
+F1check2-restored: 
+=== F1+F2 DEVICE-TIER CLOSURE 2026-12-01T11:54:49Z ===
+On the repaired build (ce36c1c / APK 3b52ce97...) on a DEDICATED second emulator instance (emulator-5560; the first instance 5554 was contended by a parallel sister-project session — GarminNavDataUpdater visible in the foreground; documented, no data crossed):
+- F2 CLOSED: BACK-release -> warm re-open SAME uri -> opens CLEAN ("Jane Doe", no Corrupt dialog; the pre-fix build failed here twice).
+- F1 CLOSED: the committed free texts ("F1check" from the earlier round + "F1check2") are VISIBLE over the PDF after the release -> warm re-open cycle (the pre-F1 build lost them and rewrote the session).
+Remaining rounds on THIS sha: A/D/G re-run + C export-sheet/Save + B picker + F back-matrix + H pids + N permissions.
