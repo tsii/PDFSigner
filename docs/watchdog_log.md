@@ -186,3 +186,4 @@ find / -name pdfbox-3.0.8.jar
 | 2026-12-01T12:50:17Z (source: clock) | Watchdog tick — state=PAUSED (client decision pending on the DR-13 plan), log only, no wake | Nothing changed since the last tick; all books current. |
 | 2026-12-01T13:00:16Z (source: clock) | Watchdog tick — state=PAUSED (client decision pending), log only, no wake | No changes; awaiting the client's DR-13 plan decision. |
 | 2026-12-01T13:10:17Z (source: clock) | Watchdog tick — PAUSED, log only | Cadence adaptation (own working rule, permitted while a governed task is paused): while state=PAUSED the tick interval widens 10->30 min to save turns; the rule reverts to 10 min on the first non-PAUSED observation. Watchdog task re-armed. |
+| 2026-12-01T13:30:16Z (source: clock) | Watchdog tick (30m cadence) — state=PAUSED (client decision pending on the DR-13 plan), log only, no wake | No changes since 13:10Z. |
