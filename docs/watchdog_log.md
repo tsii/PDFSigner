@@ -207,3 +207,4 @@ find / -name pdfbox-3.0.8.jar
 | 2026-12-01T16:43:57Z (source: clock) | **L2 seat ABORTED (#19) — substantial salvage** | Worktree wt/fr2 holds uncommitted but advanced work: AppGraph/PdfSignerApp/SignaturePlacementController/Input modified + FrPlaceEditWitnessTest new + step log shows gates green (assembleDebug SUCCESSFUL; pin not yet filled). One immediate delta-restart (abort-pattern rule) with a completion brief. |
 | 2026-12-01T16:50:12Z (source: clock) | Watchdog tick — LIVE WORK (L2 delta-restart running), log only | No change. |
 | 2026-12-01T21:00:35Z (source: clock) | Watchdog tick — LIVE WORK (L2 delta-restart), log only | No change. |
+| 2026-12-01T21:04:45Z (source: clock) | L2 restart instance 2 dispatched (exec-ced742ed) after client-side crash dismissed instance 1 (infrastructure abort, not model abort — abort-pattern rule: salvage intact, one fresh completion seat) | Worktree wt/fr2 salvage verified intact (+271 lines, 6-witness test). |
