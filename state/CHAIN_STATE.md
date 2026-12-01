@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | run_id | d-r1-repair-chain |
-| phase | fresh-ACC (integration audit PASSED) |
+| phase | T14R re-validation (fresh ACC PASSED - all 13 screens accepted) |
 | state | READY_ORCHESTRATOR |
 | next approved step | Fresh ACC: emulator captures on main `84545e1` (S04c review variant; landscape S02/S03/S04b per masters; S07a export sheet; portrait regression S02/S03/S04b incl. TopBar fix) → ACC board seats → then single T14R → APK → re-delivery |
 | wake armed | none (this work turn continues the chain directly; a wake is armed at turn end per the no-silent-stop invariant) |
@@ -15,3 +15,4 @@
 |---|---|---|
 | 2026-12-01T05:59:46Z | → READY_ORCHESTRATOR (audit) | R3 merge a22f3ca + books 4f5407e; §4.3a armed 2026-12-01 client authorization; technical artifacts created this turn |
 | 2026-12-01T06:05:07Z (source: clock) | audit PASS → READY_ORCHESTRATOR (ACC phase) | Full battery + smoke green on 4f5407e; cross-lane review clean; next = ACC captures |
+| 2026-12-01T08:42:36Z (source: clock) | ACC PASS (13/13 accepts) -> READY_ORCHESTRATOR (T14R phase) | Reports: reports/ACC_R4_groupA.md, groupB.md, groupC.md; commits 66bb758/ac37155/290e20a/a2c8105 |
