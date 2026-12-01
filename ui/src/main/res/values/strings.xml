@@ -84,7 +84,7 @@
     <string name="ps_export_mode_flattened_caption">Fill baked into pages. Not editable.</string>
     <string name="ps_export_mode_prefilled">Prefilled editable fields</string>
     <string name="ps_export_mode_prefilled_caption">Fields stay editable; ink as annotation.</string>
-    <string name="ps_dialog_export_caption">Saves to device and opens the system share sheet.</string>
+    <string name="ps_dialog_export_caption">Save writes the PDF file. Share opens the share sheet.</string>
     <string name="ps_export_file_name">Export file name</string>
 
     <!-- Empty state (S01) -->
