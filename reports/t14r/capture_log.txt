@@ -122,3 +122,39 @@ D-capture1 sig=e3b0c44298fc1c14
 === Remaining-rounds interim 2026-12-01T11:59:15Z ===
 On THIS sha (ce36c1c / APK 3b52ce97...): A GREEN (open p1, pager+straddle to p2, chrome 0/28 white both rows). F-back-release GREEN (the F1/F2 closure round exercised Browse->BACK->S01 on this build). E+F1+F2 GREEN (11:54Z).
 REMAINING on this sha: D (recapture replace sha evidence; round aborted at a window-service outage on instance 5560 — same instability class as 5554), G (landscape XML bounds), C (share resolver + export-sheet Save pill), B (picker entries), H (pids), N (permissions/sockets). Pre-repair evidence for these flows: D green (sha 8b2be2c round), G green, C top-bar green, N green — but the same-SHA rule requires the final-series re-run.
+D-sheet: text="Draw signature"
+D-sig1=1aa86e4b1dc320ff sheet2: text="Placed signature"
+D-review: text="Your signature" text="Capture new"
+D-sig2=09f4f97bdfd4312c
+G-Sign: bounds="[2311,1002][2393,1051]"
+G-indicator: bounds="[1275,145][1474,191]"
+C-topbar-share: 
+C-topbar-share: 
+C-topbar-share: text="Sharing 1 file"
+C-export-sheet 12:08:12Z:
+text=""
+text="Cancel"
+text="Export"
+text="Fields stay editable; ink as annotation."
+text="Fill baked into pages. Not editable."
+text="Flattened final PDF"
+text="Prefilled editable fields"
+text="Save writes the PDF file. Share opens the share sheet."
+text="Save"
+text="Share..."
+C-save-picker 12:08:26Z:
+text=""
+text="10.59 kB"
+text="14.94 kB"
+text="Downloads"
+text="Files in Downloads"
+text="Nov 30"
+  mCurrentFocus=Window{a9ced43 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}
+B-S01 12:08:54Z: 
+B-S01: text="No document open"
+  mCurrentFocus=Window{223aeb6 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}
+H-warm pid=9505
+H-warm-reopen pid=9505 (same=YES)
+H-cold pid=9656 (fresh=YES)
+N-permissions: 0 INTERNET entries (expect 0)
+N-sockets: 0 ESTABLISHED (expect 0)
