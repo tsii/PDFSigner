@@ -828,9 +828,21 @@ class DocumentSurface @JvmOverloads constructor(
         // signature strokes (8–25 cm/s) all landed far above it, so every stroke
         // rendered near the thin end and the width looked speed-independent.
         // 630 dp/s ≈ 10 cm/s (mid-band: slow deliberate strokes ≈ 300 dp/s → wide,
-        // fast flicks ≈ 2500 dp/s → thin). The S03 preview wedge is NOT affected: it
-        // constructs its own InkParameters at preview scale (AppGraph).
+        // fast flicks ≈ 2500 dp/s → thin). The S03 preview wedge uses the SAME curve
+        // at preview scale (AppGraph.penPreviewInkParameters, FR-6).
         halfWidthSpeed = 630f * resources.displayMetrics.density,
+        // FR-6 (planner exec-89d4eda1, client 2026-12-01): the EXPRESSIVE velocity
+        // curve — thin fast flicks down to 0.22x, slow deliberate strokes up to
+        // 1.90x, the speed->width contrast sharpened by the 1.5 exponent and the
+        // EMA opened to 0.50 (faster width response). Spread ≈2.97x at 3 vs 25 cm/s
+        // (was ≈1.85x). The ink module carries the new min/max/smoothing defaults;
+        // the exponent default stays 1.0, so the app pins the full curve explicitly.
+        // FR-6 curve from the ONE shared source (RV pass-1 P2: no duplicated
+        // literals — the preview factory reads the same object).
+        minWidthRatio = Fr6ExpressiveCurve.minWidthRatio,
+        maxWidthRatio = Fr6ExpressiveCurve.maxWidthRatio,
+        contrastExponent = Fr6ExpressiveCurve.contrastExponent,
+        speedSmoothing = Fr6ExpressiveCurve.speedSmoothing,
     )
 
     private val restoredPaint = Paint().apply {
@@ -954,3 +966,12 @@ class StrokeInputStats(
     /** Wall time of the UP-event commit pass (centreline + transform + hand-off). */
     val totalNanos: Long,
 )
+
+/** FR-6: the ONE source of the expressive velocity curve's shape (RV pass-1 P2, exec-14b75132) — both the pen ([DocumentSurface.penInkParameters]) and the S03 preview ([AppGraph.penPreviewInkParameters]) read it; only the coordinate space differs (px×density vs dp). */
+object Fr6ExpressiveCurve {
+    const val minWidthRatio = 0.22f
+    const val maxWidthRatio = 1.90f
+    const val contrastExponent = 1.5f
+    const val speedSmoothing = 0.50f
+    const val halfWidthSpeedDpPerSec = 630f
+}
