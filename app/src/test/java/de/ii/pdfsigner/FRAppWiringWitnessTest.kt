@@ -295,8 +295,8 @@ class FRAppWiringWitnessTest {
             endMarker = "The selected free-text item's frame",
         )
         assertTrue(
-            "FR-5: FreeTextHost must wire previewState to the AppGraph preview seam; got:\n${host.substring(host.indexOf("FreeTextScreen"))}",
-            host.contains("previewState = graph.freeTextPreviewState()"),
+            "FR-5: FreeTextHost must wire previewState to the AppGraph preview seam AND consume the surface frame (RV pass-1 P2: the ghost follows pan/zoom); got:\n${host.substring(host.indexOf("FreeTextScreen"))}",
+            host.contains("previewState = remember(graph.surfaceFrame) { graph.freeTextPreviewState() }"),
         )
     }
 

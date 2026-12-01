@@ -35,3 +35,7 @@ EMA 0.50, spread 2.97x at 3/25 cm/s, S03 master NOT amended, DR-6 witness 1.8→
   sites + (ii) graph-seam behavioral tests through the exact bound references.
 - Ink module default `contrastExponent` is 1f (ink/Core.kt:26) — the app sets 1.5f
   explicitly in BOTH parameter objects (surface + S03 preview).
+
+## RV pass-1 P2 fixes (exec-14b75132)
+- P2-1: the preview ghost now recomposes on pan/zoom — `previewState = remember(graph.surfaceFrame) { graph.freeTextPreviewState() }` (consumes the frame counter; transient preview-vs-frame divergence during scroll/zoom eliminated).
+- P2-2: the FR-6 curve literals de-duplicated — new `Fr6ExpressiveCurve` (DocumentSurface.kt) is the ONE source (min 0.22 / max 1.90 / exp 1.5 / EMA 0.50 / 630 dp/s); the surface's pen AND the AppGraph preview factory both read it; the surface-side `630f * density` stays at the call site (coordinate-space concern only).

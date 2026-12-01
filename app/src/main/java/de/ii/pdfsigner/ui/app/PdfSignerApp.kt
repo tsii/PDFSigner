@@ -929,7 +929,13 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
         // FR-5 (S06_preview, wiring): the placement-preview ghost — the selected
         // item's target rect + text + size from the AppGraph seam (the SAME geometry
         // the final item overlay renders; null when nothing is selected).
-        previewState = graph.freeTextPreviewState(),
+        // RV pass-1 P2 (exec-14b75132): consume the frame counter so the ghost's dp
+        // offset recomposes on every pan/zoom — while S06 is open, touches outside the
+        // item frame fall through to the surface's pan/zoom regime, so without this
+        // read the ghost would transiently diverge from the item frame
+        // (DocumentStateOverlay reads the same counter; the seam's px -> dp must
+        // follow it).
+        previewState = remember(graph.surfaceFrame) { graph.freeTextPreviewState() },
         pageContent = {
             SurfaceHost(graph)
             DocumentStateOverlay(graph)

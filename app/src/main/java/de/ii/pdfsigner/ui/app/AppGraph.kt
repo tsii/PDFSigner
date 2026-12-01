@@ -913,11 +913,11 @@ class AppGraph internal constructor(
     fun penPreviewInkParameters(): ink.InkParameters = ink.InkParameters(
         baseThickness = penThicknessPt * 160f / 72f,
         color = penColourArgb(),
-        minWidthRatio = 0.22f,
-        maxWidthRatio = 1.90f,
-        contrastExponent = 1.5f,
-        speedSmoothing = 0.50f,
-        halfWidthSpeed = 630f,
+        minWidthRatio = de.ii.pdfsigner.ui.document.Fr6ExpressiveCurve.minWidthRatio,
+        maxWidthRatio = de.ii.pdfsigner.ui.document.Fr6ExpressiveCurve.maxWidthRatio,
+        contrastExponent = de.ii.pdfsigner.ui.document.Fr6ExpressiveCurve.contrastExponent,
+        speedSmoothing = de.ii.pdfsigner.ui.document.Fr6ExpressiveCurve.speedSmoothing,
+        halfWidthSpeed = de.ii.pdfsigner.ui.document.Fr6ExpressiveCurve.halfWidthSpeedDpPerSec,
         roundCaps = false,
     )
 

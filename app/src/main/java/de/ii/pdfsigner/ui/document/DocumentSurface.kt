@@ -837,10 +837,12 @@ class DocumentSurface @JvmOverloads constructor(
         // EMA opened to 0.50 (faster width response). Spread ≈2.97x at 3 vs 25 cm/s
         // (was ≈1.85x). The ink module carries the new min/max/smoothing defaults;
         // the exponent default stays 1.0, so the app pins the full curve explicitly.
-        minWidthRatio = 0.22f,
-        maxWidthRatio = 1.90f,
-        contrastExponent = 1.5f,
-        speedSmoothing = 0.50f,
+        // FR-6 curve from the ONE shared source (RV pass-1 P2: no duplicated
+        // literals — the preview factory reads the same object).
+        minWidthRatio = Fr6ExpressiveCurve.minWidthRatio,
+        maxWidthRatio = Fr6ExpressiveCurve.maxWidthRatio,
+        contrastExponent = Fr6ExpressiveCurve.contrastExponent,
+        speedSmoothing = Fr6ExpressiveCurve.speedSmoothing,
     )
 
     private val restoredPaint = Paint().apply {
@@ -964,3 +966,12 @@ class StrokeInputStats(
     /** Wall time of the UP-event commit pass (centreline + transform + hand-off). */
     val totalNanos: Long,
 )
+
+/** FR-6: the ONE source of the expressive velocity curve's shape (RV pass-1 P2, exec-14b75132) — both the pen ([DocumentSurface.penInkParameters]) and the S03 preview ([AppGraph.penPreviewInkParameters]) read it; only the coordinate space differs (px×density vs dp). */
+object Fr6ExpressiveCurve {
+    const val minWidthRatio = 0.22f
+    const val maxWidthRatio = 1.90f
+    const val contrastExponent = 1.5f
+    const val speedSmoothing = 0.50f
+    const val halfWidthSpeedDpPerSec = 630f
+}
