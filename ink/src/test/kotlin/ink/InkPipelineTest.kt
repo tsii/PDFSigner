@@ -25,22 +25,22 @@ class WidthProfileTest {
 
     @Test
     fun `zero speed gives max width, very high speed approaches min width`() {
-        assertEquals(10f * 1.6f, profile.widthAt(0f), 1e-4f)
-        assertEquals(10f * 0.35f, profile.widthAt(1e9f), 0.05f)
+        assertEquals(10f * 1.90f, profile.widthAt(0f), 1e-4f)
+        assertEquals(10f * 0.22f, profile.widthAt(1e9f), 0.05f)
     }
 
     @Test
     fun `width never leaves the ratio band`() {
         for (v in floatArrayOf(-5f, 0f, 1f, 37.5f, 900f, 5000f, 1e7f, Float.NaN, Float.POSITIVE_INFINITY)) {
             val w = profile.widthAt(v)
-            assertTrue("v=$v -> $w out of band", w in (10f * 0.35f)..(10f * 1.6f))
+            assertTrue("v=$v -> $w out of band", w in (10f * 0.22f)..(10f * 1.90f))
         }
     }
 
     @Test
     fun `halfWidthSpeed is the midpoint of the band`() {
         val mid = profile.widthAt(params.halfWidthSpeed)
-        val expected = 10f * (0.35f + 1.6f) / 2f
+        val expected = 10f * (0.22f + 1.90f) / 2f
         assertEquals(expected, mid, 1e-3f)
     }
 
@@ -182,11 +182,11 @@ class StrokeBuilderTest {
     fun `single sample gives a round dot`() {
         val g = StrokeBuilder.build(listOf(TouchSample(50f, 60f, 0L)), params)
         assertTrue(g.vertexCount >= 8)
-        // dot radius = base * maxRatio / 2 = 8 * 1.6 / 2 = 6.4
-        assertEquals(50f - 6.4f, g.minX, 1e-2f)
-        assertEquals(50f + 6.4f, g.maxX, 1e-2f)
-        assertEquals(60f - 6.4f, g.minY, 1e-2f)
-        assertEquals(60f + 6.4f, g.maxY, 1e-2f)
+        // dot radius = base * maxRatio / 2 = 8 * 1.9 / 2 = 7.6
+        assertEquals(50f - 7.6f, g.minX, 1e-2f)
+        assertEquals(50f + 7.6f, g.maxX, 1e-2f)
+        assertEquals(60f - 7.6f, g.minY, 1e-2f)
+        assertEquals(60f + 7.6f, g.maxY, 1e-2f)
     }
 
     @Test
@@ -236,11 +236,11 @@ class StrokeBuilderTest {
         val g = StrokeBuilder.build(s, params)
         assertTrue(g.polygon.isNotEmpty())
         assertTrue(g.polygon.all { it.isFinite() })
-        // caps may extend at most half the max width (6.4) beyond the endpoints
-        assertTrue(g.minX >= -6.4f - 1e-3f)
-        assertTrue(g.maxX <= 20f + 6.4f + 1e-3f)
-        assertTrue(g.minY >= -6.4f - 1e-3f)
-        assertTrue(g.maxY <= 5f + 6.4f + 1e-3f)
+        // caps may extend at most half the max width (7.6) beyond the endpoints
+        assertTrue(g.minX >= -7.6f - 1e-3f)
+        assertTrue(g.maxX <= 20f + 7.6f + 1e-3f)
+        assertTrue(g.minY >= -7.6f - 1e-3f)
+        assertTrue(g.maxY <= 5f + 7.6f + 1e-3f)
     }
 
     @Test
@@ -261,9 +261,9 @@ class StrokeBuilderTest {
         val p = params.copy(color = 0xFF00FF00.toInt(), baseThickness = 12f)
         val g = StrokeBuilder.build(s, p)
         assertEquals(0xFF00FF00.toInt(), g.color)
-        // max half-width = 12 * 1.6 / 2 = 9.6; stroke cannot be thinner than min
+        // max half-width = 12 * 1.9 / 2 = 11.4; stroke cannot be thinner than min
         val width = g.maxY - g.minY
-        assertTrue(width in (12f * 0.35f)..(12f * 1.6f + 0.5f))
+        assertTrue(width in (12f * 0.22f)..(12f * 1.90f + 0.5f))
     }
 
     @Test

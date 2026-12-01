@@ -22,8 +22,11 @@ src/test/kotlin/ink/InkPipelineTest.kt unit tests (monotonicity, invariants, deg
    drop duplicate timestamps.
 2. **Velocity filter**: raw speed per sample = distance / Δt, fed through an EMA
    (α = `speedSmoothing`); duplicate Δt holds the previous value; touch-down speed is 0.
-3. **Width mapping**: `w(v) = base·(minRatio + (maxRatio−minRatio)/(1 + v/halfWidthSpeed))`
+3. **Width mapping**: `w(v) = base·(minRatio + (maxRatio−minRatio)/(1 + (v/halfWidthSpeed)^contrastExponent))`
    — strictly monotonically decreasing in v (F3: faster = thinner, slower = wider).
+   FR-6: `contrastExponent` (default 1.0 = classic hyperbolic curve; > 1 = larger
+   thin-vs-thick contrast) plus wider default band (0.22–1.90) and faster EMA
+   (`speedSmoothing` 0.50).
 4. **Smoothing**: midpoint quadratic Bézier scheme — input points become control
    points, edge midpoints become on-curve anchors; stroke starts/ends exactly at
    touch-down/lift-off; sampled at ~`curveStepPx` spacing.
