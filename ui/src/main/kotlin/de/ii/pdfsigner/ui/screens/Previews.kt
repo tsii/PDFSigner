@@ -2,6 +2,8 @@ package de.ii.pdfsigner.ui.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import de.ii.pdfsigner.ui.placeholder.PlaceholderInkStroke
+import de.ii.pdfsigner.ui.placeholder.PlaceholderStroke
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -16,7 +18,9 @@ import de.ii.pdfsigner.ui.theme.PdfSignerTheme
 
 /** All screens of the approved masters (S01–S07 + S04b) with their matching-state defaults. */
 enum class PreviewScreen(val id: String) {
-    S01("S01"), S02("S02"), S03("S03"), S04("S04"), S04b("S04b"), S05("S05"), S06("S06"), S07("S07");
+    S01("S01"), S02("S02"), S03("S03"), S04("S04"), S04b("S04b"),
+    /** DR-4/S04c: the recapture review variant (accepted master `S04c_signature_recapture_{light,dark}.svg`). */
+    S04c("S04c"), S05("S05"), S06("S06"), S07("S07");
 
     @Composable
     fun Content() {
@@ -26,6 +30,12 @@ enum class PreviewScreen(val id: String) {
             S03 -> PenSheetScreen()
             S04 -> SignatureCaptureScreen()
             S04b -> SignaturePlacementScreen()
+            S04c -> SignatureCaptureScreen(
+                // Matching state: a STORED signature is shown in the box ("shown as
+                // placed") — the sample capture ink stands in for the saved ink.
+                reviewVariant = true,
+                savedInkContent = { PlaceholderInkStroke(PlaceholderStroke.Capture, Modifier.fillMaxSize()) },
+            )
             S05 -> FieldEditorsScreen(requestFieldFocus = true) // OW-60: caret renders as the master shows
             S06 -> FreeTextScreen()
             S07 -> ExportShareScreen()
