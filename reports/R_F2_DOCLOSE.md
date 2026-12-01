@@ -9,16 +9,16 @@
 ## ROOT CAUSE (CORRECTED — review pass 1, loop 1 of 2)
 - The lane-a2 diagnosis below (kept for the record) MISLOCATED the production double-close:
   `DocumentEngine.openWithOutcome` builds a FRESH `PdfBoxDocumentSource` per open
-  (DocumentEngine.kt:66), so `PdfBoxDocumentSource.currentDocument` is ALWAYS null at
-  `openDocument` entry — the a2 `runCatching` at PdfBoxDocumentSource.kt:73 is a NO-OP in
+  (DocumentEngine.kt:67), so `PdfBoxDocumentSource.currentDocument` is ALWAYS null at
+  `openDocument` entry — the a2 `runCatching` at PdfBoxDocumentSource.kt:84 is a NO-OP in
   production. (Lane-a2 text, superseded: RealDocumentSession.close() closes document.pdf
   directly while the source's currentDocument still references it; the next openDocument
   double-closed the stale handle. True only for SAME-SOURCE reuse, which production never does.)
 - The REAL double-close: `AppGraph.releaseDocument()` (AppGraph.kt:459-462) closes the session
   and nulls its own reference but NEVER clears `DocumentEngine.current`. The next
   `openWithOutcome` loads the NEW document, then runs its own `close()`
-  (DocumentEngine.kt:74 → :92 `current?.close()`) → `RealDocumentSession.close()` →
-  `document.pdf.close()` (DocumentEngine.kt:132) a SECOND time on the STALE session →
+  (DocumentEngine.kt:83 → :101 `current?.close()`) → `RealDocumentSession.close()` →
+  `document.pdf.close()` (DocumentEngine.kt:158) a SECOND time on the STALE session →
   on-device the port throws "Document already closed" → the fresh open aborts → Corrupt.
   F2 would still reproduce on device with the a2 fix alone (review pass-1 P0).
 - Fix (loop 1, chosen minimal + production-true): `RealDocumentSession.close()` is idempotent
@@ -28,7 +28,7 @@
   engine-local (no shared-file AppGraph change), protects all callers (engine close,
   onDestroy, release), and the stale reference itself is benign — only the engine reads
   `DocumentEngine.current` (verified: no other reader in app/src/main). The a2
-  `runCatching` at PdfBoxDocumentSource.kt:73 stays as harmless defense-in-depth for
+  `runCatching` at PdfBoxDocumentSource.kt:84 stays as harmless defense-in-depth for
   same-source reuse only, with an HONEST comment (fresh-source-per-open makes it a no-op
   in production).
 
@@ -39,7 +39,7 @@
    does NOT throw in this environment. The throw was proven ON-DEVICE (logcat
    "Document already closed", 12-01 10:23:25.086, acc3_a37, reports/t14r/capture_log.txt line 91).
    Strategy adjusted per restart brief: pin the FIX SEMANTICS, disclose the tier split honestly.
-3. [x] Repair at PdfBoxDocumentSource.kt:73 (deputy exec-14bea20a): replacement cleanup now
+3. [x] Repair at PdfBoxDocumentSource.kt:84 (deputy exec-14bea20a): replacement cleanup now
    `runCatching { currentDocument?.pdf?.close() }` — tolerant of an already-closed previous
    document; comment cites exec-14bea20a + the on-device logcat evidence. No other source changes.
 4. [x] Witness `app/src/test/java/de/ii/pdfsigner/RF2DocloseWitnessTest.kt` (3 tests, tier split
@@ -55,16 +55,16 @@
 
 ## LOOP 1 (review pass 1 FAIL, P0/P1 + P2/P3 — fix on the pinned findings)
 7. [x] Review pass 1 verdict accepted verbatim (loop 1 of 2): P0 — the a2 runCatching at
-   PdfBoxDocumentSource.kt:73 is a NO-OP in production (fresh source per open, engine :66);
+   PdfBoxDocumentSource.kt:84 is a NO-OP in production (fresh source per open, engine :66);
    the real double-close is the stale `DocumentEngine.current` (releaseDocument never
-   clears it) being re-closed by the engine's own `close()` on the next open (:74 → :92 →
-   DocumentEngine.kt:132). P1 — witnesses didn't exercise the production path. P2 —
+   clears it) being re-closed by the engine's own `close()` on the next open (:83 → :101 →
+   DocumentEngine.kt:158). P1 — witnesses didn't exercise the production path. P2 —
    root-cause docs mislocate the double-close at line 73. P3 — abort-ledger mismatch.
 8. [x] P0 FIX (DocumentEngine.kt): `RealDocumentSession.close()` idempotent — closed-flag
    `AtomicBoolean.compareAndSet` guards the whole release (renderer shutdown + pfd +
    engine document); second+ closes are silent no-ops. Honest comment at the engine's
-   `close()` call site (:74) and an honest re-labelling of the retained a2 `runCatching`
-   (PdfBoxDocumentSource.kt:73: defense-in-depth for same-source reuse only, NOT the
+   `close()` call site (:83) and an honest re-labelling of the retained a2 `runCatching`
+   (PdfBoxDocumentSource.kt:84: defense-in-depth for same-source reuse only, NOT the
    production path). Fix choice defended above (step 8 ↔ ROOT CAUSE section): engine-local,
    production-true, protects every double-close caller, no shared-file AppGraph change.
 9. [x] P1 WITNESSES REWRITTEN production-true (RF2DocloseWitnessTest, now 5 tests, Robolectric

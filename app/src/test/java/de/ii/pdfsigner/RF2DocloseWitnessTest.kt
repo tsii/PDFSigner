@@ -33,11 +33,11 @@ import org.robolectric.annotation.Config
  * (AppGraph.kt:459-462) closes the session and nulls ITS OWN reference but never
  * clears `DocumentEngine.current` — the engine keeps the stale, already-closed
  * session. The next `DocumentEngine.openWithOutcome` builds a FRESH
- * `PdfBoxDocumentSource` per open (DocumentEngine.kt:66 — so the lane-a2 fix at
+ * `PdfBoxDocumentSource` per open (DocumentEngine.kt:67 — so the lane-a2 fix at
  * PdfBoxDocumentSource.kt:73 was a NO-OP in production: `currentDocument` is
  * always null there on entry), loads the NEW document, then runs its own
- * `close()` (DocumentEngine.kt:74 → :92 `current?.close()`) →
- * `RealDocumentSession.close()` → `document.pdf.close()` (DocumentEngine.kt:132)
+ * `close()` (DocumentEngine.kt:83 → :101 `current?.close()`) →
+ * `RealDocumentSession.close()` → `document.pdf.close()` (DocumentEngine.kt:158)
  * a SECOND time on the STALE session → on-device the port throws
  * "Document already closed" → the fresh open aborts → classified Corrupt
  * (logcat 12-01 10:23:25.086, acc3_a37, reports/t14r/capture_log.txt).
@@ -147,7 +147,7 @@ class RF2DocloseWitnessTest {
         session.close()
 
         // (2) Exactly what the next openWithOutcome does to that stale reference
-        // (DocumentEngine.kt:74 → :92 `current?.close()`): the session is closed a
+        // (DocumentEngine.kt:83 → :101 `current?.close()`): the session is closed a
         // SECOND time. Pre-fix this re-ran `document.pdf.close()` — the on-device
         // "Document already closed" throw that aborted the fresh open (F2). The
         // closed-flag must make it a silent no-op.
