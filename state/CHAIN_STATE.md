@@ -23,3 +23,4 @@
 | 2026-12-01T12:30:17Z (source: clock) | PAUSED — awaiting client decision on the DR-13 next-version plan (presented; options a/b/c) | No work dispatched until the client's go; the watchdog continues log-only ticks. |
 | 2026-12-01T14:05:00Z (source: clock, est.) | PAUSED -> READY_ORCHESTRATOR: client lifted the gate (5 new feature requests FR-1..FR-5); Kimi planner seat running | next approved step: implement the planner's chain |
 | 2026-12-01T14:42:40Z (source: clock) | FR-6 added (client): widen the velocity width contrast; planner amend-dispatch dispatched | chain continues |
+| 2026-12-01T15:47:13Z (source: clock) | READY_ORCHESTRATOR — FR chain active (L1 review + ACC-amendment delta restart running) | next: L1 verdict → merge → L1.5 (FR-6 ink contrast) → L2 (FR-1/2) → L3 (FR-4/5 visuals) → audit+ACC → T14R → APK → re-delivery |
