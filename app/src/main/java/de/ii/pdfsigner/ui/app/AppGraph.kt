@@ -183,6 +183,27 @@ class AppGraph internal constructor(
         private set
     val signaturePlacements = mutableStateListOf<SignaturePlacement>()
 
+    /**
+     * FR-1/FR-2 (client 2026-12-01): the committed list index of the placement whose
+     * S04b edit draft is active — `null` when the current S04b session is a NEW draft
+     * (the classic insert flow), non-null while an EXISTING finalized placement is
+     * being re-edited. Done REPLACES this index (never appends); Delete removes
+     * exactly this index (index-based — value-based deletion would kill identical
+     * duplicates); Cancel/Back rolls the edit back (the original placement object
+     * survives at this index) or discards the new draft.
+     */
+    var editingPlacementIndex: Int? by mutableStateOf(null)
+        private set
+
+    /**
+     * FR-2: the ORIGINAL placement object of the active edit (rollback source for
+     * [cancelPlacementEdit]); `null` for a new draft. The list itself is NOT mutated
+     * while the draft runs — the original stays committed at [editingPlacementIndex]
+     * until Done/Delete — so the rollback is a defensive restore-by-index.
+     */
+    var editingPlacementOriginal: SignaturePlacement? by mutableStateOf(null)
+        private set
+
     /** The S04 capture surface (detached; every event runs the T4b ink path). */
     val captureSurface: DocumentSurface = DocumentSurface(appContext).apply {
         penAlwaysActiveForCapture()
@@ -759,7 +780,7 @@ class AppGraph internal constructor(
         surface.deactivatePen()
         surface.touchRouter = null
         surface.onSingleTap = null
-        activePlacement = null
+        discardPlacementEdit() // FR-2: never leak a S04b draft across document switches
         freeTextDragPreview = null
         mode = AppMode.Browse
     }
@@ -797,6 +818,11 @@ class AppGraph internal constructor(
     }
 
     fun exitToBrowse() {
+        // FR-2: leaving S04b by ANY path (Back, Cancel, Done, Delete) discards the
+        // controller's draft and the edit bookkeeping — Back therefore ROLLS BACK an
+        // existing edit (the committed list was never mutated during the draft, so
+        // the original placement survives at its index) and discards a new draft.
+        discardPlacementEdit()
         selectedTool = null
         // OW-93: the sheet's name edit lives ONLY while the sheet is open — S07 re-entry
         // re-derives the suggestion (enterExportShare); the S02 top-bar share keeps the
@@ -966,29 +992,92 @@ class AppGraph internal constructor(
     }
 
     private fun beginPlacement(signature: SavedSignature) {
+        // FR-2: a fresh placement session is a NEW draft — never an edit (defensive;
+        // the edit bookkeeping is cleared on every SignPlace exit anyway).
+        editingPlacementIndex = null
+        editingPlacementOriginal = null
         placementController.use(signature)
         activePlacement = null
         enterMode(AppMode.SignPlace)
     }
 
-    /** S04b Done: finalize the active placement into the contract state. */
+    /**
+     * FR-2: discards the S04b draft (the controller's unfinalized placement) and the
+     * edit bookkeeping — every exit from SignPlace runs through here (Done, Delete,
+     * Cancel, Back), so the machine can never leak a stale draft into the next
+     * session (a leftover `Phase.Placing` would block the next tap-insert).
+     */
+    private fun discardPlacementEdit() {
+        if (placementController.phase is SignaturePlacementController.Phase.Placing) {
+            placementController.deleteActive()
+        }
+        editingPlacementIndex = null
+        editingPlacementOriginal = null
+        activePlacement = null
+    }
+
+    /** S04b Done: finalize the active placement into the contract state.
+     *
+     * FR-2: while an EXISTING placement is re-edited (tap on a finalized signature →
+     * S04b), Done REPLACES the committed list entry at its tracked index — the list
+     * count and every other placement's index are preserved. A new draft still
+     * appends. The finalized placement carries its OWN ink snapshot throughout
+     * (FR-3: `copy` retains it — NEVER re-stamped on move/rescale).
+     */
     fun finalizePlacement() {
         val placement = placementController.activePlacement
         if (placement != null) {
             val finalized = placementController.finalize()
-            signaturePlacements.add(finalized)
+            val editIndex = editingPlacementIndex
+            if (editIndex != null && editIndex in signaturePlacements.indices) {
+                signaturePlacements[editIndex] = finalized
+            } else {
+                signaturePlacements.add(finalized)
+            }
+            editingPlacementIndex = null
+            editingPlacementOriginal = null
             rebuildDocState()
         }
         activePlacement = null
         exitToBrowse()
     }
 
-    /** S04b Delete: discard the active placement. */
+    /** S04b Delete: discard the active placement.
+     *
+     * FR-2: while an EXISTING placement is re-edited, Delete removes exactly that
+     * committed list entry — BY INDEX (value-based deletion would kill an arbitrary
+     * one of two structurally identical placements). A new draft just discards (the
+     * committed list is untouched).
+     */
     fun deleteActivePlacement() {
         if (placementController.phase is SignaturePlacementController.Phase.Placing) {
             placementController.deleteActive()
         }
+        val editIndex = editingPlacementIndex
+        if (editIndex != null && editIndex in signaturePlacements.indices) {
+            signaturePlacements.removeAt(editIndex)
+            editingPlacementIndex = null
+            editingPlacementOriginal = null
+            rebuildDocState()
+        }
         activePlacement = null
+        exitToBrowse()
+    }
+
+    /**
+     * FR-4 (semantics only; the visible Cancel button is the visual lane's): the
+     * internal cancel path of a S04b session. A NEW draft is discarded (nothing was
+     * committed); an EXISTING placement's edit is ROLLED BACK — the original
+     * placement object is restored at its index (the list was never mutated during
+     * the draft, so the document state is exactly what it was before the tap).
+     */
+    fun cancelPlacementEdit() {
+        val editIndex = editingPlacementIndex
+        val original = editingPlacementOriginal
+        if (editIndex != null && original != null && editIndex in signaturePlacements.indices) {
+            signaturePlacements[editIndex] = original
+        }
+        discardPlacementEdit()
         exitToBrowse()
     }
 
@@ -1024,6 +1113,19 @@ class AppGraph internal constructor(
                 return true
             }
         }
+        // FR-1 (client 2026-12-01): a tap on a FINALIZED signature placement re-enters
+        // S04b with THAT placement active — exactly like the tap-on-free-text
+        // re-entry above. The hit order is binding: free texts FIRST (OW-88, above,
+        // untouched), then the TOPMOST placement (the LAST list match — the list
+        // order is the draw order), BEFORE tools/fields. The hit rect is the
+        // placement's OWN ink-snapshot bounds ([SignatureGeometry.placedBounds] on
+        // `placement.ink` — activePlacementBounds-style geometry) mapped through the
+        // single transform (OW-9); an ink-less legacy placement has no bounds and is
+        // never hit (fail-closed — it stays browse-only, warned, export-refused).
+        hitPlacement(hit)?.let { (index, tappedPlacement) ->
+            editPlacement(index, tappedPlacement)
+            return true
+        }
         // Free-text tool armed (and the tap NOT on an existing item): the tap places
         // a new item (D-F4 tap-to-place).
         if (selectedTool == DocumentTool.Text) {
@@ -1055,6 +1157,62 @@ class AppGraph internal constructor(
                 hit.user.x >= w.rect.left && hit.user.x <= w.rect.right &&
                 hit.user.y >= w.rect.bottom && hit.user.y <= w.rect.top
         }
+    }
+
+    /**
+     * FR-1: the tapped screen position's placement hit-test (pure lookup — no state
+     * change). Returns the (index, placement) of the TOPMOST placement under the
+     * tap — the LAST list match, the list order being the draw order — or null.
+     * Bounds: the placement's OWN ink-snapshot rendered bounds in user space
+     * ([SignatureGeometry.placedBounds]) with its four corners mapped through the
+     * single transform (OW-9) into an axis-aligned screen rect (flip-safe). Only
+     * placements on the tapped page participate; ink-less legacy placements have
+     * no geometry and are never hit.
+     */
+    private fun hitPlacement(hit: PageHit): Pair<Int, SignaturePlacement>? {
+        val transform = surface.surfaceTransform ?: return null
+        val (sx, sy) = transform.userToScreen(hit.page, hit.user)
+        var result: Pair<Int, SignaturePlacement>? = null
+        signaturePlacements.forEachIndexed { index, placement ->
+            if (placement.page != hit.page) return@forEachIndexed
+            val ink = placement.ink ?: return@forEachIndexed // fail-closed: no ink, no hit
+            val bounds = SignatureGeometry.placedBounds(ink, placement)
+            var minX = Float.MAX_VALUE
+            var minY = Float.MAX_VALUE
+            var maxX = -Float.MAX_VALUE
+            var maxY = -Float.MAX_VALUE
+            for (corner in listOf(
+                PdfPoint(bounds.left, bounds.bottom),
+                PdfPoint(bounds.right, bounds.bottom),
+                PdfPoint(bounds.right, bounds.top),
+                PdfPoint(bounds.left, bounds.top),
+            )) {
+                val (cx, cy) = transform.userToScreen(placement.page, corner)
+                if (cx < minX) minX = cx
+                if (cx > maxX) maxX = cx
+                if (cy < minY) minY = cy
+                if (cy > maxY) maxY = cy
+            }
+            if (sx >= minX && sx <= maxX && sy >= minY && sy <= maxY) {
+                result = index to placement // keep the LAST match: topmost wins
+            }
+        }
+        return result
+    }
+
+    /**
+     * FR-1/FR-2: re-seeds S04b from the tapped, ALREADY COMMITTED placement — the
+     * controller's draft IS that placement (its OWN ink snapshot, FR-3 — never the
+     * live store), and the edit bookkeeping ([editingPlacementIndex] /
+     * [editingPlacementOriginal]) carries the committed list index + the original
+     * object for Done-replace / Delete-by-index / Cancel-rollback.
+     */
+    private fun editPlacement(index: Int, placement: SignaturePlacement) {
+        editingPlacementIndex = index
+        editingPlacementOriginal = placement
+        placementController.resume(placement)
+        activePlacement = placement
+        enterMode(AppMode.SignPlace)
     }
 
     private fun openFieldEditor(field: FormField) {

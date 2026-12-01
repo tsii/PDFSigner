@@ -67,6 +67,22 @@ class SignaturePlacementController(
         this.signature = signature
     }
 
+    /**
+     * FR-1/FR-2 (place-edit): reseeds the machine with an ALREADY COMMITTED
+     * placement — tapping a finalized signature in Browse re-enters S04b with THAT
+     * placement active. The placement's OWN ink snapshot ([SignaturePlacement.ink],
+     * FR-3) is the geometry source for every gesture of the edit session — the live
+     * saved signature NEVER participates (no re-stamp: `copy` retained the snapshot
+     * through every committed move/rescale). No clamp is applied: the committed
+     * position/scale are already legal (they were clamped when first placed).
+     * @throws IllegalStateException a draft placement is already active.
+     */
+    fun resume(placement: SignaturePlacement): SignaturePlacement {
+        check(phase is Phase.Idle) { "a placement is already being placed — finalize or delete first" }
+        phase = Phase.Placing(placement)
+        return placement
+    }
+
     var phase: Phase = Phase.Idle
         private set
 
@@ -152,10 +168,12 @@ class SignaturePlacementController(
         require(factor > 0f) { "rescale factor must be > 0, was $factor" }
         val current = requirePlacing()
         check(rescaleBegun) { "beginRescale was not called" }
-        // Guard kept from the pre-FR-3 shape: a placement only exists with a loaded
-        // signature (its ink was stamped at insertAt) — the geometry itself now
-        // comes from the placement's OWN snapshot (activeInk), FR-3.
-        signature ?: error("no saved signature loaded")
+        // FR-2 (place-edit): the geometry comes from the placement's OWN ink snapshot
+        // (FR-3) — an edit-reseeded placement (via [resume]) carries its snapshot and
+        // needs NO loaded saved signature (the live store never participates; it may
+        // even be absent after a cold restore). A placement without a snapshot is
+        // refused loudly (the FR-3 invariant).
+        current.ink ?: error("active placement carries no ink snapshot — FR-3 invariant broken")
         // P2-1: the pinch cannot collapse the ink to invisible or blow it up — the
         // scale band defaults to a mirror of the surface's own zoom band.
         val newScale = (current.scale * factor).coerceIn(minPlacementScale, maxPlacementScale)

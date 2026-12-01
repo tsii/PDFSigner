@@ -443,11 +443,15 @@ internal fun DocumentStateOverlay(graph: AppGraph) {
 
         // Placed signatures (committed ones in browse; the active one in S04b).
         // FR-3: each placement renders its OWN ink snapshot — not the saved signature.
+        // FR-2: while an EXISTING placement's draft edit is active, the ORIGINAL's
+        // browse ink is SUPPRESSED (no double rendering) — only the draft renders.
         val active = graph.activePlacement
-        val drawn = buildList {
-            addAll(graph.signaturePlacements)
-            if (active != null && graph.mode == AppMode.SignPlace) add(active)
-        }
+        val drawn = placementsToDraw(
+            committed = graph.signaturePlacements,
+            active = active,
+            signPlaceMode = graph.mode == AppMode.SignPlace,
+            suppressedIndex = graph.editingPlacementIndex,
+        )
         drawn.forEach { placement ->
             PlacedSignatureInk(graph, placement, transform, density.density)
         }
@@ -625,6 +629,24 @@ internal fun committedValueFontSizeSp(heightDp: Float): Float =
  */
 internal fun freeTextOverlayFontSizeSp(fontSizePt: Float, scalePxPerPt: Float, density: Float): androidx.compose.ui.unit.TextUnit =
     (fontSizePt * scalePxPerPt / density).coerceAtLeast(1f).sp
+
+/**
+ * FR-2 (pure seam — unit-pinned by FrPlaceEditWitnessTest): the placement list the
+ * browse/S04b overlay draws. Every committed placement EXCEPT the one whose draft
+ * edit is active ([suppressedIndex] — no double rendering of an existing placement
+ * while its re-edit draft is live), plus the active draft while S04b is open.
+ */
+internal fun placementsToDraw(
+    committed: List<SignaturePlacement>,
+    active: SignaturePlacement?,
+    signPlaceMode: Boolean,
+    suppressedIndex: Int?,
+): List<SignaturePlacement> = buildList {
+    committed.forEachIndexed { index, placement ->
+        if (index != suppressedIndex) add(placement)
+    }
+    if (active != null && signPlaceMode) add(active)
+}
 
 /** Placed signature ink drawn through the single transform (centreline with widths).
  *

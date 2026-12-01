@@ -330,4 +330,60 @@ class SignaturePlacementControllerTest {
         assertEquals(69f, bounds.bottom, 1e-3f)
         assertEquals(71f, bounds.top, 1e-3f)
     }
+
+    // ------------------------------------------- FR-2: edit reseed (tap-on-placed → S04b)
+
+    /** A committed placement carrying its OWN ink snapshot (the FR-3 shape). */
+    private fun committedWithInk(
+        position: PdfPoint = PdfPoint(50f, 50f),
+        scale: Float = 1f,
+    ): SignaturePlacement = SignaturePlacement(
+        page = 0,
+        position = position,
+        scale = scale,
+        rotationDegrees = 0f,
+        ink = signature.asPlacementInk(),
+    )
+
+    @Test
+    fun resumeReseedsTheMachineFromTheCommittedPlacementOwnSnapshot() {
+        val controller = controller()
+        val committed = committedWithInk()
+        assertEquals(committed, controller.resume(committed))
+        assertEquals(committed, controller.activePlacement)
+        assertTrue(controller.phase is SignaturePlacementController.Phase.Placing)
+
+        // The edit session transforms the draft like a fresh one — and finalize
+        // returns the placement with its OWN ink identity preserved (never re-stamped).
+        controller.moveBy(10f, 5f)
+        val finalized = controller.finalize()
+        assertEquals(PdfPoint(60f, 55f), finalized.position)
+        assertTrue("the snapshot instance rides along unchanged (FR-3)", finalized.ink === committed.ink)
+
+        // Machine reusable: the next resume is legal once Idle again.
+        assertEquals(SignaturePlacementController.Phase.Idle, controller.phase)
+        controller.resume(committedWithInk(PdfPoint(20f, 20f)))
+    }
+
+    @Test
+    fun resumeRejectsWhileADraftIsActive() {
+        val controller = controller()
+        controller.insertAt(transform().screenToUser(80f, 60f)!!)
+        assertThrows(IllegalStateException::class.java) {
+            controller.resume(committedWithInk())
+        }
+    }
+
+    @Test
+    fun pinchOnAResumedEditWorksWithoutALoadedSignature() {
+        // FR-2: an edit-reseeded placement carries its OWN ink (FR-3) — the live saved
+        // signature is NOT required for rescale (it may be absent after a cold
+        // restore); the geometry comes from the placement's snapshot alone.
+        val controller = SignaturePlacementController() // NO use(): no loaded signature
+        controller.resume(committedWithInk())
+        val centre = controller.activePlacement!!.position
+        controller.beginRescale(centre)
+        assertEquals(2f, controller.rescaleBy(2f).scale, 1e-4f)
+        assertEquals(centre, controller.activePlacement!!.position) // centre-anchored
+    }
 }
