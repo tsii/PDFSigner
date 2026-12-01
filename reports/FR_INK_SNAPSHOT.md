@@ -55,7 +55,7 @@ from the placement's snapshot, never the live saved signature.
     W-D no stored signature → placement preserved, `inklessPlacementCount` = 1,
     export refuses with `export_failed:...ink snapshot` warning.
 - [x] S8 — Gates: `:app:testDebugUnitTest :ui:testDebugUnitTest :core:test :ink:test`
-  258/258 (250 baseline + 8 new), 0 failures; `:session:test` 43/43 (35 + 8), 0
+  258/258 (250 baseline + 8 new), 0 failures; `:session:test` 43/43 (33 baseline + 10 new), 0
   failures; `:app:assembleDebug` smoke OK. Commit below.
 
 ## Notes / decisions (evidence)
