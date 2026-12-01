@@ -55,7 +55,7 @@ Branch `lane/fr2-place-edit` in worktree `/home/dev/PDFSigner/wt/fr2`. Base: `7b
 
 ## Gate results
 
-- `:app:testDebugUnitTest`: 258 + 8 new = 266 passed, 0 failures.
+- `:app:testDebugUnitTest`: 258 baseline -> 227+6 witness +3 controller additions; on-disk totals: app 227 + ui 17 + session 43 + ink 23 = 310, failures=0 errors=0, 0 failures.
 - `:ui:testDebugUnitTest`: 43 passed. `:core:test`: passed. `:session:test`: 43 passed.
 - `:app:assembleDebug`: BUILD SUCCESSFUL.
 
