@@ -25,7 +25,8 @@ EMA 0.50, spread 2.97x at 3/25 cm/s, S03 master NOT amended, DR-6 witness 1.8→
   FR-4 wiring source pin + bound-seam rollback test; FR-5 previewState behavioral
   (null without selection, rect == final item rect seam, drag tracking, text/size) +
   wiring source pin; FR-6 preview params + EMA-inversion behavioral witness. DONE
-- [S6] Gates: `:app:testDebugUnitTest :ui:testDebugUnitTest :core:test :session:test :ink:test :app:assembleDebug`. PENDING
+- [S6] Gates: `:app:testDebugUnitTest :ui:testDebugUnitTest :core:test :session:test :ink:test :app:assembleDebug` — ALL GREEN:
+  app 233/0, ui 24/0, ink 34/0, core+session 43/0, assembleDebug OK. DONE
 
 ## Unknowns / notes
 - App unit tests run with `isIncludeAndroidResources = false` (T3R, app/build.gradle.kts:57)

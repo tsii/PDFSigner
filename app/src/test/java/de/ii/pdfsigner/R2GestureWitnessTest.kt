@@ -333,7 +333,7 @@ class R2GestureWitnessTest {
     // ------------------------------------------------------------------ DR-6: velocity band
 
     @Test
-    fun `DR-6 - the surface's half-speed is density-normalised into the signing band`() {
+    fun `DR-6 - the wired pen carries the FR-6 expressive curve at the density-normalised half-speed`() {
         val density = appContext.resources.displayMetrics.density
         val surface = DocumentSurface(appContext)
         val paramsMethod = DocumentSurface::class.java.getDeclaredMethod("penInkParameters")
@@ -345,24 +345,37 @@ class R2GestureWitnessTest {
             params.halfWidthSpeed,
             0.01f,
         )
+        // FR-6 (planner exec-89d4eda1): the expressive velocity curve — pinned from the
+        // PRODUCTION factory (not the module defaults).
+        assertEquals("FR-6 minWidthRatio", 0.22f, params.minWidthRatio, 0.0001f)
+        assertEquals("FR-6 maxWidthRatio", 1.90f, params.maxWidthRatio, 0.0001f)
+        assertEquals("FR-6 contrastExponent", 1.5f, params.contrastExponent, 0.0001f)
+        assertEquals("FR-6 speedSmoothing (EMA)", 0.50f, params.speedSmoothing, 0.0001f)
     }
 
     @Test
-    fun `DR-6 - the physical signing band yields a visible width spread`() {
+    fun `DR-6 - the physical signing band yields the FR-6 visible width spread`() {
         // At density 3.0 (the client device class): the width at a slow deliberate
-        // stroke (3 cm/s) vs a fast flick (25 cm/s) must differ by >= 1.8x — the
-        // velocity semantics the client could not see before the recalibration
-        // (the old default 900 px/s = ~4.7 cm/s put ALL real strokes far above it).
+        // stroke (3 cm/s) vs a fast flick (25 cm/s) must differ by >= 2.8x — the FR-6
+        // expressive curve (min 0.22 / max 1.90 / exponent 1.5 / EMA 0.50) sharpens
+        // the old 1.8x spread to ~2.97x (planner exec-89d4eda1, DR-6 witness amended).
         val density = 3.0f
         val profile = WidthProfile(
-            InkParameters(baseThickness = 10f, halfWidthSpeed = 630f * density),
+            InkParameters(
+                baseThickness = 10f,
+                halfWidthSpeed = 630f * density,
+                minWidthRatio = 0.22f,
+                maxWidthRatio = 1.90f,
+                contrastExponent = 1.5f,
+                speedSmoothing = 0.50f,
+            ),
         )
         fun cmPerSec(cm: Float) = cm * density * 160f / 2.54f // cm/s -> px/s at density
         val slow = profile.widthAt(cmPerSec(3f))
         val fast = profile.widthAt(cmPerSec(25f))
         assertTrue(
-            "slow stroke visibly wider than fast (slow=$slow fast=$fast, ratio=${slow / fast})",
-            slow / fast >= 1.8f,
+            "FR-6: slow stroke visibly wider than fast (slow=$slow fast=$fast, ratio=${slow / fast})",
+            slow / fast >= 2.8f,
         )
     }
 
@@ -373,7 +386,14 @@ class R2GestureWitnessTest {
         // unit battery pins the filter itself; this pins the APP parameter path).
         val density = appContext.resources.displayMetrics.density
         val profile = WidthProfile(
-            InkParameters(baseThickness = 10f, halfWidthSpeed = 630f * density),
+            InkParameters(
+                baseThickness = 10f,
+                halfWidthSpeed = 630f * density,
+                minWidthRatio = 0.22f,
+                maxWidthRatio = 1.90f,
+                contrastExponent = 1.5f,
+                speedSmoothing = 0.50f,
+            ),
         )
         val zeroSpeedWidth = profile.widthAt(0f)
         val nanWidth = profile.widthAt(Float.NaN)
