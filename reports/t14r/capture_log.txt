@@ -24,3 +24,73 @@ FINDINGS (need investigation next turn):
 F1 (P1-suspect) WIP LOSS: after Done(+suspected re-tap)+BACK the app showed S01 EMPTY in-process (same window token); a warm ACTION_VIEW over the EMPTY state re-opened the SAME URI fresh; the persisted free text was NOT restored (cold-restore only) and session.pss was REWRITTEN without it (decode: freeTexts=0; the pre-hand-over session contained it). Same-URI warm hand-over discards committed WIP -> D-F6-class suspect.
 F2 (transient) one Corrupt classification on a valid form.pdf (sha pinned 64b1b1c2 on both sides) during the hand-over; NOT reproduced (cold green, warm green immediately after).
 TODO next: E-visibility re-verify (clean flow), rounds B/C/F/H/N, F1 root-cause.
+=== E re-verify (clean flow) 09:07:25Z
+bounds="[618,981][677,1003]"
+E: DONE committed, text node present = DR-5 visible (XML-exposed)
+=== C: top-bar share 09:08:09Z
+text=""
+text="Bluetooth"
+text="No recommended people to share with"
+text="PDF Signer"
+text="Print"
+text="Sharing 1 file"
+=== C: export sheet (S07a on device) 09:08:36Z
+text=""
+text="1"
+text="E-verify"
+text="Germany"
+text="Go to page:"
+text="Go"
+text="Jane Doe"
+text="Page 1 of 1"
+text=""
+text="1"
+text="E-verify"
+text="Germany"
+text="Go to page:"
+text="Go"
+text="Jane Doe"
+text="Page 1 of 1"
+text="Pen"
+text="Sign"
+=== C: export sheet opened? 09:09:00Z
+text=""
+text="1"
+text="E-verify"
+text="Germany"
+text="Go to page:"
+text="Go"
+text="Jane Doe"
+text="Page 1 of 1"
+text="Pen"
+text="Sign"
+text="Text"
+text="form.pdf"
+=== N: permissions + sockets 09:09:05Z
+    requested permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+0
+0
+N: INTERNET absent + no app sockets = OW-74 re-verified
+f51ae2ae0b40282a74ad84efd551722eb53c7928bda1a40dcf8a11cec9942ecd  app/build/outputs/apk/debug/app-debug.apk
+=== T14R FINAL SERIES on 2b6a046 / APK f51ae2ae... 10:20:22Z ===
+A: 
+A-pager-next: 
+topbar white-px 0 / 28
+band white-px 0 / 28
+A: 
+A-pager-next: 
+A: text="Page 1 of 6"
+A-next: text="Page 2 of 6"
+A-straddle: text="Page 2 of 6"
+topbar white-px 0 / 28
+band white-px 0 / 28
+E-commit: 1
+E-back->S01: text="No document open"
+=== E+F1: warm re-open same URI 10:23:35Z ===
+12-01 10:23:25.086 30204 30221 W DocumentEngine: cannot open document file:///data/local/tmp/form.pdf: Document already closed
+=== F2 REPRODUCED + ROOT-CAUSED 2026-12-01T10:24:17Z ===
+Final-series E+F1 round: free text F1check committed (session bytes contain it) -> BACK -> S01 (designed release) -> warm re-open SAME uri -> "Could not open the document / not a readable PDF" AGAIN (second occurrence = NOT transient).
+logcat: "DocumentEngine: cannot open document file:///data/local/tmp/form.pdf: Document already closed"
+ROOT CAUSE (static, verified): RealDocumentSession.close() (DocumentEngine.kt:125-136) closes document.pdf directly; PdfBoxDocumentSource.currentDocument STILL references the closed document; the next openDocument (PdfBoxDocumentSource.kt:73) calls currentDocument?.pdf?.close() -> DOUBLE CLOSE of the old document -> pdfbox "Document already closed" exception -> openWithOutcome classifies Corrupt. Affects EVERY re-open after a release (warm hand-over AND the SAF picker path over a stale session).
+F1 repair verification pending on the fixed build (the F1check round must re-run after F2's fix).
