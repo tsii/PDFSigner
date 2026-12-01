@@ -214,8 +214,13 @@ class Ow89RecreationGuardWitnessTest {
             .create(null).start().resume()
         val graphA = AppGraphHolder.get(appContext)
         assertTrue(
-            "A: empty graph consumes the launch ACTION_VIEW (Empty -> Loading)",
-            awaitState { graphA.openState is OpenState.Loading },
+            // Consumption = the hand-over left Empty (Loading, or the tier's fast
+            // Failed(Corrupt) when the async open already resolved — no pdfbox-open
+            // reaches Opened at the Robolectric tier). Polling ONLY the transient
+            // Loading state flakes on a pdfbox-warmed JVM (the async open can fail
+            // before the first poll — FR-INK-SNAPSHOT evidence, AaPdfWarmupProbe).
+            "A: empty graph consumes the launch ACTION_VIEW (Empty -> consumed)",
+            awaitState { graphA.openState !is OpenState.Empty },
         )
         controller.pause().stop().destroy()
 
@@ -265,8 +270,9 @@ class Ow89RecreationGuardWitnessTest {
             .create().start().resume()
         controllerC.newIntent(viewIntent(multipagePdfPath))
         assertTrue(
-            "C: onNewIntent starts a fresh open for a different document (Loading)",
-            awaitState { graphC.openState is OpenState.Loading },
+            // Consumption, not the transient Loading value (see scenario A).
+            "C: onNewIntent starts a fresh open for a different document (consumed)",
+            awaitState { graphC.openState !is OpenState.Opened && graphC.openState !is OpenState.Empty },
         )
         controllerC.pause().stop().destroy()
 
@@ -279,14 +285,15 @@ class Ow89RecreationGuardWitnessTest {
         val controllerD = Robolectric.buildActivity(MainActivity::class.java, launchIntent)
             .create(android.os.Bundle()).start().resume()
         val graphD = AppGraphHolder.get(appContext)
-        // The Loading transition is SYNCHRONOUS in openDocument; the explicit loop
-        // (no helper indirection) pins it without a timing window.
-        var dConsumed = graphD.openState is OpenState.Loading
+        // Consumption = the state left Empty (Loading, or the tier's fast
+        // Failed(Corrupt) — the open itself is off-thread and can resolve before
+        // the first poll on a pdfbox-warmed JVM; see scenario A).
+        var dConsumed = graphD.openState !is OpenState.Empty
         val dDeadline = System.currentTimeMillis() + 5000
         while (!dConsumed && System.currentTimeMillis() < dDeadline) {
             shadowOf(Looper.getMainLooper()).idle()
             Thread.sleep(50)
-            dConsumed = graphD.openState is OpenState.Loading
+            dConsumed = graphD.openState !is OpenState.Empty
         }
         assertTrue(
             "D: fresh graph consumes the re-delivered ACTION_VIEW (no savedInstanceState flag; state=${graphD.openState})",

@@ -442,14 +442,14 @@ internal fun DocumentStateOverlay(graph: AppGraph) {
         }
 
         // Placed signatures (committed ones in browse; the active one in S04b).
+        // FR-3: each placement renders its OWN ink snapshot — not the saved signature.
         val active = graph.activePlacement
-        val signature = graph.savedSignature
         val drawn = buildList {
             addAll(graph.signaturePlacements)
             if (active != null && graph.mode == AppMode.SignPlace) add(active)
         }
         drawn.forEach { placement ->
-            PlacedSignatureInk(graph, placement, signature, transform, density.density)
+            PlacedSignatureInk(graph, placement, transform, density.density)
         }
     }
 }
@@ -626,18 +626,22 @@ internal fun committedValueFontSizeSp(heightDp: Float): Float =
 internal fun freeTextOverlayFontSizeSp(fontSizePt: Float, scalePxPerPt: Float, density: Float): androidx.compose.ui.unit.TextUnit =
     (fontSizePt * scalePxPerPt / density).coerceAtLeast(1f).sp
 
-/** Placed signature ink drawn through the single transform (centreline with widths). */
+/** Placed signature ink drawn through the single transform (centreline with widths).
+ *
+ * FR-3: the ink comes from the PLACEMENT's OWN snapshot — never the live saved
+ * signature — so a recapture cannot alter an already placed signature. A legacy
+ * ink-less placement draws nothing (its ink is unknown; export refuses it).
+ */
 @Composable
 private fun BoxScope.PlacedSignatureInk(
     graph: AppGraph,
     placement: SignaturePlacement,
-    signature: de.ii.pdfsigner.ui.document.signature.SavedSignature?,
     transform: de.ii.pdfsigner.ui.document.surface.SurfaceTransform,
     density: Float,
 ) {
-    val sig = signature ?: return
-    val strokes = de.ii.pdfsigner.ui.document.signature.SignatureGeometry.placedStrokes(sig, placement)
-    val ink = Color(AppGraph.SAVED_SIGNATURE_INK)
+    val ink = placement.ink ?: return
+    val strokes = de.ii.pdfsigner.ui.document.signature.SignatureGeometry.placedStrokes(ink, placement)
+    val paint = Color(AppGraph.SAVED_SIGNATURE_INK)
     Canvas(Modifier.fillMaxSize()) {
         strokes.forEach { stroke ->
             val points = stroke.points
@@ -649,7 +653,7 @@ private fun BoxScope.PlacedSignatureInk(
                 val (bx, by) = transform.userToScreen(stroke.page, PdfPoint(b.x, b.y))
                 val width = ((a.width + b.width) / 2f * transform.scale / density).coerceAtLeast(0.5f)
                 drawLine(
-                    ink,
+                    paint,
                     Offset(ax, ay),
                     Offset(bx, by),
                     strokeWidth = width.dp.toPx(),
@@ -781,8 +785,10 @@ private fun BoxScope.PlacementFrameOverlay(graph: AppGraph) {
     @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
     val transform = graph.surface.surfaceTransform ?: return
     val placement = graph.activePlacement ?: return
-    val signature = graph.savedSignature ?: return
-    val bounds = de.ii.pdfsigner.ui.document.signature.SignatureGeometry.placedBounds(signature, placement)
+    // FR-3: the frame tracks the placement's OWN snapshot bounds — never the live
+    // saved signature (a recapture cannot move an active placement's frame).
+    val ink = placement.ink ?: return
+    val bounds = de.ii.pdfsigner.ui.document.signature.SignatureGeometry.placedBounds(ink, placement)
 
     val tl = transform.userToScreen(placement.page, PdfPoint(bounds.left, bounds.top))
     val br = transform.userToScreen(placement.page, PdfPoint(bounds.right, bounds.bottom))

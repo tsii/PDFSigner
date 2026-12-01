@@ -23,6 +23,7 @@ import de.ii.pdfsigner.ui.document.fake.FakeDocumentPages
 import de.ii.pdfsigner.ui.document.fake.FakeTileSource
 import de.ii.pdfsigner.ui.document.signature.FileSignatureStore
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
+import de.ii.pdfsigner.ui.document.signature.asPlacementInk
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -199,9 +200,10 @@ class FreeTextOverlayRenderWitnessTest {
     /** Expected screen bbox of the witness stroke through the single transform (OW-9). */
     private fun expectedInkBox(graph: AppGraph, placement: SignaturePlacement): Rect {
         val transform = graph.surface.surfaceTransform!!
-        val signature = graph.savedSignature!!
+        // FR-3: the placement's OWN ink snapshot is the geometry source (never the
+        // live store) — migrated with the production overlay.
         val strokes = de.ii.pdfsigner.ui.document.signature.SignatureGeometry
-            .placedStrokes(signature, placement)
+            .placedStrokes(placement.ink!!, placement)
         var minX = Float.MAX_VALUE
         var minY = Float.MAX_VALUE
         var maxX = -Float.MAX_VALUE
@@ -291,6 +293,9 @@ class FreeTextOverlayRenderWitnessTest {
                 position = PdfPoint(215f, 225f), // == the stroke's natural centre: scale 1.0 renders it verbatim
                 scale = 1f,
                 rotationDegrees = 0f,
+                // FR-3: the placement carries its OWN ink snapshot (the store's
+                // signature as stamped at insertion).
+                ink = graph.savedSignature!!.asPlacementInk(),
             )
             graph.signaturePlacements.add(placement)
             val view = composeOverlay(graph, density)

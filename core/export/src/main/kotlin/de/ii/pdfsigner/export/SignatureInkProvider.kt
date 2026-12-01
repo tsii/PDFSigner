@@ -9,7 +9,7 @@ import de.ii.pdfsigner.core.InkStroke
  * must not leak into the export lane. This provider is the documented hand-over: the
  * T9 exporter asks it for the already-transformed vector ink of one
  * [SignaturePlacement], and the app's assembly (T13) binds it to
- * `SignatureGeometry.placedStrokes(savedSignature, placement)` (T8, app module) — the
+ * `SignatureGeometry.placement.ink snapshots (PlacementInk)` (T8, app module) — the
  * KDoc there states: the returned [InkStroke]s are in the **target page's user space**
  * with the placement's position/scale/rotation **already baked in**, page re-stamped to
  * [SignaturePlacement.page], widths and base widths scaled by

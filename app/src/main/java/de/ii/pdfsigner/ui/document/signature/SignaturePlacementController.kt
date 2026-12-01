@@ -81,8 +81,11 @@ class SignaturePlacementController(
      * tapping"): [hit] comes from the surface's single transform hit-test
      * (`SurfaceTransform.screenToUser`), so page and position are exactly what the user
      * tapped — page from the hit, position = hit point, `scale = 1.0` (natural size,
-     * OW-1), rotation 0. When page geometry is provided, the position is clamped the
-     * minimal amount so the natural ink bounds stay inside the page's MediaBox (P2-1).
+     * OW-1), rotation 0. **FR-3:** the placement freezes its OWN ink snapshot of the
+     * saved signature at this moment — a later recapture (which replaces the ONE
+     * saved signature) can never alter this placement. When page geometry is provided,
+     * the position is clamped the minimal amount so the natural ink bounds stay inside
+     * the page's MediaBox (P2-1).
      *
      * @throws IllegalStateException no signature loaded, or a placement is already active.
      */
@@ -94,6 +97,9 @@ class SignaturePlacementController(
             position = hit.user,
             scale = 1f,
             rotationDegrees = 0f,
+            // FR-3: stamp the placement's OWN ink snapshot at insertion — the saved
+            // signature's geometry frozen NOW; recapture must not reach back in here.
+            ink = sig.asPlacementInk(),
         )
         phase = Phase.Placing(clampInsidePage(placement))
         return (phase as Phase.Placing).placement
@@ -146,12 +152,15 @@ class SignaturePlacementController(
         require(factor > 0f) { "rescale factor must be > 0, was $factor" }
         val current = requirePlacing()
         check(rescaleBegun) { "beginRescale was not called" }
-        val sig = signature ?: error("no saved signature loaded")
+        // Guard kept from the pre-FR-3 shape: a placement only exists with a loaded
+        // signature (its ink was stamped at insertAt) — the geometry itself now
+        // comes from the placement's OWN snapshot (activeInk), FR-3.
+        signature ?: error("no saved signature loaded")
         // P2-1: the pinch cannot collapse the ink to invisible or blow it up — the
         // scale band defaults to a mirror of the surface's own zoom band.
         val newScale = (current.scale * factor).coerceIn(minPlacementScale, maxPlacementScale)
         val newPosition = rescaleFocus
-            ?.let { SignatureGeometry.anchoredPosition(sig, current, newScale, it) }
+            ?.let { SignatureGeometry.anchoredPosition(activeInk(), current, newScale, it) }
             ?: current.position
         return update(clampInsidePage(current.copy(position = newPosition, scale = newScale)))
     }
@@ -208,9 +217,8 @@ class SignaturePlacementController(
 
     /** The active placement's rendered ink bounds (hit-testing, handle layout). */
     fun placedBounds(): PdfRect {
-        val sig = signature ?: error("no saved signature loaded")
         val placement = requirePlacing()
-        return SignatureGeometry.placedBounds(sig, placement)
+        return SignatureGeometry.placedBounds(activeInk(), placement)
     }
 
     // ------------------------------------------------------------------ internals
@@ -222,6 +230,15 @@ class SignaturePlacementController(
         activePlacement ?: error("no placement is being placed (phase=$phase)")
 
     /**
+     * The active placement's OWN ink snapshot (FR-3) — the geometry source for every
+     * transform in the machine. Unreachable to be null (placements in [Phase.Placing]
+     * are born in [insertAt], which stamps the snapshot), but checked loudly anyway:
+     * a null-ink placement in the machine would mean the FR-3 invariant is broken.
+     */
+    private fun activeInk(): de.ii.pdfsigner.core.PlacementInk =
+        requirePlacing().ink ?: error("active placement carries no ink snapshot — FR-3 invariant broken")
+
+    /**
      * P2-1: shifts the placement the minimal amount that keeps its rendered ink bounds
      * ([SignatureGeometry.placedBounds]) inside the touched page's MediaBox — all four
      * edges (an ink larger than the page clamps to the nearer violated pair,
@@ -230,8 +247,10 @@ class SignaturePlacementController(
      */
     private fun clampInsidePage(placement: SignaturePlacement): SignaturePlacement {
         val rect = pageMediaBox(placement.page) ?: return placement
-        val sig = signature ?: return placement
-        val bounds = SignatureGeometry.placedBounds(sig, placement)
+        // FR-3: the clamp bounds derive from the placement's OWN ink snapshot — the
+        // live saved signature never participates in a placement's geometry.
+        val ink = placement.ink ?: return placement
+        val bounds = SignatureGeometry.placedBounds(ink, placement)
         var dx = 0f
         var dy = 0f
         if (bounds.left < rect.left) dx = rect.left - bounds.left
