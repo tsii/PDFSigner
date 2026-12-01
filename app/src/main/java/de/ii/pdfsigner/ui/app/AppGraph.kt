@@ -464,6 +464,22 @@ class AppGraph internal constructor(
         docState = null
         openUriString = null
         saveShare = null
+        // T14R F1 repair (deputy ruling exec-d6b7dab2): re-arm the WIP restore from
+        // the persisted store before going Empty. The previous open CONSUMED
+        // pendingRestore (onOpened), so after BACK-in-Browse a WARM re-open of the
+        // SAME uri opened fresh and the next persist rewrote session.pss WITHOUT the
+        // WIP (on-device F1: free text lost). Cold-launch parity: a warm same-URI
+        // re-open now rehydrates exactly like a cold start. onOpened's uri match
+        // keeps other documents isolated, and forgetWip() — which CLEARS the store —
+        // still wins: the re-arm loads nothing after it. loadResult(), not the legacy
+        // null-bridge load(): the refuse+inform semantics (UnreadableVersion)
+        // mirror init (OW-6) instead of being conflated with Empty.
+        when (val result = sessionStore.loadResult()) {
+            is de.ii.pdfsigner.session.LoadResult.Loaded -> pendingRestore = result.state
+            de.ii.pdfsigner.session.LoadResult.Empty -> Unit
+            is de.ii.pdfsigner.session.LoadResult.UnreadableVersion ->
+                sessionNotice = "app_session_newer_version:${result.schemaVersion}"
+        }
         openState = OpenState.Empty
         onOpenStateChanged(openState)
     }
