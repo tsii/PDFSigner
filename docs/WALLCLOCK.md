@@ -46,3 +46,8 @@
 ## Stability ruling exec-2a0bed42, 2026-12-01T21:19:36Z (after machine crashes #1/#2)
 - **Revert to SERIAL** for the FR chain (overrides the 18:20Z parallelism where host load is implicated): one lane seat at a time; T14R on ONE AVD at a time; sequential Gradle build→install→verify; no concurrent heavy host jobs; enable host memory/swap/kernel-crash logging for the T14R phase; parallelism reconsidered only after a clean serial T14R.
 - Orchestrator transition ruling (logged): the two in-flight API-bound seats (L2 completion, L3-UI instance 1) are allowed to LAND (near-finished, near-zero host load; killing them wastes work); everything after = serial.
+
+## Stability ruling LIFTED exec-90152f7c, 2026-12-01T21:20:14Z
+- Client-confirmed: the 2 crashes were a FIXED hardware fault; resources increased. exec-2a0bed42 (serial) is LIFTED; the 18:20Z speed ruling exec-9ad16ff2 is the binding load plan again.
+- L2+L3-UI land; batched review -> L3-app -> ONE ACC -> ONE T14R (exactly 2 AVDs, staggered 60-90s, no third) -> APK -> SMTP.
+- Gradle stays workers=8/maxParallelForks=2/heaps 4g-3g (no mid-run retuning). Caution: monitor RAM/CPU/disk + emulator logs during the first concurrent T14R; any anomaly -> halt cleanly, preserve evidence, rerun serially.
