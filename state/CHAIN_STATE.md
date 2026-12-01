@@ -5,7 +5,7 @@
 | run_id | d-r1-repair-chain |
 | phase | T14R re-validation (fresh ACC PASSED - all 13 screens accepted) |
 | state | READY_ORCHESTRATOR |
-| next approved step | Fresh ACC: emulator captures on main `84545e1` (S04c review variant; landscape S02/S03/S04b per masters; S07a export sheet; portrait regression S02/S03/S04b incl. TopBar fix) → ACC board seats → then single T14R → APK → re-delivery |
+| next approved step | T14R FINAL SERIES on the repaired main (F1 merged; all rounds re-run incl. E-verify + back/warm- reopen + C export-sheet/Save + B picker + F back-matrix + H pids + N permissions; F2 retest once) -> APK same SHA (sha256 pin) -> re-delivery via tools/smtp_delivery.py -> client device acceptance |
 | wake armed | none (this work turn continues the chain directly; a wake is armed at turn end per the no-silent-stop invariant) |
 | recorded_at | 2026-12-01T05:59:46Z (source: clock, date -u) |
 | evidence | main = `4f5407e` (git log); harness doc = a57a31f §4.3a v1.18; pause record 2026-11-30T23:50:21Z→2026-12-01T05:51:38Z |
@@ -17,3 +17,4 @@
 | 2026-12-01T06:05:07Z (source: clock) | audit PASS → READY_ORCHESTRATOR (ACC phase) | Full battery + smoke green on 4f5407e; cross-lane review clean; next = ACC captures |
 | 2026-12-01T08:42:36Z (source: clock) | ACC PASS (13/13 accepts) -> READY_ORCHESTRATOR (T14R phase) | Reports: reports/ACC_R4_groupA.md, groupB.md, groupC.md; commits 66bb758/ac37155/290e20a/a2c8105 |
 | 2026-12-01T09:04:13Z (source: clock) | T14R interim booked (DR-4/10/11 on-device green; F1/F2 findings) -> READY_ORCHESTRATOR (T14R continuation) | wake armed |
+| 2026-12-01T10:16:51Z (source: clock) | F1 repair merged -> READY_ORCHESTRATOR (T14R final series) | wake armed |
