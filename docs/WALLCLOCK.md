@@ -36,3 +36,9 @@
 - L2→L3 stay serial (shared interaction/surface files). Review-batch L1.5+L2; ONE ACC + ONE final T14R on the frozen SHA; no per-lane emulator matrices.
 - ETA band (ruling): clean-run 24:00Z; realistic **01:00–04:00Z**; two-strike escalation up to 12–15h from 16:00Z.
 - Autonomy: green reviews/P2-P3/routine abort salvage; REPORT at: L1 verdict (parallel go/no-go), any P0/P1 fail (revised ETA), 2nd-pass escalation, ACC start/result, final-SHA/T14R start, post-delivery APK hash.
+
+## FR chain speed ruling exec-9ad16ff2 (2x RAM), 2026-12-01T21:08:24Z
+- L3 split: L3-UI (:ui only, both amendment visuals, API-pinned onCancel/preview params) starts NOW parallel with L2; L3-app (AppGraph/PdfSignerApp/DocumentSurface + tests) after L2 merge; ONE batched L3 review.
+- Gradle: daemon -Xmx4g, kotlin -Xmx3g, workers.max=8, Test maxParallelForks=2. T14R: TWO AVDs (A: open/D-recapture+FR1/2/G/H/N; B: picker/E+FR5/F/C), same APK hash-verified on both, 25-40s settles inside each, staggered, serial fallback on instability.
+- Prep NOW: T14R runner scripts, AVD-B clone+fixtures, density sheet, ACC tooling rehearsal on old SHA (not evidence), SMTP dry-run. Critical-path saving 75-120 min; clean ~23:15Z, realistic 23:45-02:00Z, reserve 03:30Z.
+- Never: L2||L3-app, multi-editor AppGraph, ACC||T14R-final, gates before freeze, delivery before all gates.

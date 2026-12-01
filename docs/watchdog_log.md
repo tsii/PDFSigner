@@ -208,3 +208,4 @@ find / -name pdfbox-3.0.8.jar
 | 2026-12-01T16:50:12Z (source: clock) | Watchdog tick — LIVE WORK (L2 delta-restart running), log only | No change. |
 | 2026-12-01T21:00:35Z (source: clock) | Watchdog tick — LIVE WORK (L2 delta-restart), log only | No change. |
 | 2026-12-01T21:04:45Z (source: clock) | L2 restart instance 2 dispatched (exec-ced742ed) after client-side crash dismissed instance 1 (infrastructure abort, not model abort — abort-pattern rule: salvage intact, one fresh completion seat) | Worktree wt/fr2 salvage verified intact (+271 lines, 6-witness test). |
+| 2026-12-01T21:08:24Z (source: clock) | Speed ruling applied (2x RAM): L3-UI split dispatched parallel with L2; Gradle tuned; two-AVD T14R planned; prep work authorized | ETA band improves: clean ~23:15Z, realistic 23:45-02:00Z |
