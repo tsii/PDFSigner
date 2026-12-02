@@ -1,0 +1,25 @@
+# FR-9 E2E witness (activated flow ghost==final) — emulator-5560, dark theme, form.pdf
+
+## Flow
+Text tool -> tap page (618,1300) -> S06 opens -> type "FR9witness" -> BACK (IME closes, S06 stays)
+-> GHOST capture (fr9_2_ghost.png) -> Done (fr9_3_final.png) -> tap the committed item (re-activate)
+-> FINAL frame capture (fr9_4_reactivated_frame.png).
+
+## Measurements (ghost filter b-r>8 && b>170 && r<215, crop y1150-1520/1100-1550 x300-1236)
+- GHOST (typing state, before Done)          : bbox [1235,1390] x [615,1075], 7230 px
+- FINAL item frame (re-activated after Done) : bbox [1235,1390] x [615,1075], 7230 px
+- => IDENTICAL rect (same freeTextFrameRectFor seam; the FR-9 rect contract holds on-device)
+
+## Ghost text vs committed Browse text (style/position fidelity)
+- GHOST text line band (EADDFF@50% signature ~ (180,167,205)): rows 1283-1296, x 679-770
+- FINAL black text (Browse overlay, L<100)                  : rows 1285-1297, x 620-710
+- same size/baseline (dy <= 2 px, AA-level); x differs by 60 px = 20 dp = FreeTextFrameGeometry
+  PAD_LEADING_DP (the master's box design: text starts 20 dp inside the box; the committed
+  overlay renders the text at the item anchor = the box's left edge). The accepted FR-9
+  contract (FrGhostWitnessTest: "rect+style equality with Done landing at the ghost rect")
+  is the FRAME-RECT equality above, which holds exactly.
+
+## Note on theme
+Dark theme chosen: the ghost filter isolates the #D0BCFF dashed border (full alpha in BOTH
+the ghost and the re-activated item frame), giving a pixel-identical rect witness. In light
+theme the border is #6750A4 (b=164 < 170) and does not pass the ghost filter.

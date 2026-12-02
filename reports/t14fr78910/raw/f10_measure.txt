@@ -1,0 +1,12 @@
+FR-10a handle-drag (RE-ACTIVATED placement):
+  before ink bbox (np.int64(978), np.int64(1034), np.int64(630), np.int64(768), 1060) dims 56x138 area 7728
+  after  ink bbox (np.int64(968), np.int64(1081), np.int64(630), np.int64(867), 3071) dims 113x237 area 26781
+  area ratio 3.465  (linear h 2.018, w 1.717)
+FR-10b chained pinch (same RE-ACTIVATED placement, closed-loop):
+  after pinch1: bbox (np.int64(956), np.int64(1089), np.int64(612), np.int64(885), 4137) dims 133x273 px 4137  cumulative linear factor vs baseline 1.177
+  after pinch2: bbox (np.int64(948), np.int64(1097), np.int64(587), np.int64(904), 5546) dims 149x317 px 5546  cumulative linear factor vs baseline 1.338
+  after pinch3: bbox (np.int64(936), np.int64(1110), np.int64(565), np.int64(928), 7375) dims 174x363 px 7375  cumulative linear factor vs baseline 1.540
+  after pinch4: bbox (np.int64(919), np.int64(1123), np.int64(535), np.int64(958), 9852) dims 204x423 px 9852  cumulative linear factor vs baseline 1.805
+FR-10c pinch on FRESH placement (regression):
+  before (np.int64(984), np.int64(1026), np.int64(640), np.int64(759), 719) after (np.int64(978), np.int64(1034), np.int64(630), np.int64(768), 1060)
+  dims 42x119 -> 56x138  linear factor 1.333  area ratio 1.546

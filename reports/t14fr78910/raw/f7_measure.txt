@@ -1,0 +1,8 @@
+ghost px on document (page crop): 80082
+ghost bbox in page crop (abs): 631 1090 400 857
+ghost px inside sheet band (y1920-2748): 599
+band bbox: 2391 708
+all band px inside Done-button bounds [708,2391]-[1164,2535]: True (599/599)
+ghost-FILL px on document: 79159 | in sheet band: 53
+GHOST RECT bbox (abs): 930 1090 430 819 px: 55906
+ghost rect bottom 1090 < sheet top 1920: True
