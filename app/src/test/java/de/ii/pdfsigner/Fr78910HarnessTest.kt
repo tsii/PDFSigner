@@ -6,6 +6,17 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import de.ii.pdfsigner.core.InkStroke
 import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.SignaturePlacement
@@ -20,6 +31,7 @@ import de.ii.pdfsigner.saveshare.SaveShareTestSupport
 import de.ii.pdfsigner.ui.app.AppGraph
 import de.ii.pdfsigner.ui.app.AppMode
 import de.ii.pdfsigner.ui.app.OpenedDocument
+import de.ii.pdfsigner.ui.app.PlacementFrameOverlay
 import de.ii.pdfsigner.ui.document.DocumentSurface
 import de.ii.pdfsigner.ui.document.real.RealDocumentSession
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
@@ -39,6 +51,7 @@ import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -60,27 +73,30 @@ import org.robolectric.annotation.Config
  *   page while S06 is open (the S06 fall-through regime) so the selected item's
  *   ghost rect lands in the sheet band; pinned at the ghost PAINT site.
  * - FR-8: after [AppGraph.resizeSelectedFreeText] the NEXT recomposed previewState
- *   carries the new sizePt + the proportionally scaled text style. Production
- *   model: `previewState = remember(graph.surfaceFrame) { freeTextPreviewState() }`
- *   (PdfSignerApp FreeTextHost) — a size change does NOT bump `surfaceFrame`, so the
- *   remembered ghost stays at the OLD size/rect. The test models EXACTLY that
- *   remember semantic at the seam and asserts the recomposed ghost carries the
- *   new size (RED today; green once the invalidation key covers size changes).
+ *   carries the new sizePt + the proportionally scaled text style. RECONCILED
+ *   (2026-12-02, lane/fr-rec): L1 removed the stale `remember(graph.surfaceFrame)`
+ *   cache — FreeTextHost now feeds the ghost via the DIRECT call
+ *   `previewState = graph.freeTextPreviewState()` (PdfSignerApp.kt), so the pin now
+ *   drives that production seam: wiring pin (direct call, no stale key) + the
+ *   recomposed ghost (the fresh seam read) carries new size/rect/style.
  * - FR-9: ghost rect/text geometry == final overlay rect/text style through the
- *   SAME computed seam, in the ACTIVATED (re-edit) flow too. The rect half is a
- *   pure seam compare in the real tap-activation flow; the TEXT-STYLE half is RED:
- *   the ghost renders the master-default 17 sp [de.ii.pdfsigner.ui.chrome
- *   .FreeTextItemTextStyle] while the final overlay scales its style through
- *   [AppGraph.freeTextItemTextPx] — the FreeTextHost wiring must feed the ghost
- *   the seam-computed style.
- * - FR-10: the REAL S04b handle defect — the corner handles of the S04b frame
- *   ([de.ii.pdfsigner.ui.chrome.SignaturePlacementFrame] in ui/chrome/PlacementFrame.kt)
- *   are VISUAL-ONLY today (drawBehind circles, zero pointer input): a real drag
- *   starting ON a corner handle of a re-activated placement must drive the
- *   rescale path ([de.ii.pdfsigner.ui.document.signature.SignaturePlacementController]
- *   .beginRescale/rescaleBy) — today the same drag reaches the MOVE path and the
- *   scale never changes. (The pinch path on a re-activated placement is INTACT and
- *   stays pinned by FrPlaceEditWitnessTest W-EDIT.)
+ *   SAME computed seam, in the ACTIVATED (re-edit) flow too. RECONCILED (2026-12-02,
+ *   lane/fr-rec): the merged fix routes the style through the ONE seam
+ *   [AppGraph.freeTextStyleFor] (feeds BOTH freeTextPreviewState.textStyle and
+ *   FreeTextFrameOverlay) — the pin now asserts VALUE equality with that seam plus
+ *   the composition consumption site (S06 ghost uses p.textStyle), replacing the
+ *   pre-merge `host.contains("textStyle")` name pin (the call-site param moved).
+ * - FR-10: the S04b corner-handle drag on a re-activated placement must drive the
+ *   rescale path ([SignaturePlacementController].beginRescale/rescaleBy) with the
+ *   OPPOSITE corner anchored. RECONCILED (2026-12-02, lane/fr-rec): L2 wired the
+ *   handles as Compose pointerInput hit areas INSIDE PlacementFrameOverlay
+ *   (PlacementFrame.kt PlacementHandleHitArea) — a drag dispatched on the
+ *   DocumentSurface View can never reach them (the pre-merge reproduction did
+ *   exactly that and only exercised the move path). The pin now composes the
+ *   PRODUCTION overlay in a real ComposeView over the same viewport and dispatches
+ *   the drag at the real handle position (the FR10HandleResizeWitnessTest
+ *   discipline), asserting rescale + opposite-corner anchor + FR-1/FR-2
+ *   protection (the committed list untouched).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(shadows = [de.ii.pdfsigner.saveshare.PortAssetsShadow::class])
@@ -400,13 +416,13 @@ class Fr78910HarnessTest {
     /**
      * FR-8: after [AppGraph.resizeSelectedFreeText] (a size change) the NEXT
      * recomposed previewState carries the new sizePt + the proportionally scaled text
-     * style. Production wiring (PdfSignerApp FreeTextHost):
-     * `previewState = remember(graph.surfaceFrame) { graph.freeTextPreviewState() }`
-     * — the ONLY cache key is the surface's frame counter, and a free-text size
-     * change does NOT bump it (only [DocumentSurface.onScrollChanged] does), so the
-     * remembered ghost stays at the OLD size/rect until the next pan/zoom. The test
-     * models EXACTLY that remember semantic at the seam (the composition cannot run
-     * in :app unit tests) and asserts the recomposed ghost carries the new size.
+     * style. RECONCILED (2026-12-02): the production wiring (PdfSignerApp FreeTextHost)
+     * now feeds the ghost via the DIRECT call `previewState = graph.freeTextPreviewState()`
+     * — L1 removed the stale `remember(graph.surfaceFrame)` cache that kept the ghost
+     * at the OLD size until the next pan/zoom. The pin drives that seam: (1) the wiring
+     * pin — the composition must subscribe DIRECTLY (no stale key between the seam
+     * and the ghost), and (2) the recomposed ghost — the fresh seam read — carries
+     * the new size, the resized frame rect and the scaled text style.
      */
     @Test
     fun `FR-8 - after resizeSelectedFreeText the next recomposed ghost carries the new size and scaled text`() {
@@ -414,13 +430,29 @@ class Fr78910HarnessTest {
         graph.placeFreeText(0, PdfPoint(200f, 600f))
         graph.editSelectedFreeText("Resize me")
         assertEquals(AppMode.FreeText, graph.mode)
+        val density = appContext.resources.displayMetrics.density
         val scale = graph.surface.surfaceTransform!!.scale
         val sizeBefore = graph.selectedFreeText!!.effectiveSizePt.toInt()
         val rectBefore = graph.freeTextFrameRectFor(graph.selectedFreeText!!)!!
 
-        // The production ghost cache: value + key as the composition sees them now.
-        val keyBefore = graph.surfaceFrame
-        val ghostBefore = graph.freeTextPreviewState()!!
+        // The PRODUCTION wiring (the composition-level contract; the FRAppWiring
+        // source-pin pattern — no Compose test infrastructure in :app unit tests).
+        val host = sourceBlock(
+            appSource("PdfSignerApp.kt"),
+            startMarker = "private fun FreeTextHost",
+            endMarker = "The selected free-text item's frame",
+        )
+        assertTrue(
+            "FR-8 wiring pin: FreeTextHost must feed the ghost via the DIRECT freeTextPreviewState " +
+                "call (L1's fix; a return to a remember-cached value would re-open the stale-ghost " +
+                "defect — every recomposition must re-read the seam):\n${host.substring(host.indexOf("FreeTextScreen"))}",
+            host.contains("previewState = graph.freeTextPreviewState()"),
+        )
+        assertTrue(
+            "FR-8 wiring pin: the stale remember(graph.surfaceFrame) ghost cache must not come " +
+                "back (a size change does NOT bump the frame counter)",
+            !host.contains("remember(graph.surfaceFrame)"),
+        )
 
         val newSize = (sizeBefore + 6).coerceIn(FreeTextSizeRange.start, FreeTextSizeRange.endInclusive)
         graph.resizeSelectedFreeText(newSize)
@@ -430,15 +462,15 @@ class Fr78910HarnessTest {
             graph.selectedFreeText!!.effectiveSizePt.toInt(),
         )
 
-        // The NEXT recomposed previewState under the PRODUCTION remember semantic:
-        // remember(graph.surfaceFrame) — the cached value survives while the key is
-        // unchanged; only a key change recomputes the seam.
-        val recomposed: de.ii.pdfsigner.ui.screens.FreeTextPreviewState =
-            if (graph.surfaceFrame == keyBefore) ghostBefore else graph.freeTextPreviewState()!!
+        // The NEXT recomposed ghost under the production direct-subscription wiring:
+        // exactly what the composition renders on the next frame — a FRESH seam read
+        // (no cached value survives the resize).
+        val recomposed: de.ii.pdfsigner.ui.screens.FreeTextPreviewState = graph.freeTextPreviewState()!!
 
         assertEquals(
-            "FR-8: the NEXT recomposed ghost must carry the new sizePt (stale remember(graph.surfaceFrame) " +
-                "cache: before=$sizeBefore pt, recomposed=${recomposed.sizePt} pt, item=${graph.selectedFreeText!!.effectiveSizePt.toInt()} pt)",
+            "FR-8: the NEXT recomposed ghost must carry the new sizePt (direct seam read: " +
+                "before=$sizeBefore pt, recomposed=${recomposed.sizePt} pt, " +
+                "item=${graph.selectedFreeText!!.effectiveSizePt.toInt()} pt)",
             newSize,
             recomposed.sizePt,
         )
@@ -446,14 +478,32 @@ class Fr78910HarnessTest {
         // box grows/shrinks with the text em — the SAME seam the final overlay reads).
         val rectAfter = graph.freeTextFrameRectFor(graph.selectedFreeText!!)!!
         assertEquals(
+            "FR-8: the recomposed ghost x must track the resized frame",
+            rectAfter.left / density,
+            recomposed.offsetX.value,
+            0.01f,
+        )
+        assertEquals(
+            "FR-8: the recomposed ghost y must track the resized frame",
+            rectAfter.top / density,
+            recomposed.offsetY.value,
+            0.01f,
+        )
+        assertEquals(
             "FR-8: the recomposed ghost width must track the resized frame",
-            rectAfter.width() / appContext.resources.displayMetrics.density,
+            rectAfter.width() / density,
             recomposed.width.value,
+            0.01f,
+        )
+        assertEquals(
+            "FR-8: the recomposed ghost height must track the resized frame",
+            rectAfter.height() / density,
+            recomposed.height.value,
             0.01f,
         )
         // Proportionally scaled text style: the ghost's text em follows the size
         // change through the SAME computed seam the final overlay renders
-        // ([AppGraph.freeTextItemTextPx] = fontSizePt × transform.scale).
+        // ([AppGraph.freeTextStyleFor] — fontSizePt × transform.scale px → sp).
         val textPxAfter = graph.freeTextItemTextPx(graph.selectedFreeText!!)!!
         assertEquals(
             "FR-8: the final overlay's text em scales with the new size",
@@ -461,14 +511,19 @@ class Fr78910HarnessTest {
             textPxAfter / scale,
             0.05f,
         )
+        assertNotNull(
+            "FR-8: the recomposed ghost carries the seam-computed (non-null) text style",
+            recomposed.textStyle,
+        )
         assertEquals(
-            "FR-8: the recomposed ghost's text em must equal the resized item's (sizePt × scale)",
+            "FR-8: the recomposed ghost's text em must equal the resized item's (the shared " +
+                "freeTextStyleFor seam: fontSizePt × scale)",
             textPxAfter,
-            recomposed.sizePt * scale,
+            recomposed.textStyle!!.fontSize.value * density,
             0.05f,
         )
         // Rect sanity: the base seam really changed with the resize (the ghost's
-        // staleness is a CACHE defect, not a seam defect).
+        // staleness was a CACHE defect, not a seam defect).
         assertTrue("precondition: the resized frame differs from before", rectAfter != rectBefore)
     }
 
@@ -477,11 +532,15 @@ class Fr78910HarnessTest {
     /**
      * FR-9: ghost rect/text geometry == final overlay rect/text style through the
      * SAME computed seam, in the ACTIVATED (re-edit) flow too — not just the
-     * tap-placement flow FR-5 pinned. The rect half is asserted at the pure seam in
-     * the REAL tap-activation flow; the text-style half is RED today: the ghost
-     * renders the master-default 17 sp style while the final overlay scales its
-     * style through [AppGraph.freeTextItemTextPx] — FreeTextHost must feed the ghost
-     * the seam-computed style (source pin: composition-level contract).
+     * tap-placement flow FR-5 pinned. RECONCILED (2026-12-02): the merged fix routes
+     * the style through the ONE seam [AppGraph.freeTextStyleFor] — it feeds BOTH the
+     * ghost ([freeTextPreviewState].textStyle) and the final item overlay
+     * (FreeTextFrameOverlay). The pin asserts (a) rect fidelity at the pure seam in
+     * the real tap-activation flow (unchanged), and (b) VALUE equality of the ghost's
+     * text style with that one seam plus the composition consumption site (the S06
+     * ghost renders p.textStyle) — strictly stronger than the pre-merge
+     * `host.contains("textStyle")` name pin (the FreeTextScreen call-site never
+     * gained a textStyle param; the style moved into the preview state).
      */
     @Test
     fun `FR-9 - in the activated flow the ghost rect and text style equal the final overlay through the same seam`() {
@@ -514,45 +573,129 @@ class Fr78910HarnessTest {
         assertEquals("ghost text == the item's text", selected.item.text, preview.text)
         assertEquals("ghost size == the item's size", selected.item.fontSizePt.toInt(), preview.sizePt)
 
-        // (b) TEXT-STYLE fidelity (RED today): the ghost's text style must come from
-        // the SAME computed seam as the final overlay's — [AppGraph.freeTextItemTextPx]
-        // (fontSizePt × transform.scale) → sp, exactly what FreeTextFrameOverlay feeds
-        // [de.ii.pdfsigner.ui.chrome.FreeTextItemFrame]. Today the ghost paints the
-        // master-default 17 sp [de.ii.pdfsigner.ui.chrome.FreeTextItemTextStyle]
-        // (the ghost call site passes NO text style), so at the current zoom the ghost
-        // text diverges from the final overlay text.
+        // (b) TEXT-STYLE fidelity: the ghost's text style must come from the SAME
+        // computed seam as the final overlay's — [AppGraph.freeTextStyleFor] feeds
+        // BOTH the ghost ([freeTextPreviewState].textStyle) and the final item
+        // overlay (FreeTextFrameOverlay renders `graph.freeTextStyleFor(selected)`).
+        // RECONCILED pin: VALUE equality through the one seam (the pre-merge
+        // `host.contains("textStyle")` name pin went stale — the style moved into the
+        // preview state, no call-site param).
+        val overlayStyle = graph.freeTextStyleFor(selected)!!
         val overlayTextEmPx = graph.freeTextItemTextPx(selected)!!
-        val masterGhostEmPx = 17f * density // FreeTextItemTextStyle.fontSize (the default the ghost paints)
-        val host = sourceBlock(
-            appSource("PdfSignerApp.kt"),
-            startMarker = "private fun FreeTextHost",
-            endMarker = "The selected free-text item's frame",
+        assertNotNull("the ghost carries a computed text style", preview.textStyle)
+        assertEquals(
+            "FR-9: the ghost's text style must equal the final overlay's style through the ONE " +
+                "computed seam ([AppGraph.freeTextStyleFor] feeds both the ghost and the final " +
+                "item overlay)",
+            overlayStyle,
+            preview.textStyle,
+        )
+        assertEquals(
+            "FR-9: the shared style's em equals the overlay's computed em (freeTextItemTextPx)",
+            overlayTextEmPx,
+            preview.textStyle!!.fontSize.value * density,
+            0.01f,
+        )
+        // The composition must actually FEED the ghost the carried style (the paint
+        // site consumes p.textStyle — no default fallback while the state carries one).
+        val ghostPaint = sourceBlock(
+            uiScreensSource("S06FreeText.kt"),
+            startMarker = "previewState?.let",
+            endMarker = "data class FreeTextPreviewState",
         )
         assertTrue(
-            "FR-9: the ghost's text style must be derived through the SAME computed seam as the final " +
-                "overlay's ([AppGraph.freeTextItemTextPx] → sp): today the ghost paints the master-default " +
-                "17 sp (${masterGhostEmPx}px) while the final overlay renders ${overlayTextEmPx}px at the current " +
-                "zoom — FreeTextHost must feed the ghost the seam-computed text style (as FreeTextFrameOverlay " +
-                "does for the final item); got:\n${host.substring(host.indexOf("FreeTextScreen"))}",
-            host.contains("textStyle"),
+            "FR-9: the S06 ghost paint site must render the state's carried text style " +
+                "(textStyle = p.textStyle), not a locally recomputed one",
+            ghostPaint.contains("textStyle = p.textStyle"),
         )
     }
 
-    // ------------------------------------------------------------- FR-10 (visual-only corner handles)
+    // --------------------------------------------- FR-10 (corner-handle rescale)
 
     /**
-     * FR-10: the REAL S04b handle defect — the corner handles of the placement frame
-     * (ui/chrome/PlacementFrame.kt [de.ii.pdfsigner.ui.chrome.SignaturePlacementFrame])
-     * are VISUAL-ONLY today: they are drawn (drawBehind circles at the frame's
-     * corners) but carry NO pointer input, so a handle drag never reaches the rescale
-     * path. The witness drives a REAL drag that starts ON the top-right corner
-     * handle of a RE-ACTIVATED placement (the editPlacement→resume flow) and drags it
-     * outward: the handle pointer input must drive
-     * [de.ii.pdfsigner.ui.document.signature.SignaturePlacementController.beginRescale]
-     * → [rescaleBy] — the placement's scale must grow. Today the same drag reaches
-     * the MOVE path (a drag anywhere moves the draft) and the scale never changes.
-     * (The pinch rescale on a re-activated placement is INTACT — pinned green by
-     * FrPlaceEditWitnessTest W-EDIT.)
+     * The PRODUCTION placement-frame overlay composed in a bare ComponentActivity at
+     * density 3 — the FreeTextOverlayRenderWitnessTest / FR10HandleResizeWitnessTest
+     * discipline: the composed overlay covers the SAME 1080×1920 px viewport the
+     * surface maps into, so a pointer dispatched on the ComposeView at the surface's
+     * screen coordinates lands on the REAL handle hit areas (PlacementFrame.kt
+     * PlacementHandleHitArea — Compose pointerInput elements that a touch dispatched
+     * on the DocumentSurface View can never reach).
+     */
+    private fun composeFrameOverlay(graph: AppGraph): View {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val view = ComposeView(activity)
+        activity.setContentView(view, ViewGroup.LayoutParams(1080, 1920))
+        view.setContent {
+            MaterialTheme {
+                CompositionLocalProvider(LocalDensity provides Density(3f, 1f)) {
+                    Box(Modifier.size((1080 / 3f).dp, (1920 / 3f).dp)) {
+                        PlacementFrameOverlay(graph)
+                    }
+                }
+            }
+        }
+        idleMain()
+        view.measure(
+            View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
+        )
+        view.layout(0, 0, 1080, 1920)
+        idleMain()
+        return view
+    }
+
+    /** The placement's frame rect in SCREEN px (the overlay's own mapping, OW-9):
+     * `[0]=left, [1]=top, [2]=right, [3]=bottom` (screen y-down). */
+    private fun frameRectPx(graph: AppGraph, placement: de.ii.pdfsigner.core.SignaturePlacement): FloatArray {
+        val transform = graph.surface.surfaceTransform!!
+        val ink = placement.ink ?: error("the placement carries no ink snapshot")
+        val bounds = SignatureGeometry.placedBounds(ink, placement)
+        val tl = transform.userToScreen(placement.page, PdfPoint(bounds.left, bounds.top))
+        val br = transform.userToScreen(placement.page, PdfPoint(bounds.right, bounds.bottom))
+        return floatArrayOf(
+            minOf(tl.first, br.first),
+            minOf(tl.second, br.second),
+            maxOf(tl.first, br.first),
+            maxOf(tl.second, br.second),
+        )
+    }
+
+    /** A real single-finger drag on the Compose overlay: DOWN at ([fromX],[fromY]),
+     * MOVEs by ([dx],[dy]) in 8 steps, UP — real Compose pointer dispatch. */
+    private fun dragOnOverlay(view: View, fromX: Float, fromY: Float, dx: Float, dy: Float) {
+        val t0 = SystemClock.uptimeMillis()
+        view.dispatchTouchEvent(MotionEvent.obtain(t0, t0, MotionEvent.ACTION_DOWN, fromX, fromY, 0))
+        val steps = 8
+        for (i in 1..steps) {
+            SystemClock.sleep(16)
+            view.dispatchTouchEvent(
+                MotionEvent.obtain(
+                    t0, SystemClock.uptimeMillis(), MotionEvent.ACTION_MOVE,
+                    fromX + dx * i / steps, fromY + dy * i / steps, 0,
+                ),
+            )
+        }
+        SystemClock.sleep(16)
+        view.dispatchTouchEvent(
+            MotionEvent.obtain(t0, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, fromX + dx, fromY + dy, 0),
+        )
+        idleMain()
+    }
+
+    /**
+     * FR-10: the S04b corner-handle drag on a RE-ACTIVATED placement must drive the
+     * rescale path — [de.ii.pdfsigner.ui.document.signature.SignaturePlacementController]
+     * .beginRescale/rescaleBy — with the OPPOSITE corner anchored. RECONCILED
+     * (2026-12-02): L2 wired the handles as Compose pointerInput hit areas inside
+     * [PlacementFrameOverlay] (PlacementFrame.kt PlacementHandleHitArea) — the
+     * pre-merge reproduction dispatched the drag on the DocumentSurface View (the
+     * handle events can never arrive there; it only exercised the MOVE path). The
+     * pin now composes the PRODUCTION overlay and dispatches a REAL drag starting ON
+     * the top-right corner handle, outward along the frame diagonal: the placement
+     * must RESCALE (not move), the opposite corner must stay anchored, and the
+     * committed list must stay untouched (FR-1/FR-2 protection — the same guard
+     * FR10HandleResizeWitnessTest W-HANDLE-REACT pins). The pinch path on a
+     * re-activated placement stays pinned by FrPlaceEditWitnessTest W-EDIT.
      */
     @Test
     fun `FR-10 - a corner-handle drag on a re-activated placement drives beginRescale-rescaleBy`() {
@@ -565,25 +708,64 @@ class Fr78910HarnessTest {
         assertEquals("the tap re-activated the placement edit", AppMode.SignPlace, graph.mode)
         val before = graph.activePlacement!!
         assertEquals("precondition: the draft starts unscaled", 1f, before.scale, 0.001f)
+        val boundsBefore = SignatureGeometry.placedBounds(before.ink!!, before)
 
-        // The top-right corner handle's REAL screen position (the frame overlay
-        // draws [SignaturePlacementFrame] over the placement's screen bounds; the
-        // handles sit at the box corners — drawHandle(Offset(size.width, 0f), …)).
-        val transform = graph.surface.surfaceTransform!!
-        val bounds = SignatureGeometry.placedBounds(before.ink!!, before)
-        val (hx, hy) = transform.userToScreen(before.page, PdfPoint(bounds.right, bounds.top))
+        // The composed PRODUCTION overlay (the handle hit areas live here).
+        val view = composeFrameOverlay(graph)
 
-        // A REAL drag starting on the handle, outward (away from the placement's
-        // centre): this is the handle pointer input that must rescale the draft.
-        dragFromScreen(graph, sx = hx, sy = hy, dxPx = 140f, dyPx = -100f)
+        // The top-right corner handle's REAL screen position, dragged ~60% of the
+        // frame diagonal OUTWARD (away from the placement's centre — the user's
+        // natural resize gesture on a corner handle).
+        val frame = frameRectPx(graph, before)
+        val diagX = frame[2] - frame[0]
+        val diagY = frame[3] - frame[1]
+        val diag = kotlin.math.sqrt(diagX * diagX + diagY * diagY)
+        val drag = 0.6f * diag
+        dragOnOverlay(
+            view,
+            frame[2], frame[1], // the top-right corner (the hit area centres on it)
+            diagX / diag * drag, -diagY / diag * drag, // outward along the diagonal
+        )
 
         val after = graph.activePlacement
         assertNotNull("the edit session survived the handle drag", after)
         assertTrue(
             "FR-10: a drag on the corner handle must RESCALE the placement (handle pointer input → " +
-                "beginRescale/rescaleBy); the handles are visual-only today — the drag moved the draft " +
-                "(position ${before.position} → ${after!!.position}) and the scale stayed ${after.scale}",
+                "beginRescale/rescaleBy), with the opposite corner anchored — " +
+                "scale ${before.scale} → ${after!!.scale}",
             after.scale > before.scale,
+        )
+        // Corner-anchored scaling from the dragged (screen top-right = user-space
+        // bottom-right) corner: the OPPOSITE user-space (left, top) corner stays put.
+        val boundsAfter = SignatureGeometry.placedBounds(after.ink!!, after)
+        assertEquals(
+            "FR-10: the opposite corner's left stays fixed (corner-anchored rescale)",
+            boundsBefore.left,
+            boundsAfter.left,
+            0.1f,
+        )
+        assertEquals(
+            "FR-10: the opposite corner's top stays fixed (corner-anchored rescale)",
+            boundsBefore.top,
+            boundsAfter.top,
+            0.1f,
+        )
+        assertTrue(
+            "FR-10: the dragged corner moved outward (right: ${boundsBefore.right} → ${boundsAfter.right})",
+            boundsAfter.right > boundsBefore.right,
+        )
+        assertTrue(
+            "FR-10: the dragged corner moved outward (user bottom dropped: " +
+                "${boundsBefore.bottom} → ${boundsAfter.bottom})",
+            boundsAfter.bottom < boundsBefore.bottom,
+        )
+        // FR-1/FR-2 protection: the committed list is untouched while the draft
+        // rescales (Done replaces — the draft never mutates the entry in place).
+        assertEquals(
+            "FR-1/FR-2: the committed placement is untouched while the draft rescales",
+            1f,
+            graph.signaturePlacements[0].scale,
+            0.001f,
         )
     }
 }
