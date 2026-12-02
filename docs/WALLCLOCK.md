@@ -51,3 +51,6 @@
 - Client-confirmed: the 2 crashes were a FIXED hardware fault; resources increased. exec-2a0bed42 (serial) is LIFTED; the 18:20Z speed ruling exec-9ad16ff2 is the binding load plan again.
 - L2+L3-UI land; batched review -> L3-app -> ONE ACC -> ONE T14R (exactly 2 AVDs, staggered 60-90s, no third) -> APK -> SMTP.
 - Gradle stays workers=8/maxParallelForks=2/heaps 4g-3g (no mid-run retuning). Caution: monitor RAM/CPU/disk + emulator logs during the first concurrent T14R; any anomaly -> halt cleanly, preserve evidence, rerun serially.
+
+## FR-7..FR-10 wallclock ruling exec-767dd836, 2026-12-02T08:11:37Z
+- L1 (S06 ghost, serial internally) ∥ L2-diagnostics (read-only outside its own files) parallel; AppGraph/PdfSignerApp edits deferred until L1 merges. L0 = one dedicated seat NOW with fail-before evidence (orchestrator pins 702651c + checks evidence). ONE consolidated DeepSeek review of the integrated diff; ONE ACC pass (S06p light/dark x activated/IME); ONE T14R on the frozen SHA. ETA 12:45-14:45Z (reserve 16:00Z). Reuse AVDs/fixtures; pre-stage captures; no unrelated refactors.
