@@ -1,0 +1,13 @@
+    requested permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+    User 0: ceDataInode=1163 deDataInode=22777 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/de.ii.pdfsigner
+      firstInstallTime=2026-12-02 00:03:47
+      uninstallReason=0
+      overlay paths:
+        /data/resource-cache/com.android.systemui-neutral-dZ7Z.frro
+        /data/resource-cache/com.android.systemui-accent-9LI5.frro
+        /data/resource-cache/com.android.systemui-dynamic-mK1c.frro
