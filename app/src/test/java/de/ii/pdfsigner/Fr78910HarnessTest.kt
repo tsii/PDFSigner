@@ -663,6 +663,11 @@ class Fr78910HarnessTest {
     /** A real single-finger drag on the Compose overlay: DOWN at ([fromX],[fromY]),
      * MOVEs by ([dx],[dy]) in 8 steps, UP — real Compose pointer dispatch. */
     private fun dragOnOverlay(view: View, fromX: Float, fromY: Float, dx: Float, dy: Float) {
+        // Hermetic dispatch: drain any pending main-looper messages left by earlier
+        // tests BEFORE the gesture starts — a mid-gesture message can recompose the
+        // overlay and cancel the running drag coroutine (order-dependence probe
+        // 2026-12-02: Fr10+Fr3 residue, trio repro).
+        idleMain()
         val t0 = SystemClock.uptimeMillis()
         view.dispatchTouchEvent(MotionEvent.obtain(t0, t0, MotionEvent.ACTION_DOWN, fromX, fromY, 0))
         val steps = 8
@@ -736,7 +741,9 @@ class Fr78910HarnessTest {
             after.scale > before.scale,
         )
         // Corner-anchored scaling from the dragged (screen top-right = user-space
-        // bottom-right) corner: the OPPOSITE user-space (left, top) corner stays put.
+        // TOP-right — user y is UP) corner: the OPPOSITE user-space (left, bottom)
+        // corner stays put (same mapping discipline as FR10HandleResizeWitnessTest's
+        // bottom-right drag: screen bottom = user minimum-y).
         val boundsAfter = SignatureGeometry.placedBounds(after.ink!!, after)
         assertEquals(
             "FR-10: the opposite corner's left stays fixed (corner-anchored rescale)",
@@ -745,9 +752,9 @@ class Fr78910HarnessTest {
             0.1f,
         )
         assertEquals(
-            "FR-10: the opposite corner's top stays fixed (corner-anchored rescale)",
-            boundsBefore.top,
-            boundsAfter.top,
+            "FR-10: the opposite corner's bottom stays fixed (corner-anchored rescale)",
+            boundsBefore.bottom,
+            boundsAfter.bottom,
             0.1f,
         )
         assertTrue(
@@ -755,9 +762,9 @@ class Fr78910HarnessTest {
             boundsAfter.right > boundsBefore.right,
         )
         assertTrue(
-            "FR-10: the dragged corner moved outward (user bottom dropped: " +
-                "${boundsBefore.bottom} → ${boundsAfter.bottom})",
-            boundsAfter.bottom < boundsBefore.bottom,
+            "FR-10: the dragged corner moved outward (user top rose: " +
+                "${boundsBefore.top} → ${boundsAfter.top})",
+            boundsAfter.top > boundsBefore.top,
         )
         // FR-1/FR-2 protection: the committed list is untouched while the draft
         // rescales (Done replaces — the draft never mutates the entry in place).
