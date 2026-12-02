@@ -19,6 +19,7 @@ import de.ii.pdfsigner.saveshare.SaveShareTestSupport
 import de.ii.pdfsigner.ui.app.AppGraph
 import de.ii.pdfsigner.ui.app.AppMode
 import de.ii.pdfsigner.ui.app.OpenedDocument
+import de.ii.pdfsigner.ui.chrome.DocumentTool
 import de.ii.pdfsigner.ui.document.DocumentSurface
 import de.ii.pdfsigner.ui.document.real.RealDocumentSession
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
@@ -29,6 +30,7 @@ import java.io.FileInputStream
 import java.nio.file.Files
 import java.nio.file.Path
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -59,6 +61,15 @@ import org.robolectric.annotation.Config
  * - FR-6: the S03 velocity preview builds from [AppGraph.penPreviewInkParameters] —
  *   the SAME expressive curve the wired pen renders — and the schedule's EMA
  *   inversion uses the PARAMETER OBJECT's speedSmoothing (never a hardcoded 0.35).
+ * - FR-7/FR-8/FR-9 (S06 ghost defect round, lane lane/fr7-ghost, planner
+ *   exec-42d47ba0): the ghost never paints inside the sheet's bounds (incl.
+ *   IME-lifted) — pinned over the production :ui sources (overScrim slot before the
+ *   sheet column, clip to the document window); the preview seam recomposes on size
+ *   changes (the stale remember(surfaceFrame) is gone — the direct call subscribes
+ *   through the state reads) carrying the new sizePt + the scaled style; ghost rect ==
+ *   final rect + style equality hold in BOTH flows (fresh tap-placement and
+ *   activated-existing) through the one geometry seam ([AppGraph.freeTextFrameRectFor])
+ *   and the one style seam ([AppGraph.freeTextStyleFor]).
  *
  * App unit tests run without resources (T3R, app/build.gradle.kts) so full-screen
  * Compose composition is infeasible on the JVM; the call-site claims are witnessed by
@@ -226,6 +237,21 @@ class FRAppWiringWitnessTest {
         error("app source $name not found above ${File(".").absolutePath}")
     }
 
+    /**
+     * The PRODUCTION :ui source (FR-7 ghost-round source pins — the app unit tests
+     * run without resources (T3R) so the screen cannot be composed on the JVM; the
+     * slot/z-order claims are pinned over the production sources).
+     */
+    private fun uiSource(path: String): String {
+        var dir: File? = File(System.getProperty("user.dir") ?: ".").absoluteFile
+        while (dir != null) {
+            val candidate = File(dir, "ui/src/main/kotlin/de/ii/pdfsigner/ui/$path")
+            if (candidate.isFile) return candidate.readText()
+            dir = dir.parentFile
+        }
+        error("ui source $path not found above ${File(".").absolutePath}")
+    }
+
     private fun sourceBlock(source: String, startMarker: String, endMarker: String): String {
         val start = source.indexOf(startMarker)
         assertTrue("wiring witness: '$startMarker' not found in the production source", start >= 0)
@@ -295,10 +321,199 @@ class FRAppWiringWitnessTest {
             endMarker = "The selected free-text item's frame",
         )
         assertTrue(
-            "FR-5: FreeTextHost must wire previewState to the AppGraph preview seam AND consume the surface frame (RV pass-1 P2: the ghost follows pan/zoom); got:\n${host.substring(host.indexOf("FreeTextScreen"))}",
-            host.contains("previewState = remember(graph.surfaceFrame) { graph.freeTextPreviewState() }"),
+            "FR-5: FreeTextHost must wire previewState to the AppGraph preview seam; got:\n${host.substring(host.indexOf("FreeTextScreen"))}",
+            host.contains("previewState = graph.freeTextPreviewState()"),
+        )
+        assertTrue(
+            "FR-8 (ghost defect round): the surface-frame consumption must stay (pan/zoom recomposes the ghost)",
+            host.contains("@Suppress(\"UNUSED_EXPRESSION\") graph.surfaceFrame"),
+        )
+        assertFalse(
+            "FR-8: the delivered remember(surfaceFrame) was STALE for text/size edits — resizeSelectedFreeText " +
+                "replaces the selected placement WITHOUT bumping the frame counter; the ghost must recompute " +
+                "through the state reads on EVERY editor change",
+            host.contains("remember(graph.surfaceFrame)"),
         )
     }
+
+    // ------------------------------------------------- FR-7: ghost never paints inside the sheet
+
+    @Test
+    fun `FR-7 - the ghost slots over the scrim clipped to the document window and the sheet paints after it`() {
+        // Slot + z-order over the PRODUCTION sources (app unit tests run without
+        // resources — no screen composition on the JVM, T3R; the geometry numbers
+        // are pinned by the ui tier, FrGhostWitnessTest).
+        val sheet = uiSource("chrome/Sheet.kt")
+        val overlayBlock = sourceBlock(
+            sheet,
+            startMarker = "fun SheetOverlay(",
+            endMarker = "Landscape side-sheet overlay",
+        )
+        val scrimIdx = overlayBlock.indexOf("if (scrim) Scrim(onDismissRequest = onDismissRequest)")
+        val overScrimIdx = overlayBlock.indexOf("overScrim()")
+        val sheetColumnIdx = overlayBlock.indexOf(".imePadding()")
+        assertTrue("SheetOverlay must draw a scrim (the FR-5 document scrim stays)", scrimIdx >= 0)
+        assertTrue(
+            "FR-5 protection: the ghost slot draws AFTER the scrim — the ghost stays ABOVE the document scrim",
+            overScrimIdx > scrimIdx,
+        )
+        assertTrue(
+            "FR-7: the ghost slot draws BEFORE the sheet column — the OPAQUE sheet (incl. its " +
+                "imePadding-LIFTED position) always paints over the ghost, so it can never land " +
+                "inside the sheet's bounds, IME-lifted bounds included",
+            overScrimIdx in 0 until sheetColumnIdx,
+        )
+
+        val s06 = uiSource("screens/S06FreeText.kt")
+        val ghostBlock = sourceBlock(
+            s06,
+            startMarker = "overScrim = {",
+            endMarker = "sheet = {",
+        )
+        assertTrue(
+            "FR-7: the ghost must render inside the overScrim slot",
+            ghostBlock.contains("FreeTextPreviewFrame("),
+        )
+        assertTrue(
+            "FR-7: the ghost must clip to the document window (it can never paint outside it)",
+            ghostBlock.contains("LocalDocumentPageWindow") && ghostBlock.contains("clipToBounds()"),
+        )
+        assertTrue(
+            "FR-9: the ghost must render the SHARED style from the preview state",
+            ghostBlock.contains("textStyle = p.textStyle ?: FreeTextItemTextStyle"),
+        )
+        assertFalse(
+            "FR-7: the ghost must NOT draw after the sheet overlay (the delivered defect: " +
+                "full-screen unclipped ghost painting over the sheet)",
+            s06.contains("previewState?.let { p ->\n                Box(Modifier.offset(p.offsetX, p.offsetY).size(p.width, p.height)) {\n                    FreeTextPreviewFrame(text = p.text"),
+        )
+
+        // The final overlay shares the ONE style seam (FR-9) and the ghost's rect seam
+        // is the final overlay's rect seam.
+        val frameOverlay = sourceBlock(
+            appSource("PdfSignerApp.kt"),
+            startMarker = "private fun BoxScope.FreeTextFrameOverlay",
+            endMarker = "shared chrome pieces",
+        )
+        assertTrue(
+            "FR-9: FreeTextFrameOverlay must render graph.freeTextStyleFor — the ONE style seam " +
+                "the ghost also renders (the delivered overlay computed its own inline copy)",
+            frameOverlay.contains("graph.freeTextStyleFor(selected)"),
+        )
+    }
+
+    // ------------------------------------------------- FR-8: resize recomposes the ghost
+
+    @Test
+    fun `FR-8 - resize updates the preview seam immediately with the new sizePt and the scaled style`() {
+        val graph = openDoc()
+        graph.placeFreeText(0, PdfPoint(120f, 500f))
+        assertEquals(AppMode.FreeText, graph.mode)
+        val before = graph.freeTextPreviewState()!!
+        val frameBefore = graph.surfaceFrame
+
+        // The EXACT bound seam the S06 stepper wires (onSizeChange):
+        val wiredResize: (Int) -> Unit = graph::resizeSelectedFreeText
+        val oldSizePt = graph.selectedFreeText!!.effectiveSizePt.toInt()
+        val newSizePt = (oldSizePt + 9).coerceIn(6, 72)
+        wiredResize(newSizePt)
+
+        // NO scroll/zoom in between — the frame counter is untouched (the exact
+        // conditions under which the delivered remember(surfaceFrame) froze the ghost).
+        assertEquals("no pan/zoom ran between the resize and the read", frameBefore, graph.surfaceFrame)
+
+        val after = graph.freeTextPreviewState()!!
+        assertEquals("the ghost carries the NEW sizePt", newSizePt, after.sizePt)
+        val selected = graph.selectedFreeText!!
+        // The ghost's size-dependent geometry follows (box height = the content-measured
+        // formula at the NEW em — paint-free, deterministic):
+        assertTrue("bigger em -> taller ghost box", after.height > before.height)
+
+        // FR-9: the SCALED style rides along — the same em the FINAL overlay renders:
+        val density = appContext.resources.displayMetrics.density
+        val scale = graph.surface.surfaceTransform!!.scale
+        assertEquals(
+            "the ghost's style em = fontSizePt * transform scale / density (single conversion)",
+            newSizePt * scale / density,
+            after.textStyle!!.fontSize.value,
+            0.01f,
+        )
+        assertEquals(
+            "ghost style == final item style (one seam: freeTextStyleFor)",
+            graph.freeTextStyleFor(selected),
+            after.textStyle,
+        )
+        assertEquals(
+            "ghost line height keeps the master's 22/17 ratio",
+            after.textStyle!!.fontSize.value * (22f / 17f),
+            after.textStyle!!.lineHeight.value,
+            0.01f,
+        )
+
+        // And the ghost's rect is STILL the final rect (the one geometry seam):
+        val rect = graph.freeTextFrameRectFor(selected)!!
+        assertEquals(rect.left / density, after.offsetX.value, 0.01f)
+        assertEquals(rect.top / density, after.offsetY.value, 0.01f)
+        assertEquals(rect.width() / density, after.width.value, 0.01f)
+        assertEquals(rect.height() / density, after.height.value, 0.01f)
+    }
+
+    // ------------------------------------------------- FR-9: fidelity in BOTH flows
+
+    @Test
+    fun `FR-9 - ghost rect and style equal the final item's in both flows (fresh placement and activated existing)`() {
+        val graph = openDoc()
+        val density = appContext.resources.displayMetrics.density
+        val scale = graph.surface.surfaceTransform!!.scale
+
+        // Flow 1 — FRESH TAP-PLACEMENT: the Text tool armed, a tap on the page.
+        graph.onToolSelect(DocumentTool.Text)
+        tapAt(graph, PdfPoint(120f, 500f))
+        assertEquals(AppMode.FreeText, graph.mode)
+        var selected = graph.selectedFreeText!!
+        var preview = graph.freeTextPreviewState()!!
+        var rect = graph.freeTextFrameRectFor(selected)!!
+        assertEquals("ghost x == final rect x", rect.left / density, preview.offsetX.value, 0.01f)
+        assertEquals("ghost y == final rect y", rect.top / density, preview.offsetY.value, 0.01f)
+        assertEquals("ghost w == final rect w", rect.width() / density, preview.width.value, 0.01f)
+        assertEquals("ghost h == final rect h", rect.height() / density, preview.height.value, 0.01f)
+        assertEquals("ghost style == final style (fresh flow)", graph.freeTextStyleFor(selected), preview.textStyle)
+
+        // Done: the FINAL item lands exactly where the ghost showed (same seam, same
+        // numbers — the activated-flow divergence is gone at the source).
+        graph.commitFreeText()
+        val placement = graph.freeTexts.single()
+        val afterDone = graph.freeTextFrameRectFor(placement)!!
+        assertEquals("final x == ghost x", rect.left, afterDone.left, 0.01f)
+        assertEquals("final y == ghost y", rect.top, afterDone.top, 0.01f)
+        assertEquals("final w == ghost w", rect.width(), afterDone.width(), 0.01f)
+        assertEquals("final h == ghost h", rect.height(), afterDone.height(), 0.01f)
+        assertNull("after Done no ghost shows", graph.freeTextPreviewState())
+
+        // Flow 2 — ACTIVATED EXISTING: the tap re-selects the placed item (OW-88).
+        tapAt(graph, PdfPoint(120f, 500f))
+        assertEquals(AppMode.FreeText, graph.mode)
+        selected = graph.selectedFreeText!!
+        preview = graph.freeTextPreviewState()!!
+        rect = graph.freeTextFrameRectFor(selected)!!
+        assertEquals("ghost x == final rect x (activated flow)", rect.left / density, preview.offsetX.value, 0.01f)
+        assertEquals("ghost y == final rect y (activated flow)", rect.top / density, preview.offsetY.value, 0.01f)
+        assertEquals("ghost w == final rect w (activated flow)", rect.width() / density, preview.width.value, 0.01f)
+        assertEquals("ghost h == final rect h (activated flow)", rect.height() / density, preview.height.value, 0.01f)
+        assertEquals(
+            "ghost style == final style (activated flow — the delivered ghost kept the DEFAULT 17 sp style here)",
+            graph.freeTextStyleFor(selected),
+            preview.textStyle,
+        )
+        assertEquals(
+            "the style is the ZOOM/size-scaled em, not the raw master default",
+            selected.item.fontSizePt * scale / density,
+            preview.textStyle!!.fontSize.value,
+            0.01f,
+        )
+    }
+
+    // ---------------------------------------------------------------- FR-5/FR-7: seam behaviour
 
     @Test
     fun `FR-5 - previewState is null without a selection and carries the selected item's frame rect while editing`() {

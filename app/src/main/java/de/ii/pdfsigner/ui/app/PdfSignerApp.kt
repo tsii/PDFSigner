@@ -908,6 +908,12 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
         return
     }
     val item = selected.item
+    // FR-8 (S06 ghost defect round): consume the frame counter so the ghost's dp
+    // offset recomposes on every pan/zoom (RV pass-1 P2, exec-14b75132) — while S06
+    // is open, touches outside the item frame fall through to the surface's pan/zoom
+    // regime, so without this read the ghost would transiently diverge from the item
+    // frame (DocumentStateOverlay reads the same counter).
+    @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
     FreeTextScreen(
         onDone = graph::commitFreeText,
         onBack = graph::exitToBrowse,
@@ -927,15 +933,16 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
         // a zero-delta drag and does nothing). Done and Back dismiss the sheet.
         onDismissRequest = null,
         // FR-5 (S06_preview, wiring): the placement-preview ghost — the selected
-        // item's target rect + text + size from the AppGraph seam (the SAME geometry
-        // the final item overlay renders; null when nothing is selected).
-        // RV pass-1 P2 (exec-14b75132): consume the frame counter so the ghost's dp
-        // offset recomposes on every pan/zoom — while S06 is open, touches outside the
-        // item frame fall through to the surface's pan/zoom regime, so without this
-        // read the ghost would transiently diverge from the item frame
-        // (DocumentStateOverlay reads the same counter; the seam's px -> dp must
-        // follow it).
-        previewState = remember(graph.surfaceFrame) { graph.freeTextPreviewState() },
+        // item's target rect + text + size + SHARED text style from the AppGraph seam
+        // (the SAME geometry AND style the final item overlay renders; null when
+        // nothing is selected).
+        // FR-8: the delivered `remember(surfaceFrame)` was STALE for editor changes —
+        // resizeSelectedFreeText/editSelectedFreeText REPLACE the selected placement
+        // WITHOUT bumping the frame counter, so the ghost kept the previous size's
+        // geometry; the DIRECT call subscribes through the state reads inside
+        // [AppGraph.freeTextPreviewState] (selectedFreeText, the live drag preview),
+        // so every text/size edit recomposes the ghost with the new size + style.
+        previewState = graph.freeTextPreviewState(),
         pageContent = {
             SurfaceHost(graph)
             DocumentStateOverlay(graph)
@@ -960,12 +967,12 @@ private fun BoxScope.FreeTextFrameOverlay(graph: AppGraph) {
     val base = graph.freeTextFrameRectFor(selected) ?: return
     val preview = graph.freeTextDragPreview ?: Offset.Zero
     val item = selected.item
-    val textPx = graph.freeTextItemTextPx(selected)
-    val textSp = (textPx ?: 0f) / density.density
-    val textStyle = de.ii.pdfsigner.ui.chrome.FreeTextItemTextStyle.copy(
-        fontSize = textSp.sp,
-        lineHeight = (textSp * de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry.MASTER_TEXT_LINE_RATIO).sp,
-    )
+    // FR-9 (S06 ghost defect round): the ONE style seam — the SAME computed style the
+    // placement-preview ghost renders ([AppGraph.freeTextStyleFor] feeds both
+    // [AppGraph.freeTextPreviewState] and this overlay; the delivered overlay
+    // computed its own copy here while the ghost kept the default 17 sp style — the
+    // two flows diverged in the rendered text size).
+    val textStyle = graph.freeTextStyleFor(selected) ?: return
 
     Box(
         Modifier

@@ -18,6 +18,21 @@ import de.ii.pdfsigner.ui.theme.PdfSignerTheme
 // chrome sits 24 dp higher than in the masters; the ACC comparison uses the
 // :ui-preview harness on an emulator (reports/T13a.md).
 
+/**
+ * FR-5 (S06_preview) matching state — the master's ghost rect, expressed in the
+ * PAGE-WINDOW-relative space the ghost slot consumes (FR-7: the ghost is slotted
+ * into the document window; window origin x 36 / y 140 + (54, 160) = the master's
+ * on-screen x 90 / y 300, 220×64).
+ */
+val S06PreviewSampleState = FreeTextPreviewState(
+    offsetX = 54.dp,
+    offsetY = 160.dp,
+    width = 220.dp,
+    height = 64.dp,
+    text = SampleData.ReceivedThanks,
+    sizePt = SampleData.SampleTextSizePt,
+)
+
 /** All screens of the approved masters (S01–S07 + S04b) with their matching-state defaults. */
 enum class PreviewScreen(val id: String) {
     S01("S01"), S02("S02"), S03("S03"), S04("S04"), S04b("S04b"),
@@ -49,13 +64,9 @@ enum class PreviewScreen(val id: String) {
             // wired (portrait triple row / landscape stacked pills).
             S04bc -> SignaturePlacementScreen(onCancel = {}, onDelete = {}, onDone = {})
             // FR-5 (S06_preview): the accepted amendment matching state — the ghost
-            // at the master's sample rect (x90 y300 220x64), text + caption 50%.
-            S06p -> FreeTextScreen(
-                previewState = FreeTextPreviewState(
-                    offsetX = 90.dp, offsetY = 300.dp, width = 220.dp, height = 64.dp,
-                    text = SampleData.ReceivedThanks, sizePt = SampleData.SampleTextSizePt,
-                ),
-            )
+            // at the master's sample rect (page-relative (54, 160) 220x64 → on-screen
+            // x90 y300 through the document window origin), text + caption 50%.
+            S06p -> FreeTextScreen(previewState = S06PreviewSampleState)
         }
     }
 

@@ -138,11 +138,22 @@ fun SheetOverlay(
     modifier: Modifier = Modifier,
     onDismissRequest: (() -> Unit)? = null,
     scrim: Boolean = true,
+    /**
+     * FR-7 (S06 ghost defect round): drawn ABOVE the scrim but BEFORE the sheet
+     * column — the free-text placement ghost slots here. It stays above the
+     * document scrim (the accepted S06_preview appearance, FR-5: the ghost is NOT
+     * moved below the scrim and NOT hidden), while the sheet — an OPAQUE container
+     * drawn after this slot — always paints over the ghost: the ghost can never
+     * render inside the sheet's bounds, INCLUDING the IME-lifted bounds (imePadding
+     * lifts the whole sheet column; it still draws after this slot).
+     */
+    overScrim: @Composable () -> Unit = {},
     belowSheet: @Composable () -> Unit = {},
     sheet: @Composable () -> Unit,
 ) {
     Box(modifier.fillMaxSize()) {
         if (scrim) Scrim(onDismissRequest = onDismissRequest)
+        overScrim()
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
