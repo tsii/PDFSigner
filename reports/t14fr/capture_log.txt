@@ -21,3 +21,6 @@ H-cold-reopen pid= same=NO
 N-sockets: 0
 H-warm: 5121 -> 5121 same=YES
 H-cold: fresh=YES
+  mCurrentFocus=Window{409f93e u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}
+G-Sign: bounds="[2311,1002][2393,1051]"
+G-Page: bounds="[1275,145][1474,191]"
