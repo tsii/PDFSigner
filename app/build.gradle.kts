@@ -139,7 +139,7 @@ dependencies {
 }
 
 // --- FR-0 harness JVM isolation (2026-12-02 reconciliation, reports/FR_REC.md) ---
-// The reproduction harness (Fr78910HarnessTest) composes REAL Compose overlays in
+// The reproduction harness (Fr78910HarnessTest, Fr11JumpHarnessTest) composes REAL Compose overlays in
 // ComposeViews. Its pointer dispatch deterministically breaks when specific earlier
 // Robolectric+Compose tests ran in the same JVM (repro trio: Fr10HandleResizeWitnessTest
 // + Fr3GraphSnapshotWitnessTest "recapture..." → the next AndroidComposeView composition
@@ -149,17 +149,28 @@ dependencies {
 // FrPlaceEditWitnessTest). The harness therefore runs in its OWN fork so its fail-before
 // pins remain deterministic evidence. Full-suite gate = :app:testDebugUnitTest
 // + :app:frHarnessTest (both must pass).
+//
+// FR-11 fork decision (lane/fr11-harness): Fr11JumpHarnessTest joins the SAME isolated
+// fork, wired identically. Rationale: it is the same harness family — the same
+// openDoc/tap/pinch real-dispatch fixtures over the heavy Robolectric sandbox and
+// the same source-pin pattern for composition-internal contracts. Even though it
+// composes no ComposeView of its own (pure seam + source pins), it shares the
+// family's JVM-static fragility profile and must stay order-independent
+// fail-before evidence, so it runs in the fork instead of polluting the shared-VM
+// battery (the frHarnessTest gate covers both classes).
 afterEvaluate {
     val appTest = tasks.named<Test>("testDebugUnitTest")
     appTest.configure {
         exclude("de/ii/pdfsigner/Fr78910HarnessTest.class")
+        exclude("de/ii/pdfsigner/Fr11JumpHarnessTest.class")
     }
     tasks.register<Test>("frHarnessTest") {
         group = "verification"
-        description = "FR-7..FR-10 reproduction harness (isolated JVM; reports/FR_REC.md)"
+        description = "FR-7..FR-11 reproduction harness (isolated JVM; reports/FR_REC.md, reports/FR11_HARNESS.md)"
         testClassesDirs = appTest.get().testClassesDirs
         classpath = appTest.get().classpath
         include("de/ii/pdfsigner/Fr78910HarnessTest.class")
+        include("de/ii/pdfsigner/Fr11JumpHarnessTest.class")
         maxHeapSize = "2g"
         mustRunAfter(appTest)
     }
