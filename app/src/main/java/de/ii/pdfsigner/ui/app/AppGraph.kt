@@ -13,7 +13,9 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import de.ii.pdfsigner.core.DocState
 import de.ii.pdfsigner.core.FieldValue
 import de.ii.pdfsigner.core.InkStroke
@@ -33,6 +35,7 @@ import de.ii.pdfsigner.ui.chrome.PenColour
 import de.ii.pdfsigner.ui.document.DocumentSurface
 import de.ii.pdfsigner.ui.document.freetext.FreeTextDragInput
 import de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry
+import de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry.MASTER_TEXT_LINE_RATIO
 import de.ii.pdfsigner.ui.document.real.RealDocumentSession
 import de.ii.pdfsigner.ui.document.signature.FileSignatureStore
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
@@ -1378,6 +1381,26 @@ class AppGraph internal constructor(
         surface.surfaceTransform?.let { placement.item.fontSizePt * it.scale }
 
     /**
+     * FR-9 (S06 ghost defect round): the selected item's on-screen text style —
+     * THE one style seam shared by the S06 FINAL item overlay (FreeTextFrameOverlay
+     * renders it) and the PLACEMENT PREVIEW ghost ([freeTextPreviewState] carries
+     * it): the master 17 sp item style scaled by the single transform
+     * (`fontSizePt * scale` px → sp, converted ONCE) with the master's proportional
+     * line height (22/17). The delivered ghost kept the DEFAULT 17 sp style while the
+     * final overlay computed its own copy — the two flows (fresh tap-placement and
+     * activated-existing) diverged in the rendered text size. `null` without a
+     * transform (nothing renders yet).
+     */
+    fun freeTextStyleFor(placement: FreeTextPlacement): TextStyle? {
+        val textPx = freeTextItemTextPx(placement) ?: return null
+        val textSp = textPx / appContext.resources.displayMetrics.density
+        return de.ii.pdfsigner.ui.chrome.FreeTextItemTextStyle.copy(
+            fontSize = textSp.sp,
+            lineHeight = (textSp * MASTER_TEXT_LINE_RATIO).sp,
+        )
+    }
+
+    /**
      * The item frame's BASE rect in SCREEN px (no slop, no drag preview) — the one
      * geometry source: the S06 frame overlay renders this rect and the drag/tap hit
      * tests derive from it ([freeTextFrameRect] inflates it by the handle slop).
@@ -1425,6 +1448,9 @@ class AppGraph internal constructor(
             // The ghost mirrors the FINAL item frame (FreeTextItemFrame is fed the
             // item's own fontSizePt) — same caption, same source.
             sizePt = selected.item.fontSizePt.toInt(),
+            // FR-9: the SHARED computed style — the same scaled style the final item
+            // overlay renders (one seam: [freeTextStyleFor]).
+            textStyle = freeTextStyleFor(selected),
         )
     }
 

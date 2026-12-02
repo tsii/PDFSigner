@@ -13,6 +13,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.offset
 import android.content.res.Configuration
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import de.ii.pdfsigner.ui.theme.LandscapeDimensions
@@ -27,6 +34,18 @@ import de.ii.pdfsigner.ui.chrome.PdfSignerTopBar
 import de.ii.pdfsigner.ui.chrome.PdfSignerTopBarChrome
 import de.ii.pdfsigner.ui.placeholder.PlaceholderPage
 import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
+
+/**
+ * FR-7 (S06 ghost defect round): the DOCUMENT window's bounds in root px — the page
+ * frame's rect (x 36 / y status+116, 340×480 in the portrait masters), reported by
+ * [DocumentScreenScaffold] via `onGloballyPositioned`. The S06 placement ghost slots
+ * into a box offset+clipped to this rect: its PAGE-WINDOW-relative offsets (the
+ * surface view's coordinate space — the SAME space the final item overlay renders
+ * in) land exactly where the final item lands, and the ghost can never paint
+ * outside the document window (e.g. over the S06 sheet, FR-7). `null` until the
+ * first layout pass reports the window.
+ */
+val LocalDocumentPageWindow = staticCompositionLocalOf<Rect?> { null }
 
 /**
  * Common frame of every document screen (S02–S07, S04b): `surface` window
@@ -61,64 +80,77 @@ internal fun DocumentScreenScaffold(
     pageContent: @Composable BoxScope.() -> Unit = {},
 ) {
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    // FR-7: the live page-window bounds (root px) — provided to every slot below so
+    // overlay-tier ghosts can slot+clip into the document window.
+    val pageWindow = remember { mutableStateOf<Rect?>(null) }
     Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
-        if (!landscape) {
-            Column(Modifier.fillMaxWidth().statusBarsPadding()) {
-                PdfSignerTopBar(
-                    title = fileName,
-                    chrome = chrome,
-                    onBack = onBack,
-                    onShare = onShare,
-                    onMenuItem = onMenuItem,
-                )
-                if (showBand) {
-                    PageIndicatorBand(page = page, pageCount = pageCount, onClick = onBandClick)
-                }
-                Spacer(
-                    Modifier.height(
-                        PdfSignerDimensions.PageTopBelowTopBar - (if (showBand) PdfSignerDimensions.BandHeight else 0.dp),
-                    ),
-                )
-                Box(Modifier.padding(horizontal = PdfSignerDimensions.PageHorizontalInset)) {
-                    PlaceholderPage(content = pageContent)
-                    pageOverlay()
-                }
-            }
-            bottomBar?.let { bar ->
-                Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { bar() }
-            }
-            overlay()
-        } else {
-            // Landscape (DR-11): window top y 104 = status 24 + top bar 64 + gap 16.
-            Column(Modifier.fillMaxWidth().statusBarsPadding()) {
-                PdfSignerTopBar(
-                    title = fileName,
-                    chrome = chrome,
-                    onBack = onBack,
-                    onShare = onShare,
-                    onMenuItem = onMenuItem,
-                    pageIndicator = if (showBand) page to pageCount else null,
-                )
-                Spacer(Modifier.height(LandscapeDimensions.PageWindowY - PdfSignerDimensions.MasterStatusBar - PdfSignerDimensions.TopBarHeight))
-                Box(Modifier.padding(horizontal = LandscapeDimensions.PageWindowX)) {
-                    PlaceholderPage(
-                        width = landscapePageWidth,
-                        height = LandscapeDimensions.PageWindowHeight,
-                        content = pageContent,
+        CompositionLocalProvider(LocalDocumentPageWindow provides pageWindow.value) {
+            if (!landscape) {
+                Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+                    PdfSignerTopBar(
+                        title = fileName,
+                        chrome = chrome,
+                        onBack = onBack,
+                        onShare = onShare,
+                        onMenuItem = onMenuItem,
                     )
-                    pageOverlay()
+                    if (showBand) {
+                        PageIndicatorBand(page = page, pageCount = pageCount, onClick = onBandClick)
+                    }
+                    Spacer(
+                        Modifier.height(
+                            PdfSignerDimensions.PageTopBelowTopBar - (if (showBand) PdfSignerDimensions.BandHeight else 0.dp),
+                        ),
+                    )
+                    Box(Modifier.padding(horizontal = PdfSignerDimensions.PageHorizontalInset)) {
+                        PlaceholderPage(
+                            modifier = Modifier.onGloballyPositioned { coords ->
+                                pageWindow.value = coords.boundsInRoot()
+                            },
+                            content = pageContent,
+                        )
+                        pageOverlay()
+                    }
                 }
+                bottomBar?.let { bar ->
+                    Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { bar() }
+                }
+                overlay()
+            } else {
+                // Landscape (DR-11): window top y 104 = status 24 + top bar 64 + gap 16.
+                Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+                    PdfSignerTopBar(
+                        title = fileName,
+                        chrome = chrome,
+                        onBack = onBack,
+                        onShare = onShare,
+                        onMenuItem = onMenuItem,
+                        pageIndicator = if (showBand) page to pageCount else null,
+                    )
+                    Spacer(Modifier.height(LandscapeDimensions.PageWindowY - PdfSignerDimensions.MasterStatusBar - PdfSignerDimensions.TopBarHeight))
+                    Box(Modifier.padding(horizontal = LandscapeDimensions.PageWindowX)) {
+                        PlaceholderPage(
+                            width = landscapePageWidth,
+                            height = LandscapeDimensions.PageWindowHeight,
+                            modifier = Modifier.onGloballyPositioned { coords ->
+                                pageWindow.value = coords.boundsInRoot()
+                            },
+                            content = pageContent,
+                        )
+                        pageOverlay()
+                    }
+                }
+                // The S02 rail region: right edge, top = window top (y 88 − status 24).
+                bottomBar?.let { bar ->
+                    Box(
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .offset(y = LandscapeDimensions.RailY - PdfSignerDimensions.MasterStatusBar)
+                            .statusBarsPadding(),
+                    ) { bar() }
+                }
+                overlay()
             }
-            // The S02 rail region: right edge, top = window top (y 88 − status 24).
-            bottomBar?.let { bar ->
-                Box(
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(y = LandscapeDimensions.RailY - PdfSignerDimensions.MasterStatusBar)
-                        .statusBarsPadding(),
-                ) { bar() }
-            }
-            overlay()
         }
     }
 }

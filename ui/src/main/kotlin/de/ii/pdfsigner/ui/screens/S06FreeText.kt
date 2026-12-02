@@ -26,9 +26,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import de.ii.pdfsigner.ui.R
 import de.ii.pdfsigner.ui.chrome.FreeTextItemFrame
+import de.ii.pdfsigner.ui.chrome.FreeTextItemTextStyle
 import de.ii.pdfsigner.ui.chrome.OverflowMenuItem
 import de.ii.pdfsigner.ui.chrome.PdfSignerButton
 import de.ii.pdfsigner.ui.chrome.PdfSignerSheet
@@ -126,64 +132,119 @@ fun FreeTextScreen(
             }
         },
         overlay = {
-            SheetOverlay(onDismissRequest = onDismissRequest) {
-                PdfSignerSheet(
-                    minHeight = PdfSignerDimensions.FreeTextSheetHeight,
-                    paneTitle = title,
-                ) {
-                    Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
-                        Spacer(Modifier.height(PdfSignerDimensions.SheetTitleGap))
-                        Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
-                        Spacer(Modifier.height(9.dp))
-                        PdfSignerTextField(
-                            value = text,
-                            onValueChange = onTextChange,
-                            modifier = Modifier.fillMaxWidth(),
-                            height = PdfSignerDimensions.FieldEditorHeight,
-                            contentDescription = title,
-                        )
-                        Spacer(Modifier.height(18.dp))
-                        Text(stringResource(R.string.ps_sheet_freetext_size), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
-                        Spacer(Modifier.height(7.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            StepperPill(
-                                label = "A-",
-                                contentDescription = stringResource(R.string.ps_action_smaller_text),
-                                enabled = sizePt > sizeRange.start,
-                                onClick = { onSizeChange((sizePt - 1).coerceIn(sizeRange.start, sizeRange.endInclusive)) },
-                            )
-                            Spacer(Modifier.width(16.dp))
-                            Box(Modifier.width(68.dp), contentAlignment = Alignment.Center) {
-                                Text(stringResource(R.string.ps_size_pt, sizePt), style = MaterialTheme.typography.fieldText, color = colors.onSurface)
+            // FR-7 (S06 ghost defect round): the ghost renders in SheetOverlay's
+            // OVER-SCRIM slot — ABOVE the document scrim (FR-5: the accepted
+            // S06_preview appearance is unchanged — 50% fill/text, FULL-alpha dashed
+            // border, no handle, above the rgba(0,0,0,0.32) scrim) but BEFORE the
+            // sheet column: the OPAQUE sheet (also in its IME-LIFTED position —
+            // imePadding lifts the whole column, which still draws after this slot)
+            // always paints over the ghost, so it can never land inside the sheet's
+            // bounds. The delivered build drew the ghost AFTER the whole sheet
+            // overlay, full-screen unclipped — zoomed, its rect reached the sheet's
+            // input field (the client screenshot).
+            SheetOverlay(
+                onDismissRequest = onDismissRequest,
+                overScrim = {
+                    previewState?.let { p ->
+                        val window = LocalDocumentPageWindow.current
+                        if (window != null) {
+                            // Slot the ghost into the DOCUMENT window: offset+clip to
+                            // the page frame's live root-px rect. The ghost's dp offsets
+                            // are PAGE-WINDOW-relative (the surface view's coordinate
+                            // space — the SAME space the final item overlay renders in:
+                            // AppGraph.freeTextPreviewState derives from
+                            // freeTextFrameRectFor), so the ghost lands EXACTLY where
+                            // the final item lands (FR-9) and can never paint outside
+                            // the document window (FR-7).
+                            val density = LocalDensity.current
+                            Box(
+                                Modifier
+                                    .offset { IntOffset(window.left.roundToInt(), window.top.roundToInt()) }
+                                    .size(
+                                        with(density) { window.width.toDp() },
+                                        with(density) { window.height.toDp() },
+                                    )
+                                    .clipToBounds(),
+                            ) {
+                                Box(Modifier.offset(p.offsetX, p.offsetY).size(p.width, p.height)) {
+                                    FreeTextPreviewFrame(
+                                        text = p.text,
+                                        sizePt = p.sizePt,
+                                        modifier = Modifier.fillMaxSize(),
+                                        // FR-9: the SHARED computed style — the same
+                                        // zoom/size-scaled style the FINAL item overlay
+                                        // renders (AppGraph.freeTextStyleFor feeds both
+                                        // freeTextPreviewState and FreeTextFrameOverlay;
+                                        // the delivered ghost kept the default 17 sp style
+                                        // and diverged from the final item's size).
+                                        textStyle = p.textStyle ?: FreeTextItemTextStyle,
+                                    )
+                                }
                             }
-                            StepperPill(
-                                label = "A+",
-                                contentDescription = stringResource(R.string.ps_action_larger_text),
-                                enabled = sizePt < sizeRange.endInclusive,
-                                onClick = { onSizeChange((sizePt + 1).coerceIn(sizeRange.start, sizeRange.endInclusive)) },
+                        }
+                        // window == null: the first layout pass has not reported the
+                        // document window yet — the ghost paints from that pass on
+                        // (it is never hidden once the window exists; FR-5).
+                    }
+                },
+                sheet = {
+                    PdfSignerSheet(
+                        minHeight = PdfSignerDimensions.FreeTextSheetHeight,
+                        paneTitle = title,
+                    ) {
+                        Column(Modifier.padding(horizontal = PdfSignerDimensions.ContentInset)) {
+                            Spacer(Modifier.height(PdfSignerDimensions.SheetTitleGap))
+                            Text(title, style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
+                            Spacer(Modifier.height(9.dp))
+                            PdfSignerTextField(
+                                value = text,
+                                onValueChange = onTextChange,
+                                modifier = Modifier.fillMaxWidth(),
+                                height = PdfSignerDimensions.FieldEditorHeight,
+                                contentDescription = title,
                             )
-                            Spacer(Modifier.width(24.dp))
-                            PdfSignerButton(
-                                text = stringResource(R.string.ps_action_done),
-                                onClick = onDone,
-                                modifier = Modifier.weight(1f),
-                            )
+                            Spacer(Modifier.height(18.dp))
+                            Text(stringResource(R.string.ps_sheet_freetext_size), style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
+                            Spacer(Modifier.height(7.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                StepperPill(
+                                    label = "A-",
+                                    contentDescription = stringResource(R.string.ps_action_smaller_text),
+                                    enabled = sizePt > sizeRange.start,
+                                    onClick = { onSizeChange((sizePt - 1).coerceIn(sizeRange.start, sizeRange.endInclusive)) },
+                                )
+                                Spacer(Modifier.width(16.dp))
+                                Box(Modifier.width(68.dp), contentAlignment = Alignment.Center) {
+                                    Text(stringResource(R.string.ps_size_pt, sizePt), style = MaterialTheme.typography.fieldText, color = colors.onSurface)
+                                }
+                                StepperPill(
+                                    label = "A+",
+                                    contentDescription = stringResource(R.string.ps_action_larger_text),
+                                    enabled = sizePt < sizeRange.endInclusive,
+                                    onClick = { onSizeChange((sizePt + 1).coerceIn(sizeRange.start, sizeRange.endInclusive)) },
+                                )
+                                Spacer(Modifier.width(24.dp))
+                                PdfSignerButton(
+                                    text = stringResource(R.string.ps_action_done),
+                                    onClick = onDone,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
                         }
                     }
-                }
-            }
-            // FR-5: the preview ghost draws AFTER SheetOverlay = ABOVE its scrim
-            // (S06_preview master: preview above the rgba(0,0,0,0.32) scrim).
-            previewState?.let { p ->
-                Box(Modifier.offset(p.offsetX, p.offsetY).size(p.width, p.height)) {
-                    FreeTextPreviewFrame(text = p.text, sizePt = p.sizePt, modifier = Modifier.fillMaxSize())
-                }
-            }
+                },
+            )
         },
     )
 }
 
-/** FR-5: the placement-preview ghost's state (target rect + text). */
+/**
+ * FR-5: the placement-preview ghost's state (target rect + text). FR-7: the offsets
+ * are PAGE-WINDOW-relative — the document window's origin is added by the slot that
+ * clips the ghost to the window. FR-9: [textStyle] carries the SHARED computed style
+ * (the zoom/size-scaled [FreeTextItemTextStyle] the final item overlay renders);
+ * `null` = the default master style (matching-state renders).
+ */
 data class FreeTextPreviewState(
     val offsetX: Dp,
     val offsetY: Dp,
@@ -191,6 +252,7 @@ data class FreeTextPreviewState(
     val height: Dp,
     val text: String,
     val sizePt: Int,
+    val textStyle: TextStyle? = null,
 )
 /** Default free-text size range in points (the master shows 18 pt; not specified by the masters — open question in reports/T13a.md). */
 val FreeTextSizeRange: ClosedRange<Int> = 6..72
