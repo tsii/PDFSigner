@@ -1,0 +1,23 @@
+D1: 
+D2: text="Draw signature" / 
+D4 (S04b): text="Placed signature"
+D5 (Done->Browse): text="Pen" 0
+D6 (FR-1 tap->S04b?): 
+D7 (FR-1 re-enter S04b):  Cancel=0
+k4 (Cancel->Browse): Pen=1 sheet=0
+m2 (Done->Browse): Pen=1
+m3 (FR-1 tap->S04b): text="Placed signature" Cancel=1 Delete=1
+m7 (Delete->Browse): Pen=1
+sig1=b753f07e
+sig2=93c8e899 (sig1=b753f07e — store REPLACED=YES)
+e2 (text editor): text="Free text"
+e4 (Done->Browse): Pen=1
+C-share resolver: 
+C-export-sheet:  Save=0
+c4: text="Save writes the PDF file. Share opens the share sheet." Save=1 Cancel=1 Share=1
+  mCurrentFocus=Window{a9141aa u0 de.ii.pdfsigner/de.ii.pdfsigner.MainActivity}
+  mCurrentFocus=Window{a9141aa u0 de.ii.pdfsigner/de.ii.pdfsigner.MainActivity}
+H-cold-reopen pid= same=NO
+N-sockets: 0
+H-warm: 5121 -> 5121 same=YES
+H-cold: fresh=YES

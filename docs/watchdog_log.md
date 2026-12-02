@@ -240,3 +240,4 @@ find / -name pdfbox-3.0.8.jar
 | 2026-12-02T00:00:00Z | T14R: final candidate built from 8f59a4c — APK 86b3ef85febdd9c4... | starting the series |
 | 2026-12-02T00:00:22Z (source: clock) | Watchdog tick — LIVE WORK (T14R final series: AVD-A armed, AVD-B booting), log only | Candidate APK 86b3ef85... installed on 5556 + fixtures pushed; flows per the wallclock split. |
 | 2026-12-02T00:10:19Z (source: clock) | Watchdog tick — LIVE WORK (T14R; emulator-5556 window-service outage mid-flow, the known instability), log only | First-pass flow finding booked: the original T14R flows MISSED the page-insert tap after "Place on page" (S04b needs insertAt via page tap before Done) — flow corrected; emulator recovering. |
+| 2026-12-02T00:20:43Z (source: clock) | Watchdog tick — LIVE WORK (T14R: D/FR-1/2/3/4/5 + E + C + N + H all green on-device), log only | Remaining: B picker, G landscape, FR-6 wedge -> APK pin -> delivery. |
