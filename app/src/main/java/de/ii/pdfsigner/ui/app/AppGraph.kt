@@ -32,6 +32,7 @@ import de.ii.pdfsigner.freetext.FreeTextPlacement
 import de.ii.pdfsigner.pdfbox.freeTextDefaults
 import de.ii.pdfsigner.ui.chrome.DocumentTool
 import de.ii.pdfsigner.ui.chrome.PenColour
+import de.ii.pdfsigner.ui.chrome.FreeTextFrameMetrics
 import de.ii.pdfsigner.ui.document.DocumentSurface
 import de.ii.pdfsigner.ui.document.freetext.FreeTextDragInput
 import de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry
@@ -1435,7 +1436,14 @@ class AppGraph internal constructor(
         val wPx = FreeTextFrameGeometry.boxWidthDp(textWDp, captionWDp) * density
         val hPx = FreeTextFrameGeometry.boxHeightDp(textEmDp) * density
         val topPx = baselineY - FreeTextFrameGeometry.boxTopAboveBaselineDp(textEmDp) * density
-        return RectF(anchorX, topPx, anchorX + wPx, topPx + hPx)
+        // FR-11 (reports/FR11_DIAG.md, Fr11JumpHarnessTest pin): the contract anchor
+        // (FreeTextPlacement.position) is the TEXT's LEFT BASELINE, and both S06 renderers
+        // inset their text by FreeTextFrameMetrics.contentPaddingStart (20dp) — so the frame
+        // ORIGIN is the anchor minus that leading padding (frame.left + contentPaddingStart
+        // × density == the text's left baseline). Vertical mapping unchanged (the diagnosis
+        // rules the top edge sound).
+        val leftPx = anchorX - FreeTextFrameMetrics.contentPaddingStart.value * density
+        return RectF(leftPx, topPx, leftPx + wPx, topPx + hPx)
     }
 
     /**
