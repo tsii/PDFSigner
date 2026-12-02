@@ -51,6 +51,6 @@ documented here).
 
 ## Gates (offline, wt/rec)
 
-`:ui:testDebugUnitTest` ✓ · `:app:testDebugUnitTest` ✓ (241, harness excluded) ·
+`:ui:testDebugUnitTest` ✓ · `:app:testDebugUnitTest` ✓ (238, harness excluded) ·
 `:app:frHarnessTest` ✓ (4/4 green incl. the flat-placement FR-10 pin) · `:session:test` ✓ ·
 `:app:assembleDebug` ✓

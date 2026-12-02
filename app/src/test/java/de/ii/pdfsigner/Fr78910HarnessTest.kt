@@ -399,7 +399,11 @@ class Fr78910HarnessTest {
         // ghost Box in FreeTextScreen's overlay slot has NO clipping at all.
         val ghostBlock = sourceBlock(
             uiScreensSource("S06FreeText.kt"),
-            startMarker = "previewState?.let",
+            // Start at the SheetOverlay call so the pin proves the ghost lives in the
+            // OVER-SCRIM slot (BEFORE the opaque, IME-lifted sheet column) — the old
+            // `contains("ime")` pin was vacuous (review P2: the substring "ime" matches
+            // `PdfSignerDimensions`, not IME-awareness; the z-order seam is the slot).
+            startMarker = "SheetOverlay(",
             endMarker = "data class FreeTextPreviewState",
         )
         assertTrue(
@@ -407,7 +411,7 @@ class Fr78910HarnessTest {
                 "IME-lifted sheet's input-field bounds [$fieldTopDp..$fieldBottomDp dp]; reproduced: " +
                 "the ghost rect ($ghostLeft,$ghostTop..$ghostRight,$ghostBottom) lands in the sheet band " +
                 "and the paint site draws it unclipped above the sheet — got:\n$ghostBlock",
-            ghostBlock.contains("clip") && ghostBlock.contains("ime"),
+            ghostBlock.contains("overScrim") && ghostBlock.contains("clipToBounds"),
         )
     }
 
