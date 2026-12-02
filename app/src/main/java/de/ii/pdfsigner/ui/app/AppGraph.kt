@@ -235,12 +235,25 @@ class AppGraph internal constructor(
     var captureRecapturing: Boolean by mutableStateOf(false)
         private set
 
-    private val placementController = SignaturePlacementController(
+    // internal (FR-10): the S04b handle-rescale glue (PlacementHandleRescale, wired
+    // by PlacementFrameOverlay) drives the same machine the pinch path drives — the
+    // Robolectric witness composes the production overlay against it.
+    internal val placementController = SignaturePlacementController(
         // OW-61: THE production call site of the page-geometry seam — the MediaBox of
         // the placement's page over the transform seam (PageLayout.mediaBoxes of the
         // attached surface's single transform).
         pageMediaBox = { surface.mediaBoxes.getOrNull(it) },
     )
+
+    /**
+     * FR-10: the handle-rescale glue reaches the controller WITHOUT the touch router,
+     * so this recompose-visible mirror (normally refreshed per routed event, see the
+     * SignPlace regime) must be refreshed by the glue's callers after every handle
+     * gesture step — the frame and ink track the rescale live.
+     */
+    internal fun syncActivePlacementFromController() {
+        activePlacement = placementController.activePlacement
+    }
     private var placementInput: SignaturePlacementInput? = null
     private var placementTransform: de.ii.pdfsigner.ui.document.surface.SurfaceTransform? = null
 

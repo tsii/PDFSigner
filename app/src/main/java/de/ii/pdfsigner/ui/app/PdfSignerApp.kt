@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +53,7 @@ import de.ii.pdfsigner.ui.screens.FieldEditorsScreen
 import de.ii.pdfsigner.ui.screens.FreeTextScreen
 import de.ii.pdfsigner.ui.screens.OpenEmptyScreen
 import de.ii.pdfsigner.ui.screens.PenSheetScreen
+import de.ii.pdfsigner.ui.document.signature.PlacementHandleRescale
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
 import de.ii.pdfsigner.ui.document.signature.SignatureGeometry
 import de.ii.pdfsigner.ui.screens.SignatureCaptureScreen
@@ -804,9 +806,16 @@ private fun SignPlaceHost(graph: AppGraph, openPdf: () -> Unit) {
     )
 }
 
-/** The active placement's dashed frame + handles at its REAL bounds (S04b master). */
+/**
+ * The active placement's dashed frame + handles at its REAL bounds (S04b master).
+ * Internal (FR-10): the handle-resize witness composes this PRODUCTION overlay.
+ * FR-10: the four corner handles carry a drag-to-rescale wiring — the frame rect in
+ * screen px (already mapped for drawing) becomes the rescale glue's geometry, and
+ * the gesture callbacks drive [PlacementHandleRescale] → the same
+ * beginRescale/rescaleBy/endRescale machine the pinch path drives.
+ */
 @Composable
-private fun BoxScope.PlacementFrameOverlay(graph: AppGraph) {
+internal fun BoxScope.PlacementFrameOverlay(graph: AppGraph) {
     val density = LocalDensity.current
     @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
     val transform = graph.surface.surfaceTransform ?: return
@@ -818,14 +827,42 @@ private fun BoxScope.PlacementFrameOverlay(graph: AppGraph) {
 
     val tl = transform.userToScreen(placement.page, PdfPoint(bounds.left, bounds.top))
     val br = transform.userToScreen(placement.page, PdfPoint(bounds.right, bounds.bottom))
-    val x = minOf(tl.first, br.first) / density.density
-    val y = minOf(tl.second, br.second) / density.density
-    val w = abs(br.first - tl.first) / density.density
-    val h = abs(tl.second - br.second) / density.density
+    val leftPx = minOf(tl.first, br.first)
+    val topPx = minOf(tl.second, br.second)
+    val rightPx = maxOf(tl.first, br.first)
+    val bottomPx = maxOf(tl.second, br.second)
+    val w = (rightPx - leftPx) / density.density
+    val h = (bottomPx - topPx) / density.density
     if (w <= 0f || h <= 0f) return
 
-    Box(Modifier.offset(x.dp, y.dp).size(w.dp, h.dp)) {
-        SignaturePlacementFrame(Modifier.fillMaxSize())
+    Box(Modifier.offset((leftPx / density.density).dp, (topPx / density.density).dp).size(w.dp, h.dp)) {
+        // One rescale glue per transform (recreated per attach, like the pinch's
+        // SignaturePlacementInput binding); a running gesture keeps calling the
+        // CURRENT instance through rememberUpdatedState.
+        val rescaler = remember(transform) {
+            PlacementHandleRescale(transform, graph.placementController)
+        }
+        val current = rememberUpdatedState(rescaler)
+        SignaturePlacementFrame(
+            Modifier.fillMaxSize(),
+            onHandleDragStart = { corner ->
+                current.value.begin(
+                    corner,
+                    PlacementHandleRescale.FrameRect(leftPx, topPx, rightPx, bottomPx),
+                    placement.page,
+                )
+            },
+            onHandleDragBy = { corner, cumulativePx ->
+                current.value.dragBy(corner, cumulativePx)
+                // The gesture bypasses the touch router — refresh the mirror so the
+                // frame/ink recompose live (the router does this per event).
+                graph.syncActivePlacementFromController()
+            },
+            onHandleDragEnd = {
+                current.value.end()
+                graph.syncActivePlacementFromController()
+            },
+        )
     }
 }
 
