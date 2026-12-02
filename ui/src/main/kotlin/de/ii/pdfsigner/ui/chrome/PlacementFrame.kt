@@ -14,7 +14,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -27,8 +31,12 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.ii.pdfsigner.ui.R
@@ -113,56 +121,80 @@ fun SignaturePlacementFrame(
     val start = rememberUpdatedState(onHandleDragStart)
     val by = rememberUpdatedState(onHandleDragBy)
     val end = rememberUpdatedState(onHandleDragEnd)
+    // FR-10 reconciliation: the frame's own px size drives the per-axis hit-area
+    // shrink below (onSizeChanged — no subcomposition, no second geometry source).
+    val frameSize = remember { mutableStateOf(IntSize.Zero) }
     Box(
-        modifier.drawBehind {
-            val width = 2.dp.toPx()
-            drawDashedFrame(colors.primary, width, floatArrayOf(6.dp.toPx(), 4.dp.toPx()), 6.dp.toPx())
-            drawHandle(Offset(0f, 0f), colors.primary, colors.onPrimary)
-            drawHandle(Offset(size.width, 0f), colors.primary, colors.onPrimary)
-            drawHandle(Offset(0f, size.height), colors.primary, colors.onPrimary)
-            drawHandle(Offset(size.width, size.height), colors.primary, colors.onPrimary)
-        },
+        modifier
+            .onSizeChanged { frameSize.value = it }
+            .drawBehind {
+                val width = 2.dp.toPx()
+                drawDashedFrame(colors.primary, width, floatArrayOf(6.dp.toPx(), 4.dp.toPx()), 6.dp.toPx())
+                drawHandle(Offset(0f, 0f), colors.primary, colors.onPrimary)
+                drawHandle(Offset(size.width, 0f), colors.primary, colors.onPrimary)
+                drawHandle(Offset(0f, size.height), colors.primary, colors.onPrimary)
+                drawHandle(Offset(size.width, size.height), colors.primary, colors.onPrimary)
+            },
     ) {
-        PlacementHandleHitArea(PlacementHandleCorner.TopLeft, start, by, end)
-        PlacementHandleHitArea(PlacementHandleCorner.TopRight, start, by, end)
-        PlacementHandleHitArea(PlacementHandleCorner.BottomLeft, start, by, end)
-        PlacementHandleHitArea(PlacementHandleCorner.BottomRight, start, by, end)
+        // FR-10 reconciliation (orchestrator-side, deputy ruling 2026-12-02): the
+        // four 2r hit areas OVERLAP when a frame axis is shorter than 2r (a flat
+        // placement, e.g. a wide thin signature) — a pointer-down in the overlap
+        // is delivered to two detectDragGestures instances that fight over
+        // consumption and the gesture DIES (repro: Fr78910HarnessTest FR-10,
+        // bisect probes 2026-12-02). Per-axis side min(2r, frameAxis) keeps the
+        // areas disjoint: the exact corner lands in exactly ONE area, big-frame
+        // behaviour is unchanged (side stays 2r), and a small frame trades the
+        // (dead) overlap band for a working, smaller grab zone.
+        val density = LocalDensity.current
+        val sideX = with(density) {
+            minOf(PdfSignerDimensions.HandleRadius * 2, frameSize.value.width.toDp())
+        }
+        val sideY = with(density) {
+            minOf(PdfSignerDimensions.HandleRadius * 2, frameSize.value.height.toDp())
+        }
+        PlacementHandleHitArea(PlacementHandleCorner.TopLeft, sideX, sideY, start, by, end)
+        PlacementHandleHitArea(PlacementHandleCorner.TopRight, sideX, sideY, start, by, end)
+        PlacementHandleHitArea(PlacementHandleCorner.BottomLeft, sideX, sideY, start, by, end)
+        PlacementHandleHitArea(PlacementHandleCorner.BottomRight, sideX, sideY, start, by, end)
     }
 }
 
 /**
- * The transparent, non-drawing hit area of one painted corner handle: the square of
- * the painted disc's radius centred on the frame corner (the disc straddles the
- * frame edge; Compose hit testing is not clipped to the parent's layout bounds, so
- * the outer half is grabbable exactly where it is painted).
+ * The transparent, non-drawing hit area of one painted corner handle: a
+ * [sideX]×[sideY] box centred on the frame corner (the disc straddles the frame
+ * edge; Compose hit testing is not clipped to the parent's layout bounds, so the
+ * outer half is grabbable exactly where it is painted). [sideX]/[sideY] are
+ * min(2r, frame axis) — see SignaturePlacementFrame for the disjointness rule.
  */
 @Composable
 private fun BoxScope.PlacementHandleHitArea(
     corner: PlacementHandleCorner,
+    sideX: Dp,
+    sideY: Dp,
     onDragStart: State<(PlacementHandleCorner) -> Unit>,
     onDragBy: State<(PlacementHandleCorner, Offset) -> Unit>,
     onDragEnd: State<() -> Unit>,
 ) {
-    val radius = PdfSignerDimensions.HandleRadius
     val alignment: Alignment = when (corner) {
         PlacementHandleCorner.TopLeft -> Alignment.TopStart
         PlacementHandleCorner.TopRight -> Alignment.TopEnd
         PlacementHandleCorner.BottomLeft -> Alignment.BottomStart
         PlacementHandleCorner.BottomRight -> Alignment.BottomEnd
     }
-    // TopEnd/BottomEnd place the 2r box flush with the right edge — shifting by +r
-    // (and −r for the start-aligned corners) centres it on the painted disc.
+    // TopEnd/BottomEnd place the box flush with the right edge — shifting by
+    // +side/2 (and −side/2 for the start-aligned corners) centres it on the
+    // painted disc.
     val (dx, dy) = when (corner) {
-        PlacementHandleCorner.TopLeft -> -radius to -radius
-        PlacementHandleCorner.TopRight -> radius to -radius
-        PlacementHandleCorner.BottomLeft -> -radius to radius
-        PlacementHandleCorner.BottomRight -> radius to radius
+        PlacementHandleCorner.TopLeft -> -sideX / 2 to -sideY / 2
+        PlacementHandleCorner.TopRight -> sideX / 2 to -sideY / 2
+        PlacementHandleCorner.BottomLeft -> -sideX / 2 to sideY / 2
+        PlacementHandleCorner.BottomRight -> sideX / 2 to sideY / 2
     }
     Box(
         Modifier
             .align(alignment)
             .offset(dx, dy)
-            .size(radius * 2)
+            .size(sideX, sideY)
             .pointerInput(corner) {
                 // Cumulative finger offset since the gesture start (position-
                 // independent: the frame resizes under the finger while rescaling).

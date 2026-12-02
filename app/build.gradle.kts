@@ -137,3 +137,30 @@ dependencies {
     // T13 Phase C: the session persistence engine (D-F6) — WIP survives cold restarts.
     implementation(project(":session"))
 }
+
+// --- FR-0 harness JVM isolation (2026-12-02 reconciliation, reports/FR_REC.md) ---
+// The reproduction harness (Fr78910HarnessTest) composes REAL Compose overlays in
+// ComposeViews. Its pointer dispatch deterministically breaks when specific earlier
+// Robolectric+Compose tests ran in the same JVM (repro trio: Fr10HandleResizeWitnessTest
+// + Fr3GraphSnapshotWitnessTest "recapture..." → the next AndroidComposeView composition
+// attaches EMPTY, DOWN handled=false — a JVM-static Robolectric+Compose fragility, not a
+// production defect: production FR-10 behaviour stays pinned in the shared-VM battery by
+// FR10HandleResizeWitnessTest (fresh + re-activated handle drags, pinch intact) and
+// FrPlaceEditWitnessTest). The harness therefore runs in its OWN fork so its fail-before
+// pins remain deterministic evidence. Full-suite gate = :app:testDebugUnitTest
+// + :app:frHarnessTest (both must pass).
+afterEvaluate {
+    val appTest = tasks.named<Test>("testDebugUnitTest")
+    appTest.configure {
+        exclude("de/ii/pdfsigner/Fr78910HarnessTest.class")
+    }
+    tasks.register<Test>("frHarnessTest") {
+        group = "verification"
+        description = "FR-7..FR-10 reproduction harness (isolated JVM; reports/FR_REC.md)"
+        testClassesDirs = appTest.get().testClassesDirs
+        classpath = appTest.get().classpath
+        include("de/ii/pdfsigner/Fr78910HarnessTest.class")
+        maxHeapSize = "2g"
+        mustRunAfter(appTest)
+    }
+}
