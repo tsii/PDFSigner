@@ -1,0 +1,10 @@
+--- probe 4 (16:11:33)
+8702
+Physical size: 1236x2748
+--- probe 5 (16:12:18)
+window service down
+--- probe 6 (16:13:04)
+17561
+Physical size: 1236x2748
+--- probe 7 (16:13:49)
+window service down

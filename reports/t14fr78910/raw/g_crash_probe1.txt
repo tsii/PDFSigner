@@ -1,0 +1,30 @@
+12-02 16:08:36.939 24288 24288 F DEBUG   :       #75 pc 0000000000472860  /system/framework/framework.jar (offset 0x1277000) (com.android.server.ServiceThread.run+16)
+12-02 16:08:36.939 24288 24288 F DEBUG   :       #76 pc 0000000000212274  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-02 16:08:36.939 24288 24288 F DEBUG   :       #77 pc 00000000004763e1  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+193) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-02 16:08:36.939 24288 24288 F DEBUG   :       #78 pc 000000000093bf03  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1603) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-02 16:08:36.939 24288 24288 F DEBUG   :       #79 pc 000000000093b8b8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-02 16:08:36.939 24288 24288 F DEBUG   :       #80 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-02 16:08:36.939 24288 24288 F DEBUG   :       #81 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-02 16:08:36.939 24288 24288 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-02 16:08:36.939 24288 24288 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-02 16:08:37.265 24030 24030 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 16:08:37.265 24030 24030 E AndroidRuntime: Process: com.android.launcher3, PID: 24030
+12-02 16:08:37.265 24030 24030 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-02 16:08:37.266 24243 24243 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 16:08:37.266 24243 24243 E AndroidRuntime: Process: com.android.providers.media.module, PID: 24243
+12-02 16:08:37.266 24243 24243 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-02 16:08:37.267 23787 23869 E AndroidRuntime: FATAL EXCEPTION: BroadcastRunning
+12-02 16:08:37.267 23787 23869 E AndroidRuntime: Process: com.android.systemui, PID: 23787
+12-02 16:08:37.267 23787 23869 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-02 16:08:37.272 24201 24201 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 16:08:37.272 24201 24201 E AndroidRuntime: Process: com.android.inputmethod.latin, PID: 24201
+12-02 16:08:37.272 24201 24201 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-02 16:08:37.272 24088 24088 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 16:08:37.272 24088 24088 E AndroidRuntime: Process: com.android.cellbroadcastreceiver.module, PID: 24088
+12-02 16:08:37.272 24088 24088 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-02 16:08:37.273 23923 23923 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 16:08:37.273 23923 23923 E AndroidRuntime: Process: com.android.phone, PID: 23923
+12-02 16:08:37.273 23923 23923 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-02 16:08:37.273 24218 24218 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 16:08:37.273 24218 24218 E AndroidRuntime: Process: android.ext.services, PID: 24218
+12-02 16:08:37.273 24218 24218 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause

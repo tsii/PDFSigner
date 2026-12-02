@@ -1,0 +1,10 @@
+12-02 16:07:46.621 16190 16214 F mapper.ranchu: Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma
+12-02 16:07:51.942 16190 16214 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 16214 (android.display), pid 16190 (system_server)
+12-02 16:08:05.091 22472 22472 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-02 16:08:05.091 22472 22472 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-02 16:08:31.537 22610 22643 F mapper.ranchu: Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma
+12-02 16:08:31.818 22610 22643 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 22643 (android.display), pid 22610 (system_server)
+12-02 16:08:32.261 23451 23451 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-02 16:08:32.261 23451 23451 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-02 16:08:35.917 23545 23568 F mapper.ranchu: Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma
+12-02 16:08:36.331 23545 23568 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 23568 (android.display), pid 23545 (system_server)

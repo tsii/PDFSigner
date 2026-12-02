@@ -1,0 +1,3 @@
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 178
+ERROR        | Failed to bind to texture: invalid color buffer.
