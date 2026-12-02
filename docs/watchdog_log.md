@@ -238,3 +238,4 @@ find / -name pdfbox-3.0.8.jar
 | 2026-12-01T23:50:19Z (source: clock) | Watchdog tick — LIVE WORK (S06p re-render + ACC iteration 2), log only | No change. |
 | 2026-12-01T23:58:27Z (source: clock) | **ACC FR CHAIN COMPLETE: S04bc ACCEPT, S03 ACCEPT (wedge deferred to T14R), S06p ACCEPT (it-2, pixel-verified)** | Fix bffa08e (ghost replaces the item visual); board probe: no ring pixels, ghost text 3.11:1 vs master 3.14:1 (was 7.4:1), composition <=1dp, controls intact. Loop: 1 of 3 charged, no escalation. Next: T14R final series on the final SHA (2 AVDs per the wallclock ruling) -> APK pin -> delivery. |
 | 2026-12-02T00:00:00Z | T14R: final candidate built from 8f59a4c — APK 86b3ef85febdd9c4... | starting the series |
+| 2026-12-02T00:00:22Z (source: clock) | Watchdog tick — LIVE WORK (T14R final series: AVD-A armed, AVD-B booting), log only | Candidate APK 86b3ef85... installed on 5556 + fixtures pushed; flows per the wallclock split. |
