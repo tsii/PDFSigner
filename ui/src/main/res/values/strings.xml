@@ -65,7 +65,7 @@
 
     <!-- Placed signature sheet (S04b) -->
     <string name="ps_sheet_placed_title">Placed signature</string>
-    <string name="ps_sheet_placed_hint">Drag to move, pinch a corner handle to rescale.</string>
+    <string name="ps_sheet_placed_hint">Drag to move; drag a corner handle or pinch with two fingers to rescale.</string>
 
     <!-- Field editors sheet (S05) -->
     <string name="ps_sheet_fields_title">Edit field</string>

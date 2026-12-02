@@ -1,14 +1,21 @@
 package de.ii.pdfsigner.ui.chrome
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
@@ -19,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
@@ -53,6 +61,23 @@ private fun DrawScope.drawDashedFrame(colour: Color, width: Float, dash: FloatAr
 }
 
 /**
+ * Which of [SignaturePlacementFrame]'s four painted corner handles a drag grips
+ * (FR-10: the S04b handles rescale, not just decorate).
+ */
+enum class PlacementHandleCorner {
+    TopLeft, TopRight, BottomLeft, BottomRight;
+
+    /** The corner that stays FIXED while this one is dragged (the rescale anchor). */
+    val opposite: PlacementHandleCorner
+        get() = when (this) {
+            TopLeft -> BottomRight
+            TopRight -> BottomLeft
+            BottomLeft -> TopRight
+            BottomRight -> TopLeft
+        }
+}
+
+/**
  * Placed-signature frame of S04b: dashed `primary` 2 dp (6/4), rx 6, four corner
  * handles. Sized and positioned by the caller (master: x 90–290, y 300–380 on the
  * page, i.e. 200×80 at page offset (54, 160)); [modifier] must carry that size
@@ -60,10 +85,34 @@ private fun DrawScope.drawDashedFrame(colour: Color, width: Float, dash: FloatAr
  * drawn to the layout bounds (an unsized call draws nothing but a handle pile at
  * the origin; found in T13a-R1 once the sheet no longer covered the page).
  * S04b has no scrim so the page stays directly draggable.
+ *
+ * FR-10 (L2, deputy ruling option A): the four painted corner handles are
+ * INTERACTIVE — each has a transparent hit area the size of the painted disc
+ * ([PdfSignerDimensions.HandleRadius] radius, centred ON the frame corner like the
+ * disc itself) driving a drag gesture. The frame's own body stays NON-interactive
+ * (its drag-to-move path runs through the surface router — untouched here), so the
+ * ONLY new pointer consumers are the four handle hit areas; the painted frame and
+ * handles are byte-identical. The drag callbacks report the gripped corner plus the
+ * CUMULATIVE finger offset in px from the gesture start; the wiring
+ * (PdfSignerApp's PlacementFrameOverlay → PlacementHandleRescale) maps them onto
+ * [de.ii.pdfsigner.ui.document.signature.SignaturePlacementController]'s
+ * beginRescale/rescaleBy/endRescale — the same machine the pinch path drives.
  */
 @Composable
-fun SignaturePlacementFrame(modifier: Modifier = Modifier) {
+fun SignaturePlacementFrame(
+    modifier: Modifier = Modifier,
+    onHandleDragStart: (PlacementHandleCorner) -> Unit = {},
+    onHandleDragBy: (PlacementHandleCorner, Offset) -> Unit = { _, _ -> },
+    onHandleDragEnd: () -> Unit = {},
+) {
     val colors = MaterialTheme.colorScheme
+    // The gesture coroutine launched by pointerInput captures its callbacks at
+    // launch — rememberUpdatedState keeps a running gesture calling the CURRENT
+    // lambdas across recompositions (the frame resizes under the finger while the
+    // placement rescales).
+    val start = rememberUpdatedState(onHandleDragStart)
+    val by = rememberUpdatedState(onHandleDragBy)
+    val end = rememberUpdatedState(onHandleDragEnd)
     Box(
         modifier.drawBehind {
             val width = 2.dp.toPx()
@@ -73,6 +122,65 @@ fun SignaturePlacementFrame(modifier: Modifier = Modifier) {
             drawHandle(Offset(0f, size.height), colors.primary, colors.onPrimary)
             drawHandle(Offset(size.width, size.height), colors.primary, colors.onPrimary)
         },
+    ) {
+        PlacementHandleHitArea(PlacementHandleCorner.TopLeft, start, by, end)
+        PlacementHandleHitArea(PlacementHandleCorner.TopRight, start, by, end)
+        PlacementHandleHitArea(PlacementHandleCorner.BottomLeft, start, by, end)
+        PlacementHandleHitArea(PlacementHandleCorner.BottomRight, start, by, end)
+    }
+}
+
+/**
+ * The transparent, non-drawing hit area of one painted corner handle: the square of
+ * the painted disc's radius centred on the frame corner (the disc straddles the
+ * frame edge; Compose hit testing is not clipped to the parent's layout bounds, so
+ * the outer half is grabbable exactly where it is painted).
+ */
+@Composable
+private fun BoxScope.PlacementHandleHitArea(
+    corner: PlacementHandleCorner,
+    onDragStart: State<(PlacementHandleCorner) -> Unit>,
+    onDragBy: State<(PlacementHandleCorner, Offset) -> Unit>,
+    onDragEnd: State<() -> Unit>,
+) {
+    val radius = PdfSignerDimensions.HandleRadius
+    val alignment: Alignment = when (corner) {
+        PlacementHandleCorner.TopLeft -> Alignment.TopStart
+        PlacementHandleCorner.TopRight -> Alignment.TopEnd
+        PlacementHandleCorner.BottomLeft -> Alignment.BottomStart
+        PlacementHandleCorner.BottomRight -> Alignment.BottomEnd
+    }
+    // TopEnd/BottomEnd place the 2r box flush with the right edge — shifting by +r
+    // (and −r for the start-aligned corners) centres it on the painted disc.
+    val (dx, dy) = when (corner) {
+        PlacementHandleCorner.TopLeft -> -radius to -radius
+        PlacementHandleCorner.TopRight -> radius to -radius
+        PlacementHandleCorner.BottomLeft -> -radius to radius
+        PlacementHandleCorner.BottomRight -> radius to radius
+    }
+    Box(
+        Modifier
+            .align(alignment)
+            .offset(dx, dy)
+            .size(radius * 2)
+            .pointerInput(corner) {
+                // Cumulative finger offset since the gesture start (position-
+                // independent: the frame resizes under the finger while rescaling).
+                var cumulative = Offset.Zero
+                detectDragGestures(
+                    onDragStart = {
+                        cumulative = Offset.Zero
+                        onDragStart.value(corner)
+                    },
+                    onDrag = { change, dragAmount ->
+                        cumulative += dragAmount
+                        onDragBy.value(corner, cumulative)
+                        change.consume()
+                    },
+                    onDragEnd = { onDragEnd.value() },
+                    onDragCancel = { onDragEnd.value() },
+                )
+            },
     )
 }
 
