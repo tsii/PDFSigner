@@ -179,4 +179,46 @@ class Fr15SurfaceWitnessTest {
             source.counts.values.sum(),
         )
     }
+
+    // ------------------------------------------------------------------ T2: eviction recovery (fix 4)
+
+    @Test
+    fun `T2 settle at scale 5 keeps every visible tile cached - no placeholder at quiescence`() {
+        // The client's defect band as a deterministic in-emulator repro (comparison
+        // report §5): viewport 1236×2748, fit-width scale 5 → density 8. Pre-fix the
+        // visible demand (~72 MiB in 256-pt tiles) exceeded the 64 MiB surface cache —
+        // eviction was an invariant and a visible tile was ALWAYS missing at quiescence
+        // (painted 0xFFE8E8E8). Post-fix (128-pt cells + 128 MiB bound) the whole
+        // visible set fits.
+        val source = de.ii.pdfsigner.ui.document.fake.FakeTileSource(pageCount = 1)
+        val box = PdfRect(0f, 0f, 549.6f, 247.2f) // fit scale = 1236/247.2 = 5
+        val surface = layout(surface(source, listOf(box)), 1236, 2748)
+        // The fake provider renders on a REAL thread (Robolectric's idleFor advances
+        // only the shadow clock) — poll with wallclock sleeps like DocumentSurfaceUiTest.
+        var waited = 0
+        while (surface.cachedTileCount < 10 && waited < 30_000) {
+            Thread.sleep(100)
+            looper().idle()
+            waited += 100
+        }
+        looper().idleFor(2, TimeUnit.SECONDS)
+
+        // Draw the settled surface: NO placeholder pixel may remain anywhere.
+        val bitmap = android.graphics.Bitmap.createBitmap(1236, 2748, android.graphics.Bitmap.Config.ARGB_8888)
+        surface.draw(android.graphics.Canvas(bitmap))
+        var placeholders = 0
+        for (y in 0 until 2748 step 2) {
+            for (x in 0 until 1236 step 2) {
+                if (bitmap.getPixel(x, y) == 0xFFE8E8E8.toInt()) placeholders++
+            }
+        }
+        assertEquals(
+            "the visible set must be fully served at quiescence (eviction invariant closed) " +
+                "cached=${surface.cachedTileCount} waited=$waited",
+            0,
+            placeholders,
+        )
+        // And the served content is real (fake-provider pixels, not blank paper).
+        assertTrue(bitmap.getPixel(618, 1374) != 0xFFFFFFFF.toInt())
+    }
 }

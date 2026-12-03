@@ -231,23 +231,21 @@ class PdfRendererTileSourceTest {
     @Test
     fun `provider LRU is bounded at 32 MiB and evicts least-recently-used tiles`() {
         val (src, doc) = source(List(1) { a4 })
-        // zoom 8 → a full 256pt tile is 2048×2048 px ≈ 16.8 MiB of pixel data: NO TWO fit
-        // into the 32 MiB provider bound — every insert evicts the other tile.
-        val bigA = TileRequest(0, 0, 0, 8f)
-        val bigB = TileRequest(0, 0, 1, 8f)
-        assertNotNull(awaitTile(src, bigA))   // render 1
-        assertNotNull(awaitTile(src, bigB))   // render 2 — bigA evicted (bound exceeded)
-        val a2 = awaitTile(src, bigA)        // render 3 — bigA was evicted → re-rendered;
-        assertNotNull(a2)                    // bigB is now the one evicted by a2's insert
-        val b2 = awaitTile(src, bigB)        // render 4 — bigB re-rendered likewise
-        assertNotNull(b2)
+        // FR-15 fix 4: zoom 8 tiles are 128-pt cells → 1024×1024 px ≈ 4.2 MiB of pixel
+        // data: SEVEN fit into the 32 MiB provider bound, the EIGHTH evicts the LRU.
+        // Eight full cells: columns 0..3 × rows 0..1 of the A4 page.
+        val keys = (0..1).flatMap { r -> (0..3).map { c -> TileRequest(0, c, r, 8f) } }
+        keys.forEach { assertNotNull(awaitTile(src, it)) }        // 8 renders; #1 evicted by #8
+        // bigA (render #1) was evicted — a re-request re-renders (render #9).
+        val a2 = awaitTile(src, keys[0])
+        assertNotNull(a2)
         assertEquals(
-            "cache holds at most one 16.8 MiB tile at a time — all others evicted",
-            4,
+            "cache holds at most seven 4.2 MiB tiles at a time — others evicted",
+            9,
             doc.pages.sumOf { it.renders },
         )
-        // Recency witness with small tiles (zoom 1 → 256² px ≈ 0.25 MiB): both stay
-        // cached, nothing re-renders.
+        // Recency witness with small tiles (zoom 1 → 256-pt cell → 256² px ≈ 0.25 MiB):
+        // both stay cached, nothing re-renders.
         val smallA = TileRequest(0, 0, 0, 1f)
         val smallB = TileRequest(0, 1, 0, 1f)
         assertNotNull(awaitTile(src, smallA))
@@ -256,7 +254,7 @@ class PdfRendererTileSourceTest {
         assertNotNull(awaitTile(src, smallB))
         assertEquals(
             "small tiles stay cached within the bound — no extra renders",
-            6,
+            11,
             doc.pages.sumOf { it.renders },
         )
     }

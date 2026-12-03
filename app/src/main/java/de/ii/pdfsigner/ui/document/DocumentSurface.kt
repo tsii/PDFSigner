@@ -63,7 +63,7 @@ private class CachedTile(val request: TileRequest, val bitmap: Bitmap)
  *
  * Rendering: the visible viewport is covered by tiles requested asynchronously from
  * the attached [TileSource]; delivered tiles land in a bounded LRU cache
- * ([TileCache], 64 MiB — bound recorded in reports/T3R.md). Ink geometries are
+ * ([TileCache], 128 MiB — FR-15 fix 4, see [TileCache.DEFAULT_MAX_BYTES]). Ink geometries are
  * captured and drawn in **view space** (never re-transformed); commit is the only
  * place that converts them, once, into contract shape.
  *
@@ -90,7 +90,7 @@ class DocumentSurface @JvmOverloads constructor(
             invalidate()
         }
 
-    /** Bounded LRU tile cache (N2) over drawable tiles — bound + rationale: reports/T3R.md. */
+    /** Bounded LRU tile cache (N2) over drawable tiles — bound + rationale: [TileCache.DEFAULT_MAX_BYTES]. */
     private val tileCache = TileCache<CachedTile>(
         TileCache.DEFAULT_MAX_BYTES,
         keyOf = { it.request },

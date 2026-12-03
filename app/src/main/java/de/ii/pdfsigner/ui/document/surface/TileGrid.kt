@@ -17,8 +17,25 @@ import kotlin.math.roundToInt
  */
 object TileGrid {
 
-    /** Edge length of one tile in user-space points. */
+    /** Edge length of one tile in user-space points (densities 1–4). */
     const val TILE_PT = 256f
+
+    /**
+     * FR-15 fix 4 (comparison report §4.4): at the top ladder density (8) the grid
+     * segments into [DENSE_TILE_PT]-pt cells, so one tile is ≤ 1024×1024 px = 4 MiB
+     * (previously 256 pt × 8 = 2048² px = 16 MiB — a full-screen density-8 viewport
+     * needed more than the cache could hold and every render transiently allocated
+     * ~48 MiB, starving the native renderer into OOM/blank failures H-C/H1). TileGrid
+     * is the SINGLE owner of the grid geometry — request keys, draw keys and provider
+     * renders all derive from [tilePt], so they can never disagree.
+     */
+    const val DENSE_TILE_PT = 128f
+
+    /** The ladder density from which the dense (128-pt) grid is used. */
+    const val DENSE_TILE_ZOOM = 8f
+
+    /** Cell edge (pt) of the tile grid at [zoom] — the one geometry source for all keys. */
+    fun tilePt(zoom: Float): Float = if (zoom >= DENSE_TILE_ZOOM) DENSE_TILE_PT else TILE_PT
 
     /**
      * Zoom ladder for tile requests: the surface snaps the requested density to the
@@ -34,10 +51,11 @@ object TileGrid {
 
     /** User-space rect of tile ([r.tileX], [r.tileY]) on page [r.page], clipped to the MediaBox. */
     fun userRect(r: TileRequest, mediaBox: PdfRect): PdfRect {
-        val x0 = mediaBox.left + r.tileX * TILE_PT
-        val y1 = mediaBox.top - r.tileY * TILE_PT
-        val x1 = minOf(x0 + TILE_PT, mediaBox.right)
-        val y0 = maxOf(y1 - TILE_PT, mediaBox.bottom)
+        val tilePt = tilePt(r.zoom)
+        val x0 = mediaBox.left + r.tileX * tilePt
+        val y1 = mediaBox.top - r.tileY * tilePt
+        val x1 = minOf(x0 + tilePt, mediaBox.right)
+        val y0 = maxOf(y1 - tilePt, mediaBox.bottom)
         return PdfRect(x0, y0, y1, x1)
     }
 
@@ -62,11 +80,12 @@ object TileGrid {
         zoom: Float,
     ): List<Pair<TileRequest, PdfRect>> {
         val tiles = ArrayList<Pair<TileRequest, PdfRect>>()
+        val tilePt = tilePt(zoom)
         // First column/row that can reach the visible rect.
-        val col0 = floorIndex(visibleUserRect.left - mediaBox.left)
-        val col1 = ceilIndex(visibleUserRect.right - mediaBox.left)
-        val row0 = floorIndex(mediaBox.top - visibleUserRect.top)
-        val row1 = ceilIndex(mediaBox.top - visibleUserRect.bottom)
+        val col0 = floorIndex(visibleUserRect.left - mediaBox.left, tilePt)
+        val col1 = ceilIndex(visibleUserRect.right - mediaBox.left, tilePt)
+        val row0 = floorIndex(mediaBox.top - visibleUserRect.top, tilePt)
+        val row1 = ceilIndex(mediaBox.top - visibleUserRect.bottom, tilePt)
         for (col in col0..col1) {
             for (row in row0..row1) {
                 val r = TileRequest(page, col, row, zoom)
@@ -82,12 +101,18 @@ object TileGrid {
     }
 
     /** LRU eviction cost of a tile: pixel bytes + fixed entry overhead. */
-    fun costBytes(tile: RenderedTile): Long =
-        48L + tile.argb.size.toLong() * 4L + tile.request.toString().length * 2L
+    fun costBytes(tile: RenderedTile): Long = costBytes(tile.widthPx, tile.heightPx, tile.request)
 
-    private fun floorIndex(offsetPt: Float): Int =
-        (offsetPt / TILE_PT).toInt().coerceAtLeast(0)
+    /**
+     * FR-15 T1: the same cost model as [costBytes] without materializing pixels —
+     * the JVM demand-invariant sweep sums this over a whole visible set.
+     */
+    fun costBytes(widthPx: Int, heightPx: Int, request: TileRequest): Long =
+        48L + widthPx.toLong() * heightPx * 4L + request.toString().length * 2L
 
-    private fun ceilIndex(offsetPt: Float): Int =
-        ceil(offsetPt / TILE_PT).toInt().coerceAtLeast(0)
+    private fun floorIndex(offsetPt: Float, tilePt: Float): Int =
+        (offsetPt / tilePt).toInt().coerceAtLeast(0)
+
+    private fun ceilIndex(offsetPt: Float, tilePt: Float): Int =
+        ceil(offsetPt / tilePt).toInt().coerceAtLeast(0)
 }

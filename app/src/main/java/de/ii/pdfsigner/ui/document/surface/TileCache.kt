@@ -12,12 +12,13 @@ import de.ii.pdfsigner.core.TileRequest
  * - the **TileSource implementation** (contract KDoc: "implementations maintain a
  *   bounded LRU tile cache") caches contract [RenderedTile]s.
  *
- * **Bound (recorded in reports/T3R.md):** surface cache [DEFAULT_MAX_BYTES] = 64 MiB
- * (bitmap bytes); the fake provider uses 32 MiB. Cost model: [costOf] (see
+ * **Bound:** surface cache [DEFAULT_MAX_BYTES] (FR-15 fix 4: 128 MiB — see the constant's
+ * KDoc for the demand arithmetic that supersedes the T3R 64 MiB note); the fake/real
+ * providers use their own 32 MiB bounds. Cost model: [costOf] (see
  * [TileGrid.costBytes] for contract tiles; `Bitmap.byteCount` for the surface).
- * At the top ladder step (density 8 ⇒ 2048² px = 16 MiB/tile) 64 MiB holds 4 tiles —
- * a viewport worth of an A4 page at 400% zoom; at density 2 (512² px = 1 MiB/tile) it
- * holds ~64 tiles ≈ 5+ full pages — fluid page turning without re-render.
+ * At the top ladder step (density 8 ⇒ 128-pt cells ⇒ 1024² px = 4 MiB/tile) the bound
+ * holds the full visible set of every E2E viewport geometry (T1 demand sweep) — at
+ * density 2 (512² px = 1 MiB/tile) it holds ~128 tiles ≈ several full pages.
  *
  * Thread model: single-threaded per user (fake: render thread; surface: UI thread).
  */
@@ -68,6 +69,21 @@ class TileCache<T>(
     }
 
     companion object {
-        const val DEFAULT_MAX_BYTES: Long = 64L * 1024L * 1024L
+        /**
+     * **Bound (FR-15 fix 4, supersedes the T3R 64 MiB note):** the surface cache bound.
+     *
+     * The consolidated plan's stated 96 MiB is REFUTED by its own T1 demand sweep: with
+     * 128-pt cells at density 8 the worst-case page-clipped visible demand of the
+     * largest E2E viewport (1236×2748 px, scale 4.1–8 on the fw4 A4 page) is 4 full
+     * columns × 7 rows ≈ 24×4.19 MiB + clipped row ≈ **103.8 MiB > 96** — at that
+     * geometry the invariant "Σ visible cost ≤ bound" would still be violated and the
+     * defect would persist in the band (T1 is the machine check; see
+     * reports/FR15_FIX.md §fix 4). 128 MiB is the smallest round bound that satisfies
+     * the invariant for all three E2E viewports at every scale (worst 103.8 MiB) with
+     * headroom for a neighbouring page's partial row in the shared cache. The
+     * E2E plan's V1.3 "cacheBytes ≤ 96 MiB" criterion must be read as "≤ the shipped
+     * bound" (flagged in the FR15_FIX report for the E2E owner).
+     */
+    const val DEFAULT_MAX_BYTES: Long = 128L * 1024L * 1024L
     }
 }
