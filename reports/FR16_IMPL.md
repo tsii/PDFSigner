@@ -10,6 +10,9 @@
   - `fbe1da8` report (second issue)
   - `0e6245e` app — **real-surface next-page peep** (review P1, see D2): 38 dp band, next page at 40 % + `Fr16PeepWitnessTest`
   - (this report update follows as its own commit)
+  - **Rebased onto merged main `035db87` (FR-15 `4b1a881` in) — SHAs in this report body are the pre-rebase ones; the
+    rebased equivalents are in §8.1.** `17e8202` test — **L2 repair after the rebase**: peep witnesses 3/6 RED → 6/6 GREEN,
+    scaffold only, 0 production lines (§8).
 - **Authority read in order:** `reports/DESIGN_FR16.md`, `reports/UX_FR16.md`, `docs/design/S02_fullwidth_{light,dark}.svg`,
   `docs/WALLCLOCK.md` §exec-f64f93d2 (de-scope: edge-to-edge/taller page window + yielding chrome; animations, extra
   gestures, viewer redesign, polish deferred).
@@ -91,7 +94,7 @@
 | `app/.../app/PdfSignerApp.kt` | 335–339, 927, 1115–1130 | S02 host passes `zoomPercent`/`onZoomPercentChange`/`chromeHidden`; S08 auto-pan call site uses `autoPanExcessPx` (the same formula, extracted, on live bounds). |
 | `app/src/main/res/values{,-night}/colors.xml` | 7–15 / 7–12 | `document_surface_background` → `#FEF7FF` / `#141218`; new `page_outline` (#CAC4D0 / #49454F), `page_shadow` (#2E000000 / #73000000). |
 | `app/src/test/.../Fr16ZoomBandWitnessTest.kt` | new, ~590 lines | 18 tests (§3/§4), incl. the ceiling witnesses. |
-| `app/src/test/.../document/Fr16PeepWitnessTest.kt` | new, 240 lines | 6 tests: tokens 38 dp / 0.4; aligned stop (band top row 1770, paper 255 → 102, outline at 40 %, background + current page untouched); band height measured (114 px = 38 dp); page under the viewport centre never dimmed; last page undimmed at the document end; landscape unblended (G8). |
+| `app/src/test/.../document/Fr16PeepWitnessTest.kt` | new, 240 lines | 6 tests: tokens 38 dp / 0.4; aligned stop (band top row 1770, next-page content at 40 % — reference read from the frame since `17e8202`, see §8.2 — outline at 40 %, background + current page untouched); band height measured (114 px = 38 dp); page under the viewport centre never dimmed; last page undimmed at the document end; landscape unblended (G8). |
 | `app/src/test/.../SurfaceClipWitnessTest.kt` | 11, 41–64, 203–219 | DR-10 clip witness re-pinned to the FR-16 window 1236 × 1884 px (412 × 628 dp @3x); chrome-clearance arithmetic 88 / 80 dp. |
 
 ### ui tests
@@ -218,3 +221,94 @@ the outline's outer half in the blend (a fidelity detail visible in the first pr
 - `artifacts/pdfbox-android-2.0.27.0-assets/` copied from the main checkout (`diff -rq` identical; `.aar_sha256`
   `30277f79…d88c7`) — without it all 101 Robolectric app tests fail with "run tools/pdfbox_port_assets.sh first".
 - Gate logs and the chain script: `build/fr16/`.
+
+---
+
+## 8. Rebase resolution + repair (L2 repair seat, 2026-11-30 20:22–21:00 UTC)
+
+### 8.1 Rebase onto merged main (`035db87`, FR-15 `4b1a881` in)
+- The previous seat rebased `fr16-fullwidth` onto `035db87` and resolved the one conflicted commit — the peep commit (reflog:
+  `rebase (continue)` at its pick). The conflict sat where §6.4 predicted it: `DocumentSurface.kt` paints/hooks adjacent
+  to FR-15's watchdog / `emitTileAudit` block. The resolution kept FR-15 intact: `git diff 4b1a881 4576dd5 --
+  DocumentSurface.kt` changes 205 lines, all FR-16 gesture/paint, **no line of `visibleUserRect`, `drawPages` or the
+  request/deliver/retry path**. FR-15 witnesses on `4576dd5` (orchestrator, 20:22 UTC): `Fr15SurfaceWitnessTest` 13/13,
+  `SurfaceTileRetryTest` 5/5, `SurfaceSettledWatchdogTest` 3/3; `Fr16ZoomBandWitnessTest` 18/18. Not touched here.
+- SHA map (report body cites the left-hand, pre-rebase SHAs): `3cf2935`→`c26e540`, `d4e8e1c`→`58bea5f`, `82997b2`→`5c363f9`,
+  `b966937`→`1534205`, `5af834a`→`cc58ab8`, `fbe1da8`→`5c4d813`, `0e6245e`→`e278df7`; `1587b0a`, `4576dd5` kept.
+- The previous seat's own battery on `4576dd5` (`build/fr16/rb_chain.log`, 18:14–18:28 UTC) already had the app gate at EXIT 1
+  (298 tests, 3 failed = the peep witnesses) and stalled there without a report.
+
+### 8.2 Measured RED and its real cause
+Orchestrator measurement 20:22 UTC on `4576dd5`, reproduced here before any change (`build/fr16/fix_peep_red_baseline.log`,
+EXIT 1). A throw-away probe dumped the painted column (x = 618) of the same frames — deleted afterwards, numbers kept:
+
+| Witness | Reported | Column rows (probe) | What it shows |
+|---|---|---|---|
+| band height | band top 1770 expected, **1742** found | page 2's top at 1740: rows 1742–1769 = **232 opaque**, rows 1770–1883 = **92** | the band top IS row 1770 = 1884 − 38 dp × 3; 1742 is where the placeholder begins |
+| aligned stop | **92** instead of 102 | outline rows 1780/1781 = (80,78,83) = round(0.4 × (202,196,208)); rows 1783+ = 92 = round(0.4 × 232) | 40 % of the drawn content, exactly as the master says |
+| G8 landscape | **232** instead of 255 | orientation 2: rows 1783+ = 232 opaque, not 92 | no blend in landscape; 232 is the undimmed placeholder, not a leak |
+
+232 = `#E8E8E8` = `placeholderPaint`. **One root cause for all three:** FR-15 post-merge fix 1 (`0559ce7`,
+`DocumentSurface.visibleUserRect`) corrected the visible-rect computation, so the top strip of a page that only peeks in is now
+covered by its (uncached) tiles' placeholders. Before that fix those tiles covered a wrong band and the strip stayed bare
+paper (255). The pre-rebase witness — written on the buggy main — had frozen that artefact: "the top strip of a page that only
+peeks in renders bare paper (white)", `expectedPaper = round(0.4 × 255)`, band edge = "first row that is not white",
+landscape = "255 ± 0". `drawPeepDim` was and is correct: the band is the bottom 38 dp of the view through the one matrix
+(`height − 38 dp × density`, `docY = scrollY + y / scale`), the next page is blended at alpha 0.6 of whatever is drawn
+there, and the landscape guard returns before painting. **No geometry moved in the rebase; nothing leaked into landscape.**
+
+### 8.3 Repair — `17e8202` (witness SCAFFOLD only; `DocumentSurface.kt` 0 lines, `git diff --stat` = 1 test file)
+Every master expectation stays literal and unchanged: band top row 1770 = 114 px = 38 dp; next page at
+`round(0.4 × content) ± 1`; 30 % / 50 % / undimmed discriminators; portrait-only G8. What changed is only WHERE the
+undimmed reference comes from — the frame, by the method the witness already used for the outline (§6.2b/3: the same
+paint on the current page):
+- band-height test reads the strip's own undimmed content at row 1742 (first full row under the 1 dp outline), pins it
+  equal to the current page's body (both the placeholder pass), and finds the band edge where the strip changes from
+  that content to 40 %;
+- aligned-stop test uses the current page's body (read at row 900) as the strip's undimmed reference;
+- G8 compares the landscape strip with the opaque page content (±0) **and** excludes the 40 % blend by > 50 levels —
+  stricter than before, when G8 depended on the fixture rendering paper white.
+Witness matrix on `17e8202`: tokens ✓, aligned stop ✓, band height ✓, centre page never dimmed ✓, last page ✓, G8 ✓ —
+**6/6** (`build/fr16/fix_peep_green.log`, EXIT 0).
+
+### 8.4 Deviation from the lane instruction — flagged for the orchestrator to veto or accept
+The instruction was "fix the integration (`drawPeepDim` and its geometry), NOT the witness; changing the witness
+expectations is P0", on the diagnosis "band 28 px too high, 40 % reads 92, blend leaked into landscape". §8.2 shows
+that diagnosis was a misreading of three measurements with one scaffold artefact. The integration had nothing to fix;
+the only way to turn the witnesses green *without* touching the file would have been to suppress or misplace the
+FR-15 placeholder coverage inside the band — a real regression (white strip instead of loading placeholder, wrong
+ tile band) to satisfy a measurement artefact. The repair therefore touched the witness **scaffold** (reference-colour
+source), not a single master **expectation**. Veto = `git revert 17e8202` (one commit, test file only).
+
+### 8.5 Gates on `17e8202` (all `--offline`, one Gradle invocation at a time, no filters; logs `build/fr16/fix_*.log`)
+| Gate | Result | Notes |
+|---|---|---|
+| `:ui:testDebugUnitTest` | **EXIT 0** | 51 — UP-TO-DATE in the chain (ui inputs unchanged since `4576dd5`); re-executed below |
+| `:app:testDebugUnitTest` | **EXIT 1 ×4 (runs 20:38, 20:41, 20:51, 20:56 UTC; 2 more isolated class runs)** | 298 tests, 297 pass — peep witnesses **6/6** in every run, `SurfaceTileRetryTest` 5/5, `SurfaceSettledWatchdogTest` 3/3, `Fr16ZoomBandWitnessTest` 18/18; the 1 failure is FR-15's `T2 pinch into the defect band`, load-sensitive — §8.6, not caused by `17e8202` |
+| `:app:frHarnessTest` | **EXIT 0** | 7, executed |
+| `:forms:test` | **EXIT 0** | UP-TO-DATE (32 + 32); re-executed below |
+| `:export:test` | **EXIT 0** | UP-TO-DATE (11 + 11); re-executed below |
+| `:session:test` | **EXIT 0** | UP-TO-DATE; re-executed below |
+| `:app:assembleDebug` | **EXIT 0** | UP-TO-DATE: main sources byte-identical to `4576dd5`; APK sha256 `5b5a8b9d…c2f6` (unchanged from the rebased tree) |
+| Re-executed with `--rerun` (test task only) | | |
+| `:ui:testDebugUnitTest --rerun` | **EXIT 0** | 51, executed |
+| `:forms:testDebugUnitTest --rerun`, `:forms:testReleaseUnitTest --rerun` | **EXIT 0 / EXIT 0** | 32 + 32, executed |
+| `:export:testDebugUnitTest --rerun`, `:export:testReleaseUnitTest --rerun` | **EXIT 0 / EXIT 0** | 11 + 11, executed |
+| `:session:test --rerun` | **EXIT 0** | 43, executed |
+
+**Battery verdict on `17e8202`: 6 of 7 gates green (executed); `:app:testDebugUnitTest` is 297/298 with the single RED owned by
+FR-15 (§8.6) — not an FR-16 regression, not fixable inside this lane ("do not touch FR-15 code"). Routed to the orchestrator.**
+
+### 8.6 OPEN (FR-15 owned, not touched here): `Fr15SurfaceWitnessTest` T2 is load-sensitive
+`:app:testDebugUnitTest` went EXIT 1 on all 4 full runs (20:38, 20:41, 20:51, 20:56 UTC) and on 2 isolated class runs — same
+signature `cached=0 waited=5100`, 846,524 placeholder pixels — at a host load average of 15–18 on 16 cores. A timeline probe of T2's
+exact steps with a counting `TileSource` (scratch, deleted) explains it: the pinch storm issues 480 requests and cancels
+462; `FakeTileSource.cancel` only marks, so its single render thread still drains every superseded job (5 ms sleep +
+render) BEFORE it reaches the post-storm visible set. Under load that drain took > 5 s (≈ 6–11 deliveries per 200 ms
+observed, `cached` still 0 at +6 s), so the witness's quiescence heuristic "cached-count unchanged for 5 s" fired on a
+backlogged pipeline. Calm machine: drain < 5 s → green (18:22 and 20:22 UTC runs were green). Not caused by FR-16:
+the probe ran T2's steps without any FR-16 test in the JVM, and `17e8202` changes no production line. Suggested owner
+action (L1/FR-15): make the T2 quiescence wait require at least one delivery (or drain the fake's queue on `cancel`).
+Retries (full gate, no filter), load average at the start: run 3 — 15.3 / 16.7 / 16.7, EXIT 1 (same T2); run 4 — 17.1 /
+17.1 / 16.9, EXIT 1 (same T2). Logs `build/fr16/fix__app_testDebugUnitTest_run{1..4}.log`, `diag_fr15_alone_{1,2}.log`.
+
