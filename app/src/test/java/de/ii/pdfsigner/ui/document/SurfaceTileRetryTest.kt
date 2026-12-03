@@ -62,9 +62,25 @@ class SurfaceTileRetryTest {
         surface(source)
         advance()
         assertTrue(source.counts.isNotEmpty())
-        assertTrue(source.counts.values.all { it == 4 })
-        advance()
-        assertTrue(source.counts.values.all { it == 4 })
+        assertTrue(source.counts.values.all { it == 5 })
+        shadowOf(Looper.getMainLooper()).idleFor(10, TimeUnit.SECONDS)
+        // Initial request, six retries, and exactly one settled re-request.
+        assertTrue(source.counts.values.all { it == 8 })
+        shadowOf(Looper.getMainLooper()).idleFor(30, TimeUnit.SECONDS)
+        assertTrue(source.counts.values.all { it == 8 })
+    }
+
+    @Test fun viewportChangeResetsBudgetForSameTile() {
+        val source = Source(Int.MAX_VALUE)
+        val surface = surface(source)
+        shadowOf(Looper.getMainLooper()).idleFor(15, TimeUnit.SECONDS)
+        val before = source.counts.toMap()
+        val size = View.MeasureSpec.makeMeasureSpec(99, View.MeasureSpec.EXACTLY)
+        surface.measure(size, size)
+        surface.layout(0, 0, 99, 99)
+        shadowOf(Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
+        assertTrue(before.keys.any { (source.counts[it] ?: 0) >= before.getValue(it) + 4 })
+        surface.detach()
     }
 
     @Test fun successDoesNotRetry() {
