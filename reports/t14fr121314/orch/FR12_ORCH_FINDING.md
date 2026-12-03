@@ -26,3 +26,22 @@ gesture arrives. Exactly the client's report. The delivered retry logic is bound
    and
 3. On "settled" (gesture end + delivery drain), re-request any still-missing visible tile once.
 Keep the happy path unchanged (no retry when a tile succeeds).
+
+## CORRECTION (2026-12-03 03:22Z) — the reproduction above is RETRACTED
+
+Instrumented the delivery path (`FR12DBG` logcat) and re-ran the same 14-gesture pinch chain on the
+round-3 build. The log shows the surface asked for and CACHED the visible tiles:
+
+    page=0 scale=11.68 zoom=8.0 grid=2 userVis=PdfRect(left=134.8, bottom=184.2, top=307.4, right=222.1)
+    watchdog missing=false pending=0 visible=2 rounds=0
+
+`missing=false` means both visible tiles are present in the cache — they were rendered; the region
+they cover (`y 184…307` of a 792 pt page, left quarter) is simply **blank paper in the W-4**. So the
+white screen I measured at extreme zoom was the page's own whitespace, NOT a failed render. After a
+clean start the same build draws the page with 1 813 773 page-ink pixels at a 58 px glyph median.
+
+What that leaves: the round-1/2/3 hardening (bounded retries, transform-generation budget reset,
+slow-renderer backoff, delivery-independent settled self-heal, stuck-pending heal) addresses a
+mechanism that demonstrably existed in the code (a failed or dropped tile was never re-requested),
+and it is now pinned by tests — but the client's exact symptom was NOT reproduced on this emulator.
+The delivery note must say that honestly instead of claiming a device-proven fix.
