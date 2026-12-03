@@ -1,0 +1,9 @@
+Thu Dec  3 02:39:58 UTC 2026
+20be97863ab341e4bfda1b6a025093b0847badf1c42a20aac125f31445398646  app/build/outputs/apk/debug/app-debug.apk
+package:/data/app/~~jnOhJzdKoPcwUaPG-baLww==/de.ii.pdfsigner-Q8g7l5ml7ahirm68pQu1UQ==/base.apk
+    codePath=/data/app/~~jnOhJzdKoPcwUaPG-baLww==/de.ii.pdfsigner-Q8g7l5ml7ahirm68pQu1UQ==
+    versionCode=1 minSdk=37 targetSdk=37
+    versionName=0.1.0
+    lastUpdateTime=2026-12-03 02:14:00
+      firstInstallTime=2026-12-02 00:00:05
+20be97863ab341e4bfda1b6a025093b0847badf1c42a20aac125f31445398646  /data/app/~~jnOhJzdKoPcwUaPG-baLww==/de.ii.pdfsigner-Q8g7l5ml7ahirm68pQu1UQ==/base.apk

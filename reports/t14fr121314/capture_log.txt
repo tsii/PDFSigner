@@ -1,0 +1,6 @@
+2026-12-03T02:44:24Z FR-13 FAIL reports/t14fr121314/raw/{field,size,committed}.png Observed field 1/43, 8->9 pt, FR13ok inside widget; exact inside/outside pixel counts not measured; acceptance incomplete
+2026-12-03T02:44:24Z NAV PASS reports/t14fr121314/raw/nav_{before,next,previous}.png field 2->3->2 of 43; FR13ok remains visible
+2026-12-03T02:44:24Z FR-12 FAIL reports/t14fr121314/raw/committed.png maximum pinch and contiguous-white count not performed; acceptance incomplete
+2026-12-03T02:44:24Z FR-14 FAIL reports/t14fr121314/raw/{overflow.png,dump_grep.txt} 0 raw-name matches in 3 dumps; overflow has 3 items, no structured form; full session not covered
+2026-12-03T02:44:24Z EXPORT FAIL reports/t14fr121314/raw/{export.pdf,export_bbox.html,export.xml,size.png} FR13ok found bbox 96.6,95.21348 to 129.108,105.92348; selected 9 pt; XML font 14 at 1.5x rounded, exact font size unverified
+2026-12-03T02:44:24Z REGRESSION FAIL reports/t14fr121314/raw/{saf_picker.png,network.txt} Save SAF produced export.pdf; no INTERNET string in package dump; other battery and socket count not run

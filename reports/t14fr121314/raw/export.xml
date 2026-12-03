@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pdf2xml SYSTEM "pdf2xml.dtd">
+
+<pdf2xml producer="poppler" version="22.12.0">
+<page number="1" position="absolute" top="0" left="0" height="1187" width="917">
+	<fontspec id="0" size="11" family="LHQAIW+HelveticaNeueLTStd" color="#000000"/>
+	<fontspec id="1" size="36" family="NMVWKS+HelveticaNeueLTStd-BlkCn" color="#000000"/>
+	<fontspec id="2" size="30" family="FAUACI+HelveticaNeueLTStd-BdOu" color="#000000"/>
+	<fontspec id="3" size="30" family="KFHEUY+HelveticaNeueLTStd-Blk" color="#000000"/>
+	<fontspec id="4" size="21" family="MTYGWU+ITCFranklinGothicStd-Demi" color="#000000"/>
+	<fontspec id="5" size="10" family="LHQAIW+HelveticaNeueLTStd" color="#000000"/>
+	<fontspec id="6" size="12" family="HLRHEE+HelveticaNeueLTStd-Bd" color="#000000"/>
+	<fontspec id="7" size="15" family="HLRHEE+HelveticaNeueLTStd-Bd" color="#000000"/>
+	<fontspec id="8" size="11" family="HLRHEE+HelveticaNeueLTStd-Bd" color="#000000"/>
+	<fontspec id="9" size="11" family="BKSXYQ+HelveticaNeueLTStd-It" color="#000000"/>
+	<fontspec id="10" size="14" family="HLRHEE+HelveticaNeueLTStd-Bd" color="#000000"/>
+	<fontspec id="11" size="14" family="LHQAIW+HelveticaNeueLTStd" color="#000000"/>
+	<fontspec id="12" size="14" family="BKSXYQ+HelveticaNeueLTStd-It" color="#000000"/>
+	<fontspec id="13" size="14" family="CTGIMO+HelveticaNeueLTStd-Cn" color="#000000"/>
+	<fontspec id="14" size="12" family="LHQAIW+HelveticaNeueLTStd" color="#000000"/>
+	<fontspec id="15" size="27" family="Helvetica" color="#000000"/>
+	<fontspec id="16" size="14" family="HelveticaLTStd" color="#000080"/>
+	<fontspec id="17" size="12" family="HelveticaLTStd" color="#000080"/>
+<text top="70" left="54" width="30" height="12" font="0">Form  </text>
+<text top="45" left="84" width="60" height="43" font="1"><b>W-4</b></text>
+<text top="79" left="766" width="38" height="38" font="2"><b>20</b></text>
+<text top="80" left="804" width="40" height="36" font="3"><b>26</b></text>
+<text top="49" left="294" width="331" height="25" font="4">Employee’s Withholding Certificate</text>
+<text top="99" left="54" width="121" height="11" font="5">Department of the Treasury  </text>
+<text top="111" left="54" width="108" height="11" font="5">Internal Revenue Service </text>
+<text top="75" left="183" width="556" height="14" font="6"><b>Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay. </b></text>
+<text top="92" left="365" width="192" height="14" font="6"><b>Give Form W-4 to your employer. </b></text>
+<text top="108" left="321" width="276" height="14" font="6"><b>Your withholding is subject to review by the IRS.</b></text>
+<text top="56" left="756" width="97" height="12" font="0">OMB No. 1545-0074</text>
+<text top="130" left="54" width="54" height="18" font="7"><b>Step 1: </b></text>
+<text top="152" left="54" width="41" height="18" font="7"><b>Enter </b></text>
+<text top="169" left="54" width="65" height="18" font="7"><b>Personal </b></text>
+<text top="187" left="54" width="80" height="18" font="7"><b>Information</b></text>
+<text top="126" left="146" width="21" height="13" font="8"><b>(a)   </b></text>
+<text top="126" left="167" width="132" height="12" font="0">First name and middle initial</text>
+<text top="126" left="416" width="49" height="12" font="0">Last name</text>
+<text top="163" left="146" width="42" height="12" font="0">Address </text>
+<text top="199" left="146" width="155" height="12" font="0">City or town, state, and ZIP code</text>
+<text top="126" left="719" width="136" height="13" font="8"><b>(b)   Social security number</b></text>
+<text top="163" left="719" width="138" height="13" font="8"><b>Does your name match the </b></text>
+<text top="174" left="719" width="147" height="13" font="8"><b>name on your social security </b></text>
+<text top="185" left="719" width="28" height="13" font="8"><b>card?</b></text>
+<text top="186" left="747" width="117" height="12" font="0"> If not, to ensure you get </text>
+<text top="197" left="719" width="115" height="12" font="0">credit for your earnings, </text>
+<text top="208" left="719" width="143" height="12" font="0">contact SSA at 800-772-1213 </text>
+<text top="219" left="719" width="37" height="12" font="0">or go to</text>
+<text top="219" left="756" width="65" height="12" font="9"><i> www.ssa.gov</i></text>
+<text top="219" left="821" width="3" height="12" font="0">.</text>
+<text top="237" left="145" width="15" height="13" font="8"><b>(c) </b></text>
+<text top="237" left="189" width="31" height="13" font="8"><b>Single</b></text>
+<text top="237" left="220" width="15" height="12" font="0"> or </text>
+<text top="237" left="235" width="121" height="13" font="8"><b>Married filing separately</b></text>
+<text top="255" left="189" width="102" height="13" font="8"><b>Married filing jointly </b></text>
+<text top="256" left="291" width="12" height="12" font="0">or </text>
+<text top="255" left="303" width="137" height="13" font="8"><b>Qualifying surviving spouse</b></text>
+<text top="273" left="189" width="95" height="13" font="8"><b>Head of household </b></text>
+<text top="273" left="284" width="580" height="12" font="0">(Check only if you’re unmarried and pay more than half the costs of keeping up a home for yourself and a qualifying individual.)</text>
+<text top="291" left="145" width="42" height="13" font="8"><b>Caution:</b></text>
+<text top="291" left="187" width="670" height="12" font="0"> To claim certain credits or deductions on your tax return, you (and/or your spouse if married filing jointly) are required to have a social security </text>
+<text top="303" left="145" width="298" height="12" font="0">number valid for employment. See page 2 for more information.</text>
+<text top="324" left="54" width="25" height="16" font="10"><b>TIP:</b></text>
+<text top="325" left="79" width="197" height="16" font="11"> Consider using the estimator at </text>
+<text top="325" left="276" width="124" height="16" font="12"><i>www.irs.gov/W4App</i></text>
+<text top="325" left="399" width="447" height="16" font="11"> to determine the most accurate withholding for the rest of the year if you: </text>
+<text top="341" left="54" width="803" height="16" font="11">are completing this form after the beginning of the year; expect to work only part of the year; or have changes during the year in your </text>
+<text top="357" left="54" width="750" height="16" font="11">marital status, number of jobs for you (and/or your spouse if married filing jointly), dependents, other income (not from jobs), </text>
+<text top="373" left="54" width="800" height="16" font="11">deductions, or credits. Have your most recent pay stub(s) from this year available when using the estimator. At the beginning of next </text>
+<text top="390" left="54" width="353" height="16" font="11">year, use the estimator again to recheck your withholding. </text>
+<text top="411" left="54" width="465" height="16" font="10"><b>Complete Steps 2–4 ONLY if they apply to you; otherwise, skip to Step 5.</b></text>
+<text top="412" left="519" width="343" height="16" font="11"> See page 2 for more information on each step, who can </text>
+<text top="428" left="54" width="414" height="16" font="11">claim exemption from withholding, and when to use the estimator at </text>
+<text top="428" left="468" width="124" height="16" font="12"><i>www.irs.gov/W4App</i></text>
+<text top="428" left="591" width="4" height="16" font="11">.</text>
+<text top="454" left="54" width="54" height="18" font="7"><b>Step 2: </b></text>
+<text top="476" left="54" width="100" height="18" font="7"><b>Multiple Jobs </b></text>
+<text top="493" left="54" width="77" height="18" font="7"><b>or Spouse </b></text>
+<text top="511" left="54" width="46" height="18" font="7"><b>Works</b></text>
+<text top="456" left="184" width="658" height="16" font="11">Complete this step if you (1) hold more than one job at a time, or (2) are married filing jointly and your spouse </text>
+<text top="472" left="184" width="582" height="16" font="11">also works. The correct amount of withholding depends on income earned from all of these jobs.</text>
+<text top="495" left="184" width="21" height="16" font="11">Do </text>
+<text top="494" left="205" width="54" height="16" font="10"><b>only one</b></text>
+<text top="495" left="259" width="100" height="16" font="11"> of the following.</text>
+<text top="514" left="184" width="19" height="16" font="10"><b>(a) </b></text>
+<text top="515" left="205" width="126" height="16" font="11">Use the estimator at </text>
+<text top="515" left="331" width="124" height="16" font="12"><i>www.irs.gov/W4App</i></text>
+<text top="515" left="455" width="398" height="16" font="11"> for the most accurate withholding for this step (and Steps 3–4). If </text>
+<text top="531" left="205" width="405" height="16" font="11">you or your spouse have self-employment income, use this option; </text>
+<text top="530" left="610" width="14" height="16" font="10"><b>or</b></text>
+<text top="531" left="624" width="4" height="16" font="11"> </text>
+<text top="551" left="184" width="16" height="16" font="10"><b>(b)</b></text>
+<text top="552" left="205" width="504" height="16" font="11">Use the Multiple Jobs Worksheet on page 3 and enter the result in Step 4(c) below; </text>
+<text top="551" left="709" width="14" height="16" font="10"><b>or</b></text>
+<text top="552" left="723" width="4" height="16" font="11"> </text>
+<text top="572" left="184" width="19" height="16" font="10"><b>(c) </b></text>
+<text top="588" left="184" width="4" height="16" font="10"><b> </b></text>
+<text top="572" left="205" width="633" height="16" font="11">If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job. This </text>
+<text top="588" left="205" width="654" height="16" font="11">option is generally more accurate than Step 2(b) if pay at the lower paying job is more than half of the pay at </text>
+<text top="604" left="205" width="626" height="16" font="11">the higher paying job. Otherwise, Step 2(b) is more accurate  . . . . . . . . . . . . . . .</text>
+<text top="627" left="54" width="411" height="16" font="10"><b>Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs. </b></text>
+<text top="627" left="465" width="393" height="16" font="11">Leave those steps blank for the other jobs. (Your withholding will </text>
+<text top="643" left="54" width="552" height="16" font="11">be most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.)</text>
+<text top="670" left="54" width="54" height="18" font="7"><b>Step 3: </b></text>
+<text top="692" left="54" width="45" height="18" font="7"><b>Claim </b></text>
+<text top="709" left="54" width="83" height="18" font="7"><b>Dependent </b></text>
+<text top="727" left="54" width="75" height="18" font="7"><b>and Other </b></text>
+<text top="744" left="54" width="56" height="18" font="7"><b>Credits </b></text>
+<text top="668" left="184" width="392" height="16" font="11">If your total income will be $200,000 or less ($400,000 or less if </text>
+<text top="684" left="184" width="128" height="16" font="11">married filing jointly): </text>
+<text top="704" left="184" width="19" height="16" font="10"><b>(a) </b></text>
+<text top="704" left="205" width="371" height="16" font="11">Multiply  the  number  of  qualifying  children  under  age  17  by </text>
+<text top="721" left="205" width="356" height="16" font="11">$2,200  . . . . . . . . . . . . . . . . . .</text>
+<text top="721" left="588" width="23" height="16" font="10"><b>3(a)</b></text>
+<text top="721" left="617" width="8" height="16" font="11">$</text>
+<text top="739" left="184" width="16" height="16" font="10"><b>(b)</b></text>
+<text top="739" left="205" width="357" height="16" font="11">Multiply the number of other dependents by $500  . . .</text>
+<text top="739" left="588" width="24" height="16" font="10"><b>3(b)</b></text>
+<text top="739" left="617" width="8" height="16" font="11">$</text>
+<text top="758" left="184" width="529" height="16" font="11">Add the amounts from Steps 3(a) and 3(b), plus the amount for other credits. Enter the</text>
+<text top="775" left="184" width="522" height="16" font="11">total here  . . . . . . . . . . . . . . . . . . . . . . . . . .</text>
+<text top="775" left="736" width="8" height="16" font="10"><b>3</b></text>
+<text top="775" left="758" width="8" height="16" font="11">$</text>
+<text top="796" left="54" width="54" height="18" font="7"><b>Step 4: </b></text>
+<text top="818" left="54" width="49" height="18" font="7"><b>Other  </b></text>
+<text top="835" left="54" width="90" height="18" font="7"><b>Adjustments</b></text>
+<text top="796" left="184" width="19" height="16" font="10"><b>(a) </b></text>
+<text top="812" left="184" width="4" height="16" font="10"><b> </b></text>
+<text top="796" left="205" width="206" height="16" font="10"><b>Other  income  (not  from  jobs). </b></text>
+<text top="796" left="415" width="302" height="16" font="11">If  you  want  tax  withheld  for  other  income  you </text>
+<text top="812" left="205" width="511" height="16" font="11">expect this year that won’t have withholding, enter the amount of other income here. </text>
+<text top="829" left="205" width="501" height="16" font="11">This may include interest, dividends, and retirement income  . . . . . . . .</text>
+<text top="829" left="728" width="23" height="16" font="10"><b>4(a)</b></text>
+<text top="829" left="758" width="8" height="16" font="11">$</text>
+<text top="851" left="184" width="20" height="16" font="10"><b>(b) </b></text>
+<text top="867" left="184" width="4" height="16" font="10"><b> </b></text>
+<text top="851" left="205" width="78" height="16" font="10"><b>Deductions. </b></text>
+<text top="851" left="285" width="431" height="16" font="11">Use  the  Deductions  Worksheet  on  page  4  to  determine  the  amount  of </text>
+<text top="867" left="205" width="511" height="16" font="11">deductions  you  may  claim,  which  will  reduce  your  withholding.  (If  you  skip  this  line, </text>
+<text top="883" left="205" width="500" height="16" font="11">your withholding will be based on the standard deduction.) Enter the result here  . .</text>
+<text top="883" left="728" width="24" height="16" font="10"><b>4(b)</b></text>
+<text top="883" left="758" width="8" height="16" font="11">$</text>
+<text top="908" left="184" width="140" height="16" font="10"><b>(c) Extra withholding. </b></text>
+<text top="909" left="323" width="288" height="16" font="11">Enter any additional tax you want withheld each </text>
+<text top="908" left="611" width="67" height="16" font="10"><b>pay period</b></text>
+<text top="909" left="678" width="28" height="16" font="11">  . .</text>
+<text top="909" left="728" width="23" height="16" font="10"><b>4(c)</b></text>
+<text top="910" left="758" width="8" height="16" font="11">$</text>
+<text top="965" left="54" width="67" height="15" font="13">Exempt from </text>
+<text top="980" left="54" width="58" height="15" font="13">withholding</text>
+<text top="965" left="151" width="431" height="16" font="11">I claim exemption from withholding for 2026, and I certify that I meet </text>
+<text top="965" left="583" width="29" height="16" font="10"><b>both</b></text>
+<text top="965" left="613" width="224" height="16" font="11"> of the conditions for exemption for </text>
+<text top="980" left="151" width="65" height="16" font="11">2026. See </text>
+<text top="980" left="216" width="169" height="16" font="12"><i>Exemption from withholding</i></text>
+<text top="980" left="384" width="447" height="16" font="11"> on page 2. I understand I will need to submit a new Form W-4 for 2027  .</text>
+<text top="1003" left="54" width="54" height="18" font="7"><b>Step 5: </b></text>
+<text top="1025" left="54" width="36" height="18" font="7"><b>Sign </b></text>
+<text top="1042" left="54" width="34" height="18" font="7"><b>Here</b></text>
+<text top="1002" left="146" width="677" height="14" font="14">Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete.</text>
+<text top="1054" left="154" width="123" height="14" font="6"><b>Employee’s signature</b></text>
+<text top="1054" left="278" width="220" height="14" font="14"> (This form is not valid unless you sign it.)</text>
+<text top="1054" left="694" width="30" height="14" font="6"><b>Date </b></text>
+<text top="1075" left="54" width="80" height="18" font="7"><b>Employers </b></text>
+<text top="1092" left="54" width="32" height="18" font="7"><b>Only</b></text>
+<text top="1074" left="146" width="166" height="14" font="14">Employer’s name and address </text>
+<text top="1074" left="592" width="68" height="14" font="14">First date of </text>
+<text top="1088" left="592" width="66" height="14" font="14">employment</text>
+<text top="1074" left="711" width="126" height="14" font="14">Employer identification </text>
+<text top="1088" left="711" width="70" height="14" font="14">number (EIN)</text>
+<text top="1137" left="54" width="375" height="14" font="6"><b>For Privacy Act and Paperwork Reduction Act Notice, see page 4.</b></text>
+<text top="1138" left="522" width="79" height="12" font="0">Cat. No. 10220Q</text>
+<text top="1138" left="697" width="27" height="12" font="0">Form </text>
+<text top="1134" left="724" width="29" height="18" font="7"><b>W-4</b></text>
+<text top="1138" left="753" width="111" height="12" font="0"> (2026) Created 12/8/25</text>
+<text top="143" left="145" width="49" height="16" font="16"><b>FR13ok</b></text>
+</page>
+</pdf2xml>
