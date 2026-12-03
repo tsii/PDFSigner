@@ -248,10 +248,10 @@ class Acc3RepairWitnessTest {
         assertEquals(base.bottom + slop, hit.bottom, 0.5f)
     }
 
-    // ---------------------------------------------------------------- F6 (unified editor)
+    // ------------------------------------------------ F6 (per-field editor, FR-14)
 
     @Test
-    fun `the unified editor commits every text draft on Done (F6)`() {
+    fun `field tap opens the per-field editor and Done commits only that field (F6, FR-14)`() {
         openFixture("form.pdf")
         val textField = graph.fields.first { it.type == de.ii.pdfsigner.forms.FormFieldType.TEXT }
         val widget = textField.widgets.first { it.pageIndex >= 0 }
@@ -263,17 +263,27 @@ class Acc3RepairWitnessTest {
             .userToScreen(widget.pageIndex, centre)
         tap(Pair(sx, sy))
         assertEquals(AppMode.FieldEditor, graph.mode)
-        assertEquals(textField, graph.editingField)
+        assertEquals("exactly the tapped field", textField, graph.editingField)
 
-        graph.setFieldEditorText(textField, "unified draft")
+        // FR-14: any stray draft on a DIFFERENT text field must not ride along —
+        // Done commits the opened field only (per-field semantics).
+        graph.fields.firstOrNull { it.type == de.ii.pdfsigner.forms.FormFieldType.TEXT && it.qualifiedName != textField.qualifiedName }
+            ?.let { unTargeted -> graph.setFieldEditorText(unTargeted, "side draft must not land") }
+
+        graph.setFieldEditorText(textField, "per-field draft")
         // The editingText property aliases the tapped field's draft (compat seam).
-        assertEquals("unified draft", graph.editingText)
+        assertEquals("per-field draft", graph.editingText)
         graph.commitFieldEditor()
 
         assertEquals(AppMode.Browse, graph.mode)
         val value = graph.fieldValues[textField.qualifiedName]
         assertTrue(value is de.ii.pdfsigner.core.FieldValue.Text)
-        assertEquals("unified draft", (value as de.ii.pdfsigner.core.FieldValue.Text).text)
+        assertEquals("per-field draft", (value as de.ii.pdfsigner.core.FieldValue.Text).text)
+        graph.fields
+            .filter { it.type == de.ii.pdfsigner.forms.FormFieldType.TEXT && it.qualifiedName != textField.qualifiedName }
+            .forEach { other ->
+                assertTrue("Done must not commit the side draft", graph.fieldValues[other.qualifiedName] !is de.ii.pdfsigner.core.FieldValue.Text)
+            }
     }
 
     // ---------------------------------------------------------------- F1 (pen pill)

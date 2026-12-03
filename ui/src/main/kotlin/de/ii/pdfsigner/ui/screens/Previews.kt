@@ -37,7 +37,7 @@ val S06PreviewSampleState = FreeTextPreviewState(
 enum class PreviewScreen(val id: String) {
     S01("S01"), S02("S02"), S03("S03"), S04("S04"), S04b("S04b"),
     /** DR-4/S04c: the recapture review variant (accepted master `S04c_signature_recapture_{light,dark}.svg`). */
-    S04c("S04c"), S05("S05"), S06("S06"), S07("S07"),
+    S04c("S04c"), S06("S06"), S07("S07"),
     /** FR-4: S04b + the visible Cancel pill (accepted amendment master `S04b_cancel_*`). */
     S04bc("S04bc"),
     /** FR-5: S06 + the 50% placement preview ghost (accepted amendment master `S06_preview_*`). */
@@ -57,7 +57,6 @@ enum class PreviewScreen(val id: String) {
                 reviewVariant = true,
                 savedInkContent = { PlaceholderInkStroke(PlaceholderStroke.Capture, Modifier.fillMaxSize()) },
             )
-            S05 -> FieldEditorsScreen(requestFieldFocus = true) // OW-60: caret renders as the master shows
             S06 -> FreeTextScreen()
             S07 -> ExportShareScreen()
             // FR-4 (S04b_cancel): the accepted amendment matching state — Cancel
@@ -114,14 +113,6 @@ private fun S04bLight() = PreviewFrame(dark = false) { PreviewScreen.S04b.Conten
 @Preview(name = "S04b dark", widthDp = 412, heightDp = 916, showBackground = true)
 @Composable
 private fun S04bDark() = PreviewFrame(dark = true) { PreviewScreen.S04b.Content() }
-
-@Preview(name = "S05 light", widthDp = 412, heightDp = 916, showBackground = true)
-@Composable
-private fun S05Light() = PreviewFrame(dark = false) { PreviewScreen.S05.Content() }
-
-@Preview(name = "S05 dark", widthDp = 412, heightDp = 916, showBackground = true)
-@Composable
-private fun S05Dark() = PreviewFrame(dark = true) { PreviewScreen.S05.Content() }
 
 @Preview(name = "S06 light", widthDp = 412, heightDp = 916, showBackground = true)
 @Composable

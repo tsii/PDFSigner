@@ -166,7 +166,7 @@ class AppInteractionModesTest {
     }
 
     @Test
-    fun `tapping a text field opens the editor and Done fills DocState (D-F2-fields)`() {
+    fun `tapping a text field opens the PER-FIELD editor and Done fills DocState (D-F2-fields, FR-14)`() {
         val textField = graph.fields.first { it.type == FormFieldType.TEXT }
         val widget = textField.widgets.first { it.pageIndex >= 0 }
         val centre = PdfPoint(
@@ -175,15 +175,26 @@ class AppInteractionModesTest {
         )
         tapAt(widget.pageIndex, centre)
         assertEquals(AppMode.FieldEditor, graph.mode)
-        assertEquals(textField, graph.editingField)
+        assertEquals("one targeted field", textField, graph.editingField)
 
-        graph.editingText = "T13 wiring witness"
+        // FR-14: a stray draft on another field must NOT be committed by this sheet's
+        // Done — only the tapped field is.
+        graph.fields.firstOrNull { it.type == FormFieldType.TEXT && it.qualifiedName != textField.qualifiedName }
+            ?.let { unTargeted -> graph.setFieldEditorText(unTargeted, "side draft must not land") }
+
+        graph.setFieldEditorText(textField, "T13 wiring witness")
+        assertEquals("T13 wiring witness", graph.editingText)
         graph.commitFieldEditor()
 
         assertEquals(AppMode.Browse, graph.mode)
         val value = graph.fieldValues[textField.qualifiedName]
         assertTrue("fill must land in fieldValues", value is de.ii.pdfsigner.core.FieldValue.Text)
         assertEquals("T13 wiring witness", (value as de.ii.pdfsigner.core.FieldValue.Text).text)
+        graph.fields
+            .filter { it.type == FormFieldType.TEXT && it.qualifiedName != textField.qualifiedName }
+            .forEach { other ->
+                assertTrue("per-field Done must not commit other fields", graph.fieldValues[other.qualifiedName] !is de.ii.pdfsigner.core.FieldValue.Text)
+            }
         val doc = graph.docState
         assertNotNull(doc)
         assertEquals("T13 wiring witness", (doc!!.fieldValues[textField.qualifiedName] as de.ii.pdfsigner.core.FieldValue.Text).text)

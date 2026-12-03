@@ -9,6 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -22,6 +24,16 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.unit.IntOffset
+import de.ii.pdfsigner.ui.chrome.FreeTextPreviewFrame
+import de.ii.pdfsigner.ui.screens.StepperPill
+import kotlin.math.roundToInt
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,11 +57,16 @@ import de.ii.pdfsigner.R
 import de.ii.pdfsigner.core.FieldValue
 import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.SignaturePlacement
-import de.ii.pdfsigner.ui.screens.FieldEditor
 import de.ii.pdfsigner.ui.chrome.SignaturePlacementFrame
+import de.ii.pdfsigner.ui.chrome.SheetOverlay
+import de.ii.pdfsigner.ui.chrome.PdfSignerSheet
+import de.ii.pdfsigner.ui.chrome.PdfSignerTextField
+import de.ii.pdfsigner.ui.chrome.PdfSignerButton
+import de.ii.pdfsigner.ui.screens.FieldNavRow
+import de.ii.pdfsigner.ui.screens.FieldStep
+import de.ii.pdfsigner.ui.screens.fieldReadingOrder
 import de.ii.pdfsigner.ui.screens.DocumentSurfaceScreen
 import de.ii.pdfsigner.ui.screens.ExportShareScreen
-import de.ii.pdfsigner.ui.screens.FieldEditorsScreen
 import de.ii.pdfsigner.ui.screens.FreeTextScreen
 import de.ii.pdfsigner.ui.screens.OpenEmptyScreen
 import de.ii.pdfsigner.ui.screens.PenSheetScreen
@@ -870,69 +887,92 @@ internal fun BoxScope.PlacementFrameOverlay(graph: AppGraph) {
 
 @Composable
 private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
-    val field = graph.editingField
-    if (field == null) {
+    val field = graph.editingField ?: return
+    val label = field.qualifiedName.substringAfterLast('.')
+    val candidates = graph.fields.filter { it.type in setOf(de.ii.pdfsigner.forms.FormFieldType.TEXT, de.ii.pdfsigner.forms.FormFieldType.DROPDOWN, de.ii.pdfsigner.forms.FormFieldType.RADIO) }
+    fun step(f: de.ii.pdfsigner.forms.FormField): FieldStep {
+        val w = f.widgets.firstOrNull()
+        return FieldStep(w?.pageIndex ?: -1, w?.rect?.left ?: 0f, w?.rect?.top ?: 0f)
+    }
+    val sortedSteps = fieldReadingOrder(candidates.map(::step))
+    val remaining = candidates.toMutableList()
+    val ordered = sortedSteps.mapNotNull { key -> remaining.firstOrNull { step(it) == key }?.also { remaining.remove(it) } }
+    val index = ordered.indexOf(field).coerceAtLeast(0)
+    val density = LocalDensity.current
+    val focusRequester = remember(field.qualifiedName) { FocusRequester() }
+    var sheetTop by remember { mutableStateOf<Float?>(null) }
+    @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
+    val widget = field.widgets.firstOrNull()
+    val transform = graph.surface.surfaceTransform
+    val location = IntArray(2).also { graph.surface.getLocationInWindow(it) }
+    val rect = if (widget != null && transform != null) {
+        val a = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+        val b = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.bottom))
+        androidx.compose.ui.geometry.Rect(minOf(a.first, b.first), minOf(a.second, b.second), maxOf(a.first, b.first), maxOf(a.second, b.second))
+    } else null
+    LaunchedEffect(field.qualifiedName, sheetTop) {
+        val top = sheetTop
+        if (top != null && rect != null) {
+            val excess = location[1] + rect.bottom + with(density) { 8.dp.toPx() } - top
+            if (excess > 0) graph.surface.panSurfaceBy(0f, -excess)
+        }
+    }
+    LaunchedEffect(field.qualifiedName) {
+        if (field.type == de.ii.pdfsigner.forms.FormFieldType.TEXT) focusRequester.requestFocus()
+    }
+    Box(Modifier.fillMaxSize()) {
         SurfaceHostScreen(graph, openPdf)
-        return
+        SheetOverlay(onDismissRequest = graph::exitToBrowse, overScrim = {
+            if (rect != null) {
+                Box(Modifier.offset { IntOffset(location[0], location[1]) }.size(
+                    with(density) { graph.surface.width.toDp() }, with(density) { graph.surface.height.toDp() },
+                ).clipToBounds()) {
+                    Box(Modifier.offset { IntOffset(rect.left.roundToInt(), rect.top.roundToInt()) }.size(
+                        with(density) { rect.width.toDp() }, with(density) { rect.height.toDp() },
+                    )) {
+                        FreeTextPreviewFrame(text = graph.fieldEditorText(field), sizePt = graph.editingSizePt.toInt(), modifier = Modifier.fillMaxSize())
+                    }
+                }
+            }
+        }, sheet = {
+            Box(Modifier.onGloballyPositioned { sheetTop = it.boundsInWindow().top }) {
+            PdfSignerSheet(paneTitle = "Form field", bottomPadding = 18.dp) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
+                    Spacer(Modifier.height(16.dp))
+                    Text("Form field", style = MaterialTheme.typography.titleLarge)
+                    Text("$label · field ${index + 1} of ${ordered.size}", style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(8.dp))
+                    if (field.type == de.ii.pdfsigner.forms.FormFieldType.TEXT) {
+                        PdfSignerTextField(value = graph.fieldEditorText(field), onValueChange = { graph.setFieldEditorText(field, it) }, modifier = Modifier.fillMaxWidth().focusRequester(focusRequester), contentDescription = label)
+                        Spacer(Modifier.height(12.dp))
+                        Text("Size", style = MaterialTheme.typography.bodySmall)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            StepperPill("A-", "Smaller text", graph.editingSizePt > 6f) { graph.stepFieldSize(false) }
+                            Box(Modifier.width(68.dp), contentAlignment = Alignment.Center) { Text("${graph.editingSizePt.toInt()} pt") }
+                            StepperPill("A+", "Larger text", graph.editingSizePt < 72f) { graph.stepFieldSize(true) }
+                        }
+                    } else {
+                        field.options.forEach { option ->
+                            TextButton(onClick = {
+                                graph.applyFieldFill(field.qualifiedName, if (field.type == de.ii.pdfsigner.forms.FormFieldType.RADIO) FieldValue.Radio(option) else FieldValue.Dropdown(option))
+                                graph.exitToBrowse()
+                            }) { Text(option) }
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    FieldNavRow(index = index, count = ordered.size, fieldLabel = label,
+                        onPrevious = { ordered.getOrNull(index - 1)?.let(graph::navigateField) },
+                        onNext = { ordered.getOrNull(index + 1)?.let(graph::navigateField) })
+                    Row(Modifier.fillMaxWidth()) {
+                        PdfSignerButton(text = "Cancel", onClick = graph::exitToBrowse)
+                        Spacer(Modifier.weight(1f))
+                        PdfSignerButton(text = "Done", onClick = graph::commitFieldEditor)
+                    }
+                }
+            }
+            }
+        })
     }
-    FieldEditorsScreen(
-        onDone = graph::commitFieldEditor,
-        onBack = graph::exitToBrowse,
-        onOpenPdf = openPdf,
-        onExportShare = { graph.enterExportShare() },
-        fileName = graph.fileName,
-        page = graph.page + 1,
-        pageCount = graph.pageCount,
-        imeVisible = false,
-        onDismissRequest = graph::commitFieldEditor,
-        // ACC3 F6 (deputy ruling, Option A — binding): the UNIFIED editor — one sheet
-        // with EVERY editable form-field group (text → dropdown → radio, the master's
-        // group order), not the tapped field alone.
-        editors = unifiedFieldEditors(graph),
-        // ACC3 F7: the master's S05 state is the focused field with the IME open —
-        // focus the first text editor on entry (the caret shows, the IME opens and
-        // the sheet lifts above it via the overlay's imePadding).
-        requestFieldFocus = true,
-        pageContent = { SurfaceHost(graph) },
-    )
-}
-
-/**
- * ACC3 F6: every editable field group of the opened form, in the S05 master's group
- * order (text first — its label is the sheet title; then dropdowns; then radios).
- * The master's matching state ("Address line 2" + Country + delivery radios) is this
- * list for the sample form; production renders the SAME structure over the real
- * form's fields.
- */
-@Composable
-private fun unifiedFieldEditors(graph: AppGraph): List<FieldEditor> {
-    val label = { field: de.ii.pdfsigner.forms.FormField -> field.qualifiedName.substringAfterLast('.') }
-    val fields = graph.fields
-    val textEditors = fields.filter { it.type == de.ii.pdfsigner.forms.FormFieldType.TEXT }.mapIndexed { index, field ->
-        FieldEditor.Text(
-            label = label(field),
-            value = graph.fieldEditorText(field),
-            onValueChange = { graph.setFieldEditorText(field, it) },
-            focused = index == 0, // the master's focused "Address line 2" state
-        )
-    }
-    val dropdowns = fields.filter { it.type == de.ii.pdfsigner.forms.FormFieldType.DROPDOWN }.map { field ->
-        FieldEditor.Dropdown(
-            label = label(field),
-            value = (graph.fieldValues[field.qualifiedName] as? FieldValue.Dropdown)?.option ?: "",
-            options = field.options,
-            onOptionSelect = { graph.applyFieldFill(field.qualifiedName, FieldValue.Dropdown(it)) },
-        )
-    }
-    val radios = fields.filter { it.type == de.ii.pdfsigner.forms.FormFieldType.RADIO }.map { field ->
-        FieldEditor.Radio(
-            label = label(field),
-            options = field.options,
-            selected = (graph.fieldValues[field.qualifiedName] as? FieldValue.Radio)?.onValue,
-            onOptionSelect = { graph.applyFieldFill(field.qualifiedName, FieldValue.Radio(it)) },
-        )
-    }
-    return textEditors + dropdowns + radios
 }
 
 // ------------------------------------------------------------------ S06 (free text)

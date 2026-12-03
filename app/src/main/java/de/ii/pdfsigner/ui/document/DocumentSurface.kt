@@ -554,6 +554,12 @@ class DocumentSurface @JvmOverloads constructor(
         return true
     }
 
+    /** Pan in screen pixels and refresh tiles and overlay observers. */
+    fun panSurfaceBy(dx: Float, dy: Float) {
+        transform?.panBy(dx, dy)
+        afterScrollChanged()
+    }
+
     private inner class SurfaceGestureListener : GestureDetector.SimpleOnGestureListener() {
         override fun onDown(e: MotionEvent): Boolean = true
 
