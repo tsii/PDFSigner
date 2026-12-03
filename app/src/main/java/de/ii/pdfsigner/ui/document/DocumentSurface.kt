@@ -619,7 +619,7 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     override fun computeScroll() {
-        if (stepAnimation()) postInvalidateOnAnimation()
+        if (stepAnimation()) postInvalidateOnAnimation() else recheckSettledTiles()
     }
 
     // ------------------------------------------------------------------ touch: ink regime (T4b)
