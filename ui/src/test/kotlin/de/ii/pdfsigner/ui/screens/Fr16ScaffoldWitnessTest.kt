@@ -42,15 +42,24 @@ class Fr16ScaffoldWitnessTest {
         assertFalse("the 36 dp band is gone — the page position lives in the bar subtitle", portrait.contains("PageIndicatorBand"))
         assertTrue(portrait.contains("subtitle = subtitle"))
         assertTrue(portrait.contains("Spacer(Modifier.height(FullWidthDimensions.PageTopGap))"))
-        assertTrue("the page window takes every pixel between bar and dock (628 dp on the master frame)", portrait.contains("Box(Modifier.fillMaxWidth().weight(1f))"))
-        assertTrue(portrait.contains("FullWidthPlaceholderPage("))
+        val window = block(portrait, "// y 88–716 on the master frame", "pageOverlay()")
+        assertTrue("the page window takes every pixel between bar and dock (628 dp on the master frame)", window.contains(".fillMaxWidth()") && window.contains(".weight(1f)"))
+        assertTrue("the page window is clipped (FR-7 ghost slot / DR-10)", window.contains(".clipToBounds()"))
         assertTrue("no horizontal inset on the page window", !portrait.contains("PageHorizontalInset"))
+        assertTrue("the LIVE surface owns the whole window; the master's page card frames previews only", window.contains("if (livePageContent) {") && window.contains("pageContent()") && window.contains("FullWidthPlaceholderPage(content = pageContent)"))
+        // LocalDocumentPageWindow is reported from the full-bleed page window itself (G4 ghost slot).
+        assertTrue(window.contains("pageWindow.value = coords.boundsInRoot()"))
         assertTrue(portrait.contains(".height(FullWidthDimensions.DockHeight)"))
         assertTrue("the portrait column no longer pads the status bar — the bar draws behind it (Q4)", !portrait.contains("Column(Modifier.fillMaxSize().statusBarsPadding())"))
         assertTrue(portrait.contains("Column(Modifier.fillMaxSize().navigationBarsPadding())"))
-        // LocalDocumentPageWindow is reported from the full-bleed page window itself (G4 ghost slot).
-        val windowReport = block(portrait, "FullWidthPlaceholderPage(", "pageOverlay()")
-        assertTrue(windowReport.contains("pageWindow.value = coords.boundsInRoot()"))
+        // S02: a live pageContent (the app's AndroidView) → livePageContent; previews → the card.
+        val s02 = source("ui/src/main/kotlin/de/ii/pdfsigner/ui/screens/S02DocumentSurface.kt")
+        assertTrue(s02.contains("livePageContent = pageContent != null"))
+        assertTrue(s02.contains("pageContent: (@Composable BoxScope.() -> Unit)? = null"))
+        // The fake peep art must never sit over a live surface: it lives in the placeholder only.
+        val placeholder = source("ui/src/main/kotlin/de/ii/pdfsigner/ui/placeholder/PlaceholderPage.kt")
+        assertTrue(block(placeholder, "fun FullWidthPlaceholderPage(", "/** S05 page content").contains("FullWidthDimensions.PeekTop"))
+        assertTrue("no peep art in the scaffold", !source("ui/src/main/kotlin/de/ii/pdfsigner/ui/screens/DocumentScreenScaffold.kt").contains("PeekTop"))
     }
 
     @Test

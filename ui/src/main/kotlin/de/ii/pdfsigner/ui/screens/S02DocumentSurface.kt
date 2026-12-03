@@ -48,7 +48,12 @@ fun DocumentSurfaceScreen(
     zoomPercent: Int = 100,
     onZoomPercentChange: (Int) -> Unit = {},
     chromeHidden: Boolean = false,
-    pageContent: @Composable BoxScope.() -> Unit = { SampleDocumentPageContent() },
+    /**
+     * The LIVE document surface (the app's AndroidView) — `null` in design previews, where the
+     * master's page card frames [SampleDocumentPageContent] instead. A live surface fills the
+     * whole 628 dp page window (it renders outline, shadow and next-page peep itself).
+     */
+    pageContent: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     var jumpInput by rememberSaveable(page) { mutableStateOf(page.toString()) }
     var showJumpDialog by rememberSaveable { mutableStateOf(false) }
@@ -99,7 +104,8 @@ fun DocumentSurfaceScreen(
         },
         chromeHidden = chromeHidden,
         zoomPercent = zoomPercent,
-        pageContent = pageContent,
+        livePageContent = pageContent != null,
+        pageContent = pageContent ?: { SampleDocumentPageContent() },
     )
     if (showJumpDialog) {
         PageJumpDialog(

@@ -26,6 +26,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -102,6 +103,13 @@ internal fun DocumentScreenScaffold(
     bottomBar: (@Composable () -> Unit)? = null,
     chromeHidden: Boolean = false,
     zoomPercent: Int? = null,
+    /**
+     * `true` when [pageContent] is a LIVE document surface: in portrait it then owns the WHOLE
+     * page window (628 dp) and renders the page, the FR-16 outline + drop shadow and the
+     * next-page peep itself (app tier). `false` (design previews): the master's page card
+     * ([de.ii.pdfsigner.ui.placeholder.FullWidthPlaceholderPage]) frames the sample content.
+     */
+    livePageContent: Boolean = false,
     landscapePageWidth: Dp = LandscapeDimensions.S02PageWidth,
     pageOverlay: @Composable BoxScope.() -> Unit = {},
     overlay: @Composable BoxScope.() -> Unit = {},
@@ -130,14 +138,21 @@ internal fun DocumentScreenScaffold(
                     )
                     // y 80–88: the breathing gap (`surface` shows through).
                     Spacer(Modifier.height(FullWidthDimensions.PageTopGap))
-                    // y 88–716 on the master frame: the full-bleed page window.
-                    Box(Modifier.fillMaxWidth().weight(1f)) {
-                        FullWidthPlaceholderPage(
-                            modifier = Modifier.onGloballyPositioned { coords ->
-                                pageWindow.value = coords.boundsInRoot()
-                            },
-                            content = pageContent,
-                        )
+                    // y 88–716 on the master frame: the full-bleed page window (628 dp). Its size is
+                    // the same in every portrait mode (G3/G4), it is clipped (FR-7 slot / DR-10)
+                    // and it reports its live bounds for the overlay-tier ghost.
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .clipToBounds()
+                            .onGloballyPositioned { coords -> pageWindow.value = coords.boundsInRoot() },
+                    ) {
+                        if (livePageContent) {
+                            pageContent()
+                        } else {
+                            FullWidthPlaceholderPage(content = pageContent)
+                        }
                         pageOverlay()
                         if (zoomPercent != null) {
                             ZoomChipHost(zoomPercent, Modifier.align(Alignment.TopCenter))
