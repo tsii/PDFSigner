@@ -26,6 +26,7 @@ import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
 import de.ii.pdfsigner.core.StrokePoint as ContractStrokePoint
 import de.ii.pdfsigner.core.SurfaceLayer
+import de.ii.pdfsigner.ui.document.surface.Fr15TileLog
 import de.ii.pdfsigner.ui.document.surface.PageLayout
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 import de.ii.pdfsigner.ui.document.surface.TileCache
@@ -62,7 +63,7 @@ private class CachedTile(val request: TileRequest, val bitmap: Bitmap)
  *
  * Rendering: the visible viewport is covered by tiles requested asynchronously from
  * the attached [TileSource]; delivered tiles land in a bounded LRU cache
- * ([TileCache], 64 MiB — bound recorded in reports/T3R.md). Ink geometries are
+ * ([TileCache], 128 MiB — FR-15 fix 4, see [TileCache.DEFAULT_MAX_BYTES]). Ink geometries are
  * captured and drawn in **view space** (never re-transformed); commit is the only
  * place that converts them, once, into contract shape.
  *
@@ -89,7 +90,7 @@ class DocumentSurface @JvmOverloads constructor(
             invalidate()
         }
 
-    /** Bounded LRU tile cache (N2) over drawable tiles — bound + rationale: reports/T3R.md. */
+    /** Bounded LRU tile cache (N2) over drawable tiles — bound + rationale: [TileCache.DEFAULT_MAX_BYTES]. */
     private val tileCache = TileCache<CachedTile>(
         TileCache.DEFAULT_MAX_BYTES,
         keyOf = { it.request },
@@ -107,6 +108,9 @@ class DocumentSurface @JvmOverloads constructor(
     private val pending = HashSet<TileRequest>()
     private val visibleTiles = HashSet<TileRequest>()
     private val retryCounts = HashMap<TileRequest, Int>()
+
+    /** FR-15 fix 3: top-ladder tiles whose 8→4 fallback was already tried this generation. */
+    private val fallbackAttempted = HashSet<TileRequest>()
     private var documentGeneration = 0
     private var viewportSnapshot: List<Float>? = null
     private var settledRecheckDone = false
@@ -142,13 +146,34 @@ class DocumentSurface @JvmOverloads constructor(
             }
             val missing = visibleTiles.any { tileCache.get(it) == null }
             if (missing) {
+                // FR-15 diagnostics: every watchdog tick that sees a missing visible tile
+                // emits the audit snapshot (E2E Phase R/V read `cachedVisible < visible`
+                // and `healRounds` from exactly these lines).
+                emitTileAudit()
                 // A request whose delivery never arrives keeps `pending` occupied forever and
                 // blocks every retry path. Treat "nothing delivered for a while" as such a
                 // stuck batch, drop it, and re-request — bounded per viewport generation so a
                 // genuinely dead source cannot cause a request storm.
-                val stuck = pending.isNotEmpty() &&
+                //
+                // FR-15 fix 6 (DSPRO H5/H1, comparison §4.6): a tile that nulled out its
+                // entire retry budget is skipped by the normal request path
+                // (retryCounts >= MAX_TILE_RETRIES), the settled recheck is a one-shot
+                // latch, and a null delivery REMOVES it from `pending` — so with
+                // `pending` empty the stuck condition below could never fire and the
+                // tile stayed missing (placeholder) until an external gesture. The
+                // watchdog now also heals an exhausted-and-missing visible tile; the
+                // same MAX_HEAL_ROUNDS bound applies (one condition, no budget reset).
+                val exhaustedMissing = pending.isEmpty() &&
+                    visibleTiles.any {
+                        tileCache.get(it) == null && (retryCounts[it] ?: 0) >= MAX_TILE_RETRIES
+                    }
+                val stuck = (pending.isNotEmpty() || exhaustedMissing) &&
                     SystemClock.uptimeMillis() - lastDeliveryAt > STUCK_PENDING_MS
                 if (stuck && healRounds < MAX_HEAL_ROUNDS) {
+                    // FR-15 fix 5: dropping a stuck batch must ALSO supersede it at the
+                    // source — a bare pending.clear() left the old requests outstanding
+                    // (the re-requested keys then looked like duplicate in-flight work).
+                    tileSource?.let { cancelPendingRequests(it) }
                     pending.clear()
                     healRounds++
                     settledRecheckDone = false
@@ -165,6 +190,38 @@ class DocumentSurface @JvmOverloads constructor(
         if (watchdogScheduled) return
         watchdogScheduled = true
         mainHandler.postDelayed(settledWatchdog, SETTLED_WATCHDOG_MS)
+    }
+
+    /** FR-15 diagnostics: previous audit line (dedupe — identical consecutive snapshots are not re-emitted). */
+    private var lastAuditLine: String? = null
+
+    /**
+     * FR-15 diagnostics (reports/FR15_E2E_PLAN.md — field spec is the contract): one
+     * `FR15TileAudit` line per viewport-settle snapshot and per watchdog tick that sees
+     * missing visible tiles. Deduplicated against the previous line so the per-delivery
+     * recheck path cannot spam identical snapshots; the generation, heal-round and
+     * cache-byte fields make every state change a new line. Witness: T8.
+     */
+    private fun emitTileAudit() {
+        val t = transform ?: return
+        val zoom = TileGrid.snapZoom(t.scale)
+        val cachedVisible = visibleTiles.count { tileCache.get(it) != null }
+        val line = Fr15TileLog.auditLine(
+            gen = documentGeneration,
+            zoom = zoom,
+            scale = t.scale,
+            visible = visibleTiles.size,
+            cachedVisible = cachedVisible,
+            pending = pending.size,
+            healRounds = healRounds,
+            cacheBytes = tileCache.bytes,
+        )
+        if (line == lastAuditLine) return
+        lastAuditLine = line
+        Fr15TileLog.audit(
+            documentGeneration, zoom, t.scale,
+            visibleTiles.size, cachedVisible, pending.size, healRounds, tileCache.bytes,
+        )
     }
 
     private fun cancelSettledWatchdog() {
@@ -348,10 +405,12 @@ class DocumentSurface @JvmOverloads constructor(
         require(mediaBoxes.size == source.pageCount) {
             "geometry (${mediaBoxes.size}) and source (${source.pageCount}) disagree on page count"
         }
+        tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5: supersede leftovers
         documentGeneration++
         viewportSnapshot = null
         visibleTiles.clear()
         retryCounts.clear()
+        fallbackAttempted.clear()
         tileSource = source
         pageLayout = PageLayout(mediaBoxes)
         transform = SurfaceTransform(pageLayout!!)
@@ -370,10 +429,12 @@ class DocumentSurface @JvmOverloads constructor(
      */
     fun detach() {
         cancelSettledWatchdog()
+        tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5: supersede in-flight work
         documentGeneration++
         viewportSnapshot = null
         visibleTiles.clear()
         retryCounts.clear()
+        fallbackAttempted.clear()
         tileSource = null
         pageLayout = null
         transform = null
@@ -391,11 +452,13 @@ class DocumentSurface @JvmOverloads constructor(
 
     override fun onDetachedFromWindow() {
         cancelSettledWatchdog()
+        tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5
         documentGeneration++
         viewportSnapshot = null
         pending.clear()
         visibleTiles.clear()
         retryCounts.clear()
+        fallbackAttempted.clear()
         super.onDetachedFromWindow()
     }
 
@@ -538,17 +601,9 @@ class DocumentSurface @JvmOverloads constructor(
             if (dr.bottom < visTop || dr.top > visBottom) continue
             canvas.drawRect(dr.left, dr.top, dr.right, dr.bottom, pagePaint)
             val mb = layout.mediaBoxes[page]
-            // Visible part of the page, in user space, for the tile grid.
-            val vLeft = (visLeft - dr.left).coerceIn(0f, dr.w)
-            val vRight = (visRight - dr.left).coerceIn(0f, dr.w)
-            val vTop = (dr.bottom - visBottom).coerceIn(0f, dr.h)
-            val vBottom = (dr.bottom - visTop).coerceIn(0f, dr.h)
-            val userVis = PdfRect(
-                left = mb.left + vLeft,
-                bottom = mb.top - vBottom,
-                top = mb.top - vTop,
-                right = mb.left + vRight,
-            )
+            // Visible part of the page, in user space, for the tile grid — the ONE
+            // shared helper (request and draw can never diverge again).
+            val userVis = visibleUserRect(t, page)
             for ((request, userRect) in TileGrid.visibleTiles(page, mb, userVis, zoom)) {
                 val cached = tileCache.get(request)
                 val dst = docRectOf(page, layout, userRect)
@@ -566,8 +621,8 @@ class DocumentSurface @JvmOverloads constructor(
         }
     }
 
-    /** User-space rect → doc-space destination rect for the scaled tile draw. */
-    private fun docRectOf(page: Int, layout: PageLayout, r: PdfRect): RectF {
+    /** User-space rect → doc-space destination rect for the scaled tile draw (FR-15 witness-B seam). */
+    internal fun docRectOf(page: Int, layout: PageLayout, r: PdfRect): RectF {
         val dr = layout.docRect(page)
         val left = r.left - layout.mediaBoxes[page].left + dr.x
         val top = layout.mediaBoxes[page].top - r.top + dr.y
@@ -986,8 +1041,13 @@ class DocumentSurface @JvmOverloads constructor(
         if (snapshot != viewportSnapshot) {
             viewportSnapshot = snapshot
             documentGeneration++
+            // FR-15 fix 5 (H-B): supersede the in-flight batch — TileSource.cancel had
+            // NO caller before, so every pinch event re-enqueued the full visible set
+            // onto the serial render thread with no cancellation (unbounded backlog).
+            cancelPendingRequests(source)
             pending.clear()
             retryCounts.clear()
+            fallbackAttempted.clear()
             settledRecheckDone = false
             healRounds = 0
         }
@@ -1002,16 +1062,7 @@ class DocumentSurface @JvmOverloads constructor(
             val dr = layout.docRect(page)
             if (dr.bottom < visTop || dr.top > visBottom) continue
             val mb = layout.mediaBoxes[page]
-            val vLeft = (visLeft - dr.left).coerceIn(0f, dr.w)
-            val vRight = (visRight - dr.left).coerceIn(0f, dr.w)
-            val vTop = (dr.bottom - visBottom).coerceIn(0f, dr.h)
-            val vBottom = (dr.bottom - visTop).coerceIn(0f, dr.h)
-            val userVis = PdfRect(
-                left = mb.left + vLeft,
-                bottom = mb.top - vBottom,
-                top = mb.top - vTop,
-                right = mb.left + vRight,
-            )
+            val userVis = visibleUserRect(t, page)
             for ((request, _) in TileGrid.visibleTiles(page, mb, userVis, zoom)) {
                 visibleTiles.add(request)
                 if (tileCache.get(request) != null ||
@@ -1023,6 +1074,45 @@ class DocumentSurface @JvmOverloads constructor(
         }
     }
 
+    /**
+     * The intersection of the viewport with page [page], in PDF user space — ONE shared
+     * helper for the REQUEST and the DRAW path so the two can never diverge again.
+     *
+     * FR-15 post-merge fix 1 (ruling exec-b2c3c456, root cause of the E2E pre-merge
+     * RED): the pre-existing computation in BOTH call sites used
+     * `vTop = dr.bottom - visBottom` — misusing a user-space BOTTOM as a
+     * top-relative offset. For any page only PARTIALLY visible (scrolled/pinched) the
+     * requested and drawn tiles covered the WRONG user-space band: the audit showed
+     * `cachedVisible == visible` with valid bitmaps while the screen showed the wrong
+     * region (placeholder/white). Correct: doc-space distances from the page's
+     * TOP-LEFT (`visTop - dr.top` / `visBottom - dr.top`), clamped into the page, then
+     * the y-flip (`mb.top - v`). Witness A pins this against [PageLayout.docToUser].
+     */
+    internal fun visibleUserRect(t: SurfaceTransform, page: Int): PdfRect {
+        val layout = t.layout
+        val dr = layout.docRect(page)
+        val mb = layout.mediaBoxes[page]
+        val visLeft = t.scrollX
+        val visTop = t.scrollY
+        val visRight = visLeft + t.visibleDocW
+        val visBottom = visTop + t.visibleDocH
+        val vLeft = (visLeft - dr.left).coerceIn(0f, dr.w)
+        val vRight = (visRight - dr.left).coerceIn(0f, dr.w)
+        val vTop = (visTop - dr.top).coerceIn(0f, dr.h)
+        val vBottom = (visBottom - dr.top).coerceIn(0f, dr.h)
+        return PdfRect(
+            left = mb.left + vLeft,
+            bottom = mb.top - vBottom,
+            top = mb.top - vTop,
+            right = mb.left + vRight,
+        )
+    }
+
+    /** FR-15 fix 5: supersede every in-flight request of [source] (bounded backlog). */
+    private fun cancelPendingRequests(source: TileSource) {
+        pending.forEach { source.cancel(it) }
+    }
+
     private fun requestTile(source: TileSource, request: TileRequest, generation: Int) {
         source.requestTile(request) { tile ->
             mainHandler.post { deliver(request, tile, generation) }
@@ -1031,9 +1121,13 @@ class DocumentSurface @JvmOverloads constructor(
 
     /** UI-thread tile delivery: contract tile → drawable Bitmap, into the bounded LRU. */
     private fun deliver(request: TileRequest, tile: de.ii.pdfsigner.core.RenderedTile?, generation: Int) {
+        // FR-15 fix 5 (H-B): ANY delivery counts as pipeline progress. The stamp
+        // previously sat behind the generation guard, so superseded-generation
+        // deliveries never stamped and the round-3 stuck-heal misread a healthy but
+        // backlogged batch as stuck — clearing `pending` and amplifying the backlog.
+        lastDeliveryAt = SystemClock.uptimeMillis()
         if (generation != documentGeneration) return
         pending.remove(request)
-        lastDeliveryAt = SystemClock.uptimeMillis()
         val stale = request.zoom != transform?.let { TileGrid.snapZoom(it.scale) }
         if (tile != null && !stale) {
             val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
@@ -1045,31 +1139,154 @@ class DocumentSurface @JvmOverloads constructor(
             val count = retryCounts[request] ?: 0
             val t = transform
             val source = tileSource
-            if (count < MAX_TILE_RETRIES && t != null && source != null && pending.add(request)) {
-                retryCounts[request] = count + 1
-                val x = t.scrollX
-                val y = t.scrollY
-                val scale = t.scale
-                mainHandler.postDelayed({
-                    if (generation == documentGeneration) {
-                        val current = transform
-                        if (current === t && current.scrollX == x && current.scrollY == y &&
-                            current.scale == scale && request in visibleTiles && tileSource === source
-                        ) {
-                            requestTile(source, request, generation)
-                        } else {
-                            pending.remove(request)
+            if (t != null && source != null && count < MAX_TILE_RETRIES &&
+                request.zoom >= TileGrid.ZOOM_LADDER.last() && fallbackAttempted.add(request)
+            ) {
+                // FR-15 fix 3 (comparison report §4.3, simplified) + post-merge fix 2
+                // (ruling exec-b2c3c456, P1): one-step density fallback 8→4 on a failed
+                // top-ladder delivery. The fallback request is the density-4 cell that
+                // COVERS the ORIGINAL 128-pt rect — the original rect's grid indices
+                // are 128-pt indices and reusing them in the 256-pt density-4 grid
+                // renders the WRONG cell. The delivered covering cell is cropped to
+                // the original rect before caching under the REQUESTED key (the draw
+                // path upscales ≤2x). One step, then stop: no 8→4→2→1 chain, no
+                // same-zoom retry loop.
+                val originalRect = TileGrid.userRect(request, t.layout.mediaBoxes[request.page])
+                val fallbackRequest = coveringFallbackRequest(request.page, originalRect)
+                if (pending.add(fallbackRequest)) {
+                    source.requestTile(fallbackRequest) { fallbackTile ->
+                        mainHandler.post {
+                            deliverFallback(
+                                request, fallbackRequest, originalRect, fallbackTile, generation,
+                            )
                         }
                     }
-                }, TILE_RETRY_DELAY_MS * (1L shl count))
+                }
+            } else if (count < MAX_TILE_RETRIES && t != null && source != null &&
+                pending.add(request)
+            ) {
+                retryCounts[request] = count + 1
+                scheduleTileRetry(request, generation, t, source, count)
             }
         }
         recheckSettledTiles()
         invalidate()
     }
 
+    /** FR-15 post-merge fix 2: the density-4 (256-pt) cell that COVERS [originalRect]. */
+    internal fun coveringFallbackRequest(page: Int, originalRect: PdfRect): TileRequest {
+        val mb = transform?.layout?.mediaBoxes?.get(page) ?: mediaBoxes[page]
+        // P3-d (delta review): the grid geometry comes from TileGrid (the single
+        // geometry owner), not a hard-coded 256 — identical today (tilePt(4) = 256),
+        // but it cannot drift if the ladder's dense threshold ever moves.
+        val tilePt = TileGrid.tilePt(FALLBACK_TILE_ZOOM)
+        val tileX = ((originalRect.left - mb.left) / tilePt).toInt().coerceAtLeast(0)
+        val tileY = ((mb.top - originalRect.top) / tilePt).toInt().coerceAtLeast(0)
+        return TileRequest(page, tileX, tileY, FALLBACK_TILE_ZOOM)
+    }
+
+    /**
+     * FR-15 fix 3 + post-merge fix 2: delivery of the one-step density-4 fallback for
+     * [original] (a failed top-ladder request). The delivered tile covers the 256-pt
+     * cell AROUND the original 128-pt [originalRect]; the sub-bitmap that corresponds
+     * to the ORIGINAL rect is cropped out (the request-based-contract equivalent of
+     * rendering the original rect explicitly, as fix 2 does inside the provider) and
+     * cached under the REQUESTED (density-8) key — drawn upscaled by the draw path. A
+     * null fallback drops to the standard bounded retry of the original request.
+     */
+    private fun deliverFallback(
+        original: TileRequest,
+        fallbackRequest: TileRequest,
+        originalRect: PdfRect,
+        tile: de.ii.pdfsigner.core.RenderedTile?,
+        generation: Int,
+    ) {
+        lastDeliveryAt = SystemClock.uptimeMillis() // FR-15 fix 5: any delivery is progress
+        if (generation != documentGeneration) return
+        pending.remove(fallbackRequest)
+        val stale = original.zoom != transform?.let { TileGrid.snapZoom(it.scale) }
+        if (tile != null && !stale) {
+            // Cache under the REQUESTED key: rendered density recorded in the FR15TileRender
+            // line (provider) — the bitmap itself is the density-4 result for the original rect.
+            val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
+            bitmap.setPixels(tile.argb, 0, tile.widthPx, 0, 0, tile.widthPx, tile.heightPx)
+            tileCache.put(CachedTile(original, cropToOriginalRect(bitmap, fallbackRequest, originalRect)))
+            retryCounts.remove(original)
+        } else if (tile == null && !stale && original in visibleTiles) {
+            val count = retryCounts[original] ?: 0
+            val t = transform
+            val source = tileSource
+            if (count < MAX_TILE_RETRIES && t != null && source != null && pending.add(original)) {
+                retryCounts[original] = count + 1
+                scheduleTileRetry(original, generation, t, source, count)
+            }
+        }
+        recheckSettledTiles()
+        invalidate()
+    }
+
+    /**
+     * FR-15 post-merge fix 2: crop [bitmap] (which covers the 256-pt cell of
+     * [fallbackRequest]) down to the ORIGINAL 128-pt [originalRect] — so the pixels
+     * cached under the requested key are exactly the original rect rendered at
+     * density 4. Fraction math in user space (y-up) mapped onto the bitmap (y-down);
+     * coordinates clamped defensively against float drift.
+     */
+    internal fun cropToOriginalRect(
+        bitmap: Bitmap,
+        fallbackRequest: TileRequest,
+        originalRect: PdfRect,
+    ): Bitmap {
+        val mb = mediaBoxes[fallbackRequest.page]
+        val cell = TileGrid.userRect(fallbackRequest, mb)
+        val fx0 = ((originalRect.left - cell.left) / cell.width).coerceIn(0f, 1f)
+        val fx1 = ((originalRect.right - cell.left) / cell.width).coerceIn(0f, 1f)
+        val fy0 = ((cell.top - originalRect.top) / cell.height).coerceIn(0f, 1f)
+        val fy1 = ((cell.top - originalRect.bottom) / cell.height).coerceIn(0f, 1f)
+        val srcX = (fx0 * bitmap.width).toInt().coerceIn(0, bitmap.width - 1)
+        val srcY = (fy0 * bitmap.height).toInt().coerceIn(0, bitmap.height - 1)
+        val srcW = ((fx1 - fx0) * bitmap.width).toInt().coerceIn(1, bitmap.width - srcX)
+        val srcH = ((fy1 - fy0) * bitmap.height).toInt().coerceIn(1, bitmap.height - srcY)
+        if (srcX == 0 && srcY == 0 && srcW == bitmap.width && srcH == bitmap.height) return bitmap
+        return Bitmap.createBitmap(bitmap, srcX, srcY, srcW, srcH)
+    }
+
+    /**
+     * FR12/FR-15 shared: the bounded backoff re-request of a failed tile, dropped
+     * silently if the viewport moved on while the delay elapsed.
+     */
+    private fun scheduleTileRetry(
+        request: TileRequest,
+        generation: Int,
+        t: SurfaceTransform,
+        source: TileSource,
+        /** The retry attempt this delay is for (pre-increment — the backoff base). */
+        attempt: Int,
+    ) {
+        val x = t.scrollX
+        val y = t.scrollY
+        val scale = t.scale
+        mainHandler.postDelayed({
+            if (generation == documentGeneration) {
+                val current = transform
+                if (current === t && current.scrollX == x && current.scrollY == y &&
+                    current.scale == scale && request in visibleTiles && tileSource === source
+                ) {
+                    requestTile(source, request, generation)
+                } else {
+                    pending.remove(request)
+                }
+            }
+        }, TILE_RETRY_DELAY_MS * (1L shl attempt))
+    }
+
     private fun recheckSettledTiles() {
-        if (streamAnchored || !scroller.isFinished || pending.isNotEmpty() || settledRecheckDone) return
+        if (streamAnchored || !scroller.isFinished || pending.isNotEmpty()) return
+        // FR-15 diagnostics: the viewport just settled (no gesture, no animation, no tile
+        // in flight) — emit the audit snapshot BEFORE the one-shot latch so both the
+        // still-missing and the all-served settle states are visible in the log (T8).
+        emitTileAudit()
+        if (settledRecheckDone) return
         if (visibleTiles.none { tileCache.get(it) == null }) return
         settledRecheckDone = true
         requestVisibleTiles(recheck = true)
@@ -1100,6 +1317,9 @@ class DocumentSurface @JvmOverloads constructor(
 
     /** FR-12 round 3: bounded self-heal rounds per viewport generation (no request storm). */
     private const val MAX_HEAL_ROUNDS = 5
+
+        /** FR-15 fix 3: the one-step density-fallback request zoom (ladder step below 8). */
+        private const val FALLBACK_TILE_ZOOM = 4f
         private const val TILE_RETRY_DELAY_MS = 150L
         private const val PAGE_JUMP_MS = 250
         private const val MILLIS_TO_NANOS = 1_000_000L

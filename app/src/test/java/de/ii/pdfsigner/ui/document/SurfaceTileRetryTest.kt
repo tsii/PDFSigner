@@ -70,9 +70,16 @@ class SurfaceTileRetryTest {
         // add at most ONE stuck-batch heal for a source that keeps failing; the binding
         // property is that the count is BOUNDED and then stops completely (asserted below),
         // not the exact number.
+        // FR-15 fix 6 (conscious update): the watchdog now also heals null-EXHAUSTED
+        // visible tiles (empty `pending`, retryCounts >= MAX — the pre-fix gap where a
+        // tile stayed a placeholder until an external gesture). Each of the ≤
+        // MAX_HEAL_ROUNDS heal rounds costs one heal re-request PLUS one one-shot
+        // settled-recheck re-request on its null delivery, so the bounded envelope grows
+        // from ≤10 to ≤18 (initial + 6 retries + mid-chain heals + recheck + 2×5 heal
+        // rounds). The BINDING property is unchanged: bounded, then complete silence.
         assertTrue(
-            "expected a bounded count (<= 10) but saw " + source.counts.values.toSet(),
-            source.counts.values.all { it <= 10 },
+            "expected a bounded count (<= 18) but saw " + source.counts.values.toSet(),
+            source.counts.values.all { it <= 18 },
         )
         val settledCount = source.counts.values.sum()
         shadowOf(Looper.getMainLooper()).idleFor(30, TimeUnit.SECONDS)
