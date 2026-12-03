@@ -10,6 +10,7 @@ import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.RenderedTile
 import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
+import de.ii.pdfsigner.ui.document.fake.CountingFakeTileSource
 import de.ii.pdfsigner.ui.document.surface.TileGrid
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
@@ -86,6 +87,10 @@ class Fr15SurfaceWitnessTest {
 
     private fun auditLines(): List<String> =
         ShadowLog.getLogs().filter { it.tag == "FR15TileAudit" }.map { it.msg }
+
+    /** Integer field of an FR15TileAudit line, e.g. `auditValue(line, "pending=") == 0`. */
+    private fun auditValue(line: String, field: String): Int =
+        line.substringAfter(field, "").substringBefore(' ').substringBefore(",").trim().toIntOrNull() ?: -1
 
     private fun looper() = shadowOf(Looper.getMainLooper())
 
@@ -429,24 +434,56 @@ class Fr15SurfaceWitnessTest {
         // sliver is visible) — eviction is an invariant, a visible tile is ALWAYS
         // missing at quiescence (0xFFE8E8E8 placeholder). Post-fix (128-pt cells,
         // 128 MiB) the same viewport demands ~64-78 MiB — the whole set fits.
-        val source = de.ii.pdfsigner.ui.document.fake.FakeTileSource(pageCount = 1)
+        val source = CountingFakeTileSource(de.ii.pdfsigner.ui.document.fake.FakeTileSource(pageCount = 1))
         val box = PdfRect(0f, 0f, 791.97f, 611.98f)
         val surface = layout(surface(source, listOf(box)), 1236, 2748)
         looper().idle()
         pinchStorm(surface, steps = 40, spanFactor = 2.6f) // fit 2.02 → ~4.6-5 → density 8
 
-        // The fake provider renders on a REAL thread (idleFor advances only the
-        // shadow clock) — wait for QUIESCENCE with wallclock sleeps: cached-count
-        // stable for 5 s (the churn of heal rounds and evictions shows up as changes).
-        var last = -1
-        var stableMs = 0
+        // The fake renders on a REAL thread (idleFor advances only the shadow
+        // clock) whose fix-5 cancellation is a flag: superseded, cancelled-but-
+        // queued jobs keep being drained for seconds after the storm (~480
+        // requests / ~462 cancels; >5 s at host load 15-18). The old "cached
+        // count unchanged for 5 s" heuristic fired DURING that drain. Duty ledger
+        // FR1516-T2-FOLLOWUP: wait for TRUE quiescence instead, bounded 15 s —
+        // every poll requires ALL of
+        //   1. ≥1 delivery of EVERY currently visible tile (no stability
+        //      countdown before the visible set was served once),
+        //   2. the render queue fully drained (no queued/cancelled/in-flight
+        //      job left; delivery is the last action of each executor task),
+        //   3. the surface's last audit snapshot showing pending=0 AND
+        //      cachedVisible == visible,
+        // held for a 1.5 s window; the placeholder scan below then runs exactly
+        // as before. RED-on-pre-fix power is unchanged: in the pre-fix geometry
+        // the visible set exceeds the cache cap (an eviction invariant), so a
+        // placeholder pixel exists at ANY instant — real quiescence cannot
+        // satisfy the scan, the wait merely runs to its bound (witnesses A/B
+        // already pin the geometry independently).
+        val transform = surface.surfaceTransform!!
+        val zoom = TileGrid.snapZoom(transform.scale)
+        val visibleKeys = TileGrid.visibleTiles(
+            0, transform.layout.mediaBoxes[0], surface.visibleUserRect(transform, 0), zoom,
+        ).map { it.first }.toSet()
+        assertTrue("the final geometry must enumerate visible tiles", visibleKeys.isNotEmpty())
+
+        // Only snapshots emitted after the storm count: mid-storm generations
+        // also settle for an instant, but the final generation's settled line
+        // (distinct gen) can only be emitted after the last queued delivery,
+        // which is strictly post-storm.
+        val auditBaseline = auditLines().size
+        var quiescentMs = 0
         var waited = 0
-        while (waited < 120_000 && stableMs < 5_000) {
+        while (waited < 15_000 && quiescentMs < 1_500) {
             Thread.sleep(100)
             looper().idle()
-            val c = surface.cachedTileCount
-            stableMs = if (c == last) stableMs + 100 else 0
-            last = c
+            val drained = source.inFlightOrQueued == 0 && source.deliveredCount.get() > 0
+            val visibleServedOnce = visibleKeys.all(source::deliveredOnce)
+            val lines = auditLines()
+            val last = lines.lastOrNull() ?: ""
+            val auditSettled = lines.size > auditBaseline &&
+                auditValue(last, "pending=") == 0 &&
+                auditValue(last, "cachedVisible=") == auditValue(last, "visible=")
+            quiescentMs = if (drained && visibleServedOnce && auditSettled) quiescentMs + 100 else 0
             waited += 100
         }
         looper().idleFor(2, TimeUnit.SECONDS)
@@ -462,7 +499,10 @@ class Fr15SurfaceWitnessTest {
         }
         assertEquals(
             "the visible set must be fully served at quiescence (eviction invariant closed) " +
-                "cached=${surface.cachedTileCount} waited=$waited",
+                "cached=${surface.cachedTileCount} waited=$waited " +
+                "queueNotDrained=${source.inFlightOrQueued} " +
+                "visibleServed=${visibleKeys.count(source::deliveredOnce)}/${visibleKeys.size} " +
+                "lastAudit=${auditLines().lastOrNull()}",
             0,
             placeholders,
         )
