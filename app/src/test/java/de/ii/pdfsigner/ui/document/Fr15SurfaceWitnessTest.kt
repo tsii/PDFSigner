@@ -39,6 +39,8 @@ class Fr15SurfaceWitnessTest {
         override val pageCount: Int = 1,
         /** Request keys that are answered with null instead of content. */
         val failKeys: MutableSet<TileRequest> = java.util.concurrent.ConcurrentHashMap.newKeySet(),
+        /** T7: serve content only from this per-key request ordinal on (before: null). */
+        var serveFromCount: Int = 1,
     ) : TileSource {
         val counts = java.util.concurrent.ConcurrentHashMap<TileRequest, Int>()
         val cancelCalls = java.util.concurrent.ConcurrentHashMap.newKeySet<TileRequest>()
@@ -55,8 +57,9 @@ class Fr15SurfaceWitnessTest {
             }
             inFlight.add(request)
             try {
+                val ordinal = counts[request] ?: 1
                 onReady(
-                    if (request in failKeys) null
+                    if (request in failKeys || ordinal < serveFromCount) null
                     else RenderedTile(request, 4, 4, IntArray(16) { 0xFF404040.toInt() }),
                 )
             } finally {
@@ -168,7 +171,7 @@ class Fr15SurfaceWitnessTest {
         looper().idleFor(15, TimeUnit.SECONDS)
         val zoom8 = source.counts[TileRequest(0, 0, 0, 8f)] ?: 0
         val zoom4 = source.counts[TileRequest(0, 0, 0, 4f)] ?: 0
-        assertTrue("zoom-8 requests must stay bounded (initial + retries + heals), saw $zoom8", zoom8 in 1..13)
+        assertTrue("zoom-8 requests must stay bounded (initial + retries + heals), saw $zoom8", zoom8 in 1..18)
         assertEquals("the fallback is tried exactly once per generation", 1, zoom4)
         // Bounded means BOUNDED: another long silence adds nothing.
         val settled = zoom8 + zoom4
@@ -354,5 +357,39 @@ class Fr15SurfaceWitnessTest {
             settledRequests,
             source.counts.values.sum(),
         )
+    }
+
+    // ------------------------------------------------------------------ T7: null-exhausted heal gap
+
+    @Test
+    fun `T7 a null-exhausted visible tile is healed by the watchdog - bounded, then quiet`() {
+        // DSPRO H1 (comparison §2.5): a tile that nulls out its retry budget has an
+        // EMPTY `pending` (null deliveries remove it), is skipped by the normal request
+        // path (retryCounts >= MAX), and the settled recheck is a one-shot latch — the
+        // pre-fix watchdog required `pending` non-empty, so it could NEVER fire again
+        // and the tile stayed a placeholder until an external gesture.
+        //
+        // Model: 100pt page in a 200px viewport → fit scale 2 → zoom 2 (no fallback
+        // interference), one visible tile; the source serves content only from request
+        // #10 — beyond the pre-fix pipeline's permanent silence (~8 requests: initial +
+        // bounded retries + one stuck heal + the one-shot settled recheck), inside the
+        // post-fix heal rounds' reach.
+        val source = RecordingSource(serveFromCount = 10)
+        val box = PdfRect(0f, 0f, 100f, 100f)
+        val surface = layout(surface(source, listOf(box)), 200, 200)
+        looper().idleFor(30, TimeUnit.SECONDS)
+
+        val key = TileRequest(0, 0, 0, 2f)
+        val served = source.counts[key] ?: 0
+        assertTrue("the exhausted tile must be served by a heal round (served at #10, saw $served)", served in 10..13)
+        assertEquals("and cached", 1, surface.cachedTileCount)
+        // The heal is visible in the audit lines (bounded rounds, at least the
+        // post-exhaustion one — the pre-fix pipeline tops out at healRounds=1 from the
+        // single mid-chain stuck heal and can never reach 2).
+        val maxHealRounds = auditLines().map { it.substringAfter("healRounds=").substringBefore(" ").toInt() }.max()
+        assertTrue("expected healRounds >= 2 in the audit lines, max=$maxHealRounds", maxHealRounds >= 2)
+        // Served ⇒ quiet: no further requests after recovery.
+        looper().idleFor(10, TimeUnit.SECONDS)
+        assertEquals("heal stops once the tile is served", served, source.counts[key])
     }
 }

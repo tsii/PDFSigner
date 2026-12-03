@@ -154,7 +154,20 @@ class DocumentSurface @JvmOverloads constructor(
                 // blocks every retry path. Treat "nothing delivered for a while" as such a
                 // stuck batch, drop it, and re-request — bounded per viewport generation so a
                 // genuinely dead source cannot cause a request storm.
-                val stuck = pending.isNotEmpty() &&
+                //
+                // FR-15 fix 6 (DSPRO H5/H1, comparison §4.6): a tile that nulled out its
+                // entire retry budget is skipped by the normal request path
+                // (retryCounts >= MAX_TILE_RETRIES), the settled recheck is a one-shot
+                // latch, and a null delivery REMOVES it from `pending` — so with
+                // `pending` empty the stuck condition below could never fire and the
+                // tile stayed missing (placeholder) until an external gesture. The
+                // watchdog now also heals an exhausted-and-missing visible tile; the
+                // same MAX_HEAL_ROUNDS bound applies (one condition, no budget reset).
+                val exhaustedMissing = pending.isEmpty() &&
+                    visibleTiles.any {
+                        tileCache.get(it) == null && (retryCounts[it] ?: 0) >= MAX_TILE_RETRIES
+                    }
+                val stuck = (pending.isNotEmpty() || exhaustedMissing) &&
                     SystemClock.uptimeMillis() - lastDeliveryAt > STUCK_PENDING_MS
                 if (stuck && healRounds < MAX_HEAL_ROUNDS) {
                     // FR-15 fix 5: dropping a stuck batch must ALSO supersede it at the
