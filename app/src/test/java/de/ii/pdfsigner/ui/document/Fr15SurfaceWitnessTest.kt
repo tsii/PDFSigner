@@ -403,4 +403,152 @@ class Fr15SurfaceWitnessTest {
         looper().idleFor(10, TimeUnit.SECONDS)
         assertEquals("heal stops once the tile is served", served, source.counts[key])
     }
+
+    // -------------------------------------------- ruling exec-b2c3c456: coverage/pixel witnesses
+
+    /**
+     * The ruling's witness setup: two 600×400 pt pages in a 300×400 px viewport —
+     * fit scale 0.5 (full page width), then a REAL 2× pinch (zoom 1) and a pan to a
+     * NON-CENTRED, NON-ZERO scroll where pages 0 and 1 are both only partially visible
+     * (the regime the pre-existing viewport bug corrupted).
+     */
+    private fun scrolledTwoPageSurface(): DocumentSurface {
+        val source = RecordingSource(pageCount = 2)
+        val box = PdfRect(0f, 0f, 400f, 600f)
+        val surface = layout(surface(source, listOf(box, box)), 300, 400)
+        looper().idle()
+        pinchStorm(surface, steps = 10, spanFactor = 2f)
+        surface.panSurfaceBy(-60f, -100f)
+        looper().idle()
+        return surface
+    }
+
+    @Test
+    fun `witnessA visibleUserRect equals docToUser of the actual viewport bounds - scrolled pages 0 and 1`() {
+        val surface = scrolledTwoPageSurface()
+        val t = surface.surfaceTransform!!
+        assertTrue("scroll must be non-zero (scrollX=${t.scrollX} scrollY=${t.scrollY})", t.scrollX != 0f || t.scrollY != 0f)
+        var checked = 0
+        for (page in 0..1) {
+            val dr = t.layout.docRect(page)
+            val visLeft = t.scrollX
+            val visTop = t.scrollY
+            val visRight = visLeft + t.visibleDocW
+            val visBottom = visTop + t.visibleDocH
+            // The ACTUAL viewport∩page bounds, doc space.
+            val x0 = maxOf(visLeft, dr.left)
+            val x1 = minOf(visRight, dr.right)
+            val y0 = maxOf(visTop, dr.top)
+            val y1 = minOf(visBottom, dr.bottom)
+            if (x1 <= x0 || y1 <= y0) continue
+            checked++
+            val userVis = surface.visibleUserRect(t, page)
+            // Independent mapping of the actual bounds through PageLayout.docToUser.
+            val tl = t.layout.docToUser(page, x0, y0)
+            val br = t.layout.docToUser(page, x1, y1)
+            assertEquals("page $page left", tl.x, userVis.left, 0.01f)
+            assertEquals("page $page right", br.x, userVis.right, 0.01f)
+            assertEquals("page $page top", tl.y, userVis.top, 0.01f)
+            assertEquals("page $page bottom", br.y, userVis.bottom, 0.01f)
+        }
+        assertEquals("pages 0 and 1 must both be (partially) visible", 2, checked)
+    }
+
+    @Test
+    fun `witnessB every sampled point of the true visible intersection is covered by a tile whose dst contains it`() {
+        val surface = scrolledTwoPageSurface()
+        val t = surface.surfaceTransform!!
+        for (page in 0..1) {
+            val dr = t.layout.docRect(page)
+            val visLeft = t.scrollX
+            val visTop = t.scrollY
+            val visRight = visLeft + t.visibleDocW
+            val visBottom = visTop + t.visibleDocH
+            val x0 = maxOf(visLeft, dr.left)
+            val x1 = minOf(visRight, dr.right)
+            val y0 = maxOf(visTop, dr.top)
+            val y1 = minOf(visBottom, dr.bottom)
+            if (x1 <= x0 || y1 <= y0) continue
+            val mb = t.layout.mediaBoxes[page]
+            val zoom = de.ii.pdfsigner.ui.document.surface.TileGrid.snapZoom(t.scale)
+            // The tiles the SURFACE enumerates (the shared visibleUserRect).
+            val tiles = de.ii.pdfsigner.ui.document.surface.TileGrid.visibleTiles(
+                page, mb, surface.visibleUserRect(t, page), zoom,
+            )
+            assertTrue("page $page must enumerate tiles", tiles.isNotEmpty())
+            // Sample the TRUE visible page intersection — including the exact
+            // bottom/right edges — in doc space.
+            val eps = 0.05f
+            for (fx in listOf(0f, 0.25f, 0.5f, 0.75f, 1f)) {
+                for (fy in listOf(0f, 0.25f, 0.5f, 0.75f, 1f)) {
+                    val dx = x0 + (x1 - x0) * fx
+                    val dy = y0 + (y1 - y0) * fy
+                    val u = t.layout.docToUser(page, dx, dy)
+                    val owner = tiles.firstOrNull { (_, r) ->
+                        u.x >= r.left - eps && u.x <= r.right + eps &&
+                            u.y >= r.bottom - eps && u.y <= r.top + eps
+                    }
+                    assertNotNull("doc point ($dx,$dy) of page $page must belong to an enumerated tile", owner)
+                    val dst = surface.docRectOf(page, t.layout, owner!!.second)
+                    assertTrue(
+                        "the tile's destination must contain the sampled point " +
+                            "(doc $dx,$dy vs dst ${dst})",
+                        dx >= dst.left - eps && dx <= dst.right + eps &&
+                            dy >= dst.top - eps && dy <= dst.bottom + eps,
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `witnessB pixel - a scrolled partially visible page is fully painted by served tiles`() {
+        // The E2E pre-merge RED mode, pixel-level: with the pre-existing viewport bug
+        // the requested/drawn band was the WRONG region — the on-screen region no tile
+        // enumerated showed the white page sheet while the audit reported
+        // cachedVisible == visible. Here every pixel of the visible page intersection
+        // must carry the served content colour (0xFF404040), never the white sheet
+        // (0xFFFFFFFF) and never the placeholder (0xFFE8E8E8).
+        val surface = scrolledTwoPageSurface()
+        val t = surface.surfaceTransform!!
+        // Wallclock wait for the async deliveries (RecordingSource serves synchronously,
+        // but the main-handler hop + settle still need the loop).
+        looper().idleFor(2, TimeUnit.SECONDS)
+        val bitmap = android.graphics.Bitmap.createBitmap(300, 400, android.graphics.Bitmap.Config.ARGB_8888)
+        surface.draw(android.graphics.Canvas(bitmap))
+        var sampled = 0
+        for (page in 0..1) {
+            val dr = t.layout.docRect(page)
+            val visLeft = t.scrollX
+            val visTop = t.scrollY
+            val visRight = visLeft + t.visibleDocW
+            val visBottom = visTop + t.visibleDocH
+            val x0 = maxOf(visLeft, dr.left)
+            val x1 = minOf(visRight, dr.right)
+            val y0 = maxOf(visTop, dr.top)
+            val y1 = minOf(visBottom, dr.bottom)
+            if (x1 <= x0 || y1 <= y0) continue
+            // Doc-space sample grid → screen pixels (step 4 px on screen).
+            val sx0 = ((x0 - visLeft) * t.scale).toInt().coerceIn(0, 299)
+            val sx1 = ((x1 - visLeft) * t.scale).toInt().coerceIn(0, 299)
+            val sy0 = ((y0 - visTop) * t.scale).toInt().coerceIn(0, 399)
+            val sy1 = ((y1 - visTop) * t.scale).toInt().coerceIn(0, 399)
+            var x = sx0
+            while (x <= sx1) {
+                var y = sy0
+                while (y <= sy1) {
+                    val px = bitmap.getPixel(x, y)
+                    assertTrue(
+                        "screen pixel ($x,$y) of page $page must be painted by a served tile " +
+                            "(saw 0x${Integer.toHexString(px)} — white sheet or placeholder)",
+                        px != -0x1 && px != 0xFFE8E8E8.toInt(),
+                    )
+                    sampled++
+                    y += 4
+                }
+                x += 4
+            }
+        }
+        assertTrue("the witness must actually sample the visible pages ($sampled px)", sampled > 100)
+    }
 }

@@ -601,17 +601,9 @@ class DocumentSurface @JvmOverloads constructor(
             if (dr.bottom < visTop || dr.top > visBottom) continue
             canvas.drawRect(dr.left, dr.top, dr.right, dr.bottom, pagePaint)
             val mb = layout.mediaBoxes[page]
-            // Visible part of the page, in user space, for the tile grid.
-            val vLeft = (visLeft - dr.left).coerceIn(0f, dr.w)
-            val vRight = (visRight - dr.left).coerceIn(0f, dr.w)
-            val vTop = (dr.bottom - visBottom).coerceIn(0f, dr.h)
-            val vBottom = (dr.bottom - visTop).coerceIn(0f, dr.h)
-            val userVis = PdfRect(
-                left = mb.left + vLeft,
-                bottom = mb.top - vBottom,
-                top = mb.top - vTop,
-                right = mb.left + vRight,
-            )
+            // Visible part of the page, in user space, for the tile grid — the ONE
+            // shared helper (request and draw can never diverge again).
+            val userVis = visibleUserRect(t, page)
             for ((request, userRect) in TileGrid.visibleTiles(page, mb, userVis, zoom)) {
                 val cached = tileCache.get(request)
                 val dst = docRectOf(page, layout, userRect)
@@ -629,8 +621,8 @@ class DocumentSurface @JvmOverloads constructor(
         }
     }
 
-    /** User-space rect → doc-space destination rect for the scaled tile draw. */
-    private fun docRectOf(page: Int, layout: PageLayout, r: PdfRect): RectF {
+    /** User-space rect → doc-space destination rect for the scaled tile draw (FR-15 witness-B seam). */
+    internal fun docRectOf(page: Int, layout: PageLayout, r: PdfRect): RectF {
         val dr = layout.docRect(page)
         val left = r.left - layout.mediaBoxes[page].left + dr.x
         val top = layout.mediaBoxes[page].top - r.top + dr.y
@@ -1070,16 +1062,7 @@ class DocumentSurface @JvmOverloads constructor(
             val dr = layout.docRect(page)
             if (dr.bottom < visTop || dr.top > visBottom) continue
             val mb = layout.mediaBoxes[page]
-            val vLeft = (visLeft - dr.left).coerceIn(0f, dr.w)
-            val vRight = (visRight - dr.left).coerceIn(0f, dr.w)
-            val vTop = (dr.bottom - visBottom).coerceIn(0f, dr.h)
-            val vBottom = (dr.bottom - visTop).coerceIn(0f, dr.h)
-            val userVis = PdfRect(
-                left = mb.left + vLeft,
-                bottom = mb.top - vBottom,
-                top = mb.top - vTop,
-                right = mb.left + vRight,
-            )
+            val userVis = visibleUserRect(t, page)
             for ((request, _) in TileGrid.visibleTiles(page, mb, userVis, zoom)) {
                 visibleTiles.add(request)
                 if (tileCache.get(request) != null ||
@@ -1089,6 +1072,40 @@ class DocumentSurface @JvmOverloads constructor(
                 requestTile(source, request, documentGeneration)
             }
         }
+    }
+
+    /**
+     * The intersection of the viewport with page [page], in PDF user space — ONE shared
+     * helper for the REQUEST and the DRAW path so the two can never diverge again.
+     *
+     * FR-15 post-merge fix 1 (ruling exec-b2c3c456, root cause of the E2E pre-merge
+     * RED): the pre-existing computation in BOTH call sites used
+     * `vTop = dr.bottom - visBottom` — misusing a user-space BOTTOM as a
+     * top-relative offset. For any page only PARTIALLY visible (scrolled/pinched) the
+     * requested and drawn tiles covered the WRONG user-space band: the audit showed
+     * `cachedVisible == visible` with valid bitmaps while the screen showed the wrong
+     * region (placeholder/white). Correct: doc-space distances from the page's
+     * TOP-LEFT (`visTop - dr.top` / `visBottom - dr.top`), clamped into the page, then
+     * the y-flip (`mb.top - v`). Witness A pins this against [PageLayout.docToUser].
+     */
+    internal fun visibleUserRect(t: SurfaceTransform, page: Int): PdfRect {
+        val layout = t.layout
+        val dr = layout.docRect(page)
+        val mb = layout.mediaBoxes[page]
+        val visLeft = t.scrollX
+        val visTop = t.scrollY
+        val visRight = visLeft + t.visibleDocW
+        val visBottom = visTop + t.visibleDocH
+        val vLeft = (visLeft - dr.left).coerceIn(0f, dr.w)
+        val vRight = (visRight - dr.left).coerceIn(0f, dr.w)
+        val vTop = (visTop - dr.top).coerceIn(0f, dr.h)
+        val vBottom = (visBottom - dr.top).coerceIn(0f, dr.h)
+        return PdfRect(
+            left = mb.left + vLeft,
+            bottom = mb.top - vBottom,
+            top = mb.top - vTop,
+            right = mb.left + vRight,
+        )
     }
 
     /** FR-15 fix 5: supersede every in-flight request of [source] (bounded backlog). */
