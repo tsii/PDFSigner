@@ -3,7 +3,7 @@ package de.ii.pdfsigner.ui.chrome
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -31,8 +31,10 @@ import kotlin.math.roundToInt
  * 24 + 1/2·236). The stock M3 slider insets the thumb by its radius and draws a
  * 16 dp wavy track, hence this exact form.
  *
- * Height is the thumb diameter (20 dp); drawing is not clipped so the thumb may
- * overhang the track ends by its radius, as in the masters.
+ * Height is the thumb diameter (20 dp) at minimum — a caller may pass a taller box (the
+ * FR-16 dock slider fills its 48 dp row for the touch target, A1; the track and thumb stay
+ * centred on the box's centre line) — and drawing is not clipped so the thumb may overhang
+ * the track ends by its radius, as in the masters.
  */
 @Composable
 fun PdfSignerSlider(
@@ -62,7 +64,7 @@ fun PdfSignerSlider(
 
     Box(
         modifier = modifier
-            .height(thumbRadius * 2)
+            .heightIn(min = thumbRadius * 2)
             .progressSemantics(value, valueRange)
             .semantics {
                 setProgress { v ->

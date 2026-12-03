@@ -135,6 +135,19 @@ class AppGraph internal constructor(
     var selectedTool: DocumentTool? by mutableStateOf(null)
         private set
 
+    // ---- FR-16: fit-relative zoom + transient chrome (UX_FR16 §2 Z2–Z6, §3 C2–C4)
+    /** The surface zoom as a percentage of fit-width (100 = fit-width) — drives the dock slider + chip. */
+    var zoomPercent: Int by mutableIntStateOf(100)
+        private set
+
+    /**
+     * C2/C4: `true` ONLY while a two-pointer zoom/pan gesture (> 100 ms) runs in Browse — the
+     * one state that hides the chrome (C3 returns it ≤ 450 ms after settle). Never set in any
+     * other mode: sheets, dialogs, the IME and the pen never hide chrome.
+     */
+    var chromeHidden: Boolean by mutableStateOf(false)
+        private set
+
     // ---- fields (S05 / D-F2)
     var fields: List<FormField> by mutableStateOf(emptyList())
         private set
@@ -318,7 +331,12 @@ class AppGraph internal constructor(
 
     init {
         surface.onPageChanged = { p, count -> page = p; pageCount = count }
-        surface.onScrollChanged = { surfaceFrame++ }
+        surface.onScrollChanged = {
+            surfaceFrame++
+            syncZoomPercent()
+        }
+        // FR-16 C2: the two-pointer signal (true after > 100 ms, false at settle).
+        surface.onZoomGesture = ::onZoomGesture
         surface.onStrokeCommitted = { stroke ->
             inkStrokes.add(stroke)
             rebuildDocState()
@@ -742,6 +760,10 @@ class AppGraph internal constructor(
 
     /** The single regime discipline: called on EVERY mode change. */
     private fun applyInputRegime() {
+        // FR-16 Z3: the double-tap zoom toggle is a BROWSE gesture only; C4: no mode but Browse
+        // may keep the chrome hidden (a sheet/dialog/IME/inking state always shows it).
+        surface.onDoubleTap = null
+        if (mode != AppMode.Browse) chromeHidden = false
         when (mode) {
             AppMode.PenSheet, AppMode.PenArmed -> {
                 surface.touchRouter = null
@@ -801,6 +823,7 @@ class AppGraph internal constructor(
                 surface.deactivatePen()
                 surface.touchRouter = null
                 surface.onSingleTap = ::handleBrowseTap
+                surface.onDoubleTap = ::handleBrowseDoubleTap
             }
         }
     }
@@ -1154,19 +1177,9 @@ class AppGraph internal constructor(
         // with the Text tool armed the same tap selects the item instead of stacking
         // a NEW empty one on top. The hit rect is the SAME geometry the S06 frame
         // renders (one source, [freeTextFrameRectFor]) inflated by the handle slop.
-        val transform = surface.surfaceTransform
-        if (transform != null && freeTexts.isNotEmpty()) {
-            val (sx, sy) = transform.userToScreen(hit.page, hit.user)
-            val slopPx = handleSlopPx()
-            val tapped = freeTexts.lastOrNull { placement ->
-                val rect = freeTextFrameRectFor(placement) ?: return@lastOrNull false
-                sx >= rect.left - slopPx && sx <= rect.right + slopPx &&
-                    sy >= rect.top - slopPx && sy <= rect.bottom + slopPx
-            }
-            if (tapped != null) {
-                selectFreeText(tapped)
-                return true
-            }
+        freeTextItemAt(hit)?.let { tapped ->
+            selectFreeText(tapped)
+            return true
         }
         // FR-1 (client 2026-12-01): a tap on a FINALIZED signature placement re-enters
         // S04b with THAT placement active — exactly like the tap-on-free-text
@@ -1210,6 +1223,58 @@ class AppGraph internal constructor(
                 hit.user.x >= w.rect.left && hit.user.x <= w.rect.right &&
                 hit.user.y >= w.rect.bottom && hit.user.y <= w.rect.top
         }
+    }
+
+    /**
+     * OW-88 hit-order lookup: the TOPMOST free-text item under [hit] (the SAME geometry the
+     * S06 frame renders, [freeTextFrameRectFor], inflated by the handle slop) — or null.
+     * Pure lookup (no state change): shared by the Browse tap ([handleBrowseTap]) and the FR-16
+     * double-tap guard ([handleBrowseDoubleTap]). The point maps through the single transform
+     * (OW-9) — screen-pixel constants never enter the hit path (G1/G4).
+     */
+    private fun freeTextItemAt(hit: PageHit): FreeTextPlacement? {
+        val transform = surface.surfaceTransform ?: return null
+        if (freeTexts.isEmpty()) return null
+        val (sx, sy) = transform.userToScreen(hit.page, hit.user)
+        val slopPx = handleSlopPx()
+        return freeTexts.lastOrNull { placement ->
+            val rect = freeTextFrameRectFor(placement) ?: return@lastOrNull false
+            sx >= rect.left - slopPx && sx <= rect.right + slopPx &&
+                sy >= rect.top - slopPx && sy <= rect.bottom + slopPx
+        }
+    }
+
+    // ------------------------------------------------------------------ FR-16 zoom + transient chrome (UX_FR16 §2/§3)
+
+    /** Z5: the dock slider's zoom — percent of fit-width; the surface clamps it to the band (100–400). */
+    fun zoomToPercent(percent: Int) {
+        surface.setZoomPercent(percent)
+    }
+
+    /** Z5/Z6: the readout follows the ONE transform (pinch, slider, double-tap, document change → fit). */
+    private fun syncZoomPercent() {
+        val percent = surface.zoomPercent
+        if (percent != zoomPercent) zoomPercent = percent
+    }
+
+    /**
+     * C2/C4: the surface's two-pointer signal (> 100 ms active / settled) hides the chrome in
+     * Browse ONLY — a sheet, a dialog, the IME or the pen never hides it. `false` always clears.
+     */
+    private fun onZoomGesture(active: Boolean) {
+        chromeHidden = active && mode == AppMode.Browse
+    }
+
+    /**
+     * Z3: double-tap toggles fit-width ↔ 200 % centred on the tap point — NEVER over a widget
+     * or field (the hit order freitext → placement → field runs first; a hit is consumed without
+     * zooming). In practice the first tap already routed a field tap into its editor, which
+     * clears the hook; the guard keeps that contract explicit (G1/G2 hit order unchanged).
+     */
+    private fun handleBrowseDoubleTap(hit: PageHit): Boolean {
+        if (freeTextItemAt(hit) != null || hitPlacement(hit) != null || fieldAt(hit) != null) return true
+        val (sx, sy) = surface.surfaceTransform?.userToScreen(hit.page, hit.user) ?: return false
+        return surface.toggleZoomAt(sx, sy)
     }
 
     /**

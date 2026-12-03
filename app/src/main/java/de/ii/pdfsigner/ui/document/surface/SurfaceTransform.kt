@@ -3,6 +3,7 @@ package de.ii.pdfsigner.ui.document.surface
 import de.ii.pdfsigner.core.PdfPoint
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * THE single owner of the user-space ↔ screen coordinate conversion (OW-9, P2 debt
@@ -184,9 +185,54 @@ class SurfaceTransform(val layout: PageLayout) {
         scrollX = scrollX.coerceIn(minScrollX(), maxScrollX())
     }
 
+    // ---------------------------------------------------------------- FR-16: fit-relative zoom band + readout
+
+    /**
+     * FR-16 (DESIGN_FR16 Q2 / UX_FR16 Z2): fit-width scale (px per pt) — the widest page spans
+     * the viewport width exactly ([reset]'s scale), kept inside the absolute
+     * [MIN_SCALE]..[MAX_SCALE] envelope. The user-facing zoom is DEFINED relative to it:
+     * 100 % = fit-width.
+     */
+    val fitScale: Float
+        get() = if (viewportW <= 0f || layout.docWidth <= 0f) {
+            MIN_SCALE
+        } else {
+            (viewportW / layout.docWidth).coerceIn(MIN_SCALE, MAX_SCALE)
+        }
+
+    /**
+     * FR-16: the band CEILING in px per pt — [ZOOM_CEILING_PERCENT] % of fit-width, at most the
+     * absolute [MAX_SCALE] (a viewport wide enough to push 4 × fit past it keeps the envelope).
+     */
+    val zoomCeiling: Float
+        get() = (fitScale * ZOOM_CEILING_PERCENT / 100f).coerceAtMost(MAX_SCALE)
+
+    /**
+     * FR-16 (UX_FR16 Z2): the band every USER zoom goes through — floor fit-width (the page
+     * never renders narrower than its window: a pinch-out below it is refused at once, the
+     * no-animation form of the rubber band, and zooming in resumes from fit with no dead
+     * travel) and ceiling [ZOOM_CEILING_PERCENT] % of fit-width. For the user this REPLACES the
+     * old absolute ×24 ceiling; the absolute envelope [MIN_SCALE]..[MAX_SCALE] itself is
+     * unchanged, and so is the tile pipeline: it keeps mapping `t.scale` to tile densities
+     * through `TileGrid.snapZoom`. [setScale]/[zoomAt] keep their absolute clamps (the S04b
+     * placement rescale bounds read them); the surface applies this band on EVERY user path —
+     * pinch, dock slider, double-tap — so no user path can leave it.
+     */
+    fun clampToZoomBand(requestedScale: Float): Float = requestedScale.coerceIn(fitScale, zoomCeiling)
+
+    /** FR-16: the current scale as a percentage of fit-width (100 = fit-width), rounded. */
+    val zoomPercent: Int
+        get() = if (fitScale <= 0f) 100 else (scale / fitScale * 100f).roundToInt()
+
     companion object {
         const val MIN_SCALE: Float = 0.5f  // px per pt ≈ two-page overview on a 420dpi screen
         const val MAX_SCALE: Float = 24f   // px per pt ≈ 400% on a 420dpi screen
+
+        /** FR-16: user zoom ceiling above fit-width (UX_FR16 Z2: 400 %) — see [clampToZoomBand]. */
+        const val ZOOM_CEILING_PERCENT: Float = 400f
+
+        /** FR-16: the double-tap toggle's zoomed-in level (UX_FR16 Z3: fit-width ↔ 200 %). */
+        const val DOUBLE_TAP_PERCENT: Float = 200f
     }
 }
 

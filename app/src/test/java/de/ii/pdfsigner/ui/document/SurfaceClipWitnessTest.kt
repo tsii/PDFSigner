@@ -8,6 +8,7 @@ import de.ii.pdfsigner.core.TileSource
 import de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource
 import de.ii.pdfsigner.pdfbox.UriStreamOpener
 import de.ii.pdfsigner.saveshare.SaveShareTestSupport
+import de.ii.pdfsigner.ui.theme.FullWidthDimensions
 import java.io.ByteArrayInputStream
 import java.nio.file.Files
 import java.nio.file.Path
@@ -37,12 +38,12 @@ import org.robolectric.annotation.GraphicsMode
  * frames never showed it.
  *
  * Witness: the REAL `fixtures/out/multipage.pdf` (6 A4 pages) attached to a REAL
- * DocumentSurface sized like the S02 page window (1020×1440 px = 340×480 dp @3x).
+ * DocumentSurface sized like the S02 page window (FR-16: 1236×1884 px = 412×628 dp @3x).
  * For EVERY page index (scroll-to-page-N matrix) and for straddling mid-page scroll
  * positions (the fling/pan case), the view is drawn into a canvas translated so the
  * region ABOVE the viewport maps into the bitmap:
  * 1. NOTHING is painted above the viewport top — the top chrome's screen band
- *    (0..140 dp, chrome bottom 88 dp) stays clear for every page index.
+ *    (0..88 dp, chrome bottom 80 dp — the FR-16 full-width frame) stays clear for every page index.
  * 2. The page stack still paints INSIDE the viewport (no over-clip — scrolling
  *    page N into view really renders).
  */
@@ -51,12 +52,16 @@ import org.robolectric.annotation.GraphicsMode
 @Config(shadows = [de.ii.pdfsigner.saveshare.PortAssetsShadow::class])
 class SurfaceClipWitnessTest {
 
-    /** The S02 page window: 340×480 dp at the emulator/client density 3.0. */
-    private val viewportW = 1020
-    private val viewportH = 1440
+    /**
+     * The FR-16 S02 page window (frozen master S02_fullwidth): 412×628 dp at the emulator/client
+     * density 3.0 (pre-FR-16: 340×480 dp = 1020×1440 px) — re-pinned so the DR-10 clip is
+     * witnessed in the taller full-bleed window, where more of the previous page straddles.
+     */
+    private val viewportW = 1236
+    private val viewportH = 1884
 
-    /** Room above the viewport mapped into the bitmap (a full A4 page at fit ≈ 1442 px). */
-    private val abovePx = 1500
+    /** Room above the viewport mapped into the bitmap (a full A4 page at fit-width ≈ 1748 px). */
+    private val abovePx = 1800
 
     /** Sentinel the bitmap is pre-filled with; any page paint above the viewport shows as != sentinel. */
     private val sentinel = 0xFF123456.toInt()
@@ -195,20 +200,23 @@ class SurfaceClipWitnessTest {
 
     @Test
     fun `the viewport top sits below the chrome - page stack top bound clears the top bar`() {
-        // The S02 screen geometry (master 412×916 dp): status 24 + top bar 64 + band 36
-        // + 16 = page window top 140 dp; the top bar's bottom edge is 88 dp. With the
+        // The FR-16 S02 screen geometry (frozen master S02_fullwidth, 412×916 dp): status 24 +
+        // merged top bar 56 + 8 breathing gap = page window top 88 dp; the bar's bottom edge is
+        // 80 dp. (Pre-FR-16: 24 + 64 + 36 + 16 = 140 dp over an 88 dp chrome bottom.) With the
         // DR-10 clip the page stack's screen-space top bound IS the viewport top for
         // every page index — the dossier's chrome-clearance inequality:
         val density = 3f
-        val viewportTopDp = 24 + 64 + 36 + 16 // 140 dp (DocumentScreenScaffold geometry)
-        val chromeBottomDp = 24 + 64 // 88 dp
+        val viewportTopDp = 24 + FullWidthDimensions.TopBarHeight.value + FullWidthDimensions.PageTopGap.value // 88 dp
+        val chromeBottomDp = 24 + FullWidthDimensions.TopBarHeight.value // 80 dp
+        assertEquals(88f, viewportTopDp, 0.01f)
+        assertEquals(80f, chromeBottomDp, 0.01f)
         assertTrue(viewportTopDp >= chromeBottomDp)
         // And in the drawn frame the paint really starts at the viewport top, not above.
         for (page in 0 until 6) {
             surface.scrollToPage(page, smooth = false)
             val bitmap = drawWithAboveRegion()
             assertEquals(abovePx, firstPaintedRow(bitmap))
-            // Screen-space: first painted row (px) == viewport top (140 dp) ≥ chrome bottom (88 dp).
+            // Screen-space: first painted row (px) == viewport top (88 dp) ≥ chrome bottom (80 dp).
             assertTrue(
                 "page $page: viewport top ${(viewportTopDp * density).toInt()} px must clear the chrome " +
                     "bottom ${(chromeBottomDp * density).toInt()} px",

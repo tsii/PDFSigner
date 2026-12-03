@@ -4,8 +4,15 @@
     <!-- Window background until Compose draws (matches the Material 3 light scheme surface). -->
     <color name="window_background">#FFFEF7FF</color>
 
-    <!-- Placeholder background of the empty document surface (light). -->
-    <color name="document_surface_background">#FFEEEEEE</color>
+    <!-- Document-surface background = the FR-16 page viewport's `surface` (masters
+         S02_fullwidth: <rect x='0' y='80' height='636' fill='#FEF7FF'>) — shows in the
+         inter-page gap and beside narrower pages. -->
+    <color name="document_surface_background">#FFFEF7FF</color>
+
+    <!-- FR-16 page separation (DESIGN_FR16 §4.2): 1 dp outlineVariant #CAC4D0 and the 2 dp
+         drop shadow black @ 18 % (master <rect x='0' y='90' … opacity='0.18'>). -->
+    <color name="page_outline">#FFCAC4D0</color>
+    <color name="page_shadow">#2E000000</color>
 
     <!-- ACC3 F5: the S04 capture surface paints the masters' `page` colour (light:
          PdfSignerLightPalette.page), not the document-surface grey. -->

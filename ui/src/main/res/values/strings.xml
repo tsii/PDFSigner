@@ -32,14 +32,22 @@
     <string name="ps_action_smaller_text">Smaller text</string>
     <string name="ps_action_larger_text">Larger text</string>
 
-    <!-- Overflow menu: strictly Open PDF · Export / Share… · About -->
+    <!-- Overflow menu: strictly Open PDF · Export / Share… · About.
+         FR-16 (UX_FR16 §4 P2): S02 adds "Go to page…" (the jump row input left the default surface). -->
     <string name="ps_menu_export_share">Export / Share…</string>
     <string name="ps_menu_about">About</string>
+    <string name="ps_menu_go_to_page">Go to page…</string>
 
     <!-- Page band and pager -->
     <string name="ps_page_of">Page %1$d of %2$d</string>
     <string name="ps_go_to_page">Go to page:</string>
     <string name="ps_page_slider">Page slider</string>
+
+    <!-- FR-16: page jump dialog (overflow "Go to page…" / long-press on the dock label) + zoom -->
+    <string name="ps_dialog_go_to_page_title">Go to page</string>
+    <string name="ps_pages_of">of %1$d</string>
+    <string name="ps_zoom_slider">Zoom</string>
+    <string name="ps_zoom_percent">%1$d%%</string>
 
     <!-- Document tools -->
     <string name="ps_tool_pen">Pen</string>

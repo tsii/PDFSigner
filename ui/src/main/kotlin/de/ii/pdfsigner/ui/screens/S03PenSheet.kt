@@ -71,7 +71,7 @@ fun PenSheetScreen(
     DocumentScreenScaffold(
         fileName = fileName,
         chrome = PdfSignerTopBarChrome.BackOverflow,
-        showBand = false,
+        landscapePageIndicator = false,
         page = page,
         pageCount = pageCount,
         onBack = onBack,
@@ -80,6 +80,8 @@ fun PenSheetScreen(
             when (item) {
                 OverflowMenuItem.OpenPdf -> onOpenPdf()
                 OverflowMenuItem.ExportShare -> onExportShare()
+                // FR-16: "Go to page…" is offered on S02 only (this screen keeps the classic menu).
+                OverflowMenuItem.GoToPage -> Unit
                 OverflowMenuItem.About -> onAbout()
             }
         },

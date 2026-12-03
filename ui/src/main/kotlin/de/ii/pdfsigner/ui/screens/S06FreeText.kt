@@ -53,7 +53,7 @@ import de.ii.pdfsigner.ui.theme.stepperLabel
  * S06 — Free-text item. Matching state: `notes.pdf` with one item "Received, thanks!"
  * placed and selected (dashed frame, one handle; 220×64 at page offset (54, 160));
  * sheet with the unfocused field (no caret, no IME), A− / 18 pt / A+ stepper and
- * Done; back + share + overflow, "Page 3 of 12" band, NO bottom bar, scrim.
+ * Done; back + share + overflow, the "Page 3 of 12" top-bar subtitle, NO bottom bar, scrim.
  * Sheet top 640 (276 dp): handle 652, "Free text" 690, field 704–756, "Size" 786, stepper 796–844.
  */
 @Composable
@@ -73,7 +73,6 @@ fun FreeTextScreen(
     text: String = SampleData.ReceivedThanks,
     sizePt: Int = SampleData.SampleTextSizePt,
     sizeRange: ClosedRange<Int> = FreeTextSizeRange,
-    onBandClick: (() -> Unit)? = null,
     onDismissRequest: (() -> Unit)? = null,
     /** T13 wiring: the real document surface (default = plain placeholder page). */
     pageContent: @Composable BoxScope.() -> Unit = {},
@@ -98,7 +97,6 @@ fun FreeTextScreen(
     DocumentScreenScaffold(
         fileName = fileName,
         chrome = PdfSignerTopBarChrome.BackShareOverflow,
-        showBand = true,
         page = page,
         pageCount = pageCount,
         onBack = onBack,
@@ -107,11 +105,12 @@ fun FreeTextScreen(
             when (item) {
                 OverflowMenuItem.OpenPdf -> onOpenPdf()
                 OverflowMenuItem.ExportShare -> onExportShare()
+                // FR-16: "Go to page…" is offered on S02 only (this screen keeps the classic menu).
+                OverflowMenuItem.GoToPage -> Unit
                 OverflowMenuItem.About -> onAbout()
             }
         },
         modifier = modifier,
-        onBandClick = onBandClick,
         pageContent = pageContent,
         pageOverlay = {
             // ACC FR iteration-2 (board P1): while the PLACEMENT PREVIEW is active

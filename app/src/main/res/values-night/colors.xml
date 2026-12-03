@@ -4,8 +4,12 @@
     <!-- Matches the Material 3 dark scheme surface. -->
     <color name="window_background">#FF141218</color>
 
-    <!-- Placeholder background of the empty document surface (dark). -->
-    <color name="document_surface_background">#FF101010</color>
+    <!-- Document-surface background = the FR-16 page viewport's `surface` (dark #141218). -->
+    <color name="document_surface_background">#FF141218</color>
+
+    <!-- FR-16 page separation, dark: outlineVariant #49454F, drop shadow black @ 45 %. -->
+    <color name="page_outline">#FF49454F</color>
+    <color name="page_shadow">#73000000</color>
 
     <!-- ACC3 F5: the S04 capture surface paints the masters' `page` colour (dark:
          PdfSignerDarkPalette.page #2B2930), not the document-surface grey. -->

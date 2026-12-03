@@ -31,10 +31,13 @@ import de.ii.pdfsigner.ui.document.surface.PageLayout
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 import de.ii.pdfsigner.ui.document.surface.TileCache
 import de.ii.pdfsigner.ui.document.surface.TileGrid
+import de.ii.pdfsigner.ui.theme.FullWidthDimensions
 import ink.InkParameters
 import ink.StrokeBuilder
 import ink.StrokeGeometry
 import ink.TouchSample
+import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /** A cached tile in drawable form: the delivery converted to a Bitmap (pixel bytes counted once). */
@@ -230,16 +233,40 @@ class DocumentSurface @JvmOverloads constructor(
     }
     private var lastReportedPage = -1
 
-    // Neutral placeholder styling only; the design seat (screen masters) owns looks.
+    // Neutral placeholder styling only; the design seat (screen masters) owns looks — except
+    // the FR-16 page separation (outline + shadow), whose tokens the frozen masters fix.
     private val backgroundPaint = Paint().apply {
         style = Paint.Style.FILL
         color = resolveBackgroundColor()
     }
     private val pagePaint = Paint().apply { style = Paint.Style.FILL; color = Color.WHITE }
+
+    /** FR-16: 1 dp `outlineVariant` page outline (DESIGN_FR16 §4.2); the width is set per draw in doc units. */
     private val pageBorderPaint = Paint().apply {
-        style = Paint.Style.STROKE; strokeWidth = 1f; color = 0xFFD0D0D0.toInt()
+        style = Paint.Style.STROKE
+        strokeWidth = 1f
+        color = resolvePageOutlineColor()
+    }
+
+    /** FR-16: the 2 dp drop shadow under every page (black at the theme alpha 0.18 / 0.45). */
+    private val pageShadowPaint = Paint().apply {
+        style = Paint.Style.FILL
+        color = resolvePageShadowColor()
     }
     private val placeholderPaint = Paint().apply { style = Paint.Style.FILL; color = 0xFFE8E8E8.toInt() }
+
+    /**
+     * FR-16 next-page peep (DESIGN_FR16 §4.2, review P1): the masters show the following page's
+     * top strip in the bottom 38 dp of the page window at 40 % opacity
+     * (`<g opacity='0.4'><rect x='0' y='678' width='412' height='38'>`). The page stack is
+     * painted normally first; [drawPeepDim] then blends that band towards the `surface`
+     * background wherever a LATER page lies inside it. For opaque page content this is exactly
+     * "the next page's strip at 40 % alpha over surface" — same single matrix, no second render
+     * path, no bitmap, no extra tile request (the band's tiles are part of the visible set
+     * already). The colour follows the live background (theme / capture override); the alpha is
+     * 1 − [FullWidthDimensions.PeekAlpha].
+     */
+    private val peepPaint = Paint().apply { style = Paint.Style.FILL }
     private val tilePaint = Paint().apply { isFilterBitmap = true }
 
     /** THE single document→screen matrix (OW-9) — rebuilt from SurfaceTransform each draw. */
@@ -271,6 +298,39 @@ class DocumentSurface @JvmOverloads constructor(
      * placement mode is active (penActive discipline: never two regimes at once).
      */
     var touchRouter: ((android.view.MotionEvent) -> Boolean)? = null
+
+    /**
+     * FR-16 wiring seam (UX_FR16 Z3): double-tap routing in the PAN regime, Browse only. When
+     * set, a double-tap that resolves on a page is handed to the hook as a
+     * [de.ii.pdfsigner.ui.document.surface.PageHit]; the hook toggles fit-width ↔ 200 % centred on
+     * the tap ([toggleZoomAt]) and returns whether it consumed the gesture — NEVER over a
+     * widget/field (the graph decides: the first tap already routed the field flow, §F1).
+     * `null` in every other regime (the ink path never sees double-taps; S04b owns its stream).
+     */
+    var onDoubleTap: ((de.ii.pdfsigner.ui.document.surface.PageHit) -> Boolean)? = null
+
+    /**
+     * FR-16 wiring seam (UX_FR16 C2/C3): the transient-chrome signal. `true` once a two-pointer
+     * zoom/pan gesture has been active for more than [CHROME_HIDE_GESTURE_MS] (100 ms), `false`
+     * when the whole touch stream settles (last pointer up/cancel) — never for single-finger
+     * scrolls, and only from the PAN regime (sheets/IME/inking decide in the graph, C4).
+     */
+    var onZoomGesture: ((Boolean) -> Unit)? = null
+
+    /** Posts the C2 `true` signal 100 ms after a two-pointer gesture began; cancelled on early end. */
+    private val zoomGestureHide = Runnable {
+        zoomGestureSignalled = true
+        onZoomGesture?.invoke(true)
+    }
+    private var zoomGestureSignalled = false
+
+    private fun endZoomGestureSignal() {
+        mainHandler.removeCallbacks(zoomGestureHide)
+        if (zoomGestureSignalled) {
+            zoomGestureSignalled = false
+            onZoomGesture?.invoke(false)
+        }
+    }
 
     /** The attached document's MediaBoxes (PDF user space) — empty while detached. */
     val mediaBoxes: List<PdfRect>
@@ -430,6 +490,7 @@ class DocumentSurface @JvmOverloads constructor(
     fun detach() {
         cancelSettledWatchdog()
         tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5: supersede in-flight work
+        endZoomGestureSignal()
         documentGeneration++
         viewportSnapshot = null
         visibleTiles.clear()
@@ -453,6 +514,7 @@ class DocumentSurface @JvmOverloads constructor(
     override fun onDetachedFromWindow() {
         cancelSettledWatchdog()
         tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5
+        endZoomGestureSignal()
         documentGeneration++
         viewportSnapshot = null
         pending.clear()
@@ -527,9 +589,25 @@ class DocumentSurface @JvmOverloads constructor(
         0xFFEEEEEE.toInt()
     }
 
+    /** FR-16: `outlineVariant` page outline — #CAC4D0 light / #49454F dark (the masters). */
+    private fun resolvePageOutlineColor(): Int = try {
+        context.getColor(R.color.page_outline)
+    } catch (_: android.content.res.Resources.NotFoundException) {
+        0xFFCAC4D0.toInt() // JVM sandbox without the app resource table: the light token
+    }
+
+    /** FR-16: the page drop shadow — black 18 % light / 45 % dark (the masters). */
+    private fun resolvePageShadowColor(): Int = try {
+        context.getColor(R.color.page_shadow)
+    } catch (_: android.content.res.Resources.NotFoundException) {
+        0x2E000000 // JVM sandbox: black at 18 %
+    }
+
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         backgroundPaint.color = resolveBackgroundColor()
+        pageBorderPaint.color = resolvePageOutlineColor()
+        pageShadowPaint.color = resolvePageShadowColor()
         invalidate()
     }
 
@@ -556,7 +634,14 @@ class DocumentSurface @JvmOverloads constructor(
             val saved = canvas.saveCount
             canvas.save()
             canvas.concat(docToScreen)
+            // FR-16 (DESIGN_FR16 §4.2): page separation = a 2 dp drop shadow under every
+            // visible page + a 1 dp outline — drawn through the SAME single matrix, so the
+            // strokes are expressed in doc units (dp × density / scale).
+            val density = resources.displayMetrics.density
+            pageBorderPaint.strokeWidth = density / t.scale
+            drawPageShadows(canvas, t, density)
             drawPages(canvas, t)
+            drawPeepDim(canvas, t, density)
             canvas.restoreToCount(saved)
         }
         // Ink layer (T4b) on top, always in view space — geometries are captured in
@@ -621,6 +706,57 @@ class DocumentSurface @JvmOverloads constructor(
         }
     }
 
+    /**
+     * FR-16: the masters' 2 dp drop shadow under every visible page (DESIGN_FR16 §4.2:
+     * `<rect x='0' y='90' width='412' height='582' fill='#000000' opacity='0.18'>`, dark 0.45) —
+     * the page rect offset 2 dp down, in doc units so it tracks the zoom. Drawn BEFORE the
+     * pages so only the strip below each page edge shows (the next page's gap, 16 pt).
+     */
+    private fun drawPageShadows(canvas: Canvas, t: SurfaceTransform, density: Float) {
+        val layout = t.layout
+        val offset = 2f * density / t.scale
+        val visTop = t.scrollY
+        val visBottom = visTop + t.visibleDocH
+        for (page in 0 until layout.pageCount) {
+            val dr = layout.docRect(page)
+            if (dr.bottom + offset < visTop || dr.top > visBottom) continue
+            canvas.drawRect(dr.left, dr.top + offset, dr.right, dr.bottom + offset, pageShadowPaint)
+        }
+    }
+
+    /**
+     * FR-16 next-page peep, the paint pass (see [peepPaint]): the bottom [FullWidthDimensions.PeekHeight]
+     * of the viewport (38 dp on the master frame, y 678–716) is dimmed towards the `surface`
+     * background ONLY where a page AFTER the current one shows in it — "current" is the page
+     * the readout reports ([SurfaceTransform.currentPage]: the page under the viewport centre),
+     * so the peep appears exactly while "Page N" is announced and page N + 1 peeks in. So: at a
+     * page-aligned stop the following page's top strip reads at 40 %; the page being read is
+     * never dimmed however far it is scrolled (once the centre enters page N + 1, that page is
+     * current and nothing is dimmed); the background in the band is already `surface` (a no-op
+     * blend); the last page has no peep. Portrait only — the landscape window keeps its
+     * accepted rendering (G8). Doc units throughout: the band is converted through the one
+     * transform (`docY = scrollY + y / scale`).
+     */
+    private fun drawPeepDim(canvas: Canvas, t: SurfaceTransform, density: Float) {
+        if (resources.configuration.orientation != Configuration.ORIENTATION_PORTRAIT) return
+        val layout = t.layout
+        val current = t.currentPage()
+        val bandTopDoc = t.scrollY + (height - FullWidthDimensions.PeekHeight.value * density) / t.scale
+        val bandBottomDoc = t.scrollY + t.visibleDocH
+        peepPaint.color = (backgroundPaint.color and 0x00FFFFFF) or
+            (((1f - FullWidthDimensions.PeekAlpha) * 255f).roundToInt() shl 24)
+        // The 1 dp outline is centred on the page edge: its outer half belongs to the strip too.
+        val halfOutline = pageBorderPaint.strokeWidth / 2f
+        for (page in current + 1 until layout.pageCount) {
+            val dr = layout.docRect(page)
+            if (dr.top - halfOutline > bandBottomDoc) break
+            val top = max(dr.top - halfOutline, bandTopDoc)
+            val bottom = min(dr.bottom, bandBottomDoc)
+            if (top >= bottom) continue
+            canvas.drawRect(dr.left, top, dr.right, bottom, peepPaint)
+        }
+    }
+
     /** User-space rect → doc-space destination rect for the scaled tile draw (FR-15 witness-B seam). */
     internal fun docRectOf(page: Int, layout: PageLayout, r: PdfRect): RectF {
         val dr = layout.docRect(page)
@@ -672,10 +808,49 @@ class DocumentSurface @JvmOverloads constructor(
             event.actionMasked == MotionEvent.ACTION_CANCEL
         ) {
             streamAnchored = false
+            // FR-16 C3: the stream settled — the chrome may return (200 ms + fade in the chrome).
+            endZoomGestureSignal()
             // Pan/zoom finished: re-request at the settled state (cheap, cache-backed).
             requestVisibleTiles()
             recheckSettledTiles()
         }
+        return true
+    }
+
+    // ------------------------------------------------------------------ FR-16 zoom API (UX_FR16 §2)
+
+    /** FR-16: the current zoom as a percentage of fit-width (100 = fit-width). */
+    val zoomPercent: Int get() = transform?.zoomPercent ?: 100
+
+    /**
+     * FR-16 (Z5 — the dock slider, the accessible alternative to pinch): sets the zoom to
+     * [percent] of fit-width inside the band (floor fit-width, ceiling 400 % —
+     * [SurfaceTransform.clampToZoomBand]; the slider's own range is 100–400), keeping the
+     * viewport centre fixed.
+     */
+    fun setZoomPercent(percent: Int) {
+        val t = transform ?: return
+        t.zoomAt(width / 2f, height / 2f, t.clampToZoomBand(t.fitScale * percent / 100f))
+        afterScrollChanged()
+    }
+
+    /**
+     * FR-16 (Z3): the double-tap toggle at screen ([sx], [sy]) — back to fit-width when zoomed
+     * in, otherwise 200 % of fit-width — centred on the tap point (the point stays fixed).
+     * Returns whether the zoom changed.
+     */
+    fun toggleZoomAt(sx: Float, sy: Float): Boolean {
+        val t = transform ?: return false
+        val target = if (t.zoomPercent > 100) {
+            t.fitScale
+        } else {
+            // 200 % of fit-width sits inside the band (ceiling 400 %); the clamp keeps it so even
+            // where the absolute envelope lowers the ceiling.
+            t.clampToZoomBand(t.fitScale * SurfaceTransform.DOUBLE_TAP_PERCENT / 100f)
+        }
+        if (target == t.scale) return false
+        t.zoomAt(sx, sy, target)
+        afterScrollChanged()
         return true
     }
 
@@ -691,6 +866,14 @@ class DocumentSurface @JvmOverloads constructor(
         /** T13 wiring: single taps route through the hook (field/freetext/signature). */
         override fun onSingleTapUp(e: MotionEvent): Boolean {
             val hook = onSingleTap ?: return false
+            val t = transform ?: return false
+            val hit = t.screenToUser(e.x, e.y) ?: return false
+            return hook(hit)
+        }
+
+        /** FR-16 (UX_FR16 Z3): double-tap → the zoom toggle hook (Browse only; never over widgets). */
+        override fun onDoubleTap(e: MotionEvent): Boolean {
+            val hook = onDoubleTap ?: return false
             val t = transform ?: return false
             val hit = t.screenToUser(e.x, e.y) ?: return false
             return hook(hit)
@@ -729,9 +912,20 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     private inner class SurfaceScaleListener : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+        /** FR-16 C2: a two-pointer gesture hides the chrome only once it has run > 100 ms. */
+        override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
+            mainHandler.removeCallbacks(zoomGestureHide)
+            mainHandler.postDelayed(zoomGestureHide, CHROME_HIDE_GESTURE_MS)
+            return true
+        }
+
         override fun onScale(detector: ScaleGestureDetector): Boolean {
             val t = transform ?: return false
-            t.zoomAt(detector.focusX, detector.focusY, t.scale * detector.scaleFactor)
+            // FR-16 Z2: the pinch lives in the fit-relative band — floor fit-width (a pinch-out
+            // below it is refused: the page never renders narrower than the window), ceiling 400 %
+            // of fit-width. `t.scale` stays inside the band; TileGrid.snapZoom keeps mapping it
+            // to tile densities (the tile pipeline is untouched).
+            t.zoomAt(detector.focusX, detector.focusY, t.clampToZoomBand(t.scale * detector.scaleFactor))
             afterScrollChanged()
             return true
         }
@@ -1323,6 +1517,9 @@ class DocumentSurface @JvmOverloads constructor(
         private const val TILE_RETRY_DELAY_MS = 150L
         private const val PAGE_JUMP_MS = 250
         private const val MILLIS_TO_NANOS = 1_000_000L
+
+        /** FR-16 (UX_FR16 C2): a two-pointer gesture hides the chrome only after this long. */
+        private const val CHROME_HIDE_GESTURE_MS = 100L
     }
 }
 
