@@ -273,6 +273,34 @@ class Fr15SurfaceWitnessTest {
         looper().idle()
     }
 
+    @Test
+    fun `fix2 fallback renders the ORIGINAL rect - covering density-4 cell, not index reuse`() {
+        // Post-merge fix 2 (ruling exec-b2c3c456, P1): the fix-3 fallback used to reuse
+        // the 128-pt tileX/tileY indices in the 256-pt density-4 grid — a different
+        // (or degenerate) cell. Page 500×120 pt in a 2400×800 px viewport → fit scale
+        // 4.8 → density 8: the visible cells are cols 0..3 of the 128-pt grid. The
+        // failed cell (0,3,0,8f) covers user x ∈ [384,500] — its density-4 fallback
+        // must be the COVERING cell (0,1,0,4f) ([256,500]), never index-reused
+        // (0,3,0,4f) (whose rect [768,1024]∩page is empty).
+        val source = RecordingSource()
+        source.failKeys.add(TileRequest(0, 3, 0, 8f))
+        val box = PdfRect(0f, 0f, 120f, 500f)
+        val surface = layout(surface(source, listOf(box)), 2400, 800)
+        looper().idleFor(2, TimeUnit.SECONDS)
+
+        assertEquals("the covering density-4 cell must be requested exactly once", 1, source.counts[TileRequest(0, 1, 0, 4f)] ?: 0)
+        assertTrue(
+            "index reuse (0,3,0,4f) must never be requested (saw ${source.counts.keys})",
+            source.counts[TileRequest(0, 3, 0, 4f)] == null,
+        )
+        // The cropped fallback is cached under the requested key and DRAWN: the
+        // failed cell's screen band (user x ∈ [384,500] → screen [1843,2400)) shows
+        // the served content, not the placeholder.
+        val bitmap = android.graphics.Bitmap.createBitmap(2400, 800, android.graphics.Bitmap.Config.ARGB_8888)
+        surface.draw(android.graphics.Canvas(bitmap))
+        assertEquals(0xFF404040.toInt(), bitmap.getPixel(2200, 400))
+    }
+
     // ------------------------------------------------------------------ T2: eviction recovery (fix 4)
 
     @Test

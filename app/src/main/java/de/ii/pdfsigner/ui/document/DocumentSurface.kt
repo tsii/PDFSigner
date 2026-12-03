@@ -1142,18 +1142,23 @@ class DocumentSurface @JvmOverloads constructor(
             if (t != null && source != null && count < MAX_TILE_RETRIES &&
                 request.zoom >= TileGrid.ZOOM_LADDER.last() && fallbackAttempted.add(request)
             ) {
-                // FR-15 fix 3 (comparison report §4.3, simplified): one-step density
-                // fallback 8→4 on a failed top-ladder delivery — request the same cell
-                // ONCE at density 4 per viewport generation and cache its delivery under
-                // the REQUESTED key (the draw path already upscales ≤2x by design). One
-                // step, then stop: no 8→4→2→1 chain, and no same-zoom retry loop.
-                val fallbackRequest = TileRequest(
-                    request.page, request.tileX, request.tileY, FALLBACK_TILE_ZOOM,
-                )
+                // FR-15 fix 3 (comparison report §4.3, simplified) + post-merge fix 2
+                // (ruling exec-b2c3c456, P1): one-step density fallback 8→4 on a failed
+                // top-ladder delivery. The fallback request is the density-4 cell that
+                // COVERS the ORIGINAL 128-pt rect — the original rect's grid indices
+                // are 128-pt indices and reusing them in the 256-pt density-4 grid
+                // renders the WRONG cell. The delivered covering cell is cropped to
+                // the original rect before caching under the REQUESTED key (the draw
+                // path upscales ≤2x). One step, then stop: no 8→4→2→1 chain, no
+                // same-zoom retry loop.
+                val originalRect = TileGrid.userRect(request, t.layout.mediaBoxes[request.page])
+                val fallbackRequest = coveringFallbackRequest(request.page, originalRect)
                 if (pending.add(fallbackRequest)) {
                     source.requestTile(fallbackRequest) { fallbackTile ->
                         mainHandler.post {
-                            deliverFallback(request, fallbackRequest, fallbackTile, generation)
+                            deliverFallback(
+                                request, fallbackRequest, originalRect, fallbackTile, generation,
+                            )
                         }
                     }
                 }
@@ -1168,15 +1173,27 @@ class DocumentSurface @JvmOverloads constructor(
         invalidate()
     }
 
+    /** FR-15 post-merge fix 2: the density-4 (256-pt) cell that COVERS [originalRect]. */
+    internal fun coveringFallbackRequest(page: Int, originalRect: PdfRect): TileRequest {
+        val mb = transform?.layout?.mediaBoxes?.get(page) ?: mediaBoxes[page]
+        val tileX = ((originalRect.left - mb.left) / TileGrid.TILE_PT).toInt().coerceAtLeast(0)
+        val tileY = ((mb.top - originalRect.top) / TileGrid.TILE_PT).toInt().coerceAtLeast(0)
+        return TileRequest(page, tileX, tileY, FALLBACK_TILE_ZOOM)
+    }
+
     /**
-     * FR-15 fix 3: delivery of the one-step density-4 fallback for [original] (a
-     * failed top-ladder request). A served fallback is cached under the REQUESTED
-     * (density-8) key — drawn upscaled by the existing draw path; a null fallback
-     * falls back to the standard bounded retry of the original request.
+     * FR-15 fix 3 + post-merge fix 2: delivery of the one-step density-4 fallback for
+     * [original] (a failed top-ladder request). The delivered tile covers the 256-pt
+     * cell AROUND the original 128-pt [originalRect]; the sub-bitmap that corresponds
+     * to the ORIGINAL rect is cropped out (the request-based-contract equivalent of
+     * rendering the original rect explicitly, as fix 2 does inside the provider) and
+     * cached under the REQUESTED (density-8) key — drawn upscaled by the draw path. A
+     * null fallback drops to the standard bounded retry of the original request.
      */
     private fun deliverFallback(
         original: TileRequest,
         fallbackRequest: TileRequest,
+        originalRect: PdfRect,
         tile: de.ii.pdfsigner.core.RenderedTile?,
         generation: Int,
     ) {
@@ -1186,10 +1203,10 @@ class DocumentSurface @JvmOverloads constructor(
         val stale = original.zoom != transform?.let { TileGrid.snapZoom(it.scale) }
         if (tile != null && !stale) {
             // Cache under the REQUESTED key: rendered density recorded in the FR15TileRender
-            // line (provider) — the bitmap itself is the density-4 result.
+            // line (provider) — the bitmap itself is the density-4 result for the original rect.
             val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
             bitmap.setPixels(tile.argb, 0, tile.widthPx, 0, 0, tile.widthPx, tile.heightPx)
-            tileCache.put(CachedTile(original, bitmap))
+            tileCache.put(CachedTile(original, cropToOriginalRect(bitmap, fallbackRequest, originalRect)))
             retryCounts.remove(original)
         } else if (tile == null && !stale && original in visibleTiles) {
             val count = retryCounts[original] ?: 0
@@ -1202,6 +1219,32 @@ class DocumentSurface @JvmOverloads constructor(
         }
         recheckSettledTiles()
         invalidate()
+    }
+
+    /**
+     * FR-15 post-merge fix 2: crop [bitmap] (which covers the 256-pt cell of
+     * [fallbackRequest]) down to the ORIGINAL 128-pt [originalRect] — so the pixels
+     * cached under the requested key are exactly the original rect rendered at
+     * density 4. Fraction math in user space (y-up) mapped onto the bitmap (y-down);
+     * coordinates clamped defensively against float drift.
+     */
+    internal fun cropToOriginalRect(
+        bitmap: Bitmap,
+        fallbackRequest: TileRequest,
+        originalRect: PdfRect,
+    ): Bitmap {
+        val mb = mediaBoxes[fallbackRequest.page]
+        val cell = TileGrid.userRect(fallbackRequest, mb)
+        val fx0 = ((originalRect.left - cell.left) / cell.width).coerceIn(0f, 1f)
+        val fx1 = ((originalRect.right - cell.left) / cell.width).coerceIn(0f, 1f)
+        val fy0 = ((cell.top - originalRect.top) / cell.height).coerceIn(0f, 1f)
+        val fy1 = ((cell.top - originalRect.bottom) / cell.height).coerceIn(0f, 1f)
+        val srcX = (fx0 * bitmap.width).toInt().coerceIn(0, bitmap.width - 1)
+        val srcY = (fy0 * bitmap.height).toInt().coerceIn(0, bitmap.height - 1)
+        val srcW = ((fx1 - fx0) * bitmap.width).toInt().coerceIn(1, bitmap.width - srcX)
+        val srcH = ((fy1 - fy0) * bitmap.height).toInt().coerceIn(1, bitmap.height - srcY)
+        if (srcX == 0 && srcY == 0 && srcW == bitmap.width && srcH == bitmap.height) return bitmap
+        return Bitmap.createBitmap(bitmap, srcX, srcY, srcW, srcH)
     }
 
     /**
