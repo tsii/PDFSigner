@@ -3,6 +3,7 @@ package de.ii.pdfsigner.ui.document.surface
 import de.ii.pdfsigner.core.PdfPoint
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * THE single owner of the user-space ↔ screen coordinate conversion (OW-9, P2 debt
@@ -184,9 +185,44 @@ class SurfaceTransform(val layout: PageLayout) {
         scrollX = scrollX.coerceIn(minScrollX(), maxScrollX())
     }
 
+    // ---------------------------------------------------------------- FR-16: fit-relative zoom floor + readout
+
+    /**
+     * FR-16 (DESIGN_FR16 Q2 / UX_FR16 Z2): fit-width scale (px per pt) — the widest page spans
+     * the viewport width exactly ([reset]'s scale), kept inside the absolute
+     * [MIN_SCALE]..[MAX_SCALE] envelope. The user-facing zoom is DEFINED relative to it:
+     * 100 % = fit-width.
+     */
+    val fitScale: Float
+        get() = if (viewportW <= 0f || layout.docWidth <= 0f) {
+            MIN_SCALE
+        } else {
+            (viewportW / layout.docWidth).coerceIn(MIN_SCALE, MAX_SCALE)
+        }
+
+    /**
+     * FR-16 (UX_FR16 Z2) — the FLOOR only: every user zoom gesture/control goes through the
+     * fit-width floor (the page never renders narrower than its window: a pinch-out below it is
+     * refused at once — the de-scoped form of the rubber band, animations being deferred), inside
+     * the unchanged absolute envelope.
+     *
+     * SCOPE GUARD (orchestrator, FR-16 lane L2): the zoom CEILING is NOT changed here — it stays
+     * the absolute [MAX_SCALE]; the fit-relative 400 % ceiling of UX_FR16 Z2 is owned by lane L1
+     * (FR-15, merges first) and lands through this one seam. [setScale]/[zoomAt] keep their
+     * absolute clamps (the S04b placement rescale bounds read them).
+     */
+    fun clampToZoomFloor(requestedScale: Float): Float = requestedScale.coerceIn(fitScale, MAX_SCALE)
+
+    /** FR-16: the current scale as a percentage of fit-width (100 = fit-width), rounded. */
+    val zoomPercent: Int
+        get() = if (fitScale <= 0f) 100 else (scale / fitScale * 100f).roundToInt()
+
     companion object {
         const val MIN_SCALE: Float = 0.5f  // px per pt ≈ two-page overview on a 420dpi screen
         const val MAX_SCALE: Float = 24f   // px per pt ≈ 400% on a 420dpi screen
+
+        /** FR-16: the double-tap toggle's zoomed-in level (UX_FR16 Z3: fit-width ↔ 200 %). */
+        const val DOUBLE_TAP_PERCENT: Float = 200f
     }
 }
 

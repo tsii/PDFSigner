@@ -332,6 +332,11 @@ private fun SurfaceHostScreen(graph: AppGraph, openPdf: () -> Unit) {
         onPageChange = graph::jumpToPage,
         selectedTool = graph.selectedTool,
         onToolSelect = graph::onToolSelect,
+        // FR-16: the fit-relative zoom (dock slider + transient chip) and the transient
+        // two-pointer chrome hide (Browse only — the graph gates it per mode, C4).
+        zoomPercent = graph.zoomPercent,
+        onZoomPercentChange = graph::zoomToPercent,
+        chromeHidden = graph.chromeHidden,
         pageContent = {
             // The real surface — one view, one transform — with the real-state overlay.
             SurfaceHost(graph)
@@ -919,7 +924,7 @@ private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
     LaunchedEffect(field.qualifiedName, sheetTop) {
         val top = sheetTop
         if (top != null && rect != null) {
-            val excess = location[1] + rect.bottom + with(density) { 8.dp.toPx() } - top
+            val excess = autoPanExcessPx(location[1].toFloat(), rect.bottom, with(density) { 8.dp.toPx() }, top)
             if (excess > 0) graph.surface.panSurfaceBy(0f, -excess)
         }
     }
@@ -1106,6 +1111,22 @@ private fun BoxScope.FreeTextFrameOverlay(graph: AppGraph) {
 }
 
 // ------------------------------------------------------------------ shared chrome pieces
+
+/**
+ * G3 (UX_FR16 — the S08 auto-pan rule, verbatim, on LIVE bounds): before focusing, the tapped
+ * widget's rect must sit fully in the visible band ABOVE the sheet/IME. The widget's bottom edge
+ * in WINDOW px is the surface's window top + the transform-mapped rect bottom (surface px); the
+ * excess is how far that edge (+ 8 dp margin) reaches below the sheet's live top — the caller
+ * pans the surface UP by exactly that. No chrome constant enters (the taller FR-16 window
+ * changes the numbers, never the rule); the sheet top is measured where the sheet really is,
+ * IME-lifted or not. Internal: pinned by Fr16GuardsWitnessTest against the FR-16 window.
+ */
+internal fun autoPanExcessPx(
+    surfaceTopInWindow: Float,
+    widgetBottomInSurface: Float,
+    marginPx: Float,
+    sheetTopInWindow: Float,
+): Float = surfaceTopInWindow + widgetBottomInSurface + marginPx - sheetTopInWindow
 
 /** The masters' loading state: a centred spinner + caption while the open runs off-main (OW-46). */
 @Composable
