@@ -61,8 +61,34 @@ All existing witnesses stayed green without conscious updates for fix 1; the fix
 are additive. Gates re-run offline, one at a time, all green: `:app:testDebugUnitTest`,
 `:app:frHarnessTest` (forced rerun), `:ui:testDebugUnitTest` (35 tests), `:forms:test` (64),
 `:export:test` (22), `:session:test` (43), `:app:assembleDebug`; `:app:assembleDebugAndroidTest`
-green for the corrected canary. The orchestrator re-runs the identical A/B E2E protocol on this
+green for the corrected canary (compiled, not executed — the emulator run is the E2E
+step, see Honest limitations). The orchestrator re-runs the identical A/B E2E protocol on this
 branch.
+
+### P2 repair (delta review `reports/reviews/FR15_L1_DELTA_REVIEW.md`, commits `a369e93`, `1f96c5e`)
+
+The L1 delta review (PASS_WITH_CHANGES) set two merge conditions; both are implemented:
+
+- **P2-a (honest units + sweep samples):** the "103.8 MiB" figure was 103.8 decimal MB =
+  **99.0 MiB** (and "4.19 MiB" was 4.19 MB = 4.00 MiB per tile) — `TileCache` KDoc, this report's
+  fix-4 paragraph and the sweep-test KDoc now state binary MiB. The T1 sweep's 0.25 steps landed
+  exactly ON the ladder snap boundaries (4.0 → zoom 4, 4.25 → zoom 8) and so never sampled the
+  open band (4.0, 4.25), whose 7th sliver row is the TRUE worst case; the sweep now samples
+  4.01/8.01 and **measures the corrected worst-case figure: 99.0 MiB** (asserted ≥ 99 MiB),
+  against 96.0 MiB measured by the on-boundary steps alone. The 128 MiB bound conclusion is
+  unchanged.
+- **P2-b (crop witness):** `cropToOriginalRect`'s new y-flip/fraction math is now pinned by two
+  JVM witnesses in `Fr15SurfaceWitnessTest` (a position-encoded 64-pt pattern makes a
+  flipped/shifted crop distinguishable): a unit witness (exact 512² src rect + orientation of
+  the cropped bitmap) and an end-to-end witness (failed density-8 cell → covering 256-pt cell
+  requested once, the failed cell's screen band carries the ORIGINAL rect's pattern colours).
+  Mutation-checked: a classic y-flip in `fy0` turns both RED.
+- **P3s riding along (a, b, c, d):** witness-A guard tightened to `scrollY != 0` (the defect's
+  own axis), the canary gate wording states "compiled, not executed", T5's KDoc notes it cannot
+  see fallback-RECT errors (the multi-cell/P2b witnesses own that), and
+  `coveringFallbackRequest` derives its grid edge from `TileGrid.tilePt(FALLBACK_TILE_ZOOM)`
+  instead of a hard-coded 256. P3-e/f/g (roundToInt in the crop, explicit MediaBox parameter,
+  checked-counters in witness B) remain open as optional follow-ups.
 
 ---
 

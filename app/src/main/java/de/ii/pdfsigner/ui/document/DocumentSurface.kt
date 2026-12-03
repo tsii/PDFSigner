@@ -1176,8 +1176,12 @@ class DocumentSurface @JvmOverloads constructor(
     /** FR-15 post-merge fix 2: the density-4 (256-pt) cell that COVERS [originalRect]. */
     internal fun coveringFallbackRequest(page: Int, originalRect: PdfRect): TileRequest {
         val mb = transform?.layout?.mediaBoxes?.get(page) ?: mediaBoxes[page]
-        val tileX = ((originalRect.left - mb.left) / TileGrid.TILE_PT).toInt().coerceAtLeast(0)
-        val tileY = ((mb.top - originalRect.top) / TileGrid.TILE_PT).toInt().coerceAtLeast(0)
+        // P3-d (delta review): the grid geometry comes from TileGrid (the single
+        // geometry owner), not a hard-coded 256 — identical today (tilePt(4) = 256),
+        // but it cannot drift if the ladder's dense threshold ever moves.
+        val tilePt = TileGrid.tilePt(FALLBACK_TILE_ZOOM)
+        val tileX = ((originalRect.left - mb.left) / tilePt).toInt().coerceAtLeast(0)
+        val tileY = ((mb.top - originalRect.top) / tilePt).toInt().coerceAtLeast(0)
         return TileRequest(page, tileX, tileY, FALLBACK_TILE_ZOOM)
     }
 

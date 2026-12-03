@@ -148,6 +148,9 @@ class Fr15SurfaceWitnessTest {
     fun `T5 a failing density-8 tile is re-requested once at density 4 and drawn upscaled`() {
         // 100pt page in an 800px viewport → fit-width scale 8 → snapped zoom 8 with NO
         // pinch needed. The source fails the single zoom-8 request and serves zoom 4.
+        // NOTE (delta review P3-c): this page is single-cell in BOTH grids, so this test
+        // can detect a MISSING fallback but NOT a wrong fallback RECT — the fix2
+        // multi-cell test above (and the P2b crop witnesses) own that.
         val source = RecordingSource()
         source.failKeys.add(TileRequest(0, 0, 0, 8f))
         val box = PdfRect(0f, 0f, 100f, 100f)
@@ -568,7 +571,10 @@ class Fr15SurfaceWitnessTest {
     fun `witnessA visibleUserRect equals docToUser of the actual viewport bounds - scrolled pages 0 and 1`() {
         val surface = scrolledTwoPageSurface()
         val t = surface.surfaceTransform!!
-        assertTrue("scroll must be non-zero (scrollX=${t.scrollX} scrollY=${t.scrollY})", t.scrollX != 0f || t.scrollY != 0f)
+        // P3-a (delta review): the defect axis is VERTICAL — require scrollY ≠ 0 so a
+        // future pan drift to scrollY == 0 cannot silently blind this witness (scrollX
+        // is non-zero here too, but only scrollY guards the axis under test).
+        assertTrue("scroll must be non-zero on the defect's vertical axis (scrollX=${t.scrollX} scrollY=${t.scrollY})", t.scrollY != 0f)
         var checked = 0
         for (page in 0..1) {
             val dr = t.layout.docRect(page)
