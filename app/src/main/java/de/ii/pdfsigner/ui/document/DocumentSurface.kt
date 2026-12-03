@@ -107,6 +107,8 @@ class DocumentSurface @JvmOverloads constructor(
     private val visibleTiles = HashSet<TileRequest>()
     private val retryCounts = HashMap<TileRequest, Int>()
     private var documentGeneration = 0
+    private var viewportSnapshot: List<Float>? = null
+    private var settledRecheckDone = false
     private var lastReportedPage = -1
 
     // Neutral placeholder styling only; the design seat (screen masters) owns looks.
@@ -285,6 +287,7 @@ class DocumentSurface @JvmOverloads constructor(
             "geometry (${mediaBoxes.size}) and source (${source.pageCount}) disagree on page count"
         }
         documentGeneration++
+        viewportSnapshot = null
         visibleTiles.clear()
         retryCounts.clear()
         tileSource = source
@@ -305,6 +308,7 @@ class DocumentSurface @JvmOverloads constructor(
      */
     fun detach() {
         documentGeneration++
+        viewportSnapshot = null
         visibleTiles.clear()
         retryCounts.clear()
         tileSource = null
@@ -324,6 +328,7 @@ class DocumentSurface @JvmOverloads constructor(
 
     override fun onDetachedFromWindow() {
         documentGeneration++
+        viewportSnapshot = null
         pending.clear()
         visibleTiles.clear()
         retryCounts.clear()
@@ -550,6 +555,7 @@ class DocumentSurface @JvmOverloads constructor(
             streamAnchored = false
             // Pan/zoom finished: re-request at the settled state (cheap, cache-backed).
             requestVisibleTiles()
+            recheckSettledTiles()
         }
         return true
     }
@@ -613,7 +619,7 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     override fun computeScroll() {
-        if (stepAnimation()) postInvalidateOnAnimation()
+        if (stepAnimation()) postInvalidateOnAnimation() else recheckSettledTiles()
     }
 
     // ------------------------------------------------------------------ touch: ink regime (T4b)
@@ -909,9 +915,17 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     /** Requests every missing tile of the visible viewport at the snapped ladder zoom. */
-    private fun requestVisibleTiles() {
+    private fun requestVisibleTiles(recheck: Boolean = false) {
         val t = transform ?: return
         val source = tileSource ?: return
+        val snapshot = listOf(t.scrollX, t.scrollY, t.scale, t.visibleDocW, t.visibleDocH)
+        if (snapshot != viewportSnapshot) {
+            viewportSnapshot = snapshot
+            documentGeneration++
+            pending.clear()
+            retryCounts.clear()
+            settledRecheckDone = false
+        }
         visibleTiles.clear()
         val layout = t.layout
         val zoom = TileGrid.snapZoom(t.scale)
@@ -935,7 +949,10 @@ class DocumentSurface @JvmOverloads constructor(
             )
             for ((request, _) in TileGrid.visibleTiles(page, mb, userVis, zoom)) {
                 visibleTiles.add(request)
-                if (tileCache.get(request) != null || !pending.add(request)) continue
+                if (tileCache.get(request) != null ||
+                    (!recheck && (retryCounts[request] ?: 0) >= MAX_TILE_RETRIES) ||
+                    !pending.add(request)
+                ) continue
                 requestTile(source, request, documentGeneration)
             }
         }
@@ -978,10 +995,18 @@ class DocumentSurface @JvmOverloads constructor(
                             pending.remove(request)
                         }
                     }
-                }, TILE_RETRY_DELAY_MS * (count + 1))
+                }, TILE_RETRY_DELAY_MS * (1L shl count))
             }
         }
+        recheckSettledTiles()
         invalidate()
+    }
+
+    private fun recheckSettledTiles() {
+        if (streamAnchored || !scroller.isFinished || pending.isNotEmpty() || settledRecheckDone) return
+        if (visibleTiles.none { tileCache.get(it) == null }) return
+        settledRecheckDone = true
+        requestVisibleTiles(recheck = true)
     }
 
     /** Called after any scroll/zoom change: refresh tiles + page observation. */
@@ -998,7 +1023,7 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     companion object {
-        private const val MAX_TILE_RETRIES = 3
+        private const val MAX_TILE_RETRIES = 6
         private const val TILE_RETRY_DELAY_MS = 150L
         private const val PAGE_JUMP_MS = 250
         private const val MILLIS_TO_NANOS = 1_000_000L
