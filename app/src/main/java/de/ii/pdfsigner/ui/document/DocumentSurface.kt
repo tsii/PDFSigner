@@ -104,6 +104,9 @@ class DocumentSurface @JvmOverloads constructor(
 
     /** Requests in flight (no duplicate requests for the same tile). */
     private val pending = HashSet<TileRequest>()
+    private val visibleTiles = HashSet<TileRequest>()
+    private val retryCounts = HashMap<TileRequest, Int>()
+    private var documentGeneration = 0
     private var lastReportedPage = -1
 
     // Neutral placeholder styling only; the design seat (screen masters) owns looks.
@@ -281,6 +284,9 @@ class DocumentSurface @JvmOverloads constructor(
         require(mediaBoxes.size == source.pageCount) {
             "geometry (${mediaBoxes.size}) and source (${source.pageCount}) disagree on page count"
         }
+        documentGeneration++
+        visibleTiles.clear()
+        retryCounts.clear()
         tileSource = source
         pageLayout = PageLayout(mediaBoxes)
         transform = SurfaceTransform(pageLayout!!)
@@ -298,6 +304,9 @@ class DocumentSurface @JvmOverloads constructor(
      * T13 wiring addition (the app graph owns the single close path).
      */
     fun detach() {
+        documentGeneration++
+        visibleTiles.clear()
+        retryCounts.clear()
         tileSource = null
         pageLayout = null
         transform = null
@@ -311,6 +320,14 @@ class DocumentSurface @JvmOverloads constructor(
         resetActiveStroke()
         deactivatePen()
         invalidate()
+    }
+
+    override fun onDetachedFromWindow() {
+        documentGeneration++
+        pending.clear()
+        visibleTiles.clear()
+        retryCounts.clear()
+        super.onDetachedFromWindow()
     }
 
     /** Current page under the viewport center (0-based). */
@@ -889,6 +906,7 @@ class DocumentSurface @JvmOverloads constructor(
     private fun requestVisibleTiles() {
         val t = transform ?: return
         val source = tileSource ?: return
+        visibleTiles.clear()
         val layout = t.layout
         val zoom = TileGrid.snapZoom(t.scale)
         val visLeft = t.scrollX
@@ -910,22 +928,52 @@ class DocumentSurface @JvmOverloads constructor(
                 right = mb.left + vRight,
             )
             for ((request, _) in TileGrid.visibleTiles(page, mb, userVis, zoom)) {
+                visibleTiles.add(request)
                 if (tileCache.get(request) != null || !pending.add(request)) continue
-                source.requestTile(request) { tile ->
-                    mainHandler.post { deliver(request, tile) }
-                }
+                requestTile(source, request, documentGeneration)
             }
         }
     }
 
+    private fun requestTile(source: TileSource, request: TileRequest, generation: Int) {
+        source.requestTile(request) { tile ->
+            mainHandler.post { deliver(request, tile, generation) }
+        }
+    }
+
     /** UI-thread tile delivery: contract tile → drawable Bitmap, into the bounded LRU. */
-    private fun deliver(request: TileRequest, tile: de.ii.pdfsigner.core.RenderedTile?) {
+    private fun deliver(request: TileRequest, tile: de.ii.pdfsigner.core.RenderedTile?, generation: Int) {
+        if (generation != documentGeneration) return
         pending.remove(request)
         val stale = request.zoom != transform?.let { TileGrid.snapZoom(it.scale) }
         if (tile != null && !stale) {
             val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
             bitmap.setPixels(tile.argb, 0, tile.widthPx, 0, 0, tile.widthPx, tile.heightPx)
             tileCache.put(CachedTile(request, bitmap))
+            retryCounts.remove(request)
+        } else if (tile == null && !stale && request in visibleTiles) {
+            // FR12_DIAG: a settled viewport otherwise never requests a failed tile again.
+            val count = retryCounts[request] ?: 0
+            val t = transform
+            val source = tileSource
+            if (count < MAX_TILE_RETRIES && t != null && source != null && pending.add(request)) {
+                retryCounts[request] = count + 1
+                val x = t.scrollX
+                val y = t.scrollY
+                val scale = t.scale
+                mainHandler.postDelayed({
+                    if (generation == documentGeneration) {
+                        val current = transform
+                        if (current === t && current.scrollX == x && current.scrollY == y &&
+                            current.scale == scale && request in visibleTiles && tileSource === source
+                        ) {
+                            requestTile(source, request, generation)
+                        } else {
+                            pending.remove(request)
+                        }
+                    }
+                }, TILE_RETRY_DELAY_MS * (count + 1))
+            }
         }
         invalidate()
     }
@@ -944,6 +992,8 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     companion object {
+        private const val MAX_TILE_RETRIES = 3
+        private const val TILE_RETRY_DELAY_MS = 150L
         private const val PAGE_JUMP_MS = 250
         private const val MILLIS_TO_NANOS = 1_000_000L
     }
