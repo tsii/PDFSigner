@@ -26,6 +26,7 @@ import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
 import de.ii.pdfsigner.core.StrokePoint as ContractStrokePoint
 import de.ii.pdfsigner.core.SurfaceLayer
+import de.ii.pdfsigner.ui.document.surface.Fr15TileLog
 import de.ii.pdfsigner.ui.document.surface.PageLayout
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 import de.ii.pdfsigner.ui.document.surface.TileCache
@@ -142,6 +143,10 @@ class DocumentSurface @JvmOverloads constructor(
             }
             val missing = visibleTiles.any { tileCache.get(it) == null }
             if (missing) {
+                // FR-15 diagnostics: every watchdog tick that sees a missing visible tile
+                // emits the audit snapshot (E2E Phase R/V read `cachedVisible < visible`
+                // and `healRounds` from exactly these lines).
+                emitTileAudit()
                 // A request whose delivery never arrives keeps `pending` occupied forever and
                 // blocks every retry path. Treat "nothing delivered for a while" as such a
                 // stuck batch, drop it, and re-request — bounded per viewport generation so a
@@ -165,6 +170,38 @@ class DocumentSurface @JvmOverloads constructor(
         if (watchdogScheduled) return
         watchdogScheduled = true
         mainHandler.postDelayed(settledWatchdog, SETTLED_WATCHDOG_MS)
+    }
+
+    /** FR-15 diagnostics: previous audit line (dedupe — identical consecutive snapshots are not re-emitted). */
+    private var lastAuditLine: String? = null
+
+    /**
+     * FR-15 diagnostics (reports/FR15_E2E_PLAN.md — field spec is the contract): one
+     * `FR15TileAudit` line per viewport-settle snapshot and per watchdog tick that sees
+     * missing visible tiles. Deduplicated against the previous line so the per-delivery
+     * recheck path cannot spam identical snapshots; the generation, heal-round and
+     * cache-byte fields make every state change a new line. Witness: T8.
+     */
+    private fun emitTileAudit() {
+        val t = transform ?: return
+        val zoom = TileGrid.snapZoom(t.scale)
+        val cachedVisible = visibleTiles.count { tileCache.get(it) != null }
+        val line = Fr15TileLog.auditLine(
+            gen = documentGeneration,
+            zoom = zoom,
+            scale = t.scale,
+            visible = visibleTiles.size,
+            cachedVisible = cachedVisible,
+            pending = pending.size,
+            healRounds = healRounds,
+            cacheBytes = tileCache.bytes,
+        )
+        if (line == lastAuditLine) return
+        lastAuditLine = line
+        Fr15TileLog.audit(
+            documentGeneration, zoom, t.scale,
+            visibleTiles.size, cachedVisible, pending.size, healRounds, tileCache.bytes,
+        )
     }
 
     private fun cancelSettledWatchdog() {
@@ -1069,7 +1106,12 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     private fun recheckSettledTiles() {
-        if (streamAnchored || !scroller.isFinished || pending.isNotEmpty() || settledRecheckDone) return
+        if (streamAnchored || !scroller.isFinished || pending.isNotEmpty()) return
+        // FR-15 diagnostics: the viewport just settled (no gesture, no animation, no tile
+        // in flight) — emit the audit snapshot BEFORE the one-shot latch so both the
+        // still-missing and the all-served settle states are visible in the log (T8).
+        emitTileAudit()
+        if (settledRecheckDone) return
         if (visibleTiles.none { tileCache.get(it) == null }) return
         settledRecheckDone = true
         requestVisibleTiles(recheck = true)

@@ -7,12 +7,14 @@ import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.RenderedTile
 import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
+import de.ii.pdfsigner.ui.document.surface.Fr15TileLog
 import de.ii.pdfsigner.ui.document.surface.TileCache
 import de.ii.pdfsigner.ui.document.surface.TileGrid
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
 /**
  * REAL tile source (T3, D-F1-multipage): renders page tiles of an opened document on
@@ -57,8 +59,13 @@ class PdfRendererTileSource(
 
     override val pageCount: Int get() = document.pageCount
 
-    private val executor: ExecutorService =
-        Executors.newSingleThreadExecutor { r ->
+    /** Single-threaded render executor ([PdfRenderer] serialization — see KDoc); a raw
+     * [ThreadPoolExecutor] so the FR-15 diagnostic queue depth is observable. */
+    private val executor: ThreadPoolExecutor =
+        ThreadPoolExecutor(
+            1, 1, 0L, TimeUnit.MILLISECONDS,
+            LinkedBlockingQueue(),
+        ) { r ->
             Thread(r, "pdf-tile-render").apply { isDaemon = true }
         }
 
@@ -92,20 +99,37 @@ class PdfRendererTileSource(
         cancelled.add(request)
     }
 
+    /** FR-15 diagnostics: work still queued behind the render thread at log time. */
+    private fun queueDepth(): Int = executor.queue.size
+
     /**
      * Renders or fetches the tile; null when the request was cancelled first, the page
      * geometry mismatches the renderer space (rotate/crop policy), or rendering failed.
      * Runs on the single render thread only.
+     *
+     * FR-15 diagnostics: one `FR15TileRender` line per actual render (never per LRU
+     * hit) — outcome ok / dims / exception:<class> (blank arrives with fix 2).
      */
     private fun renderOrNull(request: TileRequest): RenderedTile? {
         if (cancelled.remove(request)) return null
         lru.get(request)?.let { return it }
+        val mb = mediaBoxes[request.page]
+        val (pxW, pxH) = TileGrid.tilePx(TileGrid.userRect(request, mb), request.zoom)
+        val startedAt = System.nanoTime()
         val tile = try {
-            render(request)
+            render(request, startedAt)
         } catch (e: Exception) {
+            Fr15TileLog.render(
+                request, pxW, pxH, Fr15TileLog.outcomeException(e),
+                renderMs(startedAt), queueDepth(),
+            )
             Log.w(TAG, "tile render failed for $request: ${e.message}")
             null
         } ?: return null
+        Fr15TileLog.render(
+            request, tile.widthPx, tile.heightPx, Fr15TileLog.OUTCOME_OK,
+            renderMs(startedAt), queueDepth(),
+        )
         // Superseded while the native render was running: null delivery (the tile is
         // not cached — a later request for it re-renders).
         if (cancelled.remove(request)) return null
@@ -114,7 +138,7 @@ class PdfRendererTileSource(
     }
 
     /** One native full-page render, matrix-cropped to the tile. Render thread only. */
-    private fun render(request: TileRequest): RenderedTile? {
+    private fun render(request: TileRequest, startedAt: Long): RenderedTile? {
         val mb = mediaBoxes[request.page]
         val rect = TileGrid.userRect(request, mb)
         val (w, h) = TileGrid.tilePx(rect, request.zoom)
@@ -128,6 +152,10 @@ class PdfRendererTileSource(
                     TAG,
                     "page ${request.page}: renderer space ${page.widthPt}x${page.heightPt} != " +
                         "MediaBox ${mb.width}x${mb.height} (rotate/crop not in T3 scope) — tile skipped",
+                )
+                Fr15TileLog.render(
+                    request, w, h, Fr15TileLog.OUTCOME_DIMS,
+                    renderMs(startedAt), queueDepth(),
                 )
                 return null
             }
@@ -161,6 +189,10 @@ class PdfRendererTileSource(
 
     companion object {
         private const val TAG = "PdfRendererTileSource"
+
+        /** Render wall time (ms) from a [System.nanoTime] start stamp. */
+        private fun renderMs(startedAt: Long): Long = (System.nanoTime() - startedAt) / 1_000_000L
+
 
         /** Provider-side bounded LRU (N2), bound recorded in reports/T3R.md. */
         const val PROVIDER_CACHE_BYTES: Long = 32L * 1024L * 1024L
