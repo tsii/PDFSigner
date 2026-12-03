@@ -1,0 +1,1 @@
+pypdf extract_text visitor: text='FR13ok' Tf font_size=9.0 pt font=/HelveticaLTStd-Bold text_matrix=[1.0, 0.0, 0.0, 1.0, 2.0, 4.1285] current_matrix=[1.0, 0.0, 0.0, 1.0, 0.0, 0.0]

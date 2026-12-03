@@ -4,3 +4,12 @@
 2026-12-03T02:44:24Z FR-14 FAIL reports/t14fr121314/raw/{overflow.png,dump_grep.txt} 0 raw-name matches in 3 dumps; overflow has 3 items, no structured form; full session not covered
 2026-12-03T02:44:24Z EXPORT FAIL reports/t14fr121314/raw/{export.pdf,export_bbox.html,export.xml,size.png} FR13ok found bbox 96.6,95.21348 to 129.108,105.92348; selected 9 pt; XML font 14 at 1.5x rounded, exact font size unverified
 2026-12-03T02:44:24Z REGRESSION FAIL reports/t14fr121314/raw/{saf_picker.png,network.txt} Save SAF produced export.pdf; no INTERNET string in package dump; other battery and socket count not run
+2026-12-03T02:46:12Z EXPORT PASS reports/t14fr121314/raw/export_font_proof.txt pypdf text visitor reports FR13ok Tf font size 9.0 pt, HelveticaLTStd-Bold; matches committed 9 pt
+2026-12-03T02:46:30Z FR-13 FAIL exact text-ink inside/outside count not measured; prior evidence retained
+2026-12-03T02:46:30Z FR-12 FAIL maximum zoom, settled screenshot and region count not performed
+2026-12-03T02:46:30Z FR-14 FAIL full-session sweep not performed; current dump raw/completion_current.xml only
+2026-12-03T02:46:30Z FR-1/FR-2 FAIL signature selection, drag and delete not measured
+2026-12-03T02:46:30Z FR-4 FAIL drag/cancel rollback not measured
+2026-12-03T02:46:30Z FR-9 FAIL ghost/final rectangle comparison not measured
+2026-12-03T02:46:30Z FR-11 FAIL Done text-position comparison not measured
+2026-12-03T02:46:30Z N FAIL package INTERNET matches 0; ss denied; /proc/net/tcp and tcp6 show 1 system-wide listener UID 2000, no baseline or app attribution; cannot prove requested socket diff zero. Evidence raw/{package_completion.txt,socket_completion.txt,tcp_completion.txt,tcp_completion_after.txt}
