@@ -62,6 +62,13 @@ import de.ii.pdfsigner.ui.chrome.SheetOverlay
 import de.ii.pdfsigner.ui.chrome.PdfSignerSheet
 import de.ii.pdfsigner.ui.chrome.PdfSignerTextField
 import de.ii.pdfsigner.ui.chrome.PdfSignerButton
+import de.ii.pdfsigner.ui.screens.FieldEditorSheetHeight
+import de.ii.pdfsigner.ui.theme.caption
+import de.ii.pdfsigner.ui.theme.fieldText
+import de.ii.pdfsigner.ui.theme.sheetTitle
+import de.ii.pdfsigner.ui.placeholder.SampleData
+import de.ii.pdfsigner.ui.screens.FreeTextSizeRange
+import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
 import de.ii.pdfsigner.ui.screens.FieldNavRow
 import de.ii.pdfsigner.ui.screens.FieldStep
 import de.ii.pdfsigner.ui.screens.fieldReadingOrder
@@ -888,7 +895,6 @@ internal fun BoxScope.PlacementFrameOverlay(graph: AppGraph) {
 @Composable
 private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
     val field = graph.editingField ?: return
-    val label = field.qualifiedName.substringAfterLast('.')
     val candidates = graph.fields.filter { it.type in setOf(de.ii.pdfsigner.forms.FormFieldType.TEXT, de.ii.pdfsigner.forms.FormFieldType.DROPDOWN, de.ii.pdfsigner.forms.FormFieldType.RADIO) }
     fun step(f: de.ii.pdfsigner.forms.FormField): FieldStep {
         val w = f.widgets.firstOrNull()
@@ -936,20 +942,42 @@ private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
             }
         }, sheet = {
             Box(Modifier.onGloballyPositioned { sheetTop = it.boundsInWindow().top }) {
-            PdfSignerSheet(paneTitle = "Form field", bottomPadding = 18.dp) {
+            PdfSignerSheet(paneTitle = "Form field", minHeight = FieldEditorSheetHeight) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
+                    val colors = MaterialTheme.colorScheme
+                    // Never the raw AcroForm name (ACC it-1 P2): the masters' subtitle is
+                    // "<label> · field N of M" — with no /TU exposed by the engine the label
+                    // degrades to the ordinal only ("Field 2 of 43").
+                    val ordinal = "Field ${index + 1} of ${ordered.size}"
                     Spacer(Modifier.height(16.dp))
-                    Text("Form field", style = MaterialTheme.typography.titleLarge)
-                    Text("$label · field ${index + 1} of ${ordered.size}", style = MaterialTheme.typography.bodyMedium)
+                    // S06-identical title block: 20 sp `sheetTitle` onSurface, 13 sp `caption`
+                    // onSurfaceVariant (master: 20 sp #1D1B20 / 13 sp #49454F; dark 13.2:1 / 10.0:1).
+                    Text("Form field", style = MaterialTheme.typography.sheetTitle, color = colors.onSurface)
+                    Spacer(Modifier.height(4.dp))
+                    Text(ordinal, style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Spacer(Modifier.height(5.dp))
+                    // Master row order: title, subtitle, Previous/Next pills (y 680–724), input.
+                    FieldNavRow(index = index, count = ordered.size,
+                        onPrevious = { ordered.getOrNull(index - 1)?.let(graph::navigateField) },
+                        onNext = { ordered.getOrNull(index + 1)?.let(graph::navigateField) })
                     Spacer(Modifier.height(8.dp))
                     if (field.type == de.ii.pdfsigner.forms.FormFieldType.TEXT) {
-                        PdfSignerTextField(value = graph.fieldEditorText(field), onValueChange = { graph.setFieldEditorText(field, it) }, modifier = Modifier.fillMaxWidth().focusRequester(focusRequester), contentDescription = label)
-                        Spacer(Modifier.height(12.dp))
-                        Text("Size", style = MaterialTheme.typography.bodySmall)
+                        // Master (S05/S08): focused editor 364×52, page fill, 2 dp `primary` stroke,
+                        // caret + draft text. The sheet requests focus on open (TEXT), so the
+                        // focused style is the one the user sees (ACC it-1 P2).
+                        PdfSignerTextField(value = graph.fieldEditorText(field), onValueChange = { graph.setFieldEditorText(field, it) }, modifier = Modifier.fillMaxWidth().focusRequester(focusRequester), height = PdfSignerDimensions.FieldEditorHeight, borderWidth = 2.dp, borderColor = colors.primary, contentDescription = ordinal)
+                        Spacer(Modifier.height(14.dp))
+                        Text("Size", style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
+                        Spacer(Modifier.height(5.dp))
+                        // S06's accepted size row verbatim: A- x24–76, "N pt" centred x126,
+                        // A+ x160–212, Done 152×48 filled INSIDE the row at x236–388.
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             StepperPill("A-", "Smaller text", graph.editingSizePt > 6f) { graph.stepFieldSize(false) }
-                            Box(Modifier.width(68.dp), contentAlignment = Alignment.Center) { Text("${graph.editingSizePt.toInt()} pt") }
+                            Spacer(Modifier.width(16.dp))
+                            Box(Modifier.width(68.dp), contentAlignment = Alignment.Center) { Text("${graph.editingSizePt.toInt()} pt", style = MaterialTheme.typography.fieldText, color = colors.onSurface) }
                             StepperPill("A+", "Larger text", graph.editingSizePt < 72f) { graph.stepFieldSize(true) }
+                            Spacer(Modifier.width(24.dp))
+                            PdfSignerButton(text = "Done", onClick = graph::commitFieldEditor, modifier = Modifier.weight(1f))
                         }
                     } else {
                         field.options.forEach { option ->
@@ -958,15 +986,7 @@ private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
                                 graph.exitToBrowse()
                             }) { Text(option) }
                         }
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    FieldNavRow(index = index, count = ordered.size, fieldLabel = label,
-                        onPrevious = { ordered.getOrNull(index - 1)?.let(graph::navigateField) },
-                        onNext = { ordered.getOrNull(index + 1)?.let(graph::navigateField) })
-                    Row(Modifier.fillMaxWidth()) {
-                        PdfSignerButton(text = "Cancel", onClick = graph::exitToBrowse)
-                        Spacer(Modifier.weight(1f))
-                        PdfSignerButton(text = "Done", onClick = graph::commitFieldEditor)
+                        PdfSignerButton(text = "Done", onClick = graph::commitFieldEditor, modifier = Modifier.fillMaxWidth())
                     }
                 }
             }
@@ -991,6 +1011,18 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
     // regime, so without this read the ghost would transiently diverge from the item
     // frame (DocumentStateOverlay reads the same counter).
     @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
+    // ACC it-2 (board P2 note, S06 regression): an engine default OUTSIDE the ladder
+    // (the harness page's surrounding-text inference resolved 1 pt) must not open S06
+    // with an out-of-ladder stepper ("1 pt", A- dead because 1 > 6 is false). Snap the
+    // placement to the accepted 18 pt default ONCE per selection, through the SAME
+    // seam the A+/A- taps use — ghost, item frame and stepper then agree. Idempotent:
+    // the resized placement re-runs the effect in-ladder and does nothing.
+    LaunchedEffect(selected) {
+        val size = selected.effectiveSizePt
+        if (size < FreeTextSizeRange.start || size > FreeTextSizeRange.endInclusive) {
+            graph.resizeSelectedFreeText(SampleData.SampleTextSizePt)
+        }
+    }
     FreeTextScreen(
         onDone = graph::commitFreeText,
         onBack = graph::exitToBrowse,
