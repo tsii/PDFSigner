@@ -5,10 +5,12 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.RenderedTile
 import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
+import de.ii.pdfsigner.ui.document.surface.TileGrid
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -41,6 +43,9 @@ class Fr15SurfaceWitnessTest {
         val failKeys: MutableSet<TileRequest> = java.util.concurrent.ConcurrentHashMap.newKeySet(),
         /** T7: serve content only from this per-key request ordinal on (before: null). */
         var serveFromCount: Int = 1,
+        /** P2-b: optional per-request content generator (crop-geometry witness); the
+         *  default uniform 0xFF404040 tile cannot distinguish a mis-cropped fallback. */
+        val content: ((TileRequest) -> RenderedTile?)? = null,
     ) : TileSource {
         val counts = java.util.concurrent.ConcurrentHashMap<TileRequest, Int>()
         val cancelCalls = java.util.concurrent.ConcurrentHashMap.newKeySet<TileRequest>()
@@ -60,7 +65,8 @@ class Fr15SurfaceWitnessTest {
                 val ordinal = counts[request] ?: 1
                 onReady(
                     if (request in failKeys || ordinal < serveFromCount) null
-                    else RenderedTile(request, 4, 4, IntArray(16) { 0xFF404040.toInt() }),
+                    else content?.invoke(request)
+                        ?: RenderedTile(request, 4, 4, IntArray(16) { 0xFF404040.toInt() }),
                 )
             } finally {
                 inFlight.remove(request)
@@ -299,6 +305,113 @@ class Fr15SurfaceWitnessTest {
         val bitmap = android.graphics.Bitmap.createBitmap(2400, 800, android.graphics.Bitmap.Config.ARGB_8888)
         surface.draw(android.graphics.Canvas(bitmap))
         assertEquals(0xFF404040.toInt(), bitmap.getPixel(2200, 400))
+    }
+
+    // ----------------------- P2-b (delta review): crop-geometry witness for the fallback
+
+    /**
+     * P2-b pattern: a 64-pt user-space grid whose cell indices are position-encoded
+     * into RGB — any ≥64-pt flip/shift/mis-crop of a tile changes the sampled colour,
+     * so the fallback crop's source-rect mapping is directly assertable (the uniform
+     * 0xFF404040 fake cannot distinguish a wrong crop).
+     */
+    private fun patternColour(ux: Float, uy: Float): Int =
+        0xFF000000.toInt() or
+            ((20 + ((ux / 64f).toInt() % 8) * 28) shl 16) or
+            ((20 + ((uy / 64f).toInt() % 8) * 28) shl 8) or
+            90
+
+    /**
+     * Paints [request]'s tile with [patternColour] using the production orientation
+     * convention (bitmap row 0 = the tile's user-space TOP, exactly as FakeTileSource
+     * renders) — NOT the code under test, which is the crop in DocumentSurface.
+     */
+    private fun patternTile(mb: PdfRect, request: TileRequest): RenderedTile {
+        val rect = TileGrid.userRect(request, mb)
+        val (w, h) = TileGrid.tilePx(rect, request.zoom)
+        val argb = IntArray(w * h)
+        for (y in 0 until h) {
+            val uy = rect.top - (y + 0.5f) * (rect.height / h)
+            for (x in 0 until w) {
+                val ux = rect.left + (x + 0.5f) * (rect.width / w)
+                argb[y * w + x] = patternColour(ux, uy)
+            }
+        }
+        return RenderedTile(request, w, h, argb)
+    }
+
+    @Test
+    fun `P2b cropToOriginalRect crops the covering bitmap to the ORIGINAL rect - src rect and orientation`() {
+        // Delta-review P2-b: ~25 lines of new y-flip/fraction math in the recovery path
+        // had no witness (the uniform fake satisfies any pixel assertion). Page 600×500
+        // pt; the failed 128-pt cell (0,3,1,8f) covers user x∈[384,512], y∈[244,372] — an
+        // ODD column AND ODD row, so the covering 256-pt cell (0,1,0,4f) (x∈[256,512],
+        // y∈[244,500]) must be cropped by half in BOTH axes: the crop is the covering
+        // bitmap's bottom-right 512×512 of 1024². A y-flip grabs the top half, an
+        // x-shift the left half — the position-encoded pattern makes each wrong.
+        val mb = PdfRect(0f, 0f, 500f, 600f)
+        val fallback = TileRequest(0, 1, 0, 4f)
+        val originalRect = TileGrid.userRect(TileRequest(0, 3, 1, 8f), mb)
+        assertEquals("failed cell must be the full 128-pt cell x∈[384,512] y∈[244,372]", PdfRect(384f, 244f, 372f, 512f), originalRect)
+        val tile = patternTile(mb, fallback)
+        assertEquals("covering cell is a full 256-pt cell at density 4 → 1024² px", 1024, tile.widthPx)
+        assertEquals(1024, tile.heightPx)
+        val bitmap = android.graphics.Bitmap.createBitmap(tile.widthPx, tile.heightPx, android.graphics.Bitmap.Config.ARGB_8888)
+        bitmap.setPixels(tile.argb, 0, tile.widthPx, 0, 0, tile.widthPx, tile.heightPx)
+        val surface = surface(RecordingSource(), listOf(mb))
+        val cropped = surface.cropToOriginalRect(bitmap, fallback, originalRect)
+        assertEquals("the crop must be the ORIGINAL 128-pt rect at density 4 (512² px)", 512, cropped.width)
+        assertEquals(512, cropped.height)
+        // Orientation: cropped row 0 = the original rect's user-space TOP (uy→372),
+        // column 0 = its LEFT (ux→384). Sample the centres of the original rect's four
+        // 64-pt sub-cells — a flipped or shifted source rect maps them elsewhere.
+        for ((px, py) in listOf(128 to 128, 384 to 128, 128 to 384, 384 to 384)) {
+            val ux = originalRect.left + (px + 0.5f) * originalRect.width / cropped.width
+            val uy = originalRect.top - (py + 0.5f) * originalRect.height / cropped.height
+            assertEquals(
+                "cropped pixel ($px,$py) must map to user point ($ux,$uy) of the ORIGINAL rect",
+                patternColour(ux, uy),
+                cropped.getPixel(px, py),
+            )
+        }
+    }
+
+    @Test
+    fun `P2b fallback delivery draws the ORIGINAL rect's content - covering cell requested, orientation on screen`() {
+        // End-to-end P2-b: the same geometry through the REAL fallback path — a failed
+        // density-8 tile triggers the one-step fallback, and the drawn pixels inside
+        // the failed cell's screen band must carry the ORIGINAL rect's pattern colours
+        // (a flipped/shifted crop would paint the covering cell's wrong region there).
+        val mb = PdfRect(0f, 0f, 500f, 600f)
+        val source = RecordingSource(content = { patternTile(mb, it) })
+        source.failKeys.add(TileRequest(0, 3, 1, 8f))
+        val surface = layout(surface(source, listOf(mb)), 2600, 1000)
+        looper().idleFor(2, TimeUnit.SECONDS)
+
+        assertEquals("the covering 256-pt cell must be requested exactly once", 1, source.counts[TileRequest(0, 1, 0, 4f)] ?: 0)
+        assertTrue(
+            "index reuse (0,3,1,4f) must never be requested (saw ${source.counts.keys})",
+            source.counts[TileRequest(0, 3, 1, 4f)] == null,
+        )
+
+        val bitmap = android.graphics.Bitmap.createBitmap(2600, 1000, android.graphics.Bitmap.Config.ARGB_8888)
+        surface.draw(android.graphics.Canvas(bitmap))
+        val t = surface.surfaceTransform!!
+        // Centres of the failed cell's four 64-pt sub-cells (user x 384-512, y 244-372),
+        // mapped to screen through the page layout — the same independent oracle the
+        // ruling witnesses use.
+        for ((ux, uy) in listOf(416f to 276f, 480f to 276f, 416f to 340f, 480f to 340f)) {
+            val (docX, docY) = t.layout.userToDoc(0, PdfPoint(ux, uy))
+            val sx = ((docX - t.scrollX) * t.scale).toInt()
+            val sy = ((docY - t.scrollY) * t.scale).toInt()
+            assertEquals(
+                "screen pixel ($sx,$sy) of the failed cell must show the ORIGINAL rect's " +
+                    "pattern colour for user point ($ux,$uy) — a flipped/shifted crop paints " +
+                    "a different region of the covering cell",
+                patternColour(ux, uy),
+                bitmap.getPixel(sx, sy),
+            )
+        }
     }
 
     // ------------------------------------------------------------------ T2: eviction recovery (fix 4)
