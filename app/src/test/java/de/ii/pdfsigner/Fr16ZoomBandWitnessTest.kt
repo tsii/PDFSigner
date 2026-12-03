@@ -99,7 +99,7 @@ class Fr16ZoomBandWitnessTest {
     // ---------------------------------------------------------------- pure transform band
 
     @Test
-    fun `Z2 - the floor is fit-width - below it is refused - and the absolute envelope is unchanged`() {
+    fun `Z2 - the floor is fit-width - below it is refused - inside the absolute envelope`() {
         val layout = PageLayout(FakeDocumentPages.MEDIA_BOXES) // widest page 841.89 pt
         val t = SurfaceTransform(layout).apply { setViewport(1080f, 1920f) }
         t.reset()
@@ -108,31 +108,44 @@ class Fr16ZoomBandWitnessTest {
         assertEquals("fit-width IS 100 %", 100, t.zoomPercent)
         assertEquals(fit, t.fitScale, 1e-6f)
         // Below the floor: refused (the page never renders narrower than the window).
-        assertEquals(fit, t.clampToZoomFloor(0.5f), 1e-6f)
-        assertEquals(fit, t.clampToZoomFloor(fit * 0.75f), 1e-6f)
-        // In range: untouched.
-        assertEquals(fit * 2f, t.clampToZoomFloor(fit * 2f), 1e-6f)
+        assertEquals(fit, t.clampToZoomBand(0.5f), 1e-6f)
+        assertEquals(fit, t.clampToZoomBand(fit * 0.75f), 1e-6f)
+        // In band: untouched.
+        assertEquals(fit * 2f, t.clampToZoomBand(fit * 2f), 1e-6f)
         // The absolute envelope still bounds the floor (a tiny viewport must not fall below MIN_SCALE).
         val tiny = SurfaceTransform(layout).apply { setViewport(100f, 100f) }
         tiny.reset()
         assertEquals(SurfaceTransform.MIN_SCALE, tiny.fitScale, 1e-6f)
-        assertEquals(SurfaceTransform.MIN_SCALE, tiny.clampToZoomFloor(0.01f), 1e-6f)
+        assertEquals(SurfaceTransform.MIN_SCALE, tiny.clampToZoomBand(0.01f), 1e-6f)
         // Percent readout tracks the scale relative to fit.
-        t.zoomAt(540f, 960f, t.clampToZoomFloor(fit * 2f))
+        t.zoomAt(540f, 960f, t.clampToZoomBand(fit * 2f))
         assertEquals(200, t.zoomPercent)
-        t.zoomAt(540f, 960f, t.clampToZoomFloor(fit * 4f))
+        t.zoomAt(540f, 960f, t.clampToZoomBand(fit * 4f))
         assertEquals(400, t.zoomPercent)
     }
 
     @Test
-    fun `scope guard - FR-16 L2 does not change the zoom ceiling - the absolute MAX_SCALE still bounds the pinch`() {
+    fun `Z2 - the ceiling is 400 percent of fit-width - beyond it clamps - inside the absolute envelope`() {
         val layout = PageLayout(FakeDocumentPages.MEDIA_BOXES)
         val t = SurfaceTransform(layout).apply { setViewport(1080f, 1920f) }
         t.reset()
-        // UX_FR16 Z2's fit-relative 400 % ceiling is owned by lane L1 (FR-15 merges first): the
-        // seam hands back the ABSOLUTE ceiling, not 4 × fit. Flip this witness when it lands.
-        assertEquals(SurfaceTransform.MAX_SCALE, t.clampToZoomFloor(1000f), 1e-4f)
-        assertEquals(t.fitScale * 8f, t.clampToZoomFloor(t.fitScale * 8f), 1e-4f)
+        val fit = 1080f / layout.docWidth
+        assertEquals(4f * fit, t.zoomCeiling, 1e-4f)
+        assertEquals("400 % of fit, not the old x24", 4f * fit, t.clampToZoomBand(1000f), 1e-4f)
+        assertEquals(4f * fit, t.clampToZoomBand(fit * 4.5f), 1e-4f)
+        assertEquals(4f * fit, t.clampToZoomBand(SurfaceTransform.MAX_SCALE), 1e-4f)
+        // In band: untouched; below the floor: refused.
+        assertEquals(fit * 2f, t.clampToZoomBand(fit * 2f), 1e-6f)
+        assertEquals(fit, t.clampToZoomBand(0.5f), 1e-6f)
+        // The absolute envelope still bounds the ceiling (a huge viewport must not exceed MAX_SCALE).
+        val huge = SurfaceTransform(layout).apply { setViewport(50000f, 50000f) }
+        huge.reset()
+        assertEquals(SurfaceTransform.MAX_SCALE, huge.fitScale, 1e-4f)
+        assertEquals(SurfaceTransform.MAX_SCALE, huge.zoomCeiling, 1e-4f)
+        assertEquals(SurfaceTransform.MAX_SCALE, huge.clampToZoomBand(1000f), 1e-4f)
+        // The absolute API itself is unchanged (S04b placement bounds read it): x24 still accepted there.
+        t.setScale(24f)
+        assertEquals("setScale keeps its absolute contract", 24f, t.scale, 1e-4f)
     }
 
     // ---------------------------------------------------------------- harness (the FR-11/FR-7 pattern)
@@ -313,19 +326,36 @@ class Fr16ZoomBandWitnessTest {
     }
 
     @Test
-    fun `scope guard - a real pinch above 400 percent is not capped by FR-16 - 3 x 2 gives 800 percent - the readout stays honest`() {
+    fun `Z2 - a real pinch beyond 400 percent of fit-width clamps at the ceiling - 3 x 2 gives 400, a 4th pinch changes nothing`() {
         val graph = openDoc()
         repeat(3) { pinchAt(graph, PdfPoint(300f, 700f), span0 = minScalingSpan, span1 = 2f * minScalingSpan, steps = 10, stepSleepMs = 16) }
         val t = graph.surface.surfaceTransform!!
-        assertEquals("UX_FR16 Z2's 400 % ceiling is lane L1's — not enforced by this lane", 800, t.zoomPercent)
-        assertTrue("still inside the absolute envelope", t.scale <= SurfaceTransform.MAX_SCALE)
-        assertEquals("the readout follows the single transform", 800, graph.zoomPercent)
-        // The double-tap still returns to fit-width from any zoom (tapped on an empty ON-SCREEN
-        // point — the pinch focus itself may sit outside the viewport at 800 %).
+        assertEquals("ceiling 400 % of fit-width (UX_FR16 Z2)", 400, t.zoomPercent)
+        assertEquals(4f * t.fitScale, t.scale, 1e-3f)
+        assertEquals("the readout follows the single transform", 400, graph.zoomPercent)
+        val scrollBefore = t.scrollY
+        pinchAt(graph, PdfPoint(300f, 700f), span0 = minScalingSpan, span1 = 2f * minScalingSpan, steps = 10, stepSleepMs = 16)
+        assertEquals("still 400 %", 400, t.zoomPercent)
+        assertEquals("no drift at the ceiling", 4f * t.fitScale, t.scale, 1e-3f)
+        // The double-tap returns to fit-width from the ceiling (tapped on an empty ON-SCREEN point).
         val (sx, sy) = onScreenEmptyPoint(graph)
         doubleTap(graph, sx, sy)
         assertEquals(100, graph.zoomPercent)
-        assertEquals(graph.surface.surfaceTransform!!.fitScale, graph.surface.surfaceTransform!!.scale, 1e-4f)
+        assertEquals(t.fitScale, t.scale, 1e-4f)
+        assertTrue("fit-width shows the page top again", t.scrollY <= scrollBefore + 0.01f)
+    }
+
+    @Test
+    fun `Z3 - the double-tap's 200 percent sits inside the 400 percent ceiling - from 300 percent a double-tap goes back to fit`() {
+        val graph = openDoc()
+        graph.zoomToPercent(300)
+        assertEquals(300, graph.zoomPercent)
+        val (sx, sy) = onScreenEmptyPoint(graph)
+        doubleTap(graph, sx, sy)
+        assertEquals("not at fit -> fit", 100, graph.zoomPercent)
+        doubleTap(graph, sx, sy)
+        assertEquals("fit -> 200 % (below the ceiling)", 200, graph.zoomPercent)
+        assertEquals(2f * graph.surface.surfaceTransform!!.fitScale, graph.surface.surfaceTransform!!.scale, 1e-3f)
     }
 
     /** A screen point (centre of a 60 px cell) that lies on page 0, inside the viewport, in no widget. */
@@ -353,6 +383,9 @@ class Fr16ZoomBandWitnessTest {
         assertEquals(1.5f * t.fitScale, t.scale, 1e-3f)
         graph.zoomToPercent(400)
         assertEquals(400, graph.zoomPercent)
+        graph.zoomToPercent(1000)
+        assertEquals("ceiling 400 %", 400, graph.zoomPercent)
+        assertEquals(4f * t.fitScale, t.scale, 1e-3f)
         graph.zoomToPercent(250)
         assertEquals(250, graph.zoomPercent)
         graph.zoomToPercent(0)
@@ -555,8 +588,10 @@ class Fr16ZoomBandWitnessTest {
         assertEquals("the double-tap hook is armed in exactly one regime", 1, Regex("surface\\.onDoubleTap = ::handleBrowseDoubleTap").findAll(regime).count())
         assertTrue(regime.contains("if (mode != AppMode.Browse) chromeHidden = false"))
         val surface = source("app/src/main/java/de/ii/pdfsigner/ui/document/DocumentSurface.kt")
-        assertTrue(surface.contains("t.clampToZoomFloor(t.scale * detector.scaleFactor)"))
-        assertTrue("scope guard: no fit-relative ceiling in the pinch path", !surface.contains("clampToZoomBand"))
+        assertTrue(surface.contains("t.clampToZoomBand(t.scale * detector.scaleFactor)"))
+        // Z2: every user zoom path goes through the band (pinch, slider, double-tap).
+        assertEquals(3, Regex("t\\.clampToZoomBand\\(").findAll(surface).count())
+        assertTrue("the tile pipeline is untouched by the band: t.scale still feeds TileGrid.snapZoom", surface.contains("TileGrid.snapZoom(t.scale)"))
         assertTrue(surface.contains("CHROME_HIDE_GESTURE_MS = 100L"))
     }
 }

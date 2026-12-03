@@ -48,10 +48,10 @@ enum class DocumentTool(val labelRes: Int) {
 private val PagerGlyphOffset = DpOffset((-6).dp, (-6).dp)
 
 /**
- * Control range of the dock slider in percent of fit-width (master labels "100 %" … "400 %").
- * This is the slider's range, NOT the surface's zoom ceiling (owned by lane L1 / FR-15 — scope
- * guard): a pinch may exceed 400 % until that ceiling lands; the thumb then rests at the right
- * end while the label shows the true percent.
+ * Control range of the dock slider in percent of fit-width (master labels "100 %" … "400 %") —
+ * the same band the surface enforces for every user zoom (UX_FR16 Z2: floor fit-width, ceiling
+ * 400 %, `SurfaceTransform.clampToZoomBand`). The value is still coerced into the range so the
+ * slider can never crash on an out-of-band readout.
  */
 val ZoomPercentRange: ClosedFloatingPointRange<Float> = 100f..400f
 

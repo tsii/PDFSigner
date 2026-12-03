@@ -104,7 +104,7 @@ class FullWidthGeometryWitnessTest {
     }
 
     @Test
-    fun `the dock slider's control range is 100 to 400 percent of fit-width - a control range, not the surface ceiling`() {
+    fun `the dock slider's range is the surface zoom band - 100 to 400 percent of fit-width`() {
         assertEquals(100f..400f, de.ii.pdfsigner.ui.chrome.ZoomPercentRange)
         assertEquals(1500L, d.ZoomChipDurationMs)
         assertEquals(100L, d.ChromeHideGestureMs)

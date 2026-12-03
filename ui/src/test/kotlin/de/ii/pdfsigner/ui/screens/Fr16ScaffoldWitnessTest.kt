@@ -114,6 +114,9 @@ class Fr16ScaffoldWitnessTest {
         assertEquals(3, Regex("\\.height\\(FullWidthDimensions\\.DockRowHeight\\)").findAll(bar).count())
         val slider = source("ui/src/main/kotlin/de/ii/pdfsigner/ui/chrome/Slider.kt")
         assertTrue(slider.contains(".heightIn(min = thumbRadius * 2)"))
+        // The displayed value is bound to the slider's range (label + chip show the true percent).
+        assertTrue(bar.contains("value = zoomPercent.toFloat().coerceIn(ZoomPercentRange)"))
+        assertTrue(bar.contains("stringResource(R.string.ps_zoom_percent, zoomPercent)"))
     }
 
     @Test

@@ -185,7 +185,7 @@ class SurfaceTransform(val layout: PageLayout) {
         scrollX = scrollX.coerceIn(minScrollX(), maxScrollX())
     }
 
-    // ---------------------------------------------------------------- FR-16: fit-relative zoom floor + readout
+    // ---------------------------------------------------------------- FR-16: fit-relative zoom band + readout
 
     /**
      * FR-16 (DESIGN_FR16 Q2 / UX_FR16 Z2): fit-width scale (px per pt) — the widest page spans
@@ -201,17 +201,24 @@ class SurfaceTransform(val layout: PageLayout) {
         }
 
     /**
-     * FR-16 (UX_FR16 Z2) — the FLOOR only: every user zoom gesture/control goes through the
-     * fit-width floor (the page never renders narrower than its window: a pinch-out below it is
-     * refused at once — the de-scoped form of the rubber band, animations being deferred), inside
-     * the unchanged absolute envelope.
-     *
-     * SCOPE GUARD (orchestrator, FR-16 lane L2): the zoom CEILING is NOT changed here — it stays
-     * the absolute [MAX_SCALE]; the fit-relative 400 % ceiling of UX_FR16 Z2 is owned by lane L1
-     * (FR-15, merges first) and lands through this one seam. [setScale]/[zoomAt] keep their
-     * absolute clamps (the S04b placement rescale bounds read them).
+     * FR-16: the band CEILING in px per pt — [ZOOM_CEILING_PERCENT] % of fit-width, at most the
+     * absolute [MAX_SCALE] (a viewport wide enough to push 4 × fit past it keeps the envelope).
      */
-    fun clampToZoomFloor(requestedScale: Float): Float = requestedScale.coerceIn(fitScale, MAX_SCALE)
+    val zoomCeiling: Float
+        get() = (fitScale * ZOOM_CEILING_PERCENT / 100f).coerceAtMost(MAX_SCALE)
+
+    /**
+     * FR-16 (UX_FR16 Z2): the band every USER zoom goes through — floor fit-width (the page
+     * never renders narrower than its window: a pinch-out below it is refused at once, the
+     * no-animation form of the rubber band, and zooming in resumes from fit with no dead
+     * travel) and ceiling [ZOOM_CEILING_PERCENT] % of fit-width. For the user this REPLACES the
+     * old absolute ×24 ceiling; the absolute envelope [MIN_SCALE]..[MAX_SCALE] itself is
+     * unchanged, and so is the tile pipeline: it keeps mapping `t.scale` to tile densities
+     * through `TileGrid.snapZoom`. [setScale]/[zoomAt] keep their absolute clamps (the S04b
+     * placement rescale bounds read them); the surface applies this band on EVERY user path —
+     * pinch, dock slider, double-tap — so no user path can leave it.
+     */
+    fun clampToZoomBand(requestedScale: Float): Float = requestedScale.coerceIn(fitScale, zoomCeiling)
 
     /** FR-16: the current scale as a percentage of fit-width (100 = fit-width), rounded. */
     val zoomPercent: Int
@@ -220,6 +227,9 @@ class SurfaceTransform(val layout: PageLayout) {
     companion object {
         const val MIN_SCALE: Float = 0.5f  // px per pt ≈ two-page overview on a 420dpi screen
         const val MAX_SCALE: Float = 24f   // px per pt ≈ 400% on a 420dpi screen
+
+        /** FR-16: user zoom ceiling above fit-width (UX_FR16 Z2: 400 %) — see [clampToZoomBand]. */
+        const val ZOOM_CEILING_PERCENT: Float = 400f
 
         /** FR-16: the double-tap toggle's zoomed-in level (UX_FR16 Z3: fit-width ↔ 200 %). */
         const val DOUBLE_TAP_PERCENT: Float = 200f

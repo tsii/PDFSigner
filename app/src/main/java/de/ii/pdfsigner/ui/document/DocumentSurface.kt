@@ -774,13 +774,13 @@ class DocumentSurface @JvmOverloads constructor(
 
     /**
      * FR-16 (Z5 — the dock slider, the accessible alternative to pinch): sets the zoom to
-     * [percent] of fit-width (the slider's control range is 100–400; the floor is fit-width —
-     * [SurfaceTransform.clampToZoomFloor]; the ceiling stays the surface's own, see the scope
-     * note there), keeping the viewport centre fixed.
+     * [percent] of fit-width inside the band (floor fit-width, ceiling 400 % —
+     * [SurfaceTransform.clampToZoomBand]; the slider's own range is 100–400), keeping the
+     * viewport centre fixed.
      */
     fun setZoomPercent(percent: Int) {
         val t = transform ?: return
-        t.zoomAt(width / 2f, height / 2f, t.clampToZoomFloor(t.fitScale * percent / 100f))
+        t.zoomAt(width / 2f, height / 2f, t.clampToZoomBand(t.fitScale * percent / 100f))
         afterScrollChanged()
     }
 
@@ -794,7 +794,9 @@ class DocumentSurface @JvmOverloads constructor(
         val target = if (t.zoomPercent > 100) {
             t.fitScale
         } else {
-            t.clampToZoomFloor(t.fitScale * SurfaceTransform.DOUBLE_TAP_PERCENT / 100f)
+            // 200 % of fit-width sits inside the band (ceiling 400 %); the clamp keeps it so even
+            // where the absolute envelope lowers the ceiling.
+            t.clampToZoomBand(t.fitScale * SurfaceTransform.DOUBLE_TAP_PERCENT / 100f)
         }
         if (target == t.scale) return false
         t.zoomAt(sx, sy, target)
@@ -869,10 +871,11 @@ class DocumentSurface @JvmOverloads constructor(
 
         override fun onScale(detector: ScaleGestureDetector): Boolean {
             val t = transform ?: return false
-            // FR-16 Z2: the pinch has a fit-width FLOOR (a pinch-out below it is refused — the
-            // page never renders narrower than the window). The ceiling is NOT changed by FR-16
-            // L2 (scope guard: lane L1 / FR-15 owns it) — the absolute MAX_SCALE still bounds it.
-            t.zoomAt(detector.focusX, detector.focusY, t.clampToZoomFloor(t.scale * detector.scaleFactor))
+            // FR-16 Z2: the pinch lives in the fit-relative band — floor fit-width (a pinch-out
+            // below it is refused: the page never renders narrower than the window), ceiling 400 %
+            // of fit-width. `t.scale` stays inside the band; TileGrid.snapZoom keeps mapping it
+            // to tile densities (the tile pipeline is untouched).
+            t.zoomAt(detector.focusX, detector.focusY, t.clampToZoomBand(t.scale * detector.scaleFactor))
             afterScrollChanged()
             return true
         }
