@@ -14,10 +14,11 @@ import org.junit.Test
  * not just a centred one).
  *
  * Pre-fix (256-pt cells at every density, 64 MiB bound) this FAILS across the 4.1–10
- * band: a density-8 full-screen viewport demands ~96–104 MiB (H-A: eviction is an
+ * band: a density-8 full-screen viewport demands ~96–104 MB decimal (~91–99 MiB) (H-A: eviction is an
  * invariant, tiles are permanently missing, drawn as the 0xFFE8E8E8 placeholder).
  * Post-fix (128-pt cells at density 8, 128 MiB bound) the worst geometry
- * (1236×2748 at scale 4.1–8) demands ≈103.8 MiB ≤ bound.
+ * (1236×2748, scale in the open (4.0, 4.25) snap band) demands ≈99.0 MiB (= 103.8 MB
+ * decimal) ≤ bound.
  *
  * Single-page model (TileGrid is per page; a neighbouring page contributes at most
  * one partial row more — inside the bound's headroom).
@@ -86,14 +87,40 @@ class Fr15DemandSweepTest {
             }
             scale += 0.25f
         }
+        // P2-a (delta review): the 0.25 steps land exactly ON the ladder snap boundaries
+        // — 4.0 snaps to zoom 4, 4.25 to zoom 8 — so the sweep never samples the OPEN
+        // band (4.0, 4.25), the only regime whose 7th sliver row pushes the demand to
+        // the true worst 99.0 MiB (103.8 MB decimal). Sample just above both snap
+        // boundaries so the measured worst is the true worst, not the 96.0 MiB the
+        // on-boundary samples see.
+        for (s in listOf(4.01f, 8.01f)) {
+            for ((w, h) in viewports) {
+                val demand = maxDemandBytes(w, h, s)
+                if (demand > worstDemand) {
+                    worstDemand = demand
+                    worstScale = s
+                }
+                assertTrue(
+                    "demand $demand B at viewport ${w}x${h} scale $s exceeds the bound $bound",
+                    demand <= bound,
+                )
+            }
+        }
         assertTrue("the sweep must actually exercise the band (worst=$worstDemand at $worstScale)", worstDemand > 0)
+        assertTrue(
+            "the sweep must measure the TRUE worst ≥ 99 MiB (103.8 MB decimal), saw $worstDemand",
+            worstDemand >= 99L * 1024 * 1024,
+        )
     }
 
     @Test
     fun `T1 the client defect band is the worst regime and now fits with headroom`() {
         // The band the client photographed (density 8 at mid zoom) is still the most
         // demanding — but the invariant now holds there (pre-fix it exceeded 64 MiB).
-        val worstInBand = (17..40).map { maxDemandBytes(1236, 2748, it / 4f) }.max()
+        // P2-a: include a sample just above the 4.0 snap boundary — its 7th sliver row
+        // is the true worst (99.0 MiB), which the /4 band samples alone miss (96.0).
+        val worstInBand = (listOf(4.01f) + (17..40).map { it / 4f })
+            .map { maxDemandBytes(1236, 2748, it) }.max()
         assertTrue("band worst $worstInBand must exceed the old 64 MiB bound (the defect)", worstInBand > 64L * 1024 * 1024)
         assertTrue("band worst $worstInBand must fit the new bound", worstInBand <= TileCache.DEFAULT_MAX_BYTES)
     }

@@ -124,17 +124,19 @@ branch.
   the SINGLE geometry owner; `userRect`/`visibleTiles` derive everything from it, so request keys,
   draw keys and provider renders can never disagree), `TileCache.kt:80-92`
   (`DEFAULT_MAX_BYTES = 128 MiB`).
-- **Sizes:** density-8 cell = 128 pt × 8 = **1024² px = 4 MiB** (was 2048² = 16.78 MiB); per-render
+- **Sizes:** density-8 cell = 128 pt × 8 = **1024² px = 4 MiB** (was 2048² px = 16.0 MiB, 16.78 MB decimal); per-render
   transient ≈ 12 MiB instead of ≈ 48 MiB (starves H-C/H1). Provider LRU unchanged at 32 MiB (now
   8 tiles — the comparison report explicitly drops raising it as redundant).
 - **⚠ Deviation from the instructed 96 MiB (documented, machine-checked):** the consolidated
   plan's stated 96 MiB bound is refuted by its own T1 sweep arithmetic. A tile costs its FULL
   page-clipped size even when only a sliver is visible (the H-A overhang): the worst-case visible
-  demand of the largest E2E viewport (1236×2748, scale 4.1–8, fw4 page) is 4 full 128-pt columns ×
-  7 rows ≈ **103.8 MiB > 96** — at 96 MiB the demand invariant would still be violated in the band
+  demand of the largest E2E viewport (1236×2748, scale in the open (4.0, 4.25) snap band, fw4 page)
+  is 4 full 128-pt columns × 7 rows ≈ **99.0 MiB > 96** (the earlier "103.8 MiB" figure was
+  103.8 decimal MB = 99.0 MiB) — at 96 MiB the demand invariant would still be violated in the band
   and the defect would persist. **128 MiB** is the smallest round bound satisfying
-  `Σ costBytes(visible) ≤ bound` for all three E2E viewports at every scale (worst ≈ 104 MiB,
-  post-fix verified 96.0 MiB max in the sweep). The `TileCache.DEFAULT_MAX_BYTES` KDoc carries this
+  `Σ costBytes(visible) ≤ bound` for all three E2E viewports at every scale (worst 99.0 MiB — the
+  sweep now samples just above the 4.0/8.0 snap boundaries and measures exactly that; its
+  on-boundary 0.25 steps saw only 96.0 MiB). The `TileCache.DEFAULT_MAX_BYTES` KDoc carries this
   arithmetic; the E2E plan's V1.3 "cacheBytes ≤ 96 MiB" criterion must be read as "≤ the shipped
   bound" — **flagged for the E2E owner**, not silently changed in the plan.
 - **Tests:** T1 `Fr15DemandSweepTest` (worst-alignment brute-force over scales 0.5→24 × the three
@@ -231,7 +233,7 @@ client's emulator step.)
    constant was changed (128-pt cells, 4 MiB tiles, ladder, ceilings all exactly as ordered).
 4. **T1 is a single-page model** (TileGrid is per-page; the surface cache is shared across pages).
    A neighbouring page contributes at most one partial row more — inside the bound's headroom
-   (worst 104 of 128 MiB).
+   (worst 99 of 128 MiB).
 5. **The pinch-storm/fallback interplay** was tuned so post-cancel attachers receive tiles (epoch
    delivery) instead of nulls — otherwise storms would have spuriously triggered the density-4
    fallback (blurry tiles cached under zoom-8 keys). This is a deliberate design choice inside

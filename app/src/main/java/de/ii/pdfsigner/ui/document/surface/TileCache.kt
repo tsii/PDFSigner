@@ -75,11 +75,13 @@ class TileCache<T>(
      * The consolidated plan's stated 96 MiB is REFUTED by its own T1 demand sweep: with
      * 128-pt cells at density 8 the worst-case page-clipped visible demand of the
      * largest E2E viewport (1236×2748 px, scale 4.1–8 on the fw4 A4 page) is 4 full
-     * columns × 7 rows ≈ 24×4.19 MiB + clipped row ≈ **103.8 MiB > 96** — at that
+     * columns × 7 rows ≈ 24×4.00 MiB + clipped row ≈ **99.0 MiB (= 103.8 MB decimal,
+     * the earlier "103.8 MiB" label was decimal) > 96** — at that
      * geometry the invariant "Σ visible cost ≤ bound" would still be violated and the
      * defect would persist in the band (T1 is the machine check; see
      * reports/FR15_FIX.md §fix 4). 128 MiB is the smallest round bound that satisfies
-     * the invariant for all three E2E viewports at every scale (worst 103.8 MiB) with
+     * the invariant for all three E2E viewports at every scale (worst 99.0 MiB,
+     * measured by the T1 sweep once it samples the 4.0–4.25 snap band) with
      * headroom for a neighbouring page's partial row in the shared cache. The
      * E2E plan's V1.3 "cacheBytes ≤ 96 MiB" criterion must be read as "≤ the shipped
      * bound" (flagged in the FR15_FIX report for the E2E owner).

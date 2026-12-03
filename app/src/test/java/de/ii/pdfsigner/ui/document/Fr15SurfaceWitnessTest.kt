@@ -308,7 +308,7 @@ class Fr15SurfaceWitnessTest {
         // The client's defect scenario, deterministic in-emulator (comparison §5):
         // viewport 1236×2748 over the fw4 A4 page (611.98×791.97 pt), fit scale 2.02,
         // ONE calm pinch to ~4.25 px/pt → density 8. Pre-fix (256-pt cells, 64 MiB) the
-        // visible set there demands ~104 MiB (2 full columns × 3 full rows of 16 MiB
+        // visible set there demands ~100 MiB (2 full columns × 3 full rows of 16 MiB
         // tiles + partials — a tile costs its full page-clipped size even when only a
         // sliver is visible) — eviction is an invariant, a visible tile is ALWAYS
         // missing at quiescence (0xFFE8E8E8 placeholder). Post-fix (128-pt cells,
