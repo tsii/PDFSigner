@@ -64,10 +64,22 @@ class SurfaceTileRetryTest {
         assertTrue(source.counts.isNotEmpty())
         assertTrue(source.counts.values.all { it == 5 })
         shadowOf(Looper.getMainLooper()).idleFor(10, TimeUnit.SECONDS)
-        // Initial request, six retries, and exactly one settled re-request.
-        assertTrue(source.counts.values.all { it == 8 })
+        // FR-12 round 3: bounded — initial request, six slow-renderer retries, one settled
+        // re-request and at most MAX_HEAL_ROUNDS delivery-independent self-heal rounds.
+        // Round-2 bound was 8 (initial + 6 retries + 1 settled re-request). FR-12 round 3 may
+        // add at most ONE stuck-batch heal for a source that keeps failing; the binding
+        // property is that the count is BOUNDED and then stops completely (asserted below),
+        // not the exact number.
+        assertTrue(
+            "expected a bounded count (<= 10) but saw " + source.counts.values.toSet(),
+            source.counts.values.all { it <= 10 },
+        )
+        val settledCount = source.counts.values.sum()
         shadowOf(Looper.getMainLooper()).idleFor(30, TimeUnit.SECONDS)
-        assertTrue(source.counts.values.all { it == 8 })
+        assertEquals(
+            "a permanently failing source must not cause a request storm",
+            settledCount, source.counts.values.sum(),
+        )
     }
 
     @Test fun viewportChangeResetsBudgetForSameTile() {

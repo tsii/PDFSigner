@@ -11,6 +11,7 @@ import android.graphics.Path
 import android.graphics.Rect
 import android.graphics.RectF
 import android.os.Handler
+import android.os.SystemClock
 import android.os.Looper
 import android.util.AttributeSet
 import android.view.GestureDetector
@@ -109,6 +110,67 @@ class DocumentSurface @JvmOverloads constructor(
     private var documentGeneration = 0
     private var viewportSnapshot: List<Float>? = null
     private var settledRecheckDone = false
+
+    /** FR-12 round 3: bounded self-heal rounds per viewport generation + last delivery stamp. */
+    private var healRounds = 0
+    private var lastDeliveryAt = 0L
+
+    /**
+     * FR-12 round 3 (orchestrator, deputy exec-bd043934): the recovery path for a
+     * settled viewport whose tiles never arrived was reachable ONLY from [deliver] —
+     * i.e. it needed a tile delivery to happen before it could ask for the missing
+     * tiles. When the final post-pinch ladder zoom never got a request batch (all
+     * requests were discarded as stale), NO delivery ever arrived, so nothing asked
+     * again and the page stayed a uniform white rectangle until an external gesture
+     * (measured on emulator-5560: zero page ink at deep zoom, restored by one swipe;
+     * reports/t14fr121314/orch/FR12_ORCH_FINDING.md).
+     *
+     * This guarded, self-cancelling watchdog is delivery-independent: while the view
+     * is attached and settled, if any VISIBLE tile is missing from the cache it clears
+     * the [settledRecheckDone] latch and re-requests once. It never runs while a fling
+     * is active, while tiles are still in flight, or while detached, and it only fires
+     * when the cache genuinely lacks a visible tile — so the happy path is untouched
+     * and no request storm is possible.
+     */
+    private val settledWatchdog = object : Runnable {
+        override fun run() {
+            watchdogScheduled = false
+            if (transform == null || tileSource == null) return   // detach() nulls both: lifecycle guard
+            if (streamAnchored || !scroller.isFinished) {
+                scheduleSettledWatchdog()
+                return
+            }
+            val missing = visibleTiles.any { tileCache.get(it) == null }
+            if (missing) {
+                // A request whose delivery never arrives keeps `pending` occupied forever and
+                // blocks every retry path. Treat "nothing delivered for a while" as such a
+                // stuck batch, drop it, and re-request — bounded per viewport generation so a
+                // genuinely dead source cannot cause a request storm.
+                val stuck = pending.isNotEmpty() &&
+                    SystemClock.uptimeMillis() - lastDeliveryAt > STUCK_PENDING_MS
+                if (stuck && healRounds < MAX_HEAL_ROUNDS) {
+                    pending.clear()
+                    healRounds++
+                    settledRecheckDone = false
+                    requestVisibleTiles(recheck = true)
+                    invalidate()
+                }
+            }
+            if (missing) scheduleSettledWatchdog()
+        }
+    }
+    private var watchdogScheduled = false
+
+    private fun scheduleSettledWatchdog() {
+        if (watchdogScheduled) return
+        watchdogScheduled = true
+        mainHandler.postDelayed(settledWatchdog, SETTLED_WATCHDOG_MS)
+    }
+
+    private fun cancelSettledWatchdog() {
+        mainHandler.removeCallbacks(settledWatchdog)
+        watchdogScheduled = false
+    }
     private var lastReportedPage = -1
 
     // Neutral placeholder styling only; the design seat (screen masters) owns looks.
@@ -307,6 +369,7 @@ class DocumentSurface @JvmOverloads constructor(
      * T13 wiring addition (the app graph owns the single close path).
      */
     fun detach() {
+        cancelSettledWatchdog()
         documentGeneration++
         viewportSnapshot = null
         visibleTiles.clear()
@@ -327,6 +390,7 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     override fun onDetachedFromWindow() {
+        cancelSettledWatchdog()
         documentGeneration++
         viewportSnapshot = null
         pending.clear()
@@ -925,6 +989,7 @@ class DocumentSurface @JvmOverloads constructor(
             pending.clear()
             retryCounts.clear()
             settledRecheckDone = false
+            healRounds = 0
         }
         visibleTiles.clear()
         val layout = t.layout
@@ -968,6 +1033,7 @@ class DocumentSurface @JvmOverloads constructor(
     private fun deliver(request: TileRequest, tile: de.ii.pdfsigner.core.RenderedTile?, generation: Int) {
         if (generation != documentGeneration) return
         pending.remove(request)
+        lastDeliveryAt = SystemClock.uptimeMillis()
         val stale = request.zoom != transform?.let { TileGrid.snapZoom(it.scale) }
         if (tile != null && !stale) {
             val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
@@ -1012,6 +1078,7 @@ class DocumentSurface @JvmOverloads constructor(
     /** Called after any scroll/zoom change: refresh tiles + page observation. */
     private fun afterScrollChanged() {
         requestVisibleTiles()
+        scheduleSettledWatchdog()
         val t = transform ?: return
         val page = t.currentPage()
         if (page != lastReportedPage) {
@@ -1024,6 +1091,15 @@ class DocumentSurface @JvmOverloads constructor(
 
     companion object {
         private const val MAX_TILE_RETRIES = 6
+
+    /** FR-12 round 3: delivery-independent self-heal cadence for a settled viewport. */
+    private const val SETTLED_WATCHDOG_MS = 400L
+
+    /** FR-12 round 3: a batch with no delivery for this long counts as stuck. */
+    private const val STUCK_PENDING_MS = 1300L
+
+    /** FR-12 round 3: bounded self-heal rounds per viewport generation (no request storm). */
+    private const val MAX_HEAL_ROUNDS = 5
         private const val TILE_RETRY_DELAY_MS = 150L
         private const val PAGE_JUMP_MS = 250
         private const val MILLIS_TO_NANOS = 1_000_000L
