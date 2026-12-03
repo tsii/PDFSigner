@@ -40,9 +40,16 @@ import org.robolectric.annotation.GraphicsMode
  * - the background inside the band is not tinted, the page being read is never dimmed, the last
  *   page has no peep, and landscape keeps its accepted rendering (G8).
  *
- * Tiles are absent on purpose (NoTiles): page bodies render placeholder grey (#E8E8E8), while
- * the top strip of a page that only peeks in renders bare paper (white) — both are read from
- * the frame itself; every expectation is `round(0.4 × content)` towards the black surface.
+ * Tiles are absent on purpose (NoTiles): every visible part of a page — the current page's body
+ * AND the top strip of a page that only peeks in — renders placeholder grey (#E8E8E8). The strip
+ * is covered since FR-15 post-merge fix 1 (`DocumentSurface.visibleUserRect`, 0559ce7): before
+ * it, the peeking strip's tiles covered a wrong band and the strip stayed bare paper (white) — an
+ * artefact the first version of this witness (pre-rebase `0e6245e` → `e278df7`) mistook for a
+ * property. No content colour is hard-coded any more: the undimmed content of the next page's
+ * strip is read from the frame (the same placeholder pass as the current page's body — pinned by
+ * the band-height test, where the strip lies above the band), and every band expectation is
+ * `round(0.4 × content)` towards the black surface. The master semantics stay literal and
+ * unchanged: 38 dp band, next page at 40 %, landscape unblended (G8).
  * Numbers below are the measured frame of this fixture at fit-width 2.0763 px/pt: page 0 spans
  * rows 0–1748, the 16 pt gap 1750–1781, page 1 from row 1781.5, the band from row 1770.
  */
@@ -154,19 +161,22 @@ class Fr16PeepWitnessTest {
         assertNear("page 1 body undimmed", page0, rgb(bmp, 1730), 1)
         // Inside the band, in the inter-page gap: pure background — the blend never tints it.
         assertNear("band background untouched (row 1760)", black, rgb(bmp, 1760), 0)
-        // The next page's strip: outline (rows 1781–1782) and bare paper (1783–1883) at 40 %.
-        val expectedPaper = IntArray(3) { (255 * FullWidthDimensions.PeekAlpha).roundToInt() }
+        // The next page's strip: outline (rows 1780–1781) and page content (1783–1883) at 40 %.
+        // Its undimmed colour is the current page's body read above: with tiles absent, the strip
+        // is painted by the same placeholder pass (pinned by the band-height test, where the strip
+        // lies ABOVE the band and is measured undimmed).
+        val expectedPaper = IntArray(3) { (page0[it] * FullWidthDimensions.PeekAlpha).roundToInt() }
         val expectedOutline = IntArray(3) { (outline[it] * FullWidthDimensions.PeekAlpha).roundToInt() }
         val paper = rgb(bmp, 1795)
-        assertNear("next page paper at 40 %", expectedPaper, paper, 1)
+        assertNear("next page content at 40 %", expectedPaper, paper, 1)
         assertNear("… down to the last row", expectedPaper, rgb(bmp, viewportH - 1), 1)
         // The next page's top outline (rows 1780–1781, stroke centred on the edge at 1781.3): 40 % too.
         assertNear("next page outline at 40 % (row 1780)", expectedOutline, rgb(bmp, 1780), 3)
         assertNear("next page outline at 40 % (row 1781)", expectedOutline, rgb(bmp, 1781), 3)
-        // Discriminates the alpha: 30 % and 50 % are 25 levels away from 102.
-        assertTrue("not 50 % (${paper.joinToString()})", abs(paper[1] - (255 * 0.5f).roundToInt()) > 10)
-        assertTrue("not 30 %", abs(paper[1] - (255 * 0.3f).roundToInt()) > 10)
-        assertTrue("not undimmed", paper[1] < 200)
+        // Discriminates the alpha: 30 % and 50 % are 23+ levels away from 40 % of the content.
+        assertTrue("not 50 % (${paper.joinToString()})", abs(paper[1] - (page0[1] * 0.5f).roundToInt()) > 10)
+        assertTrue("not 30 %", abs(paper[1] - (page0[1] * 0.3f).roundToInt()) > 10)
+        assertTrue("not undimmed (less than half the content)", paper[1] * 2 < page0[1])
         // The strip begins at the next page's top edge (582.7 dp page + 11.1 dp gap = page-relative
         // 593.8 dp = row 1781.5): INSIDE the 590 dp band — nothing of it is undimmed above the band.
         var firstStripRow = -1
@@ -181,24 +191,31 @@ class Fr16PeepWitnessTest {
     fun `the peep band is exactly 38 dp tall - its top edge is found where the same page content changes from opaque to 40 percent`() {
         val t = surface.surfaceTransform!!
         // Scroll page 2's top edge to row 1740 — above the band (1770) but below the viewport
-        // centre (942), so page 1 is still the current page and page 2's bare paper straddles the
-        // band edge: opaque above it, 40 % inside. (panBy takes a finger delta: negative = up.)
+        // centre (942), so page 1 is still the current page and page 2's content strip straddles
+        // the band edge: opaque above it, 40 % inside. (panBy takes a finger delta: negative = up.)
         val nextTopPx = (t.layout.docRect(1).top - t.scrollY) * t.scale
         t.panBy(0f, -(nextTopPx - 1740f))
         assertEquals(0, t.currentPage())
         val bmp = draw()
-        val white = intArrayOf(255, 255, 255)
-        val dimmed = IntArray(3) { (255 * FullWidthDimensions.PeekAlpha).roundToInt() }
+        // The strip's undimmed content, read from the frame at its first full row below the 1 dp
+        // outline (edge at 1740, half a stroke below it) — with tiles absent the same placeholder
+        // pass as the current page's body, which pins the reference the aligned-stop test uses.
+        val content = rgb(bmp, 1742)
+        assertTrue("precondition: opaque neutral strip, got ${content.joinToString()}", isGrey(content, content[1]))
+        val body = rgb(bmp, 900) // the current page's body in this frame
+        assertTrue("precondition: opaque grey body, got ${body.joinToString()}", isGrey(body, body[1]))
+        assertNear("the strip above the band is the current page's content, undimmed", body, content, 1)
+        val dimmed = IntArray(3) { (content[it] * FullWidthDimensions.PeekAlpha).roundToInt() }
 
-        // Above the band: bare paper; inside: 40 %. Find the boundary row.
+        // Above the band: the strip undimmed; inside: 40 %. Find the boundary row.
         var boundary = -1
-        for (y in 1742 until viewportH) {
-            if (!isGrey(rgb(bmp, y), 255, 2)) { boundary = y; break }
+        for (y in 1743 until viewportH) {
+            if (!isGrey(rgb(bmp, y), content[1], 2)) { boundary = y; break }
         }
         assertEquals("band top row (1884 − 38 dp × 3)", bandTop, boundary)
         assertEquals("band height in px", 114, viewportH - boundary)
         assertEquals("band height in dp", 38f, (viewportH - boundary) / density, 0.01f)
-        assertNear("opaque just above the band", white, rgb(bmp, boundary - 2), 0)
+        assertNear("opaque just above the band", content, rgb(bmp, boundary - 2), 0)
         assertNear("40 % just inside the band", dimmed, rgb(bmp, boundary + 2), 1)
         assertNear("still 40 % at the very bottom", dimmed, rgb(bmp, viewportH - 1), 1)
     }
@@ -235,6 +252,15 @@ class Fr16PeepWitnessTest {
     fun `G8 - landscape keeps its accepted rendering - no peep blend`() {
         assertEquals(android.content.res.Configuration.ORIENTATION_LANDSCAPE, RuntimeEnvironment.getApplication().resources.configuration.orientation)
         val bmp = draw()
-        assertNear("next page paper undimmed in landscape", intArrayOf(255, 255, 255), rgb(bmp, 1795), 0)
+        val body = rgb(bmp, 900) // the current page's body, opaque
+        assertTrue("precondition: opaque grey body, got ${body.joinToString()}", isGrey(body, body[1]))
+        // The next page's strip where the portrait band would dim it: identical to the opaque page
+        // content (no blend at all), and far from the 40 % blend.
+        val strip = rgb(bmp, 1795)
+        assertNear("next page content undimmed in landscape (same as the current page)", body, strip, 0)
+        assertTrue(
+            "and not the 40 % blend (${strip.joinToString()})",
+            abs(strip[1] - (body[1] * FullWidthDimensions.PeekAlpha).roundToInt()) > 50,
+        )
     }
 }
