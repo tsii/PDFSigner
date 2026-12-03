@@ -3,11 +3,11 @@
 | Field | Value |
 |---|---|
 | run_id | fr12-14-form-fields |
-| phase | L0 FR-12 diagnosis (last open lane); masters frozen, L1 FR-13 engine + L2 FR-14 removal COMPLETE |
-| state | WAITING_SUBAGENT |
-| next approved step | L0 lands -> L3 merge (L1+L2 over master-frozen basis) -> L4 serial integration (AppGraph/PdfSignerApp sole writer, reports/FR14_L4_PATCH.md) -> freeze SHA -> full battery + :forms:/:export: gates -> ONE ACC (S08 light/dark + IME, S05-amended, S06 regression) -> ONE T14R (5560, frozen SHA) -> APK + MAIL + smtp_delivery.py -> COMPLETE booking -> push |
+| phase | FROZEN candidate 50a0393 — FR-12/13/14 merged, central battery green; ACC + T14R pending |
+| state | READY_ORCHESTRATOR |
+| next approved step | ACC capture on 5560 from the frozen APK -> ONE ACC board (S08 light/dark + IME, S05-amended, S06 regression) -> ONE T14R on 5560 -> APK pin + MAIL + smtp_delivery.py -> COMPLETE booking -> push |
 | wake armed | watchdog task-h8qzj4 (*/10, GPT 6.1 Terra seat) |
-| recorded_at | 2026-12-03T00:41:00Z (source: clock, date -u) |
+| recorded_at | 2026-12-03T01:00:00Z (source: clock, date -u) |
 | evidence | main = `acca289` (model switch booked; masters beae7e9, L1 2b6b95d, L2 8a1639d on their lanes); plans: reports/DESIGN_FORM_FIELDS.md, reports/UX_FORM_FIELDS.md, docs/WALLCLOCK.md (exec-9833d113), reports/FR13_ENGINE.md, reports/FR14_LANE.md, reports/FR14_L4_PATCH.md |
 
 ## State log
