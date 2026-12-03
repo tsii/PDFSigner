@@ -20,6 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
@@ -35,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import de.ii.pdfsigner.ui.R
+import de.ii.pdfsigner.ui.theme.FullWidthDimensions
 import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
 import de.ii.pdfsigner.ui.theme.PdfSignerShape
 import de.ii.pdfsigner.ui.theme.PdfSignerTheme
@@ -73,15 +76,13 @@ object SampleData {
 val LocalPageAnnotationVisible = staticCompositionLocalOf { true }
 
 /**
- * PDF page frame of the masters (x 36, y 140, 340×480, rx 4, `page` fill, 1 dp
+ * PDF page frame of the pre-FR-16 masters (x 36, y 140, 340×480, rx 4, `page` fill, 1 dp
  * `outlineVariant`) with the "PDF page" label on its top edge and three text-line
- * placeholder bars. Page content is a placeholder: the tiled PDF surface (T3) will
- * render into [content]'s place; page-relative offsets match the masters
- * (field at (34, 160) on S02, (24, 160) on S05; frames at (54, 160) on S04b/S06).
- *
- * Landscape (DR-11): [width]/[height] take the accepted landscape masters' window
- * sizes (S02: 620×268 at (24,104); S03/S04b: 520×268) — the portrait defaults stay
- * the accepted masters' 340×480.
+ * placeholder bars. Still the landscape window frame (DR-11: [width]/[height] take the accepted
+ * landscape masters' window sizes — S02: 620×268 at (24,104); S03/S04b: 520×268). The portrait
+ * document screens use [FullWidthPlaceholderPage] since FR-16. Page content is a placeholder:
+ * page-relative offsets match the masters (field at (24, 160) on S05; frames at (54, 160) on
+ * S04b/S06).
  */
 @Composable
 fun PlaceholderPage(
@@ -125,16 +126,95 @@ private fun PlaceholderLine(width: Dp) {
     Box(Modifier.size(width, 8.dp).background(MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(4.dp)))
 }
 
-/** S02 page content: one filled text field ("Jane Appleseed") and one checked checkbox. */
+/** S02 page content (FR-16 full-width master): the filled "Jane Appleseed" chip at page (48, 264)
+ * 218×44 and the checked checkbox at (48, 337) (`<rect x='48' y='352'>` / `<rect x='48' y='425'>`
+ * − page origin (0, 88)). */
 @Composable
 fun SampleDocumentPageContent() {
     PlaceholderField(
         text = SampleData.JaneAppleseed,
         modifier = Modifier
-            .offset(34.dp, 160.dp) // S02 <rect x='70' y='300'> − page (36, 140)
-            .size(180.dp, 36.dp),
+            .offset(48.dp, 264.dp)
+            .size(218.dp, 44.dp),
     )
-    PlaceholderCheckbox(Modifier.offset(34.dp, 220.dp)) // S02 <rect x='70' y='360'>
+    PlaceholderCheckbox(Modifier.offset(48.dp, 337.dp))
+}
+
+/**
+ * FR-16 full-bleed page window (DESIGN_FR16 §4.2; frozen masters S02_fullwidth). Fills its
+ * parent — the scaffold's page window, 412×628 on the master frame (viewport y 80–716 minus the
+ * 8 dp breathing gap the scaffold draws above it): a 2 dp drop shadow under the page card, the
+ * page card full width × 582 (rx 0, `page` fill, 1 dp `outlineVariant` — separation comes from
+ * the outline + shadow, not from margins), the master's text-line bars at x 24 (8 dp annotation
+ * keep-out + 16 dp page padding), [content], and the 46 dp next-page peep (master: 38 dp of the
+ * following page at page y 590, 40 % opacity, one text bar). Clipped to the window so a shorter
+ * window never leaks card art into the dock.
+ */
+@Composable
+fun FullWidthPlaceholderPage(
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit = {},
+) {
+    val colors = MaterialTheme.colorScheme
+    val palette = PdfSignerTheme.palette
+    Box(modifier.fillMaxSize().clipToBounds()) {
+        // Master <rect x='0' y='90' width='412' height='582' fill='#000000' opacity='0.18'>.
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(FullWidthDimensions.PageHeight)
+                .offset(y = FullWidthDimensions.PageShadowOffset)
+                .background(Color.Black.copy(alpha = palette.pageShadowAlpha)),
+        )
+        // Master <rect x='0' y='88' width='412' height='582' fill='#FFFFFF' stroke='#CAC4D0'>.
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(FullWidthDimensions.PageHeight)
+                .background(palette.page)
+                .border(FullWidthDimensions.PageOutline, colors.outlineVariant),
+        ) {
+            Column(Modifier.offset(x = FullWidthDimensions.PagePlaceholderInset)) {
+                Spacer(Modifier.height(29.dp)) // <rect x='24' y='117'> − page 88
+                PlaceholderLine(354.dp)
+                Spacer(Modifier.height(11.dp))
+                PlaceholderLine(315.dp)
+                Spacer(Modifier.height(12.dp))
+                PlaceholderLine(334.dp)
+                Spacer(Modifier.height(306.dp)) // <rect x='24' y='470'>
+                PlaceholderLine(354.dp)
+                Spacer(Modifier.height(8.dp))
+                PlaceholderLine(315.dp)
+                Spacer(Modifier.height(8.dp))
+                PlaceholderLine(334.dp)
+                Spacer(Modifier.height(70.dp)) // <rect x='24' y='580'>
+                PlaceholderLine(354.dp)
+                Spacer(Modifier.height(8.dp))
+                PlaceholderLine(280.dp)
+                Spacer(Modifier.height(8.dp))
+                PlaceholderLine(320.dp)
+            }
+            content()
+        }
+        // Master <g opacity='0.4'><rect x='0' y='678' width='412' height='38'> … </g> (the peep).
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(FullWidthDimensions.PeekHeight)
+                .offset(y = FullWidthDimensions.PeekTop)
+                .alpha(FullWidthDimensions.PeekAlpha)
+                .background(palette.page)
+                .border(FullWidthDimensions.PageOutline, colors.outlineVariant),
+        ) {
+            Box(
+                Modifier
+                    .padding(start = FullWidthDimensions.PagePlaceholderInset)
+                    .offset(y = 10.dp), // <rect x='24' y='688'>
+            ) {
+                PlaceholderLine(300.dp)
+            }
+        }
+    }
 }
 
 /** S05 page content: the "Apt 5" field being edited. */

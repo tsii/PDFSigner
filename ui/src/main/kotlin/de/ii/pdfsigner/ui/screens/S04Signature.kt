@@ -86,7 +86,7 @@ fun SignatureCaptureScreen(
     DocumentScreenScaffold(
         fileName = fileName,
         chrome = PdfSignerTopBarChrome.BackOverflow,
-        showBand = false,
+        landscapePageIndicator = false,
         page = page,
         pageCount = pageCount,
         onBack = onBack,
@@ -95,6 +95,8 @@ fun SignatureCaptureScreen(
             when (item) {
                 OverflowMenuItem.OpenPdf -> onOpenPdf()
                 OverflowMenuItem.ExportShare -> onExportShare()
+                // FR-16: "Go to page…" is offered on S02 only (this screen keeps the classic menu).
+                OverflowMenuItem.GoToPage -> Unit
                 OverflowMenuItem.About -> onAbout()
             }
         },
@@ -155,7 +157,7 @@ fun SignatureCaptureScreen(
 /**
  * S04b — Placed-signature state. Matching state: dashed placement frame (x 90–290,
  * y 300–380) with four corner handles on the page, sheet with "Drag to move…",
- * Delete / Done; back + share + overflow, "Page 3 of 12" band, NO bottom bar and
+ * Delete / Done; back + share + overflow, the "Page 3 of 12" subtitle, NO bottom bar and
  * NO scrim (the signature stays directly draggable). Sheet top 640 (276 dp).
  */
 @Composable
@@ -173,7 +175,6 @@ fun SignaturePlacementScreen(
     fileName: String = SampleData.ContractPdf,
     page: Int = SampleData.SamplePage,
     pageCount: Int = SampleData.SamplePageCount,
-    onBandClick: (() -> Unit)? = null,
     /** T13 wiring: the real document surface (default = plain placeholder page). */
     pageContent: @Composable BoxScope.() -> Unit = {},
     /**
@@ -189,7 +190,6 @@ fun SignaturePlacementScreen(
     DocumentScreenScaffold(
         fileName = fileName,
         chrome = PdfSignerTopBarChrome.BackShareOverflow,
-        showBand = true,
         page = page,
         pageCount = pageCount,
         onBack = onBack,
@@ -198,11 +198,12 @@ fun SignaturePlacementScreen(
             when (item) {
                 OverflowMenuItem.OpenPdf -> onOpenPdf()
                 OverflowMenuItem.ExportShare -> onExportShare()
+                // FR-16: "Go to page…" is offered on S02 only (this screen keeps the classic menu).
+                OverflowMenuItem.GoToPage -> Unit
                 OverflowMenuItem.About -> onAbout()
             }
         },
         modifier = modifier,
-        onBandClick = onBandClick,
         landscapePageWidth = LandscapeDimensions.SheetPageWidth,
         pageContent = pageContent,
         pageOverlay = {

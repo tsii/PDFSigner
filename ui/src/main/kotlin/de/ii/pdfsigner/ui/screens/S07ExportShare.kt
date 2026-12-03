@@ -10,7 +10,7 @@ import de.ii.pdfsigner.ui.placeholder.SampleData
 
 /**
  * S07 — Export / share dialog. Matching state: document open (page 3) with the
- * dialog: top bar with back + overflow (NO share action), "Page 3 of 12" band dimmed
+ * dialog: top bar with back + overflow (NO share action), the "Page 3 of 12" subtitle dimmed
  * under the full-viewport scrim, NO bottom bar (plain surface below the dialog);
  * "Flattened final PDF" selected, file name `contract-signed.pdf` with the trailing
  * edit icon, Cancel / Save / Share... (OW-92: the save-to-SAF entry slots into the
@@ -34,14 +34,12 @@ fun ExportShareScreen(
     mode: ExportMode = ExportMode.Flattened,
     exportFileName: String = SampleData.SignedPdf,
     onDismissRequest: (() -> Unit)? = onCancel,
-    onBandClick: (() -> Unit)? = null,
     /** T13 wiring: the real document surface behind the scrim (default = sample page). */
     pageContent: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {},
 ) {
     DocumentScreenScaffold(
         fileName = fileName,
         chrome = PdfSignerTopBarChrome.BackOverflow,
-        showBand = true,
         page = page,
         pageCount = pageCount,
         onBack = onBack,
@@ -50,11 +48,12 @@ fun ExportShareScreen(
             when (item) {
                 OverflowMenuItem.OpenPdf -> onOpenPdf()
                 OverflowMenuItem.ExportShare -> onExportShare()
+                // FR-16: "Go to page…" is offered on S02 only (this screen keeps the classic menu).
+                OverflowMenuItem.GoToPage -> Unit
                 OverflowMenuItem.About -> onAbout()
             }
         },
         modifier = modifier,
-        onBandClick = onBandClick,
         pageContent = pageContent,
         overlay = {
             ExportShareDialog(

@@ -56,13 +56,14 @@ val PdfSignerScrimColor: Color = Color.Black.copy(alpha = 0.32f)
 val InkBlue: Color = Color(0xFF1D4ED8)
 
 /**
- * Content colours that are not Material roles: the PDF page surface and the ink
- * colour. Page: `#FFFFFF` light / `#2B2930` dark (S02 page frame fill).
+ * Content colours that are not Material roles: the PDF page surface, the ink colour and the
+ * page card's drop-shadow alpha (FR-16: 0.18 light / 0.45 dark, DESIGN_FR16 §4.2). Page:
+ * `#FFFFFF` light / `#2B2930` dark (S02 page frame fill).
  */
 @Immutable
-data class PdfSignerPalette(val page: Color, val ink: Color)
+data class PdfSignerPalette(val page: Color, val ink: Color, val pageShadowAlpha: Float = 0.18f)
 
 val PdfSignerLightPalette = PdfSignerPalette(page = Color(0xFFFFFFFF), ink = InkBlue)
-val PdfSignerDarkPalette = PdfSignerPalette(page = Color(0xFF2B2930), ink = InkBlue)
+val PdfSignerDarkPalette = PdfSignerPalette(page = Color(0xFF2B2930), ink = InkBlue, pageShadowAlpha = 0.45f)
 
 val LocalPdfSignerPalette = staticCompositionLocalOf { PdfSignerLightPalette }

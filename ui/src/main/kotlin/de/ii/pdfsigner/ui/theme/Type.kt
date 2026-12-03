@@ -70,3 +70,20 @@ val Typography.tiny: TextStyle get() = labelSmall
 
 /** Selected pill label: 14 sp medium (S02 "Pen" font-weight='500'). */
 val Typography.pillSelected: TextStyle get() = titleSmall.copy(fontWeight = FontWeight.Medium)
+
+/**
+ * FR-16 merged top bar (DESIGN_FR16 §4.1): filename 16 sp `onSurface` (baseline y 52) over
+ * "Page 3 of 12" 12 sp `onSurfaceVariant` (baseline y 70). The line boxes are NOT trimmed
+ * (unlike [masterStyle]) so the two-line block stacks at fixed 24 + 16 dp and its baselines land
+ * on the master's — see [FullWidthDimensions.TitleBlockTop].
+ */
+val Typography.topBarTitle: TextStyle
+    get() = masterStyle(size = 16, lineHeight = 24).copy(
+        lineHeightStyle = LineHeightStyle(alignment = LineHeightStyle.Alignment.Center, trim = LineHeightStyle.Trim.None),
+    )
+
+/** FR-16 top-bar subtitle: 12 sp, 16 dp untrimmed line box. */
+val Typography.topBarSubtitle: TextStyle
+    get() = masterStyle(size = 12, lineHeight = 16).copy(
+        lineHeightStyle = LineHeightStyle(alignment = LineHeightStyle.Alignment.Center, trim = LineHeightStyle.Trim.None),
+    )

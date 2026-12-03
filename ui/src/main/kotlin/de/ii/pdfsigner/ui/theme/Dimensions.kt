@@ -217,6 +217,123 @@ object PdfSignerDimensions {
 }
 
 /**
+ * FR-16 full-width geometry (reports/DESIGN_FR16.md §4 — the binding pixel tables — and the
+ * frozen masters `docs/design/S02_fullwidth_{light,dark}.svg`, 412×916 frame). Every constant
+ * cites the SVG element it was taken from. The portrait DOCUMENT screens all share this
+ * geometry through [de.ii.pdfsigner.ui.screens.DocumentScreenScaffold]: the page must not move
+ * or rescale between Browse and the sheet modes (G3/G4 — the tapped widget stays under the
+ * S05/S06/S08 auto-pan and ghost). The S03–S08 sheets and dialogs keep their own masters'
+ * geometry ([PdfSignerDimensions]) and simply sit over the taller window (G5).
+ *
+ * Ledger (DESIGN_FR16 §4.4): 24 status + 56 bar + 8 gap + 582 page + 46 peep + 176 dock +
+ * 24 gesture inset = 916; page 0 + 412 + 0 = 412.
+ */
+object FullWidthDimensions {
+    // ---- Status band + merged top bar: <rect x='0' y='0' width='412' height='80'> (fill behind the status bar) ----
+    /** The bar proper y 24–80 (h 56); its `surfaceContainerLow` fill runs edge-to-edge from y 0. */
+    val TopBarHeight = 56.dp
+
+    /** Status scrim: black 40 % → 0 over the status band (master `<linearGradient id='scrim'>`). */
+    val StatusScrimAlpha = 0.4f
+
+    /** Icon targets y 28–76 (<rect x='8' y='28' width='48' height='48'>): 4 dp below the bar top. */
+    val TopBarIconTargetTop = 4.dp
+
+    /** Title block x 64 (<text x='64'>): 8 dp after the 48 dp back target. */
+    val TitleInset = 64.dp
+
+    /** Title max width 232 (64 → 296): 8 dp clear of the share target at x 304. */
+    val TitleMaxWidth = 232.dp
+
+    /**
+     * Title block top inside the 56 dp bar: the 16 sp line (24 dp box) gets its baseline at
+     * 10.5 + 17.5 ≈ 28 (master y 52), the 12 sp line (16 dp box) at 10.5 + 36 ≈ 46.5 (master y 70).
+     */
+    val TitleBlockTop = 10.dp
+
+    /** Two-line block height 24 + 16 (titleLarge / labelMedium line boxes, untrimmed). */
+    val TitleBlockHeight = 40.dp
+
+    // ---- Page viewport + page: viewport y 80–716, page <rect x='0' y='88' width='412' height='582'> ----
+    /** Breathing gap under the bar (viewport y 80, page top y 88): `surface` background. */
+    val PageTopGap = 8.dp
+
+    /** Page viewport y 80–716 (h 636) = 8 + 582 + 46. */
+    val PageWindowHeight = 636.dp
+
+    /** The page card: full bleed x 0–412, h 582 (A4 at 412 dp width = 412 / 0.7083 rounded). */
+    val PageHeight = 582.dp
+
+    /** 46 dp next-page peep (670–716). */
+    val PagePeekHeight = 46.dp
+
+    /** 1 dp `outlineVariant` page outline (<rect x='0' y='88' … stroke='#CAC4D0'>); corner radius 0. */
+    val PageOutline = 1.dp
+
+    /** 2 dp drop shadow (<rect x='0' y='90' … fill='#000000' opacity='0.18'>; dark 0.45). */
+    val PageShadowOffset = 2.dp
+    const val PageShadowAlphaLight = 0.18f
+    const val PageShadowAlphaDark = 0.45f
+
+    /** Master peep art: 38 dp page at y 678 (page-relative 590), 40 % opacity, one text bar at y 688. */
+    val PeekTop = 590.dp
+    val PeekHeight = 38.dp
+    const val PeekAlpha = 0.4f
+
+    /** Text-line bars start at x 24 (<rect x='24' y='117' …>): the 8 dp annotation keep-out plus page padding. */
+    val PagePlaceholderInset = 24.dp
+
+    // ---- Bottom dock: <rect x='0' y='716' width='412' height='176'> + 1 dp divider at y 716 ----
+    val DockHeight = 176.dp
+    val DockDividerHeight = 1.dp
+
+    /** Rows y 724 / 780 / 836: 8 dp below the divider, 8 dp between rows, each 48 dp tall. */
+    val DockRowTop = 8.dp
+    val DockRowGap = 8.dp
+    val DockRowHeight = 48.dp
+
+    /** Row 1 — zoom: prev x 8, next x 64, track x 120–316 (196), label x 324–388, end inset 24. */
+    val DockEdgeInset = 8.dp
+    val DockActionGap = 8.dp
+    val ZoomTrackStart = 120.dp
+    val ZoomTrackWidth = 196.dp
+    val ZoomLabelStart = 324.dp
+    val ZoomLabelWidth = 64.dp
+    val DockEndInset = 24.dp
+
+    /** Row 2 — go-to: "Go to page:" x 24, field x 132 w 56 (hidden by default), "Go" x 196 w 64 (hidden), "of N" x 268. */
+    val GoToLabelInset = 24.dp
+    val JumpFieldStart = 132.dp
+    val JumpFieldWidth = 56.dp
+    val JumpFieldGap = 8.dp
+    val JumpButtonStart = 196.dp
+    val JumpButtonWidth = 64.dp
+    val JumpButtonGap = 8.dp
+    val JumpSuffixStart = 268.dp
+
+    /** Row 3 — pills y 836–884: x 16–137 / 145–266 / 274–396, 8 dp gaps, 16 dp outer margins. */
+    val PillsInset = 16.dp
+    val PillsGap = 8.dp
+
+    /** Every default-surface control is ≥ 48 dp in each dimension (UX_FR16 A1; no 44 dp exception). */
+    val MinTouchTarget = 48.dp
+
+    /**
+     * Transient zoom-% chip (UX_FR16 Z5/A3): display-only, centred-top over the viewport, 40 dp
+     * pill (the master's transient-pill idiom: w 120, h 40, rx 20, 13 sp, elevation 3), shown 1.5 s.
+     */
+    val ZoomChipWidth = 120.dp
+    val ZoomChipHeight = 40.dp
+    val ZoomChipTop = 16.dp
+    const val ZoomChipDurationMs = 1_500L
+
+    /** Transient chrome hide (UX_FR16 C2/C3/A5): > 100 ms two-pointer gesture hides; 200 ms + 250 ms fade back. */
+    const val ChromeHideGestureMs = 100L
+    const val ChromeReturnDelayMs = 200L
+    const val ChromeFadeMs = 250
+}
+
+/**
  * Landscape geometry (DR-11, accepted master set `docs/design/S02/S03/S04b_landscape_{light,dark}.svg`,
  * 916×412 viewport; rationale floors in `docs/design/R1_MASTERS_RATIONALE.md`:
  * document ≥55% width, controls ≤40%, touch targets ≥44 dp, pills 48 dp).

@@ -1,10 +1,10 @@
 package de.ii.pdfsigner.ui.chrome
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -14,85 +14,112 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import de.ii.pdfsigner.ui.R
+import de.ii.pdfsigner.ui.theme.FullWidthDimensions
 import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
 import de.ii.pdfsigner.ui.theme.PdfSignerShape
 import de.ii.pdfsigner.ui.theme.body
+import de.ii.pdfsigner.ui.theme.caption
 import de.ii.pdfsigner.ui.theme.fieldText
 import de.ii.pdfsigner.ui.theme.pillSelected
 
-/** Segmented tools of the S02 bottom bar: Pen / Text / Sign (Pen selected in the master). */
+/** Segmented tools of the S02 dock: Pen / Text / Sign (Pen selected in the master). */
 enum class DocumentTool(val labelRes: Int) {
     Pen(R.string.ps_tool_pen),
     Text(R.string.ps_tool_text),
     Sign(R.string.ps_tool_sign),
 }
 
-/** Glyph offsets of the S02 pager arrows inside their 48 dp targets (master quirk, see reports/T13a.md). */
+/** Glyph offsets of the pager arrows inside their 48 dp targets (master quirk, see reports/T13a.md). */
 private val PagerGlyphOffset = DpOffset((-6).dp, (-6).dp)
 
 /**
- * S02 bottom bar (y 636–892, 256 dp, `surfaceContainerLow`): pager row (prev /
- * slider / next), page-jump row ("Go to page:" + 56 dp outlined field + filled
- * "Go"), and the three equal Pen/Text/Sign segmented pills. S02 ONLY — no other
- * master draws it. The bar ends 24 dp above the viewport bottom (gesture inset).
+ * Control range of the dock slider in percent of fit-width (master labels "100 %" … "400 %").
+ * This is the slider's range, NOT the surface's zoom ceiling (owned by lane L1 / FR-15 — scope
+ * guard): a pinch may exceed 400 % until that ceiling lands; the thumb then rests at the right
+ * end while the label shows the true percent.
+ */
+val ZoomPercentRange: ClosedFloatingPointRange<Float> = 100f..400f
+
+/**
+ * FR-16 bottom dock (DESIGN_FR16 §4.3; frozen masters S02_fullwidth): y 716–892 (176 dp,
+ * `surfaceContainerLow` over a 1 dp `outlineVariant` divider) — three 48 dp rows 8 dp apart:
+ * the zoom row (prev / next page chevrons, the zoom slider x 120–316, the zoom label x 324),
+ * the "Go to page: N of M" label row and the Pen / Text / Sign pills (x 16–396, 8 dp gaps).
+ * The annotation tools stay one tap away (no control moved into menus); the page-jump INPUT
+ * left the default surface (UX_FR16 P2, wallclock de-scope exec-f64f93d2): the label row
+ * opens the jump dialog on tap and long-press, the overflow offers "Go to page…".
+ * The dock ends 24 dp above the viewport bottom (gesture inset) — the scaffold pads it.
  */
 @Composable
 fun DocumentBottomBar(
     page: Int,
     pageCount: Int,
-    jumpInput: String,
-    onJumpInputChange: (String) -> Unit,
-    onJump: () -> Unit,
+    zoomPercent: Int,
+    onZoomPercentChange: (Int) -> Unit,
     selectedTool: DocumentTool?,
     onToolSelect: (DocumentTool) -> Unit,
     onPageChange: (Int) -> Unit,
+    onGoToPage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
         modifier
             .fillMaxWidth()
-            .height(PdfSignerDimensions.BottomBarHeight)
+            .height(FullWidthDimensions.DockHeight)
             .background(MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        Spacer(Modifier.height(PdfSignerDimensions.BottomBarTopInset))
-        PagerRow(page = page, pageCount = pageCount, onPageChange = onPageChange)
-        Spacer(Modifier.height(PdfSignerDimensions.BottomBarJumpRowTop))
-        PageJumpRow(jumpInput = jumpInput, onJumpInputChange = onJumpInputChange, onJump = onJump)
-        Spacer(Modifier.height(PdfSignerDimensions.BottomBarPillsTop))
+        // 1 dp divider at y 716 (master <rect x='0' y='716' width='412' height='1'>).
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(FullWidthDimensions.DockDividerHeight)
+                .background(MaterialTheme.colorScheme.outlineVariant),
+        )
+        Spacer(Modifier.height(FullWidthDimensions.DockRowTop - FullWidthDimensions.DockDividerHeight))
+        ZoomRow(page = page, pageCount = pageCount, zoomPercent = zoomPercent, onZoomPercentChange = onZoomPercentChange, onPageChange = onPageChange)
+        Spacer(Modifier.height(FullWidthDimensions.DockRowGap))
+        PageLabelRow(page = page, pageCount = pageCount, onGoToPage = onGoToPage)
+        Spacer(Modifier.height(FullWidthDimensions.DockRowGap))
         ToolPills(selected = selectedTool, onSelect = onToolSelect)
     }
 }
 
-/** Prev / slider / next: targets x 24–72 and 340–388, track x 88–324, thumb at page/pageCount. */
+/**
+ * Row 1 — zoom: prev target x 8, next x 64 (48 dp each, 8 dp apart), the slider track x 120–316
+ * (the thumb centre maps linearly over the track; 100 % = fit-width at the left end, 400 % at
+ * the right), the zoom label "100 %" 13 sp `onSurface` at x 324, 24 dp end inset. The slider
+ * fills the row height so its touch target is the full 48 dp (A1).
+ */
 @Composable
-fun PagerRow(
+fun ZoomRow(
     page: Int,
     pageCount: Int,
+    zoomPercent: Int,
+    onZoomPercentChange: (Int) -> Unit,
     onPageChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val range = 0f..pageCount.toFloat().coerceAtLeast(1f)
+    val colors = MaterialTheme.colorScheme
     Row(
         modifier
             .fillMaxWidth()
-            .height(PdfSignerDimensions.TopBarIconTarget)
-            .padding(horizontal = PdfSignerDimensions.BottomBarHorizontalInset),
+            .height(FullWidthDimensions.DockRowHeight)
+            .padding(start = FullWidthDimensions.DockEdgeInset),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PdfSignerIconButton(
@@ -102,14 +129,7 @@ fun PagerRow(
             enabled = page > 1,
             glyphOffset = PagerGlyphOffset,
         )
-        Spacer(Modifier.width(PdfSignerDimensions.BottomBarPagerGap))
-        PdfSignerSlider(
-            value = page.toFloat(),
-            onValueChange = { onPageChange(range.snapToInt(it).coerceIn(1, pageCount)) },
-            valueRange = range,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.width(PdfSignerDimensions.BottomBarPagerGap))
+        Spacer(Modifier.width(FullWidthDimensions.DockActionGap))
         PdfSignerIconButton(
             icon = PdfSignerIcons.PagerNext,
             contentDescription = stringResource(R.string.ps_action_next_page),
@@ -117,59 +137,88 @@ fun PagerRow(
             enabled = page < pageCount,
             glyphOffset = PagerGlyphOffset,
         )
+        Spacer(Modifier.width(FullWidthDimensions.DockActionGap))
+        PdfSignerSlider(
+            value = zoomPercent.toFloat().coerceIn(ZoomPercentRange),
+            onValueChange = { onZoomPercentChange(it.roundToIntCoerced()) },
+            valueRange = ZoomPercentRange,
+            // A1: the slider's own box is 20 dp (thumb) — fill the 48 dp row for the touch target.
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
+        )
+        Spacer(Modifier.width(FullWidthDimensions.DockActionGap))
+        Text(
+            text = stringResource(R.string.ps_zoom_percent, zoomPercent),
+            style = MaterialTheme.typography.caption,
+            color = colors.onSurface,
+            maxLines = 1,
+            modifier = Modifier.width(FullWidthDimensions.ZoomLabelWidth),
+        )
+        Spacer(Modifier.width(FullWidthDimensions.DockEndInset))
     }
 }
 
+private fun Float.roundToIntCoerced(): Int = ZoomPercentRange.snapToInt(this)
+
 /**
- * "Go to page:" at x 88 (track start); field 56×48 and "Go" 64×48, 8 dp apart, ending at the
- * slider track end (x 324 = 412 − 88) — not right-aligned to the 24 dp edge inset (ACC T13a F3).
+ * Row 2 — "Go to page:" (x 24, 14 sp `onSurface`), the current page 15 sp centred in the hidden
+ * field's slot (x 132–188), "of N" 14 sp `onSurfaceVariant` right after it. The master draws the
+ * 56×48 outlined field + the 64×48 "Go" pill here; per the FR-16 de-scope the input is hidden by
+ * default and the whole 48 dp row is the jump affordance: tap or long-press opens the same
+ * dialog as the overflow's "Go to page…" (P2). The label is the page-change announcement for
+ * TalkBack (A2 — polite live region).
  */
 @Composable
-fun PageJumpRow(
-    jumpInput: String,
-    onJumpInputChange: (String) -> Unit,
-    onJump: () -> Unit,
+fun PageLabelRow(
+    page: Int,
+    pageCount: Int,
+    onGoToPage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = MaterialTheme.colorScheme
+    val openLabel = stringResource(R.string.ps_dialog_go_to_page_title)
     Row(
         modifier
             .fillMaxWidth()
-            .height(PdfSignerDimensions.ButtonHeight)
-            .padding(start = PdfSignerDimensions.BottomBarPageJumpStart, end = PdfSignerDimensions.BottomBarPageJumpEndInset),
+            .height(FullWidthDimensions.DockRowHeight)
+            .combinedClickable(
+                role = Role.Button,
+                onClickLabel = openLabel,
+                onLongClickLabel = openLabel,
+                onLongClick = onGoToPage,
+                onClick = onGoToPage,
+            )
+            .semantics { liveRegion = LiveRegionMode.Polite }
+            .padding(start = FullWidthDimensions.GoToLabelInset),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        Box(Modifier.width(FullWidthDimensions.JumpFieldStart - FullWidthDimensions.GoToLabelInset)) {
+            Text(
+                text = stringResource(R.string.ps_go_to_page),
+                style = MaterialTheme.typography.body,
+                color = colors.onSurface,
+                maxLines = 1,
+            )
+        }
+        Box(Modifier.width(FullWidthDimensions.JumpFieldWidth), contentAlignment = Alignment.Center) {
+            Text(text = page.toString(), style = MaterialTheme.typography.fieldText, color = colors.onSurface, maxLines = 1)
+        }
+        Spacer(Modifier.width(FullWidthDimensions.JumpFieldGap))
         Text(
-            text = stringResource(R.string.ps_go_to_page),
+            text = stringResource(R.string.ps_pages_of, pageCount),
             style = MaterialTheme.typography.body,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Spacer(Modifier.weight(1f))
-        PdfSignerTextField(
-            value = jumpInput,
-            onValueChange = onJumpInputChange,
-            modifier = Modifier.width(PdfSignerDimensions.PageJumpFieldWidth),
-            fill = Color.Transparent,
-            borderColor = MaterialTheme.colorScheme.outline,
-            textStyle = MaterialTheme.typography.fieldText,
-            contentPadding = PaddingValues(0.dp),
-            textAlign = TextAlign.Center,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            imeAction = ImeAction.Go,
-        )
-        Spacer(Modifier.width(PdfSignerDimensions.PageJumpGap))
-        PdfSignerButton(
-            text = stringResource(R.string.ps_action_go),
-            onClick = onJump,
-            modifier = Modifier.width(PdfSignerDimensions.PageJumpButtonWidth),
+            color = colors.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
 
 /**
- * Three 48 dp pills 12 dp apart: x 36–140 / 152–256 / 268–372 on the master (104 dp each, start
- * inset 36, end inset 40 — not symmetric; ACC T13a F8). Equal shares of the remaining width on
- * other viewports. Selected = primaryContainer/onPrimaryContainer 14 sp medium; others
- * surfaceContainerHighest/onSurface.
+ * Row 3 — three 48 dp pills 8 dp apart, 16 dp outer margins (x 16–137 / 145–266 / 274–396 on the
+ * master: 121 / 121 / 122 — equal shares of the remaining width on other viewports). Selected =
+ * primaryContainer / onPrimaryContainer 14 sp medium; others surfaceContainerHighest / onSurface.
  */
 @Composable
 fun ToolPills(
@@ -181,10 +230,10 @@ fun ToolPills(
     Row(
         modifier
             .fillMaxWidth()
-            .height(PdfSignerDimensions.ButtonHeight)
-            .padding(start = PdfSignerDimensions.BottomBarPillsInset, end = PdfSignerDimensions.BottomBarPillsEndInset)
+            .height(FullWidthDimensions.DockRowHeight)
+            .padding(horizontal = FullWidthDimensions.PillsInset)
             .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(PdfSignerDimensions.BottomBarPillsGap),
+        horizontalArrangement = Arrangement.spacedBy(FullWidthDimensions.PillsGap),
     ) {
         DocumentTool.entries.forEach { tool ->
             val isSelected = tool == selected
