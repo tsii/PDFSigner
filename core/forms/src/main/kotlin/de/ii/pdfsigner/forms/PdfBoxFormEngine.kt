@@ -1,5 +1,7 @@
 package de.ii.pdfsigner.forms
 
+import com.tom_roush.pdfbox.cos.COSInteger
+import com.tom_roush.pdfbox.cos.COSStream
 import com.tom_roush.pdfbox.cos.COSArray
 import com.tom_roush.pdfbox.cos.COSDictionary
 import com.tom_roush.pdfbox.cos.COSName
@@ -32,6 +34,9 @@ import de.ii.pdfsigner.font.Stage1Outcome
 import de.ii.pdfsigner.font.ThreeStageFontResolver
 import de.ii.pdfsigner.pdfbox.PdfBoxDocument
 import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import kotlin.math.round
+import kotlin.math.roundToInt
 
 /**
  * The AcroForm field engine (duty D-F2-fields + D-F2-sigfield) on the adopted
@@ -53,6 +58,11 @@ import java.io.ByteArrayInputStream
  *    [de.ii.pdfsigner.core.DocState.fieldValues] map to the PDDocument — the T9
  *    exporter consumes exactly this (reports/T9R.md feed-forward honored: qualified-name
  *    keys, appearance states kept export-ready).
+ *  - **Text size (FR-13):** [resolvedTextSize] resolves a text field's default font
+ *    size in PDF points (declared /DA size → surrounding-field inference → the design
+ *    rule clamp); `fill`/`applyFieldValues` accept the retained editor size (A-/A+
+ *    ladder over [TextSizeLadder], in-memory only per [FormTextSizes]) and bake it
+ *    into the generated /AP appearance streams.
  *
  * T9R empirically proven traps wired into every fill (reports/T9R.md):
  *  1. `NeedAppearances=true` makes fill setters skip appearance generation → the
@@ -112,19 +122,39 @@ class PdfBoxFormEngine(
      * match the field's type (`FieldValue.Text` → text field, etc.); mismatches and
      * unknown names are rejected, never guessed.
      *
-     * @throws IllegalArgumentException unknown field, type mismatch, or an option the
-     *         field does not offer (radio on-value / dropdown option).
+     * FR-13 (text fields): when [textSizePt] differs from the field's declared /DA
+     * size (or the field declares an auto size), the port-generated /AP appearance
+     * streams are re-rendered with the size operand rewritten to [textSizePt] — the
+     * field's own /DA string stays untouched, so a document reopen re-resolves the
+     * computed default (the in-memory sizes ruling: [FormTextSizes], no /V, no
+     * session-format change).
+     *
+     * @param textSizePt explicit text size in PDF points (A-/A+ ladder result, bounds
+     *         [TextSizeLadder.MIN_PT]..[TextSizeLadder.MAX_PT]); `null` = use the
+     *         engine-computed value ([resolvedTextSize]) — the additive default.
+     * @throws IllegalArgumentException unknown field, type mismatch, an option the
+     *         field does not offer (radio on-value / dropdown option), or a non-positive
+     *         [textSizePt].
      */
-    fun fill(document: PdfBoxDocument, qualifiedName: String, value: FieldValue): FillReceipt {
+    fun fill(
+        document: PdfBoxDocument,
+        qualifiedName: String,
+        value: FieldValue,
+        textSizePt: Float? = null,
+    ): FillReceipt {
         val acroForm = requireForm(document)
         // T9R trap 1: with NeedAppearances the fill setters skip appearance generation
         // and a later flatten bakes nothing. Force it off before any fill.
         acroForm.setNeedAppearances(false)
         val field = acroForm.getField(qualifiedName)
             ?: throw IllegalArgumentException("no AcroForm field with qualified name '$qualifiedName'")
+        if (textSizePt != null && (textSizePt.isNaN() || textSizePt <= 0f)) {
+            throw IllegalArgumentException("textSizePt must be a positive point size, got $textSizePt")
+        }
         return when (value) {
             is FieldValue.Text -> fillText(document, field as? PDTextField
-                ?: typeMismatch(qualifiedName, value), value)
+                ?: typeMismatch(qualifiedName, value), value,
+                textSizePt ?: resolvedTextSizeOf(document.pdf, acroForm, field, qualifiedName))
             is FieldValue.Checkbox -> fillCheckbox(document.pdf, field as? PDCheckBox
                 ?: typeMismatch(qualifiedName, value), value)
             is FieldValue.Radio -> fillRadio(field as? PDRadioButton
@@ -139,8 +169,51 @@ class PdfBoxFormEngine(
      * exporter: `DocState.fieldValues` → engine → PDDocument). Keys are fully
      * qualified field names; the same [fill] rules apply per entry.
      */
-    fun applyFieldValues(document: PdfBoxDocument, values: Map<String, FieldValue>): List<FillReceipt> =
-        values.map { (qualifiedName, value) -> fill(document, qualifiedName, value) }
+    fun applyFieldValues(
+        document: PdfBoxDocument,
+        values: Map<String, FieldValue>,
+        textSizes: Map<String, Float> = emptyMap(),
+    ): List<FillReceipt> =
+        values.map { (qualifiedName, value) ->
+            fill(document, qualifiedName, value, textSizes[qualifiedName])
+        }
+
+    // ------------------------------------------------------------------ FR-13 text-size API
+
+    /**
+     * The RESOLVED default font size of a text field, in **PDF points** (the /DA `Tf`
+     * operand's unit — the PDF space of the declaration; screen binding converts with
+     * the document surface's single transform, where the widget-rect pt→px scale it
+     * already exposes is exactly the conversion factor: px = pt · scale).
+     *
+     * Resolution chain (FR-13 semantics, UX paper §3):
+     *  1. the field's **declared** /DA size — a usable (positive) `Tf` operand wins,
+     *     `0`/negative is the PDF auto-size marker and is skipped;
+     *  2. else the AcroForm's **default /DA** size (the declared fallback the fill
+     *     engine also uses) when usable;
+     *  3. else a **surrounding-text inference**: among the other text fields on the
+     *     field's page that declare a usable /DA size, the size of the widget whose
+     *     rectangle centre is NEAREST to this field's first widget (enumeration order
+     *     breaks distance ties) — the deterministic stand-in for stage-2 runs;
+     *  4. else the **design rule**: `clamp(round(widgetHeightPt · 0.7), 8, 24)`
+     *     (reports/DESIGN_FORM_FIELDS.md §3; a field without a widget falls back to
+     *     the 12 pt mid value).
+     *
+     * Purely a read: nothing in the document is modified.
+     *
+     * @throws IllegalArgumentException unknown qualified name or a non-text field.
+     */
+    fun resolvedTextSize(document: PdfBoxDocument, qualifiedName: String): Float {
+        val acroForm = requireForm(document)
+        val field = acroForm.getField(qualifiedName)
+            ?: throw IllegalArgumentException("no AcroForm field with qualified name '$qualifiedName'")
+        if (field !is PDTextField) {
+            throw IllegalArgumentException(
+                "field '$qualifiedName' is not a text field; a text size resolves only for text fields",
+            )
+        }
+        return resolvedTextSizeOf(document.pdf, acroForm, field, qualifiedName)
+    }
 
     // ------------------------------------------------------------------ signature tap hook
 
@@ -168,7 +241,12 @@ class PdfBoxFormEngine(
 
     // ------------------------------------------------------------------ per-type fill internals
 
-    private fun fillText(document: PdfBoxDocument, field: PDTextField, value: FieldValue.Text): FillReceipt {
+    private fun fillText(
+        document: PdfBoxDocument,
+        field: PDTextField,
+        value: FieldValue.Text,
+        textSizePt: Float,
+    ): FillReceipt {
         // Stage-1 font evidence (D-F2-font): parse the field's /DA (falling back to the
         // form's default /DA exactly like the engine does), resolve, record.
         val widget = field.widgets.firstOrNull()
@@ -197,11 +275,144 @@ class PdfBoxFormEngine(
             requireAcroForm(field.acroForm).setNeedAppearances(true)
             rawValueFallback = true
         }
+        // FR-13: the port generated the /AP from the field's /DA (or its auto-size
+        // heuristic when the DA declared 0) — re-render the explicit size by rewriting
+        // the `Tf` size operand inside the generated appearance streams. The field's
+        // /DA string stays untouched (in-memory sizes ruling: a reopen re-resolves
+        // the computed default); flatten later bakes exactly this patched /AP, so the
+        // exported size and the editable-mode size cannot disagree.
+        if (!rawValueFallback) applyTextSizeToAppearances(field, textSizePt)
         return FillReceipt(field.fullyQualifiedName, value, evidence, rawValueFallback)
     }
 
-    /** Stage-1 attempt + merged-resolver call, with the T6 stub deferral recorded. */
-    private fun resolveFontEvidence(context: FontResolutionContext): FontResolutionEvidence {
+    // ------------------------------------------------------------------ FR-13 size internals
+
+    /**
+     * The resolved default for [field] ([resolvedTextSize] body; reused by the fill
+     * path, which already knows the field and its AcroForm).
+     */
+    private fun resolvedTextSizeOf(
+        pdf: PDDocument,
+        acroForm: PDAcroForm,
+        field: PDTextField,
+        qualifiedName: String,
+    ): Float {
+        declaredTextSize(field.defaultAppearance)?.let { return it }
+        declaredTextSize(acroForm.defaultAppearance)?.let { return it }
+        surroundingTextSize(pdf, acroForm, field)?.let { return it }
+        return designDefaultTextSize(field)
+    }
+
+    /** A usable (positive) `Tf` size declared in a /DA string; `0` = auto marker. */
+    private fun declaredTextSize(da: String?): Float? {
+        if (da.isNullOrBlank()) return null
+        return AcroFormDaParser.parse(da).sizePt?.takeIf { size -> size > 0f }
+    }
+
+    /**
+     * Surrounding-text inference (FR-13 step 3): the usable /DA size of the nearest
+     * declared-size text-field widget on the field's own page, by rectangle-centre
+     * distance (enumeration order = AcroForm order breaks ties deterministically).
+     */
+    private fun surroundingTextSize(pdf: PDDocument, acroForm: PDAcroForm, field: PDTextField): Float? {
+        val myWidget = field.widgets.firstOrNull() ?: return null
+        val myPage = pageIndexOf(pdf, myWidget)
+        val myRect = widgetRect(myWidget)
+        val centerX = (myRect.left + myRect.right) / 2f
+        val centerY = (myRect.bottom + myRect.top) / 2f
+        var bestSize = Float.NaN
+        var bestDistance = Float.MAX_VALUE
+        var matched = false
+        for (other in acroForm.fields) {
+            if (other === field || other !is PDTextField) continue
+            val size = declaredTextSize(other.defaultAppearance) ?: continue
+            for (widget in other.widgets) {
+                if (pageIndexOf(pdf, widget) != myPage) continue
+                val rect = widgetRect(widget)
+                val dx = (rect.left + rect.right) / 2f - centerX
+                val dy = (rect.bottom + rect.top) / 2f - centerY
+                val distance = dx * dx + dy * dy
+                if (!matched || distance < bestDistance) {
+                    matched = true
+                    bestDistance = distance
+                    bestSize = size
+                }
+            }
+        }
+        return bestSize.takeIf { matched }
+    }
+
+    /**
+     * The design rule (reports/DESIGN_FORM_FIELDS.md §3):
+     * `clamp(round(widgetHeightPt · 0.7), 8, 24)`. A field without a widget (degenerate
+     * AcroForm) falls back to the rule's mid value 12 pt.
+     */
+    private fun designDefaultTextSize(field: PDTextField): Float {
+        val widgetHeightPt = field.widgets.firstOrNull()
+            ?.let { widgetRect(it).height }
+            ?: return DESIGN_DEFAULT_FALLBACK_PT
+        val rounded = round(widgetHeightPt * 0.7f)
+        return rounded.coerceIn(DESIGN_DEFAULT_MIN_PT, DESIGN_DEFAULT_MAX_PT)
+    }
+
+    /**
+     * Rewrites the `size Tf` operand inside every generated appearance stream of
+     * [field]'s widgets (normal-appearance entries; multi-widget fields get all of
+     * them). Only the stream CONTENT is patched — the field's /DA string, the font
+     * resource name and everything else stay verbatim, so the behavioural delta is
+     * exactly the chosen point size.
+     */
+    private fun applyTextSizeToAppearances(field: PDTextField, textSizePt: Float) {
+        for (widget in field.widgets) {
+            val ap = widget.cosObject.getDictionaryObject(COSName.AP) as? COSDictionary ?: continue
+            when (val normal = ap.getDictionaryObject(COSName.N)) {
+                is COSStream -> patchTfSize(normal, textSizePt)
+                is COSDictionary -> normal.values
+                    .filterIsInstance<COSStream>()
+                    .forEach { patchTfSize(it, textSizePt) }
+            }
+        }
+    }
+
+    /** The `/Tf` operator with its two operands (font name + size) in a stream. */
+    private val TfSizeOperator = Regex("/(\\S+)\\s+[-+0-9.]+\\s+Tf")
+
+    /** Formats a point size like a DA operand would (integral sizes without decimals). */
+    private fun sizeOperand(sizePt: Float): String {
+        val rounded = sizePt.roundToInt()
+        return if (sizePt == rounded.toFloat()) rounded.toString()
+        else String.format(java.util.Locale.ROOT, "%g", sizePt)
+    }
+
+    /**
+     * Replaces the size operand of every `/Name size Tf` occurrence in [stream]'s
+     * content. Regenerates the stream data unfiltered (appearance streams are written
+     * plain in the port; any stale /Filter entry from a previous encoding is removed
+     * alongside the data swap).
+     */
+    private fun patchTfSize(stream: COSStream, sizePt: Float) {
+        val content = ByteArrayOutputStream().also { buffer ->
+            stream.createInputStream().use { it.copyTo(buffer) }
+        }.toByteArray()
+        val text = String(content, Charsets.ISO_8859_1)
+        if (TfSizeOperator.find(text) == null) return
+        val patched = buildString {
+            var cursor = 0
+            for (match in TfSizeOperator.findAll(text)) {
+                append(text, cursor, match.range.first)
+                append("/").append(match.groupValues[1]).append(" ")
+                append(sizeOperand(sizePt)).append(" Tf")
+                cursor = match.range.last + 1
+            }
+            append(text, cursor, text.length)
+        }
+        val bytes = patched.toByteArray(Charsets.ISO_8859_1)
+        stream.createRawOutputStream().use { it.write(bytes) }
+        stream.setItem(COSName.LENGTH, COSInteger.get(bytes.size.toLong()))
+        stream.removeItem(COSName.FILTER)
+    }
+
+    /** Stage-1 attempt + merged-resolver call, with the T6 stub deferral recorded. */    private fun resolveFontEvidence(context: FontResolutionContext): FontResolutionEvidence {
         return when (val stage1 = declaredFontStage.attempt(context)) {
             is Stage1Outcome.Resolved ->
                 FontResolutionEvidence.Resolved(stage1.font, stage1.evidence)
@@ -495,6 +706,13 @@ class PdfBoxFormEngine(
 
     private companion object {
         const val OFF = "Off"
+
+        /** Design-rule clamp bounds (reports/DESIGN_FORM_FIELDS.md §3), in pt. */
+        const val DESIGN_DEFAULT_MIN_PT = 8f
+        const val DESIGN_DEFAULT_MAX_PT = 24f
+
+        /** Widget-less fallback (design rule's mid value), in pt. */
+        const val DESIGN_DEFAULT_FALLBACK_PT = 12f
     }
 }
 
