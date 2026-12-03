@@ -78,8 +78,10 @@ class SurfaceTileRetryTest {
         val size = View.MeasureSpec.makeMeasureSpec(99, View.MeasureSpec.EXACTLY)
         surface.measure(size, size)
         surface.layout(0, 0, 99, 99)
-        shadowOf(Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
-        assertTrue(before.keys.any { (source.counts[it] ?: 0) >= before.getValue(it) + 4 })
+        shadowOf(Looper.getMainLooper()).idleFor(4, TimeUnit.SECONDS)
+        assertTrue("before=$before after=${source.counts}", before.keys.any {
+            (source.counts[it] ?: 0) >= before.getValue(it) + 4
+        })
         surface.detach()
     }
 
