@@ -108,6 +108,9 @@ class DocumentSurface @JvmOverloads constructor(
     private val pending = HashSet<TileRequest>()
     private val visibleTiles = HashSet<TileRequest>()
     private val retryCounts = HashMap<TileRequest, Int>()
+
+    /** FR-15 fix 3: top-ladder tiles whose 8→4 fallback was already tried this generation. */
+    private val fallbackAttempted = HashSet<TileRequest>()
     private var documentGeneration = 0
     private var viewportSnapshot: List<Float>? = null
     private var settledRecheckDone = false
@@ -389,6 +392,7 @@ class DocumentSurface @JvmOverloads constructor(
         viewportSnapshot = null
         visibleTiles.clear()
         retryCounts.clear()
+        fallbackAttempted.clear()
         tileSource = source
         pageLayout = PageLayout(mediaBoxes)
         transform = SurfaceTransform(pageLayout!!)
@@ -411,6 +415,7 @@ class DocumentSurface @JvmOverloads constructor(
         viewportSnapshot = null
         visibleTiles.clear()
         retryCounts.clear()
+        fallbackAttempted.clear()
         tileSource = null
         pageLayout = null
         transform = null
@@ -433,6 +438,7 @@ class DocumentSurface @JvmOverloads constructor(
         pending.clear()
         visibleTiles.clear()
         retryCounts.clear()
+        fallbackAttempted.clear()
         super.onDetachedFromWindow()
     }
 
@@ -1025,6 +1031,7 @@ class DocumentSurface @JvmOverloads constructor(
             documentGeneration++
             pending.clear()
             retryCounts.clear()
+            fallbackAttempted.clear()
             settledRecheckDone = false
             healRounds = 0
         }
@@ -1082,27 +1089,98 @@ class DocumentSurface @JvmOverloads constructor(
             val count = retryCounts[request] ?: 0
             val t = transform
             val source = tileSource
-            if (count < MAX_TILE_RETRIES && t != null && source != null && pending.add(request)) {
-                retryCounts[request] = count + 1
-                val x = t.scrollX
-                val y = t.scrollY
-                val scale = t.scale
-                mainHandler.postDelayed({
-                    if (generation == documentGeneration) {
-                        val current = transform
-                        if (current === t && current.scrollX == x && current.scrollY == y &&
-                            current.scale == scale && request in visibleTiles && tileSource === source
-                        ) {
-                            requestTile(source, request, generation)
-                        } else {
-                            pending.remove(request)
+            if (t != null && source != null && count < MAX_TILE_RETRIES &&
+                request.zoom >= TileGrid.ZOOM_LADDER.last() && fallbackAttempted.add(request)
+            ) {
+                // FR-15 fix 3 (comparison report §4.3, simplified): one-step density
+                // fallback 8→4 on a failed top-ladder delivery — request the same cell
+                // ONCE at density 4 per viewport generation and cache its delivery under
+                // the REQUESTED key (the draw path already upscales ≤2x by design). One
+                // step, then stop: no 8→4→2→1 chain, and no same-zoom retry loop.
+                val fallbackRequest = TileRequest(
+                    request.page, request.tileX, request.tileY, FALLBACK_TILE_ZOOM,
+                )
+                if (pending.add(fallbackRequest)) {
+                    source.requestTile(fallbackRequest) { fallbackTile ->
+                        mainHandler.post {
+                            deliverFallback(request, fallbackRequest, fallbackTile, generation)
                         }
                     }
-                }, TILE_RETRY_DELAY_MS * (1L shl count))
+                }
+            } else if (count < MAX_TILE_RETRIES && t != null && source != null &&
+                pending.add(request)
+            ) {
+                retryCounts[request] = count + 1
+                scheduleTileRetry(request, generation, t, source, count)
             }
         }
         recheckSettledTiles()
         invalidate()
+    }
+
+    /**
+     * FR-15 fix 3: delivery of the one-step density-4 fallback for [original] (a
+     * failed top-ladder request). A served fallback is cached under the REQUESTED
+     * (density-8) key — drawn upscaled by the existing draw path; a null fallback
+     * falls back to the standard bounded retry of the original request.
+     */
+    private fun deliverFallback(
+        original: TileRequest,
+        fallbackRequest: TileRequest,
+        tile: de.ii.pdfsigner.core.RenderedTile?,
+        generation: Int,
+    ) {
+        if (generation != documentGeneration) return
+        pending.remove(fallbackRequest)
+        lastDeliveryAt = SystemClock.uptimeMillis()
+        val stale = original.zoom != transform?.let { TileGrid.snapZoom(it.scale) }
+        if (tile != null && !stale) {
+            // Cache under the REQUESTED key: rendered density recorded in the FR15TileRender
+            // line (provider) — the bitmap itself is the density-4 result.
+            val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
+            bitmap.setPixels(tile.argb, 0, tile.widthPx, 0, 0, tile.widthPx, tile.heightPx)
+            tileCache.put(CachedTile(original, bitmap))
+            retryCounts.remove(original)
+        } else if (tile == null && !stale && original in visibleTiles) {
+            val count = retryCounts[original] ?: 0
+            val t = transform
+            val source = tileSource
+            if (count < MAX_TILE_RETRIES && t != null && source != null && pending.add(original)) {
+                retryCounts[original] = count + 1
+                scheduleTileRetry(original, generation, t, source, count)
+            }
+        }
+        recheckSettledTiles()
+        invalidate()
+    }
+
+    /**
+     * FR12/FR-15 shared: the bounded backoff re-request of a failed tile, dropped
+     * silently if the viewport moved on while the delay elapsed.
+     */
+    private fun scheduleTileRetry(
+        request: TileRequest,
+        generation: Int,
+        t: SurfaceTransform,
+        source: TileSource,
+        /** The retry attempt this delay is for (pre-increment — the backoff base). */
+        attempt: Int,
+    ) {
+        val x = t.scrollX
+        val y = t.scrollY
+        val scale = t.scale
+        mainHandler.postDelayed({
+            if (generation == documentGeneration) {
+                val current = transform
+                if (current === t && current.scrollX == x && current.scrollY == y &&
+                    current.scale == scale && request in visibleTiles && tileSource === source
+                ) {
+                    requestTile(source, request, generation)
+                } else {
+                    pending.remove(request)
+                }
+            }
+        }, TILE_RETRY_DELAY_MS * (1L shl attempt))
     }
 
     private fun recheckSettledTiles() {
@@ -1142,6 +1220,9 @@ class DocumentSurface @JvmOverloads constructor(
 
     /** FR-12 round 3: bounded self-heal rounds per viewport generation (no request storm). */
     private const val MAX_HEAL_ROUNDS = 5
+
+        /** FR-15 fix 3: the one-step density-fallback request zoom (ladder step below 8). */
+        private const val FALLBACK_TILE_ZOOM = 4f
         private const val TILE_RETRY_DELAY_MS = 150L
         private const val PAGE_JUMP_MS = 250
         private const val MILLIS_TO_NANOS = 1_000_000L

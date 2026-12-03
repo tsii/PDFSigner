@@ -38,7 +38,7 @@ class Fr15SurfaceWitnessTest {
     private class RecordingSource(
         override val pageCount: Int = 1,
         /** Request keys that are answered with null instead of content. */
-        private val failKeys: MutableSet<TileRequest> = java.util.concurrent.ConcurrentHashMap.newKeySet(),
+        val failKeys: MutableSet<TileRequest> = java.util.concurrent.ConcurrentHashMap.newKeySet(),
     ) : TileSource {
         val counts = java.util.concurrent.ConcurrentHashMap<TileRequest, Int>()
         val cancelCalls = java.util.concurrent.ConcurrentHashMap.newKeySet<TileRequest>()
@@ -130,6 +130,53 @@ class Fr15SurfaceWitnessTest {
         assertTrue(
             "the settled line must show all visible tiles cached and nothing pending",
             lines.any { it.contains("visible=4") && it.contains("cachedVisible=4") && it.contains("pending=0") },
+        )
+    }
+
+    // ------------------------------------------------------------------ T5: one-step density fallback
+
+    @Test
+    fun `T5 a failing density-8 tile is re-requested once at density 4 and drawn upscaled`() {
+        // 100pt page in an 800px viewport → fit-width scale 8 → snapped zoom 8 with NO
+        // pinch needed. The source fails the single zoom-8 request and serves zoom 4.
+        val source = RecordingSource()
+        source.failKeys.add(TileRequest(0, 0, 0, 8f))
+        val box = PdfRect(0f, 0f, 100f, 100f)
+        val surface = layout(surface(source, listOf(box)), 800, 800)
+        looper().idleFor(3, TimeUnit.SECONDS)
+
+        val zoom8 = source.counts[TileRequest(0, 0, 0, 8f)] ?: 0
+        val zoom4 = source.counts[TileRequest(0, 0, 0, 4f)] ?: 0
+        assertEquals("the failed zoom-8 tile must be requested exactly once (no same-zoom loop)", 1, zoom8)
+        assertEquals("the one-step fallback must request density 4 exactly once", 1, zoom4)
+        assertEquals("the fallback delivery must be cached under the requested key", 1, surface.cachedTileCount)
+
+        // The cached fallback tile is DRAWN (upscaled) — the page centre must show the
+        // served content, not the 0xFFE8E8E8 placeholder.
+        val bitmap = android.graphics.Bitmap.createBitmap(800, 800, android.graphics.Bitmap.Config.ARGB_8888)
+        surface.draw(android.graphics.Canvas(bitmap))
+        assertEquals(0xFF404040.toInt(), bitmap.getPixel(400, 400))
+    }
+
+    @Test
+    fun `T5 a fallback that fails too keeps the bounded zoom-8 retry budget and stops`() {
+        val source = RecordingSource()
+        source.failKeys.add(TileRequest(0, 0, 0, 8f))
+        source.failKeys.add(TileRequest(0, 0, 0, 4f))
+        val box = PdfRect(0f, 0f, 100f, 100f)
+        layout(surface(source, listOf(box)), 800, 800)
+        looper().idleFor(15, TimeUnit.SECONDS)
+        val zoom8 = source.counts[TileRequest(0, 0, 0, 8f)] ?: 0
+        val zoom4 = source.counts[TileRequest(0, 0, 0, 4f)] ?: 0
+        assertTrue("zoom-8 requests must stay bounded (initial + retries + heals), saw $zoom8", zoom8 in 1..13)
+        assertEquals("the fallback is tried exactly once per generation", 1, zoom4)
+        // Bounded means BOUNDED: another long silence adds nothing.
+        val settled = zoom8 + zoom4
+        looper().idleFor(10, TimeUnit.SECONDS)
+        assertEquals(
+            "no request storm after the budget is exhausted",
+            settled,
+            source.counts.values.sum(),
         )
     }
 }
