@@ -34,3 +34,17 @@ its findings; L1 merge is HELD. Captures: r{0,2,4,6,8,10}_A.png, v{2,4,6,8,10}_B
 - White rect x111-1125 ~= the FIT-MODE page window width — the geometry is suspicious of a
   fit-rect/clip/stale-viewport artifact rather than tile content.
 - Both findings go to the escalation expert (already running) + lane.
+
+## E2E RERUN after escalation iteration (17:05 UTC) — GREEN
+Build C = fr15-zoomfix @ afd321c (root-cause viewport fix + review P1 + canary correction), APK d45d6c220c735ff3.
+
+| Check | Build A (delivered) | Build B (L1 pre-escalation) | Build C (L1 post-escalation) |
+|---|---|---|---|
+| Ladder 2/4/6/8/10 pinches (fy=900) | clean (ink 192k→230k, 0 blocks) | WHITE block from 6 on, no swipe recovery | **clean: ink 192k/230k/236k/257k/230k, glyph 15/27/49/89/32, 0 WHITE, 0 PLACEHOLDER** |
+| Off-centre pans (3 directions, post-ladder) | — | — | **0 uniform blocks, ink 233 099** |
+| OLD 22-pinch protocol (fy=778, the defect repro) | **WHITE block 1 432 736 px, ink 33 151** | same | **0 blocks, ink 247 681, glyph 34** |
+
+Verdict: GREEN — the client's defect class (white page areas at zoom) is reproduced on the
+emulator in A/B and fixed in C. The fix chain: Kimi escalation ruling exec-b2c3c456 (pre-existing
+viewport conversion bug, masked by 256-pt over-enumeration, exposed by 128-pt segmentation) +
+DeepSeek review P1 (fallback wrong-rect). Next: focused delta review of the three fixes, then merge.
