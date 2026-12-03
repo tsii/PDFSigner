@@ -67,11 +67,6 @@
     <string name="ps_sheet_placed_title">Placed signature</string>
     <string name="ps_sheet_placed_hint">Drag to move; drag a corner handle or pinch with two fingers to rescale.</string>
 
-    <!-- Field editors sheet (S05) -->
-    <string name="ps_sheet_fields_title">Edit field</string>
-    <string name="ps_sheet_fields_country">Country</string>
-    <string name="ps_sheet_fields_delivery">Delivery preference</string>
-
     <!-- Free text sheet (S06) -->
     <string name="ps_sheet_freetext_title">Free text</string>
     <string name="ps_sheet_freetext_size">Size</string>

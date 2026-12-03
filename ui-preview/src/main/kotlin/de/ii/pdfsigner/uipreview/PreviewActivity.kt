@@ -35,7 +35,7 @@ import java.io.File
  * (412×916 dp, top-centre on larger displays) for side-by-side comparison.
  *
  * Intent extras:
- *   --es screen  S01|S02|S03|S04|S04b|S05|S06|S07   (default S02)
+ *   --es screen  S01|S02|S03|S04|S04b|S06|S07   (default S02)
  *   --es theme   light|dark|system                   (default system)
  */
 class PreviewActivity : ComponentActivity() {
