@@ -84,3 +84,15 @@
 - Review per lane in parallel (DeepSeek V4 Pro both), author ≠ reviewer, 2 failed P0/P1 loops → Kimi escalation; merge when green, FR-15 first on a tie, second lane rebases + reruns affected tests; if the diagnosis stalls, FR-16 may merge first rather than idle.
 - One fresh GLM 5.4 ACC + one full T14R/emulator pass on the merged release candidate; deliver only green, with the honest FR-15 real-device retest request.
 - ETA ~4–6 h end-to-end (FR-15 ~1.5–2.5 h after report; FR-16 ~2.5–4 h; ACC/T14R/APK ~45–75 min; +60–90 min per failed review loop).
+
+## FR-15/FR-16 execution ruling (exec-db171d64, 2026-12-03 ~14:10 UTC)
+- Now→0:20: E2E plan arrives; L1/L2 continue; lane reviews (DeepSeek V4 Pro) start immediately per ready lane, parallel, 30–45 min.
+- L1 gate (~0:45–1:30): **full FR-15 E2E pre-merge on wt/fr15z**, parallel with L1 review + L2 work — fails fast without delaying the critical path.
+- Failure branch: hold L1 merge → **one fresh Kimi K3.1 Pro escalation** (client-ordered) → implement findings → rerun E2E + focused review (+60–120 min), then resume.
+- ~1:30–1:40: merge FR-15 (review + pre-merge E2E green required).
+- ~1:40–2:15: L2 rebases, reruns full tests/emulator suite, delta review; merge FR-16 second when green.
+- ~2:15–2:25: build frozen release candidate.
+- ~2:25–3:10: on the candidate, **full FR-15 E2E again** + fresh GLM 5.4 ACC + full T14R — with one stable emulator, serialize E2E→T14R (+30–45 min).
+- ~3:10–3:25: deliver APK + honest FR-15 note only when all three candidate gates are green.
+- **Total ~3h25 green path (range 2h45–4h)** plus any failure loop; no idle wallclock waits.
+- E2E de-scope: one emulator/API + existing fixtures; scripted flows with exit-code/logcat assertions; omit extra APIs/devices, visual comparison, performance and soak matrices.
