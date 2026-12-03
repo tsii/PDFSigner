@@ -19,3 +19,18 @@ placeholder-gray churn / device native); this is cached-ok tiles + white screen 
 
 Action per client order: ONE escalation to a Kimi K3.1 Pro expert seat (exec-b2c3c456) — iterate on
 its findings; L1 merge is HELD. Captures: r{0,2,4,6,8,10}_A.png, v{2,4,6,8,10}_B.png, v6_B_swipe.png.
+
+## Addendum (16:35 UTC) — the white block is NOT L1-only; it exists in the DELIVERED build A
+- Build A under the OLD protocol (fy=778, 22 chained pinches, the exact reproduction from the
+  FR-12 chain): uniform white block 1 432 736 px, 1413x1014, y423-1836 x111-1125 — IDENTICAL
+  rectangle and IDENTICAL residual ink (33 151 px, glyph 27) to B's 6-pinch state.
+- Consequence 1: last night's "page whitespace" conclusion (v1_after_fix + FR12DBG instrumentation)
+  is now DOUBTED for that state: B at 6 pinches shows the same 33 151-ink state while A at the SAME
+  6-pinch protocol point shows 175 219 ink px in that band (B's ink rows are a strict SUBSET of A's
+  with identical row range — same position, missing middle).
+- Consequence 2: the defect class exists in the DELIVERED build (appears at deeper zoom / other
+  focal) — matching the client's report ("from a certain zoom level") — and the L1 change set makes
+  it appear EARLIER (6 pinches) in the new protocol. Not a clean regression, not a clean fix.
+- White rect x111-1125 ~= the FIT-MODE page window width — the geometry is suspicious of a
+  fit-rect/clip/stale-viewport artifact rather than tile content.
+- Both findings go to the escalation expert (already running) + lane.
