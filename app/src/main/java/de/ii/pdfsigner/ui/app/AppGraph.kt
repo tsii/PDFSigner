@@ -25,6 +25,8 @@ import de.ii.pdfsigner.core.SessionState
 import de.ii.pdfsigner.core.SignaturePlacement
 import de.ii.pdfsigner.core.Uri as CoreUri
 import de.ii.pdfsigner.forms.FormField
+import de.ii.pdfsigner.forms.FormTextSizes
+import de.ii.pdfsigner.forms.TextSizeLadder
 import de.ii.pdfsigner.forms.FormFieldType
 import de.ii.pdfsigner.forms.PdfBoxFormEngine
 import de.ii.pdfsigner.freetext.FreeTextEngine
@@ -141,14 +143,19 @@ class AppGraph internal constructor(
     var editingField: FormField? by mutableStateOf(null)
         private set
 
-    /**
-     * ACC3 F6 (deputy ruling, Option A — binding): the S05 sheet is the UNIFIED
-     * field editor — ONE sheet carrying every editable form-field group (text →
-     * dropdown → radio, the master's group order). Text edits are DRAFTS per field
-     * until Done commits them all; dropdown/radio selections commit on select
-     * (unchanged engine path).
-     */
+    /** Drafts are isolated; Done commits only the active field. */
     val fieldEditorDrafts = mutableStateMapOf<String, String>()
+    // Sizes are memory-only; reopening a document restores engine-computed defaults.
+    private val formTextSizes = FormTextSizes()
+    var editingSizePt by mutableStateOf(12f)
+        private set
+    fun stepFieldSize(up: Boolean) {
+        editingSizePt = if (up) TextSizeLadder.increase(editingSizePt) else TextSizeLadder.decrease(editingSizePt)
+    }
+    fun navigateField(field: FormField) {
+        commitFieldEditor()
+        openFieldEditor(field)
+    }
 
     /**
      * The draft text of [editingField] (kept as a property so existing wiring
@@ -350,6 +357,7 @@ class AppGraph internal constructor(
     }
 
     private fun onOpened(session: RealDocumentSession, uri: Uri, prepared: OpenedDocument) {
+        formTextSizes.clearAll()
         this.session = session
         fileName = queryDisplayName(uri)
         openUriString = uri.toString()
@@ -841,6 +849,8 @@ class AppGraph internal constructor(
         // existing edit (the committed list was never mutated during the draft, so
         // the original placement survives at its index) and discards a new draft.
         discardPlacementEdit()
+        fieldEditorDrafts.clear()
+        editingField = null
         selectedTool = null
         // OW-93: the sheet's name edit lives ONLY while the sheet is open — S07 re-entry
         // re-derives the suggestion (enterExportShare); the S02 top-bar share keeps the
@@ -1168,12 +1178,6 @@ class AppGraph internal constructor(
             editPlacement(index, tappedPlacement)
             return true
         }
-        // Free-text tool armed (and the tap NOT on an existing item): the tap places
-        // a new item (D-F4 tap-to-place).
-        if (selectedTool == DocumentTool.Text) {
-            placeFreeText(hit.page, hit.user)
-            return true
-        }
         // Form field routing (D-F2-fields / D-F2-sigfield) — the engine owns the decision.
         val field = fieldAt(hit)
         if (field != null) {
@@ -1189,6 +1193,10 @@ class AppGraph internal constructor(
                     true
                 }
             }
+        }
+        if (selectedTool == DocumentTool.Text) {
+            placeFreeText(hit.page, hit.user)
+            return true
         }
         return false
     }
@@ -1266,9 +1274,11 @@ class AppGraph internal constructor(
             }
             FormFieldType.SIGNATURE -> Unit // never routed here (PenActivated wins)
             else -> {
-                // ACC3 F6: ONE unified editor sheet for every editable field group.
                 editingField = field
                 fieldEditorDrafts.clear()
+                if (field.type == FormFieldType.TEXT) {
+                    session?.document?.let { editingSizePt = formTextSizes.currentSizePt(it, field.qualifiedName, formsEngine) }
+                }
                 enterMode(AppMode.FieldEditor)
             }
         }
@@ -1289,7 +1299,7 @@ class AppGraph internal constructor(
     fun applyFieldFill(qualifiedName: String, value: FieldValue) {
         val document = session?.document ?: return
         try {
-            formsEngine.fill(document, qualifiedName, value)
+            formsEngine.fill(document, qualifiedName, value, formTextSizes.retainedSizePt(qualifiedName))
         } catch (e: IllegalArgumentException) {
             android.util.Log.w("AppGraph", "fill refused for $qualifiedName: ${e.message}")
             return
@@ -1298,21 +1308,14 @@ class AppGraph internal constructor(
         rebuildDocState()
     }
 
-    /**
-     * S05 Done (ACC3 F6): commits EVERY text draft of the unified sheet (only the
-     * changed ones reach the engine), then leaves the sheet. Dropdown and radio
-     * values were committed on select, as before.
-     */
+    /** Commit only the active field; other drafts can never leak into the document. */
     fun commitFieldEditor() {
-        if (editingField == null) return exitToBrowse()
-        fieldEditorDrafts.forEach { (qualifiedName, draft) ->
-            val isText = fields.firstOrNull { it.qualifiedName == qualifiedName }?.type == FormFieldType.TEXT
-            if (isText && (fieldValues[qualifiedName] as? FieldValue.Text)?.text != draft) {
-                applyFieldFill(qualifiedName, FieldValue.Text(draft))
-            }
+        val field = editingField ?: return exitToBrowse()
+        if (field.type == FormFieldType.TEXT) {
+            val draft = fieldEditorText(field)
+            formTextSizes.retain(field.qualifiedName, editingSizePt)
+            applyFieldFill(field.qualifiedName, FieldValue.Text(draft))
         }
-        fieldEditorDrafts.clear()
-        editingField = null
         exitToBrowse()
     }
 
