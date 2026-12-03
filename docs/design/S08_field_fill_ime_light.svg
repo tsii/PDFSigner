@@ -1,0 +1,51 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='412' height='916' viewBox='0 0 412 916'>
+<rect x='0' y='0' width='412' height='916' fill='#FEF7FF'/>
+<rect x='0' y='0' width='412' height='24' fill='#FEF7FF'/>
+<text x='16' y='17' font-size='12' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>09:30</text>
+<text x='396' y='17' font-size='12' text-anchor='end' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>5G 100%</text>
+<rect x='0' y='24' width='412' height='64' fill='#F7F2FA'/>
+<rect x='8' y='28' width='48' height='48' fill='none'/>
+<!-- 48dp touch target -->
+<g transform='translate(20,40)'><path d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z' fill='#1D1B20'/></g>
+<text x='64' y='64' font-size='22' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif'>form.pdf</text>
+<rect x='356' y='28' width='48' height='48' fill='none'/>
+<!-- 48dp touch target -->
+<g><circle cx='380' cy='46' r='2.2' fill='#1D1B20'/><circle cx='380' cy='52' r='2.2' fill='#1D1B20'/><circle cx='380' cy='58' r='2.2' fill='#1D1B20'/></g>
+<rect x='36' y='140' width='340' height='300' rx='4' fill='#FFFFFF' stroke='#CAC4D0'/>
+<text x='206' y='140' font-size='11' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>PDF page</text>
+<rect x='60' y='164' width='292' height='8' rx='4' fill='#CAC4D0'/>
+<rect x='60' y='180' width='260' height='8' rx='4' fill='#CAC4D0'/>
+<rect x='60' y='196' width='276' height='8' rx='4' fill='#CAC4D0'/>
+<text x='60' y='290' font-size='11' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>Address line 2</text>
+<rect x='60' y='300' width='200' height='40' rx='6' fill='#EADDFF' fill-opacity='0.5' stroke='#6750A4' stroke-width='2' stroke-dasharray='6 4'/>
+<text x='72' y='326' font-size='14' fill='#21005D' font-family='Roboto,system-ui,sans-serif'>Apt 5</text>
+<rect x='60' y='364' width='240' height='8' rx='4' fill='#CAC4D0'/>
+<rect x='60' y='380' width='200' height='8' rx='4' fill='#CAC4D0'/>
+<rect x='0' y='0' width='412' height='916' fill='rgba(0,0,0,0.32)'/>
+<path d='M0 916 V488 Q0 460 28 460 H384 Q412 460 412 488 V916 Z' fill='#F7F2FA'/>
+<rect x='190' y='472' width='32' height='4' rx='2' fill='#CAC4D0'/>
+<text x='24' y='510' font-size='20' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif'>Form field</text>
+<text x='24' y='531' font-size='13' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>Address line 2 · field 2 of 5</text>
+<rect x='24' y='540' width='176' height='44' rx='22' fill='#E6E0E9'/>
+<text x='112' y='567' font-size='14' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>&lt; Previous</text>
+<rect x='212' y='540' width='176' height='44' rx='22' fill='#E6E0E9'/>
+<text x='300' y='567' font-size='14' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>Next &gt;</text>
+<rect x='24' y='592' width='364' height='52' rx='4' fill='#FFFFFF' stroke='#6750A4' stroke-width='2'/>
+<text x='36' y='625' font-size='15' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif'>Apt 5</text>
+<rect x='70' y='605' width='2' height='20' fill='#6750A4'/>
+<text x='24' y='670' font-size='13' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>Size</text>
+<rect x='24' y='678' width='52' height='48' rx='24' fill='#E6E0E9'/>
+<text x='50' y='708' font-size='16' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>A-</text>
+<text x='126' y='708' font-size='15' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>12 pt</text>
+<rect x='160' y='678' width='52' height='48' rx='24' fill='#E6E0E9'/>
+<text x='186' y='708' font-size='16' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>A+</text>
+<rect x='236' y='678' width='152' height='48' rx='24' fill='#6750A4'/>
+<text x='312.0' y='708' font-size='15' fill='#FFFFFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Done</text>
+<rect x='0' y='776' width='412' height='140' fill='#E6E0E9'/>
+<text x='206' y='796' font-size='12' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>System IME — reference only</text>
+<text x='206' y='824' font-size='15' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>q w e r t y u i o p</text>
+<text x='206' y='852' font-size='15' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>a s d f g h j k l</text>
+<text x='206' y='880' font-size='15' fill='#49454F' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>z x c v b n m  Done</text>
+<rect x='152' y='902' width='108' height='4' rx='2' fill='#79747E'/>
+<!-- system gesture inset 892-916: exempt surface -->
+</svg>
