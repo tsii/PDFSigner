@@ -87,7 +87,22 @@ class PdfRendererTileSource(
         }
         try {
             executor.execute {
-                deliverExactlyOnce(renderOrNull(request), onReady)
+                // FR-15 fix 2 (H-C): the WHOLE task body is Throwable-safe. An `Error`
+                // (e.g. OutOfMemoryError inside page.render) previously escaped the
+                // Exception-only catch, killed the single render thread SILENTLY, and
+                // the dead executor accepted every later task forever — permanent,
+                // unlogged pipeline death. Now: log the class, deliver null, survive.
+                val tile = try {
+                    renderOrNull(request)
+                } catch (t: Throwable) {
+                    try {
+                        logRenderFailure(request, t)
+                    } catch (_: Throwable) {
+                        // Best-effort logging must never kill the render thread.
+                    }
+                    null
+                }
+                deliverExactlyOnce(tile, onReady)
             }
         } catch (_: RejectedExecutionException) {
             // Executor already shut down (document closed): null delivery, exactly once.
@@ -108,24 +123,53 @@ class PdfRendererTileSource(
      * Runs on the single render thread only.
      *
      * FR-15 diagnostics: one `FR15TileRender` line per actual render (never per LRU
-     * hit) — outcome ok / dims / exception:<class> (blank arrives with fix 2).
+     * hit) — outcome ok / blank / dims / exception:<class>.
+     *
+     * FR-15 fix 2 (H5, DSPRO): a native render can return SUCCESS with an untouched,
+     * all-white bitmap (blank-success tile). A cell fully inside a page margin is
+     * LEGITIMATELY white, so a naive all-white⇒null would break those tiles — the
+     * detection is CONTENT-VERIFIED: on a suspected blank at the top ladder density
+     * (8), the SAME user-space rect is rendered once more at the fallback density (4).
+     * Content there ⇒ the density-8 render failed: the density-4 result is delivered
+     * under the REQUESTED key (the draw path upscales ≤2× by design, fix 3). Still
+     * blank ⇒ genuinely blank: cached and delivered normally — no retry loop.
      */
     private fun renderOrNull(request: TileRequest): RenderedTile? {
         if (cancelled.remove(request)) return null
         lru.get(request)?.let { return it }
         val mb = mediaBoxes[request.page]
-        val (pxW, pxH) = TileGrid.tilePx(TileGrid.userRect(request, mb), request.zoom)
+        val rect = TileGrid.userRect(request, mb)
+        val (pxW, pxH) = TileGrid.tilePx(rect, request.zoom)
         val startedAt = System.nanoTime()
         val tile = try {
-            render(request, startedAt)
-        } catch (e: Exception) {
+            render(request, rect, pxW, pxH, startedAt)
+        } catch (t: Throwable) {
             Fr15TileLog.render(
-                request, pxW, pxH, Fr15TileLog.outcomeException(e),
+                request, pxW, pxH, Fr15TileLog.outcomeException(t),
                 renderMs(startedAt), queueDepth(),
             )
-            Log.w(TAG, "tile render failed for $request: ${e.message}")
+            Log.w(TAG, "tile render failed for $request: ${t.message}")
             null
         } ?: return null
+        if (request.zoom >= BLANK_DETECT_MIN_ZOOM && tile.argb.all { it == COLOR_WHITE }) {
+            Fr15TileLog.render(
+                request, pxW, pxH, Fr15TileLog.OUTCOME_BLANK,
+                renderMs(startedAt), queueDepth(),
+            )
+            val recovered = verifyBlankAtFallbackDensity(request, rect)
+            if (recovered != null) {
+                // Cache under the REQUESTED key (fix 3: rendered density is recorded in
+                // the log line; the surface draws the smaller bitmap upscaled).
+                if (cancelled.remove(request)) return null
+                lru.put(recovered)
+                return recovered
+            }
+            // Genuinely blank: cached + delivered under the requested key (the blank
+            // outcome line above is this render's diagnosis — no ok line, no retry).
+            if (cancelled.remove(request)) return null
+            lru.put(tile)
+            return tile
+        }
         Fr15TileLog.render(
             request, tile.widthPx, tile.heightPx, Fr15TileLog.OUTCOME_OK,
             renderMs(startedAt), queueDepth(),
@@ -137,11 +181,36 @@ class PdfRendererTileSource(
         return tile
     }
 
+    /**
+     * FR-15 fix 2: content verification of a suspected blank density-8 tile — one
+     * render of the SAME user-space rect at [FALLBACK_RENDER_ZOOM]. Non-null result =
+     * the density-4 tile to deliver under the requested (density-8) key; null =
+     * genuinely blank (the caller keeps the blank tile) or the verification render
+     * also failed.
+     */
+    private fun verifyBlankAtFallbackDensity(request: TileRequest, rect: PdfRect): RenderedTile? {
+        val verifyRequest = TileRequest(request.page, request.tileX, request.tileY, FALLBACK_RENDER_ZOOM)
+        val (vw, vh) = TileGrid.tilePx(rect, FALLBACK_RENDER_ZOOM)
+        val startedAt = System.nanoTime()
+        val verified = try {
+            render(verifyRequest, rect, vw, vh, startedAt)
+        } catch (t: Throwable) {
+            Fr15TileLog.render(
+                verifyRequest, vw, vh, Fr15TileLog.outcomeException(t),
+                renderMs(startedAt), queueDepth(),
+            )
+            return null
+        } ?: return null // dims-policy skip: treat like a failed verification (already logged)
+        val outcome = if (verified.argb.all { it == COLOR_WHITE }) Fr15TileLog.OUTCOME_BLANK else Fr15TileLog.OUTCOME_OK
+        Fr15TileLog.render(verifyRequest, vw, vh, outcome, renderMs(startedAt), queueDepth())
+        if (outcome == Fr15TileLog.OUTCOME_BLANK) return null
+        // Delivered under the REQUESTED key: density-8 request, density-4 pixels.
+        return RenderedTile(request, verified.widthPx, verified.heightPx, verified.argb)
+    }
+
     /** One native full-page render, matrix-cropped to the tile. Render thread only. */
-    private fun render(request: TileRequest, startedAt: Long): RenderedTile? {
+    private fun render(request: TileRequest, rect: PdfRect, pxW: Int, pxH: Int, startedAt: Long): RenderedTile? {
         val mb = mediaBoxes[request.page]
-        val rect = TileGrid.userRect(request, mb)
-        val (w, h) = TileGrid.tilePx(rect, request.zoom)
         document.openPage(request.page).use { page ->
             // Render-space policy: MediaBox must match the platform page space, else the
             // tile would map into rotated/cropped content — deliver null + log (see KDoc).
@@ -154,20 +223,20 @@ class PdfRendererTileSource(
                         "MediaBox ${mb.width}x${mb.height} (rotate/crop not in T3 scope) — tile skipped",
                 )
                 Fr15TileLog.render(
-                    request, w, h, Fr15TileLog.OUTCOME_DIMS,
+                    request, pxW, pxH, Fr15TileLog.OUTCOME_DIMS,
                     renderMs(startedAt), queueDepth(),
                 )
                 return null
             }
-            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val bitmap = Bitmap.createBitmap(pxW, pxH, Bitmap.Config.ARGB_8888)
             // PDF page background is conventionally white and the platform renderer leaves
             // uncovered areas transparent — prime the tile with white (the surface draws
             // white page sheets under the tiles, so this matches the display exactly).
             bitmap.eraseColor(android.graphics.Color.WHITE)
             page.render(bitmap, Matrix().apply { setValues(tileMatrixValues(mb, rect, request.zoom)) })
-            val argb = IntArray(w * h)
-            bitmap.getPixels(argb, 0, w, 0, 0, w, h)
-            return RenderedTile(request, w, h, argb)
+            val argb = IntArray(pxW * pxH)
+            bitmap.getPixels(argb, 0, pxW, 0, 0, pxW, pxH)
+            return RenderedTile(request, pxW, pxH, argb)
         }
     }
 
@@ -178,6 +247,19 @@ class PdfRendererTileSource(
             // A throwing consumer is outside this contract's control; do not rethrow on
             // the render thread (it would kill the single-threaded executor).
         }
+    }
+
+    /**
+     * FR-15 fix 2 (H-C): logs an Error that escaped the render pipeline from OUTSIDE
+     * [renderOrNull] (task-body safety net) and delivers null instead of dying.
+     */
+    private fun logRenderFailure(request: TileRequest, t: Throwable) {
+        val mb = mediaBoxes[request.page]
+        val (pxW, pxH) = TileGrid.tilePx(TileGrid.userRect(request, mb), request.zoom)
+        Fr15TileLog.render(
+            request, pxW, pxH, Fr15TileLog.outcomeException(t), 0, queueDepth(),
+        )
+        Log.w(TAG, "render task failed for $request: ${t.message}")
     }
 
     /** Closes the underlying renderer document (MainActivity calls this on session end). */
@@ -199,6 +281,15 @@ class PdfRendererTileSource(
 
         /** Renderer-vs-MediaBox dimension tolerance (points): float MediaBox vs int renderer. */
         const val DIM_TOLERANCE_PT = 1f
+
+        /** FR-15 fix 2: suspected-blank detection starts at this ladder density (H5 band). */
+        const val BLANK_DETECT_MIN_ZOOM = 8f
+
+        /** FR-15 fix 2/3: verification/fallback render density (one step down the ladder). */
+        const val FALLBACK_RENDER_ZOOM = 4f
+
+        /** The primed tile background — an untouched "successful" render is exactly this. */
+        private const val COLOR_WHITE = -0x1
 
         private fun abs(v: Float): Float = if (v < 0f) -v else v
 
