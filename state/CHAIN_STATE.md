@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| run_id | d-r1-repair-chain |
-| phase | T14R re-validation (fresh ACC PASSED - all 13 screens accepted) |
-| state | READY_ORCHESTRATOR |
-| next approved step | T14R FINAL SERIES on the repaired main (F1 merged; all rounds re-run incl. E-verify + back/warm- reopen + C export-sheet/Save + B picker + F back-matrix + H pids + N permissions; F2 retest once) -> APK same SHA (sha256 pin) -> re-delivery via tools/smtp_delivery.py -> client device acceptance |
-| wake armed | none (this work turn continues the chain directly; a wake is armed at turn end per the no-silent-stop invariant) |
-| recorded_at | 2026-12-01T05:59:46Z (source: clock, date -u) |
-| evidence | main = `4f5407e` (git log); harness doc = a57a31f §4.3a v1.18; pause record 2026-11-30T23:50:21Z→2026-12-01T05:51:38Z |
+| run_id | fr12-14-form-fields |
+| phase | L0 FR-12 diagnosis (last open lane); masters frozen, L1 FR-13 engine + L2 FR-14 removal COMPLETE |
+| state | WAITING_SUBAGENT |
+| next approved step | L0 lands -> L3 merge (L1+L2 over master-frozen basis) -> L4 serial integration (AppGraph/PdfSignerApp sole writer, reports/FR14_L4_PATCH.md) -> freeze SHA -> full battery + :forms:/:export: gates -> ONE ACC (S08 light/dark + IME, S05-amended, S06 regression) -> ONE T14R (5560, frozen SHA) -> APK + MAIL + smtp_delivery.py -> COMPLETE booking -> push |
+| wake armed | watchdog task-h8qzj4 (*/10, GPT 6.1 Terra seat) |
+| recorded_at | 2026-12-03T00:41:00Z (source: clock, date -u) |
+| evidence | main = `acca289` (model switch booked; masters beae7e9, L1 2b6b95d, L2 8a1639d on their lanes); plans: reports/DESIGN_FORM_FIELDS.md, reports/UX_FORM_FIELDS.md, docs/WALLCLOCK.md (exec-9833d113), reports/FR13_ENGINE.md, reports/FR14_LANE.md, reports/FR14_L4_PATCH.md |
 
 ## State log
 | UTC (source: clock) | Transition | Note |
