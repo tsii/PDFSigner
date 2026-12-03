@@ -37,3 +37,13 @@
 - Phase: EXECUTION ENDGAME — L1 fix-round-2 COMPLETE per escalation ruling exec-b2c3c456 (fix commits 0559ce7/85b9643/c3ce954 + report afd321c; root cause: pre-existing viewport conversion bug, masked by 256-pt over-enumeration, exposed by 128-pt segmentation — the client's device defect class); E2E rerun GREEN (main 7513072: ladder clean, off-centre pans clean, the old 22-pinch defect repro now clean, ink 33 151 -> 247 681, zero uniform blocks; orchestrator independently re-measured + APK rebuild sha-identical d45d6c22); delta review PASS_WITH_CHANGES (no P0/P1), merge conditions (P2-a units/sweep, P2-b crop witness) in repair. L2 fr16-fullwidth merge-ready (ce5e060, review PASS_WITH_CHANGES, P1 peep fixed). Sequence UPDATE 20:30 UTC: FR-15 MERGED (4b1a881, battery green). L2: stalled seat fenced+stopped (filtered-green hid 3 red Fr16PeepWitnessTest; duty eb04a78); fresh visual repair lane (exec-5ef270c5) fixing peep integration vs FROZEN master semantics -> full battery NO filters -> delta review of rebase+repair -> merge FR-16 -> candidate freeze -> E2E on candidate + ACC (fresh GLM5.4) + T14R -> APK delivery (honest ETA ~22:15-23:00 UTC).
 - Bookkeeping notes: pen violation booked 2026-12-03 (L1 seat ran the E2E + committed to main against instruction; evidence verified sound); parallel-writer incident in wt/fr15z resolved 2026-12-03 (steered seat writes, duplicate = read-only monitor).
 - Delivery gate: emulator validation green + honest device limitation notes; then APK delivery per standard procedure.
+## EXECUTION ENDGAME v2 (2026-12-03 23:32 UTC, orchestrator)
+- MERGED: FR-15 (4b1a881) + T2 hardening (7866f4c, test-only) + FR-16 (3e4c1f6, full-width viewer).
+- Battery on merged tree: 298/298 :app XML-verified + all modules EXIT=0 at 23:24Z (pre-merge HEAD 5daeec3 == merge content).
+- CANDIDATE: main @ 3e4c1f6; APK sha 5b5a8b9d261981d7... (rebuild on exact merge SHA for delivery pin).
+- REMAINING GATES (serial, one emulator emulator-5560):
+  1. E2E per reports/FR15_E2E_PLAN.md on candidate + NEW L2.4 peep-band settled-content check (client ruling 21:4x: real next-page content at quiescence; uniform grey band = P1 fail).
+  2. ACC fresh GLM 5.4 vs docs/design/S02_fullwidth_{light,dark}.svg, max 3 iterations; DARK: deputy exec-8b475b48 wording VERBATIM (white paper legitimate; page-region colour = open PRE-EXISTING P1 -> OWED-DARK-PAGE; new geometry/chrome mismatch = fail).
+  3. T14R on candidate.
+  4. MAIL_v7 (FR-15 root cause + FR-16 + honest limits incl. FR15TileAudit logcat hook) + SMTP + COMPLETE + push; then cancel watchdog task-bule2i.
+- OPERATING RULE (client 23:1x): every long-running command detached; orchestrator stays responsive.
