@@ -31,10 +31,13 @@ import de.ii.pdfsigner.ui.document.surface.PageLayout
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 import de.ii.pdfsigner.ui.document.surface.TileCache
 import de.ii.pdfsigner.ui.document.surface.TileGrid
+import de.ii.pdfsigner.ui.theme.FullWidthDimensions
 import ink.InkParameters
 import ink.StrokeBuilder
 import ink.StrokeGeometry
 import ink.TouchSample
+import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /** A cached tile in drawable form: the delivery converted to a Bitmap (pixel bytes counted once). */
@@ -251,6 +254,19 @@ class DocumentSurface @JvmOverloads constructor(
         color = resolvePageShadowColor()
     }
     private val placeholderPaint = Paint().apply { style = Paint.Style.FILL; color = 0xFFE8E8E8.toInt() }
+
+    /**
+     * FR-16 next-page peep (DESIGN_FR16 §4.2, review P1): the masters show the following page's
+     * top strip in the bottom 38 dp of the page window at 40 % opacity
+     * (`<g opacity='0.4'><rect x='0' y='678' width='412' height='38'>`). The page stack is
+     * painted normally first; [drawPeepDim] then blends that band towards the `surface`
+     * background wherever a LATER page lies inside it. For opaque page content this is exactly
+     * "the next page's strip at 40 % alpha over surface" — same single matrix, no second render
+     * path, no bitmap, no extra tile request (the band's tiles are part of the visible set
+     * already). The colour follows the live background (theme / capture override); the alpha is
+     * 1 − [FullWidthDimensions.PeekAlpha].
+     */
+    private val peepPaint = Paint().apply { style = Paint.Style.FILL }
     private val tilePaint = Paint().apply { isFilterBitmap = true }
 
     /** THE single document→screen matrix (OW-9) — rebuilt from SurfaceTransform each draw. */
@@ -625,6 +641,7 @@ class DocumentSurface @JvmOverloads constructor(
             pageBorderPaint.strokeWidth = density / t.scale
             drawPageShadows(canvas, t, density)
             drawPages(canvas, t)
+            drawPeepDim(canvas, t, density)
             canvas.restoreToCount(saved)
         }
         // Ink layer (T4b) on top, always in view space — geometries are captured in
@@ -704,6 +721,39 @@ class DocumentSurface @JvmOverloads constructor(
             val dr = layout.docRect(page)
             if (dr.bottom + offset < visTop || dr.top > visBottom) continue
             canvas.drawRect(dr.left, dr.top + offset, dr.right, dr.bottom + offset, pageShadowPaint)
+        }
+    }
+
+    /**
+     * FR-16 next-page peep, the paint pass (see [peepPaint]): the bottom [FullWidthDimensions.PeekHeight]
+     * of the viewport (38 dp on the master frame, y 678–716) is dimmed towards the `surface`
+     * background ONLY where a page AFTER the current one shows in it — "current" is the page
+     * the readout reports ([SurfaceTransform.currentPage]: the page under the viewport centre),
+     * so the peep appears exactly while "Page N" is announced and page N + 1 peeks in. So: at a
+     * page-aligned stop the following page's top strip reads at 40 %; the page being read is
+     * never dimmed however far it is scrolled (once the centre enters page N + 1, that page is
+     * current and nothing is dimmed); the background in the band is already `surface` (a no-op
+     * blend); the last page has no peep. Portrait only — the landscape window keeps its
+     * accepted rendering (G8). Doc units throughout: the band is converted through the one
+     * transform (`docY = scrollY + y / scale`).
+     */
+    private fun drawPeepDim(canvas: Canvas, t: SurfaceTransform, density: Float) {
+        if (resources.configuration.orientation != Configuration.ORIENTATION_PORTRAIT) return
+        val layout = t.layout
+        val current = t.currentPage()
+        val bandTopDoc = t.scrollY + (height - FullWidthDimensions.PeekHeight.value * density) / t.scale
+        val bandBottomDoc = t.scrollY + t.visibleDocH
+        peepPaint.color = (backgroundPaint.color and 0x00FFFFFF) or
+            (((1f - FullWidthDimensions.PeekAlpha) * 255f).roundToInt() shl 24)
+        // The 1 dp outline is centred on the page edge: its outer half belongs to the strip too.
+        val halfOutline = pageBorderPaint.strokeWidth / 2f
+        for (page in current + 1 until layout.pageCount) {
+            val dr = layout.docRect(page)
+            if (dr.top - halfOutline > bandBottomDoc) break
+            val top = max(dr.top - halfOutline, bandTopDoc)
+            val bottom = min(dr.bottom, bandBottomDoc)
+            if (top >= bottom) continue
+            canvas.drawRect(dr.left, top, dr.right, bottom, peepPaint)
         }
     }
 
