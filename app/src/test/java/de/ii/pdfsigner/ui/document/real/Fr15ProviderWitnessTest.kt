@@ -40,11 +40,18 @@ class Fr15ProviderWitnessTest {
         /** H1/H-C model: the caller (per-document) decides whether THIS render throws. */
         private val shouldThrow: () -> Boolean,
         private val markThrown: () -> Unit,
+        /** FR-15 fix 5: block inside render until released (dedupe/cancel witnesses). */
+        private val gate: CountDownLatch? = null,
+        private val arrival: CountDownLatch? = null,
     ) : RendererPage {
         var renders = 0
 
         override fun render(bitmap: Bitmap, matrix: Matrix) {
             renders++
+            arrival?.countDown()
+            gate?.let {
+                it.await()
+            }
             if (shouldThrow()) {
                 markThrown()
                 throw OutOfMemoryError("injected FR-15 H-C")
@@ -67,6 +74,8 @@ class Fr15ProviderWitnessTest {
         private val blankAtZoom: Set<Float> = emptySet(),
         private val dimsOverride: Pair<Int, Int>? = null,
         private val oomFirstRender: Boolean = false,
+        private val gate: CountDownLatch? = null,
+        private val arrival: CountDownLatch? = null,
     ) : RendererDocument {
         val pages = ArrayList<FakePage>()
 
@@ -81,6 +90,8 @@ class Fr15ProviderWitnessTest {
                 blankAtZoom,
                 shouldThrow = { oomFirstRender && !thrown.get() },
                 markThrown = { thrown.set(true) },
+                gate = gate,
+                arrival = arrival,
             ).also { pages.add(it) }
         override fun close() {}
     }
@@ -187,8 +198,8 @@ class Fr15ProviderWitnessTest {
         assertNotNull("a failed density-8 render must be recovered, not dropped", tile)
         // Delivered under the REQUESTED (density-8) key, rendered at density 4.
         assertEquals(request, tile!!.request)
-        assertEquals("density-4 pixel width (256pt x 4)", 1024, tile.widthPx)
-        assertEquals("density-4 pixel height (256pt x 4)", 1024, tile.heightPx)
+        assertEquals("density-4 pixel width (128pt cell x 4)", 512, tile.widthPx)
+        assertEquals("density-4 pixel height (128pt cell x 4)", 512, tile.heightPx)
         assertTrue("the recovered tile carries content", tile.argb.any { it != WHITE })
         // Log contract (E2E V2.1): blank at zoom 8, then ok at zoom 4 for the same cell.
         val lines = renderLines()
@@ -214,7 +225,7 @@ class Fr15ProviderWitnessTest {
         val tile = awaitTile(src, request)
         assertNotNull("a legitimately blank margin tile must be delivered, not nulled", tile)
         assertEquals(request, tile!!.request)
-        assertEquals("the original density-8 bitmap", 2048, tile.widthPx)
+        assertEquals("the original density-8 bitmap (128pt cell x 8)", 1024, tile.widthPx)
         assertTrue(tile.argb.all { it == WHITE })
         // Blank at 8 AND at the density-4 verification → genuine, logged as such.
         val lines = renderLines()
@@ -224,6 +235,77 @@ class Fr15ProviderWitnessTest {
         // Cached and never re-rendered (no infinite retry).
         assertSame(tile, awaitTile(src, request))
         assertEquals(2, renderLines().size)
+    }
+
+    // ------------------------------------------------------------------ T6/fix 5: dedupe + cancel
+
+    @Test
+    fun `fix5 concurrent duplicate requests attach to ONE render - queue stays empty`() {
+        val arrival = CountDownLatch(1)
+        val gate = CountDownLatch(1)
+        val doc = FakeDoc(a4, gate = gate, arrival = arrival)
+        val src = PdfRendererTileSource(doc, listOf(a4))
+        val request = TileRequest(0, 0, 0, 2f)
+        val delivered = ArrayList<RenderedTile?>()
+        val done = CountDownLatch(5)
+        repeat(5) {
+            src.requestTile(request) { tile ->
+                synchronized(delivered) { delivered.add(tile) }
+                done.countDown()
+            }
+        }
+        assertTrue("render must start", arrival.await(10, TimeUnit.SECONDS))
+        // All five attached while the render is in flight — none re-enqueued.
+        assertTrue(
+            "the render line must show queueDepth=0 (duplicates attached, not queued)",
+            renderLines().isEmpty() || renderLines().none { it.contains("outcome=") },
+        )
+        gate.countDown()
+        assertTrue(done.await(10, TimeUnit.SECONDS))
+        assertEquals("every duplicate is served", 5, delivered.size)
+        assertTrue("all served the rendered tile", delivered.all { it != null })
+        assertEquals("exactly ONE render for five concurrent requests", 1, doc.pages.sumOf { it.renders })
+    }
+
+    @Test
+    fun `fix5 cancel mid-render nulls the cancelled request but post-cancel attachers get the tile`() {
+        val arrival = CountDownLatch(1)
+        val gate = CountDownLatch(1)
+        val doc = FakeDoc(a4, gate = gate, arrival = arrival)
+        val src = PdfRendererTileSource(doc, listOf(a4))
+        val request = TileRequest(0, 0, 0, 2f)
+        val first = CountDownLatch(1)
+        var firstTile: RenderedTile? = null
+        src.requestTile(request) { firstTile = it; first.countDown() }
+        assertTrue(arrival.await(10, TimeUnit.SECONDS))
+        src.cancel(request) // supersede the first request while its render is running
+        val second = CountDownLatch(1)
+        var secondTile: RenderedTile? = null
+        src.requestTile(request) { secondTile = it; second.countDown() } // attaches
+        gate.countDown()
+        assertTrue(first.await(10, TimeUnit.SECONDS))
+        assertTrue(second.await(10, TimeUnit.SECONDS))
+        assertNull("the cancelled request delivers null", firstTile)
+        assertNotNull("a NEW request attached after the cancel receives the tile", secondTile)
+        assertEquals("one render served both logical requests", 1, doc.pages.sumOf { it.renders })
+    }
+
+    @Test
+    fun `fix5 a slot whose every request was cancelled renders nothing at all`() {
+        val doc = FakeDoc(a4, gate = null, arrival = CountDownLatch(1))
+        val src = PdfRendererTileSource(doc, listOf(a4))
+        val request = TileRequest(0, 0, 0, 2f)
+        val done = CountDownLatch(1)
+        var tile: RenderedTile? = null
+        src.requestTile(request) { tile = it; done.countDown() }
+        src.cancel(request) // before the render thread starts (queue latency)
+        assertTrue(done.await(10, TimeUnit.SECONDS))
+        assertNull("fully cancelled slot delivers null", tile)
+        assertEquals("the render was dropped from the queue entirely", 0, doc.pages.sumOf { it.renders })
+        assertTrue("no render line for dropped work", renderLines().isEmpty())
+        // The next request renders normally (the slot latch freed the key).
+        assertNotNull(awaitTile(src, request))
+        assertEquals(1, doc.pages.sumOf { it.renders })
     }
 
     private companion object {

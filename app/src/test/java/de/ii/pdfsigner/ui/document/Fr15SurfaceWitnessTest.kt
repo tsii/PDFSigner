@@ -180,6 +180,96 @@ class Fr15SurfaceWitnessTest {
         )
     }
 
+    /**
+     * T6 storm source: ASYNC (holds every delivery until released) and records the
+     * backpressure contract — outstanding (in-flight, not cancelled) requests and
+     * cancel calls. A request for a key that is still outstanding WITHOUT a cancel is
+     * a duplicate in-flight (the pre-fix surface produced these on every generation
+     * bump: pending.clear() without cancel, then re-request).
+     */
+    private class StormSource : TileSource {
+        override val pageCount = 1
+        val counts = java.util.concurrent.ConcurrentHashMap<TileRequest, Int>()
+        val cancelCalls = java.util.concurrent.ConcurrentHashMap.newKeySet<TileRequest>()
+        val outstanding = java.util.concurrent.ConcurrentHashMap.newKeySet<TileRequest>()
+        val held = ArrayList<Pair<TileRequest, (RenderedTile?) -> Unit>>()
+        var violations = 0
+        val violationKeys = java.util.concurrent.ConcurrentHashMap.newKeySet<TileRequest>()
+
+        override fun requestTile(request: TileRequest, onReady: (RenderedTile?) -> Unit) {
+            counts.merge(request, 1, Int::plus)
+            if (!outstanding.add(request)) {
+                violations++
+                violationKeys.add(request)
+            }
+            synchronized(held) { held.add(request to onReady) }
+        }
+
+        override fun cancel(request: TileRequest) {
+            cancelCalls.add(request)
+            outstanding.remove(request)
+        }
+
+        fun releaseAll() {
+            val snapshot = synchronized(held) { held.toList() }
+            synchronized(held) { held.clear() }
+            outstanding.clear()
+            snapshot.forEach { (req, cb) -> cb(RenderedTile(req, 4, 4, IntArray(16) { 0xFF404040.toInt() })) }
+        }
+    }
+
+    /** The minimum span the REAL ScaleGestureDetector needs (Fr78910HarnessTest pattern). */
+    private val minScalingSpan: Float
+        get() = 4f * ViewConfiguration.get(RuntimeEnvironment.getApplication()).scaledMinimumScalingSpan
+
+    /** A continuous two-finger pinch of [steps] onScale events at the surface centre. */
+    private fun pinchStorm(surface: DocumentSurface, steps: Int, spanFactor: Float) {
+        val fx = surface.width / 2f
+        val fy = surface.height / 2f
+        val span0 = minScalingSpan
+        val span1 = span0 * spanFactor
+        val t0 = SystemClock.uptimeMillis()
+        var t = t0
+        fun coords(span: Float): Array<MotionEvent.PointerCoords> = arrayOf(
+            MotionEvent.PointerCoords().apply { x = fx - span / 2f; y = fy; pressure = 1f; size = 1f },
+            MotionEvent.PointerCoords().apply { x = fx + span / 2f; y = fy; pressure = 1f; size = 1f },
+        )
+        val props = arrayOf(
+            MotionEvent.PointerProperties().apply { id = 0; toolType = MotionEvent.TOOL_TYPE_FINGER },
+            MotionEvent.PointerProperties().apply { id = 1; toolType = MotionEvent.TOOL_TYPE_FINGER },
+        )
+        fun move(ev: MotionEvent): Boolean = surface.dispatchTouchEvent(ev)
+        move(MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, fx - span0 / 2f, fy, 0))
+        move(
+            MotionEvent.obtain(
+                t0, t, MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),
+                2, props, coords(span0), 0, 0, 1f, 1f, 0, 0,
+                android.view.InputDevice.SOURCE_TOUCHSCREEN, 0,
+            ),
+        )
+        for (i in 1..steps) {
+            SystemClock.sleep(16)
+            t = SystemClock.uptimeMillis()
+            val span = span0 + (span1 - span0) * i / steps
+            move(
+                MotionEvent.obtain(
+                    t0, t, MotionEvent.ACTION_MOVE,
+                    2, props, coords(span), 0, 0, 1f, 1f, 0, 0,
+                    android.view.InputDevice.SOURCE_TOUCHSCREEN, 0,
+                ),
+            )
+        }
+        move(
+            MotionEvent.obtain(
+                t0, t, MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),
+                2, props, coords(span1), 0, 0, 1f, 1f, 0, 0,
+                android.view.InputDevice.SOURCE_TOUCHSCREEN, 0,
+            ),
+        )
+        move(MotionEvent.obtain(t0, t, MotionEvent.ACTION_UP, fx + span1 / 2f, fy, 0))
+        looper().idle()
+    }
+
     // ------------------------------------------------------------------ T2: eviction recovery (fix 4)
 
     @Test
@@ -220,5 +310,49 @@ class Fr15SurfaceWitnessTest {
         )
         // And the served content is real (fake-provider pixels, not blank paper).
         assertTrue(bitmap.getPixel(618, 1374) != 0xFFFFFFFF.toInt())
+    }
+
+    // ------------------------------------------------------------------ T6: pinch-storm backpressure
+
+    @Test
+    fun `T6 a pinch storm never duplicates in-flight requests and cancels superseded work`() {
+        // Viewport 1236×2748 over a 247.2×549.6 pt page → fit scale 5 → density 8.
+        val source = StormSource()
+        val box = PdfRect(0f, 0f, 549.6f, 247.2f)
+        val surface = layout(surface(source, listOf(box)), 1236, 2748)
+        looper().idle()
+
+        // ~120 onScale events: every one changes the scale → a generation bump → the
+        // superseded batch must be cancelled and the new one requested without EVER
+        // holding two uncancelled in-flight requests for the same key.
+        pinchStorm(surface, steps = 120, spanFactor = 2f)
+
+        assertEquals(
+            "no uncancelled duplicate in-flight request per key (pre-fix: pending.clear() " +
+                "without cancel, then re-request) keys=${source.violationKeys}",
+            0,
+            source.violations,
+        )
+        assertTrue(
+            "supersede must call TileSource.cancel (pre-fix: cancel had NO caller)",
+            source.cancelCalls.isNotEmpty(),
+        )
+
+        // Settled batch: release the held deliveries — the CURRENT generation's tiles
+        // are cached, the audit line shows the visible set fully served, and the storm
+        // did not leave a request storm behind.
+        source.releaseAll()
+        looper().idleFor(2, TimeUnit.SECONDS)
+        assertTrue(
+            "settled audit line must show the visible set fully served",
+            auditLines().any { it.contains("pending=0") },
+        )
+        val settledRequests = source.counts.values.sum()
+        looper().idleFor(3, TimeUnit.SECONDS)
+        assertEquals(
+            "no request growth at quiescence (cache-backed)",
+            settledRequests,
+            source.counts.values.sum(),
+        )
     }
 }

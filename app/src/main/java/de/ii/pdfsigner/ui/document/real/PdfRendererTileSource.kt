@@ -69,7 +69,27 @@ class PdfRendererTileSource(
             Thread(r, "pdf-tile-render").apply { isDaemon = true }
         }
 
-    private val cancelled = ConcurrentHashMap.newKeySet<TileRequest>()
+    /**
+     * FR-15 fix 5 (H-B): in-flight request dedup. The FIRST request for a key enqueues
+     * the render; concurrent duplicate requests ATTACH to the same slot instead of
+     * enqueueing a second one (previously every pinch event re-enqueued the full
+     * visible set onto the serial render thread — `TileSource.cancel` had no caller,
+     * so the queue grew without bound and every superseded render still ran).
+     *
+     * Cancellation is epoch-based per slot: [cancel] bumps the slot's epoch; callbacks
+     * registered before the bump get null (the contract's "cancelled first" case),
+     * callbacks attached AFTER the bump are NEW logical requests and receive the tile
+     * (also contract-legal: their request was never cancelled). A slot whose every
+     * request was cancelled before the render starts is dropped from the queue without
+     * rendering at all.
+     */
+    private class InFlight {
+        val callbacks = ArrayList<Pair<(RenderedTile?) -> Unit, Long>>()
+        var epoch = 0L
+        var done = false
+    }
+
+    private val inFlight = ConcurrentHashMap<TileRequest, InFlight>()
 
     /** Bounded LRU cache of the provider itself (N2) — 32 MiB, as documented in reports/T3R.md. */
     private val lru = TileCache<RenderedTile>(
@@ -85,42 +105,102 @@ class PdfRendererTileSource(
             onReady(null)
             return
         }
-        try {
-            executor.execute {
-                // FR-15 fix 2 (H-C): the WHOLE task body is Throwable-safe. An `Error`
-                // (e.g. OutOfMemoryError inside page.render) previously escaped the
-                // Exception-only catch, killed the single render thread SILENTLY, and
-                // the dead executor accepted every later task forever — permanent,
-                // unlogged pipeline death. Now: log the class, deliver null, survive.
-                val tile = try {
-                    renderOrNull(request)
-                } catch (t: Throwable) {
-                    try {
-                        logRenderFailure(request, t)
-                    } catch (_: Throwable) {
-                        // Best-effort logging must never kill the render thread.
+        while (true) {
+            val existing = inFlight[request]
+            if (existing != null) {
+                var attached = false
+                synchronized(existing) {
+                    if (!existing.done) {
+                        existing.callbacks.add(onReady to existing.epoch)
+                        attached = true
                     }
-                    null
                 }
-                deliverExactlyOnce(tile, onReady)
+                if (attached) return
+                continue // slot is finishing — re-loop and start a fresh one
             }
-        } catch (_: RejectedExecutionException) {
-            // Executor already shut down (document closed): null delivery, exactly once.
-            deliverExactlyOnce(null, onReady)
+            val fresh = InFlight()
+            if (inFlight.putIfAbsent(request, fresh) != null) continue
+            synchronized(fresh) {
+                fresh.callbacks.add(onReady to fresh.epoch)
+            }
+            try {
+                executor.execute { renderSlot(request, fresh) }
+            } catch (_: RejectedExecutionException) {
+                // Executor already shut down (document closed): null delivery, exactly once.
+                inFlight.remove(request, fresh)
+                deliverExactlyOnce(null, onReady)
+            }
+            return
+        }
+    }
+
+    /** The deduped render task: renders once, delivers to every attached request. */
+    private fun renderSlot(request: TileRequest, slot: InFlight) {
+        // Drop the render entirely when every request behind this slot was cancelled
+        // before the render started (bounded queue under pinch storms — E2E V3.2).
+        // New requests arriving after this decision start a fresh slot via done-latch.
+        var skipRender = false
+        var earlyDeliveries: List<Pair<(RenderedTile?) -> Unit, Long>> = emptyList()
+        synchronized(slot) {
+            if (slot.epoch > 0L && slot.callbacks.isNotEmpty() &&
+                slot.callbacks.all { it.second < slot.epoch }
+            ) {
+                skipRender = true
+                slot.done = true
+                earlyDeliveries = slot.callbacks.toList()
+                inFlight.remove(request)
+            }
+        }
+        if (skipRender) {
+            for ((cb, _) in earlyDeliveries) deliverExactlyOnce(null, cb)
+            return
+        }
+        // FR-15 fix 2 (H-C): the WHOLE task body is Throwable-safe. An `Error`
+        // (e.g. OutOfMemoryError inside page.render) previously escaped the
+        // Exception-only catch, killed the single render thread SILENTLY, and
+        // the dead executor accepted every later task forever — permanent,
+        // unlogged pipeline death. Now: log the class, deliver null, survive.
+        val tile = try {
+            renderOrNull(request)
+        } catch (t: Throwable) {
+            try {
+                logRenderFailure(request, t)
+            } catch (_: Throwable) {
+                // Best-effort logging must never kill the render thread.
+            }
+            null
+        }
+        // Deliver once per attached request: the tile to post-cancel attachers,
+        // null to requests that were cancelled before this render finished.
+        val deliveries: List<Pair<(RenderedTile?) -> Unit, Long>>
+        val finalEpoch: Long
+        synchronized(slot) {
+            slot.done = true
+            finalEpoch = slot.epoch
+            deliveries = slot.callbacks.toList()
+            inFlight.remove(request)
+        }
+        for ((cb, epoch) in deliveries) {
+            deliverExactlyOnce(if (tile != null && epoch == finalEpoch) tile else null, cb)
         }
     }
 
     override fun cancel(request: TileRequest) {
-        cancelled.add(request)
+        // FR-15 fix 5: epoch bump — pre-bump requests deliver null, post-bump
+        // attachers are new logical requests and receive the tile.
+        inFlight[request]?.let { slot ->
+            synchronized(slot) { slot.epoch++ }
+        }
     }
 
     /** FR-15 diagnostics: work still queued behind the render thread at log time. */
     private fun queueDepth(): Int = executor.queue.size
 
     /**
-     * Renders or fetches the tile; null when the request was cancelled first, the page
-     * geometry mismatches the renderer space (rotate/crop policy), or rendering failed.
-     * Runs on the single render thread only.
+     * Renders or fetches the tile; null when the page geometry mismatches the renderer
+     * space (rotate/crop policy) or rendering failed. Runs on the single render thread
+     * only; superseded-request delivery (null vs tile) is decided by the [InFlight]
+     * epochs in [renderSlot], not here.
      *
      * FR-15 diagnostics: one `FR15TileRender` line per actual render (never per LRU
      * hit) — outcome ok / blank / dims / exception:<class>.
@@ -135,7 +215,6 @@ class PdfRendererTileSource(
      * blank ⇒ genuinely blank: cached and delivered normally — no retry loop.
      */
     private fun renderOrNull(request: TileRequest): RenderedTile? {
-        if (cancelled.remove(request)) return null
         lru.get(request)?.let { return it }
         val mb = mediaBoxes[request.page]
         val rect = TileGrid.userRect(request, mb)
@@ -160,13 +239,11 @@ class PdfRendererTileSource(
             if (recovered != null) {
                 // Cache under the REQUESTED key (fix 3: rendered density is recorded in
                 // the log line; the surface draws the smaller bitmap upscaled).
-                if (cancelled.remove(request)) return null
                 lru.put(recovered)
                 return recovered
             }
             // Genuinely blank: cached + delivered under the requested key (the blank
             // outcome line above is this render's diagnosis — no ok line, no retry).
-            if (cancelled.remove(request)) return null
             lru.put(tile)
             return tile
         }
@@ -174,9 +251,8 @@ class PdfRendererTileSource(
             request, tile.widthPx, tile.heightPx, Fr15TileLog.OUTCOME_OK,
             renderMs(startedAt), queueDepth(),
         )
-        // Superseded while the native render was running: null delivery (the tile is
-        // not cached — a later request for it re-renders).
-        if (cancelled.remove(request)) return null
+        // A completed render is cached regardless of superseded requests — same key,
+        // same content; the epoch delivery decides who receives it (renderSlot).
         lru.put(tile)
         return tile
     }

@@ -157,6 +157,10 @@ class DocumentSurface @JvmOverloads constructor(
                 val stuck = pending.isNotEmpty() &&
                     SystemClock.uptimeMillis() - lastDeliveryAt > STUCK_PENDING_MS
                 if (stuck && healRounds < MAX_HEAL_ROUNDS) {
+                    // FR-15 fix 5: dropping a stuck batch must ALSO supersede it at the
+                    // source — a bare pending.clear() left the old requests outstanding
+                    // (the re-requested keys then looked like duplicate in-flight work).
+                    tileSource?.let { cancelPendingRequests(it) }
                     pending.clear()
                     healRounds++
                     settledRecheckDone = false
@@ -388,6 +392,7 @@ class DocumentSurface @JvmOverloads constructor(
         require(mediaBoxes.size == source.pageCount) {
             "geometry (${mediaBoxes.size}) and source (${source.pageCount}) disagree on page count"
         }
+        tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5: supersede leftovers
         documentGeneration++
         viewportSnapshot = null
         visibleTiles.clear()
@@ -411,6 +416,7 @@ class DocumentSurface @JvmOverloads constructor(
      */
     fun detach() {
         cancelSettledWatchdog()
+        tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5: supersede in-flight work
         documentGeneration++
         viewportSnapshot = null
         visibleTiles.clear()
@@ -433,6 +439,7 @@ class DocumentSurface @JvmOverloads constructor(
 
     override fun onDetachedFromWindow() {
         cancelSettledWatchdog()
+        tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5
         documentGeneration++
         viewportSnapshot = null
         pending.clear()
@@ -1029,6 +1036,10 @@ class DocumentSurface @JvmOverloads constructor(
         if (snapshot != viewportSnapshot) {
             viewportSnapshot = snapshot
             documentGeneration++
+            // FR-15 fix 5 (H-B): supersede the in-flight batch — TileSource.cancel had
+            // NO caller before, so every pinch event re-enqueued the full visible set
+            // onto the serial render thread with no cancellation (unbounded backlog).
+            cancelPendingRequests(source)
             pending.clear()
             retryCounts.clear()
             fallbackAttempted.clear()
@@ -1067,6 +1078,11 @@ class DocumentSurface @JvmOverloads constructor(
         }
     }
 
+    /** FR-15 fix 5: supersede every in-flight request of [source] (bounded backlog). */
+    private fun cancelPendingRequests(source: TileSource) {
+        pending.forEach { source.cancel(it) }
+    }
+
     private fun requestTile(source: TileSource, request: TileRequest, generation: Int) {
         source.requestTile(request) { tile ->
             mainHandler.post { deliver(request, tile, generation) }
@@ -1075,9 +1091,13 @@ class DocumentSurface @JvmOverloads constructor(
 
     /** UI-thread tile delivery: contract tile → drawable Bitmap, into the bounded LRU. */
     private fun deliver(request: TileRequest, tile: de.ii.pdfsigner.core.RenderedTile?, generation: Int) {
+        // FR-15 fix 5 (H-B): ANY delivery counts as pipeline progress. The stamp
+        // previously sat behind the generation guard, so superseded-generation
+        // deliveries never stamped and the round-3 stuck-heal misread a healthy but
+        // backlogged batch as stuck — clearing `pending` and amplifying the backlog.
+        lastDeliveryAt = SystemClock.uptimeMillis()
         if (generation != documentGeneration) return
         pending.remove(request)
-        lastDeliveryAt = SystemClock.uptimeMillis()
         val stale = request.zoom != transform?.let { TileGrid.snapZoom(it.scale) }
         if (tile != null && !stale) {
             val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
@@ -1130,9 +1150,9 @@ class DocumentSurface @JvmOverloads constructor(
         tile: de.ii.pdfsigner.core.RenderedTile?,
         generation: Int,
     ) {
+        lastDeliveryAt = SystemClock.uptimeMillis() // FR-15 fix 5: any delivery is progress
         if (generation != documentGeneration) return
         pending.remove(fallbackRequest)
-        lastDeliveryAt = SystemClock.uptimeMillis()
         val stale = original.zoom != transform?.let { TileGrid.snapZoom(it.scale) }
         if (tile != null && !stale) {
             // Cache under the REQUESTED key: rendered density recorded in the FR15TileRender

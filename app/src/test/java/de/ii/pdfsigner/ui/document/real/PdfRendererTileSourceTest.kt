@@ -182,11 +182,19 @@ class PdfRendererTileSourceTest {
     // ------------------------------------------------------------------ cancellation + delivery contract
 
     @Test
-    fun `cancel before render delivers null exactly once`() {
+    fun `cancel with nothing in flight is a no-op - a later request renders normally`() {
         val (src, _) = source(List(1) { a4 })
         val request = TileRequest(0, 0, 0, 2f)
+        // FR-15 fix 5 (conscious update of the pre-epoch witness): the old cancelled-SET
+        // semantics made a cancel with NOTHING in flight poison the NEXT request for
+        // the same key (the stale flag was consumed by an unrelated later render and
+        // delivered null to it). The epoch semantics cancel IN-FLIGHT requests only —
+        // a cancel before any request exists has nothing to cancel (contract: "Cancels
+        // a PENDING request; its onReady may then fire with null or not at all" — there
+        // is no onReady yet), and the next request renders normally. Cancel AFTER the
+        // request (the real supersede flow) is pinned by the test below.
         src.cancel(request)
-        assertNull(awaitTile(src, request))
+        assertNotNull("a later, never-cancelled request must render", awaitTile(src, request))
     }
 
     @Test
@@ -206,7 +214,9 @@ class PdfRendererTileSourceTest {
         gate.countDown()
         assertTrue(done.await(10, TimeUnit.SECONDS))
         assertNull("tile cancelled mid-render must deliver null", delivered)
-        // A fresh request for the same tile renders normally (cancelled one was not cached).
+        // FR-15 fix 5 note: the completed render IS cached (same key, same content — only
+        // the cancelled REQUEST is nulled, via the slot epoch), so a fresh request for
+        // the same tile is served — from the LRU here, by a re-render otherwise.
         assertNotNull(awaitTile(src, request))
     }
 
