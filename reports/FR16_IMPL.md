@@ -7,6 +7,8 @@
   - `82997b2` app — zoom floor + readout, double-tap, chrome signal, outline/shadow, S02 wiring, witnesses
   - `b966937` report (first issue)
   - `5af834a` app + ui — **zoom ceiling 400 % of fit-width** (scope completion, see D1) + witnesses
+  - `fbe1da8` report (second issue)
+  - `0e6245e` app — **real-surface next-page peep** (review P1, see D2): 38 dp band, next page at 40 % + `Fr16PeepWitnessTest`
   - (this report update follows as its own commit)
 - **Authority read in order:** `reports/DESIGN_FR16.md`, `reports/UX_FR16.md`, `docs/design/S02_fullwidth_{light,dark}.svg`,
   `docs/WALLCLOCK.md` §exec-f64f93d2 (de-scope: edge-to-edge/taller page window + yielding chrome; animations, extra
@@ -20,7 +22,7 @@
 | # | Point | Status / who owns it |
 |---|---|---|
 | D1 | **RESOLVED in `5af834a` — zoom ceiling = 400 % of fit-width (UX_FR16 Z2).** History: the first issue of this report left the ceiling out on the orchestrator's scope guard ("L1 owns the zoom ceiling"); the orchestrator then ruled the ceiling is FR-16 UX behaviour (L2), only the tile pipeline stays L1's. Now: `SurfaceTransform.zoomCeiling = 4 × fitScale` (≤ the absolute `MAX_SCALE` envelope) and `clampToZoomBand` (floor fit-width … ceiling) on **every** user zoom path — pinch, dock slider, double-tap. For the user this replaces the old ×24 ceiling; `MIN_SCALE`/`MAX_SCALE`/`setScale`/`zoomAt` keep their absolute contract (the S04b placement bounds read them) and `TileGrid.snapZoom` still maps `t.scale` to tile densities (no tile line touched). UX_FR16 Z2 itself says "Ceiling 400 %, same as today" — the old constant's comment ("≈ 400 % on a 420 dpi screen") was the loose reference; the fit-relative cap is the precise form and is what the ruling asked for. | closed. |
-| D2 | **Real surface vs. master, next-page peep.** The master shows the following page from page-relative y 590 with 38 dp visible at 40 % opacity (8 dp gap). The real surface keeps `PageLayout.gapPt = 16 pt` (a layout contract every page-jump / clip / auto-pan computation keys on): at fit-width (412 / 595.276 = 0.6921 dp/pt) that is **11.1 dp**, so the next page starts at 593.8 and **34.2 dp** show, fully opaque. Page height 582.7 vs 582 (A4). Matching it exactly needs either a dp-defined gap or a page-aware bottom scrim (a static scrim would dim the current page's bottom once scrolled) — a layout/pipeline decision, deliberately not taken here. Design previews reproduce the master exactly (`FullWidthPlaceholderPage`). | L3 / ACC decision; numbers above are the expected side-by-side delta. |
+| D2 | **RESOLVED in `0e6245e` (review P1) — peep band 38 dp, next-page content at 40 %.** `DocumentSurface.drawPeepDim`: a paint pass after the page stack that blends the bottom 38 dp of the page window towards the live `surface` colour (alpha 0.6) wherever a page AFTER the current one lies inside it — for opaque content exactly "the next page's strip at 40 % over surface", same single matrix, no bitmap, no extra tile request, no animation, portrait only. "Current" = the page the readout reports (`SurfaceTransform.currentPage`, viewport centre), so the page being read is never dimmed and the last page has no peep. Witness `Fr16PeepWitnessTest` (real surface, multipage.pdf, 1236×1884 px): band top edge found at row 1770 = 1884 − 38 dp × 3; paper 255 → 102 (= 0.4 × 255; 30 %/50 % excluded); outline at 40 %; background/current page/last page/landscape untouched. **Remaining delta to the master:** the strip starts at page-relative 593.8 dp, not 590 — `PageLayout.gapPt = 16 pt` (11.1 dp at fit) is L1's layout contract and was not changed; the band is 38 dp and fully dimmed either way (its first ~3.8 dp are gap). | closed; gapPt delta owned by L1/L3. |
 | D3 | **No render comparison was done.** "Done = matching-state render beside master" is the ACC pass on the merged candidate. Nothing here claims it. The pixel ledger is pinned arithmetically (`FullWidthGeometryWitnessTest`) and by source pins, not by a screenshot. | ACC (GLM 5.4 fresh instance) on the merged RC. |
 | D4 | **TalkBack order and scrim contrast are reasoned, not measured** (no emulator/TalkBack run in this lane): title + page position merge into one node; the "Go to page: N of M" row is a polite live region; status band = 40 % black over `surfaceContainerLow` (#E7E0EC → ≈ #8B868E, L ≈ 0.25): 6.0:1 against the dark status icons `enableEdgeToEdge()` selects in the light theme, > 19:1 for light icons in dark theme. | Emulator pass (L3). |
 | D5 | **Double-tap toggle (Z3) is implemented** because the lane brief listed it; the wallclock text defers "extra gestures". Harmless to drop: `AppGraph.handleBrowseDoubleTap` + `DocumentSurface.onDoubleTap` (Browse only). | Orchestrator confirms keep/drop. |
@@ -53,6 +55,8 @@
   control fires and nothing is needed to bring chrome back). No scroll-hiding, no hide under sheets/dialogs/IME/inking.
 - **Page separation (real surface):** 1 dp `outlineVariant` outline + 2 dp drop shadow (black 18 % light / 45 % dark), drawn
   through the single doc→screen matrix in doc units; surface background = the master's `surface` (#FEF7FF / #141218).
+- **Next-page peep (real surface, `0e6245e`):** the bottom 38 dp of the window blend every page after the current one towards
+  `surface` at 60 % — the following page's top strip reads at 40 % exactly while "Page N" is announced and N+1 peeks in.
 - **Landscape: unchanged** (64 dp `PdfSignerTopBar`, 340-style page card, rail caps) — G8. The only additions there are the
   zoom chip host and the `GoToPage -> Unit` exhaustive branch.
 
@@ -82,11 +86,12 @@
 | File | Lines | Change |
 |---|---|---|
 | `app/.../surface/SurfaceTransform.kt` | 6, 188–226, 230–235 | **minimal:** import `roundToInt`; `fitScale`, `zoomCeiling`, `clampToZoomBand` (floor fit-width … ceiling 400 % of fit, inside the unchanged absolute envelope), `zoomPercent`; companion `ZOOM_CEILING_PERCENT`, `DOUBLE_TAP_PERCENT`. `MIN_SCALE`/`MAX_SCALE`/`setScale`/`zoomAt`/scroll clamps untouched. |
-| `app/.../document/DocumentSurface.kt` | see below | **gesture layer + paint only. No tile request / deliver / retry / self-heal / watchdog line changed.** 176–194 paints (outline colour, `pageShadowPaint`); 229–261 `onDoubleTap`, `onZoomGesture` hooks + 100 ms runnable; 417, 439, 706–707 signal end on `detach`/`onDetachedFromWindow`/stream settle; 513–531 colour resolvers + re-resolve on configuration change; 558–563 outline width in doc units + `drawPageShadows` call; 637–654 `drawPageShadows`; 715–751 zoom API (`zoomPercent`, `setZoomPercent`, `toggleZoomAt` — all through `clampToZoomBand`); 769–776 `onDoubleTap`; 810–816 `onScaleBegin` (hide timer); 819–823 `onScale` (band: floor + ceiling); 1250–1252 `CHROME_HIDE_GESTURE_MS = 100`. |
+| `app/.../document/DocumentSurface.kt` | see below | **gesture layer + paint only. No tile request / deliver / retry / self-heal / watchdog line changed.** 33, 38–39 imports; 179–197 paints (outline colour, `pageShadowPaint`); 200–212 `peepPaint`; 245–277 `onDoubleTap`, `onZoomGesture` hooks + 100 ms runnable; 433, 455, 756–757 signal end on `detach`/`onDetachedFromWindow`/stream settle; 529–547 colour resolvers + re-resolve on configuration change; 574–581 outline width in doc units, `drawPageShadows` + `drawPeepDim` calls; 654–671 `drawPageShadows`; 672–704 `drawPeepDim`; 765–801 zoom API (`zoomPercent`, `setZoomPercent`, `toggleZoomAt` — all through `clampToZoomBand`); 819–826 `onDoubleTap`; 860–866 `onScaleBegin` (hide timer); 869–873 `onScale` (band: floor + ceiling); 1300–1302 `CHROME_HIDE_GESTURE_MS = 100`. |
 | `app/.../app/AppGraph.kt` | 138–150, 334–339, 763–766, 826, 1180–1182, 1228–1279 | state `zoomPercent`, `chromeHidden`; `onScrollChanged` → `syncZoomPercent`; `onZoomGesture` wiring; `applyInputRegime`: hook cleared on every mode change, `chromeHidden = false` outside Browse, armed in Browse; `handleBrowseTap` uses extracted `freeTextItemAt` (pure lookup, OW-88 order unchanged); `zoomToPercent`, `syncZoomPercent`, `onZoomGesture` (Browse-gated), `handleBrowseDoubleTap` (hit order freetext → placement → field first). |
 | `app/.../app/PdfSignerApp.kt` | 335–339, 927, 1115–1130 | S02 host passes `zoomPercent`/`onZoomPercentChange`/`chromeHidden`; S08 auto-pan call site uses `autoPanExcessPx` (the same formula, extracted, on live bounds). |
 | `app/src/main/res/values{,-night}/colors.xml` | 7–15 / 7–12 | `document_surface_background` → `#FEF7FF` / `#141218`; new `page_outline` (#CAC4D0 / #49454F), `page_shadow` (#2E000000 / #73000000). |
 | `app/src/test/.../Fr16ZoomBandWitnessTest.kt` | new, ~590 lines | 18 tests (§3/§4), incl. the ceiling witnesses. |
+| `app/src/test/.../document/Fr16PeepWitnessTest.kt` | new, 240 lines | 6 tests: tokens 38 dp / 0.4; aligned stop (band top row 1770, paper 255 → 102, outline at 40 %, background + current page untouched); band height measured (114 px = 38 dp); page under the viewport centre never dimmed; last page undimmed at the document end; landscape unblended (G8). |
 | `app/src/test/.../SurfaceClipWitnessTest.kt` | 11, 41–64, 203–219 | DR-10 clip witness re-pinned to the FR-16 window 1236 × 1884 px (412 × 628 dp @3x); chrome-clearance arithmetic 88 / 80 dp. |
 
 ### ui tests
@@ -127,9 +132,9 @@
 | **G3** S08 auto-pan band math | holds — rule verbatim on live bounds | `autoPanExcessPx(surfaceTopInWindow, widgetBottomInSurface, 8 dp, sheetTopInWindow)`; no chrome constant (source pin forbids `PageWindowHeight`/`PageHeight` in `FieldEditorHost`). Arithmetic witness at the FR-16 window (88–716) and the legacy one (140–620). Field-editor tests green. |
 | **G4** hit order / ghost z-order | holds, with a changed argument | the window now reaches into the S06 sheet band (716 > 640): the clip alone no longer separates them, the FR-7 `overScrim` slot (unchanged) is the guarantee. `FrGhostWitnessTest` documents this; `Fr78910HarnessTest` block pins (`overScrim`, `clipToBounds`) green. Window size identical across modes. |
 | **G5** S06 sheet behaviour | holds | `FreeTextSheetHeight` 276 pinned; S06 changes are parameter removal + exhaustive `when` branch only. `Fr78910HarnessTest`, `FreeTextTapTypeWitnessTest` green. |
-| **G6** empty-field highlight re-keyed to fit-width | holds automatically | widget rects are drawn by `DocumentStateOverlay` through `transform.userToScreen` (PdfSignerApp.kt 405–418); fit-width grew 340 → 412 dp (+21 %) with no dp constant in that path. No dedicated highlight witness exists in the repo — evidence is the transform source + green field tests. |
+| **G6** empty-field highlight re-keyed to fit-width | **absent by scope** — the empty-field highlight was not part of this lane | The feature (UX_FORM_FIELDS §4 F4) is not implemented anywhere in `app/src/main` or `ui/src/main` (`grep -ri highlight` → no production code); nothing FR-16 keyed against it. The first issue's "holds automatically … nothing to re-key" overstated this — corrected per review finding 3. **Re-verify the fit-width keying when the highlight returns.** |
 | **G7** no-fields state: zero chrome change | holds | bar/dock inputs are `fileName, page, pageCount, zoom, tool` — nothing field-derived. |
-| **G8** landscape rail caps | holds | landscape branch byte-identical except the zoom chip host; `DocumentSideRail`, `LandscapeDimensions` untouched. Source pin. |
+| **G8** landscape rail caps | holds | landscape branch byte-identical except the zoom chip host; `DocumentSideRail`, `LandscapeDimensions` untouched. Source pin. The peep blend is portrait-only (`drawPeepDim` returns in landscape — witnessed). |
 
 ---
 
@@ -151,6 +156,11 @@
 | `:app:assembleDebug` | **EXIT 0** | `app/build/outputs/apk/debug/app-debug.apk`, sha256 `37c28c57…f2fa` (44.8 MB), built from the `5af834a` main sources |
 
 `:forms`, `:export`, `:session` were not re-run for the ceiling: they do not depend on `app`/`ui`, their inputs are unchanged since the green run above.
+
+| **Re-run after the peep (`0e6245e`), 15:11–15:40 UTC (machine under load from other lanes: the ui gate alone took 15 min)** | | |
+| `:ui:testDebugUnitTest` | **EXIT 0** | 51 (ui inputs unchanged) |
+| `:app:testDebugUnitTest` | **EXIT 0** | 270 (+6 peep witnesses) |
+| `:app:assembleDebug` | **EXIT 0** | `app/build/outputs/apk/debug/app-debug.apk`, sha256 `31fdf66e…c7f4`, built from the `0e6245e` main sources |
 
 Note: in the first chain `:forms/:export/:session` test tasks came `FROM-CACHE` (shared build cache; these modules do not depend
 on ui/app). They were re-run with `--rerun` so the numbers above are executed results (logs: `build/fr16/gate_*.log`, git-ignored).
@@ -177,6 +187,15 @@ First real run: 6 of 17 red, **all harness artefacts**, production logic unchang
 3. `form.pdf` is one page: a zoom anchor near its bottom clamps the scroll, so "the tapped point stays under the finger" failed
    legitimately. The harness now picks an empty point in the feasible top band (derivation in the test).
 All green afterwards (17 then, 18 with the ceiling witnesses). No production change was needed for any of them.
+
+### 6.2b First run of the peep witness
+First real run: 4 of 6 red, all harness — the production pass was right from the first frame (a throw-away probe dumped the
+painted column): (1) Robolectric's default density is 1.0 (mdpi), so "38 dp" was 38 px, not 114 — the witness now sets
+`xxhdpi` qualifiers; (2) `SurfaceTransform.panBy` takes a finger delta (negative scrolls the content up) — the sign was
+inverted; (3) the page's top outline is anti-aliased with the paper at its lower edge, so the 40 % check samples the stroke's
+fully covered rows and takes the reference from the same paint on the current page's bottom edge; (4) Robolectric rejects the
+`land` qualifier — orientation is derived from `w916dp-h412dp`. No production change came out of the runs except including
+the outline's outer half in the blend (a fidelity detail visible in the first probe frame).
 
 ### 6.3 Not covered by any test here
 - Compose layout itself (the ui tier has no Compose runtime): positions come from the geometry witnesses + source pins.
