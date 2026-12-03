@@ -206,3 +206,87 @@ re-measured) matches the code. Before merge (both are small, no semantics change
 `cropToOriginalRect` JVM witness (P2-b) and fix the MiB/MB strings + add the 4.01/8.01
 sweep samples (P2-a), or log P2-a explicitly in `OWED_ITEMS` if the lane wants it after
 merge. P3s may ride along. Nothing here blocks the L2 rebase mechanically.
+
+---
+
+# ADDENDUM — independent round-2 verification (same seat, fresh instance, 17:5x UTC)
+
+Scope: re-review of the same delta (`afd321c` content, `DocumentSurface.kt`, witnesses, canary,
+`reports/FR15_FIX.md` addendum) with **executed** evidence instead of hand tracing. Read-only in
+the worktree; the mutation probe ran in an isolated sandbox copy
+(`/home/dev/.pi-web/sandboxes/…`, discarded), never in `wt/fr15z`. `git status` in the worktree is
+clean apart from this file.
+
+**Verdict: unchanged — PASS_WITH_CHANGES.** No P0/P1. The findings above (P2-a MiB/MB + sweep gap,
+P2-b unwitnessed crop, P3-a/b/c) stand; the one correction below is to the *measured* geometry
+quoted in §4, and I add three P3s on the fixed helpers plus a direct numeric confirmation of the
+crop math.
+
+## 1. Fix 1 — washed correctly, and the witnesses are empirically RED when it regresses
+
+- Unmutated worktree: `:app:testDebugUnitTest --offline --tests Fr15SurfaceWitnessTest` → **11/11
+  green** (XML `tests="11" failures="0"`).
+- Mutation run (sandbox copy only): the helper body was reverted to the exact pre-fix pair
+  `vTop = (dr.bottom - visBottom)`, `vBottom = (dr.bottom - visTop)` — nothing else changed →
+  `witnessA`, `witnessB` (coverage) and `witnessB pixel` **all three FAILED**, the other eight
+  green. So the ruling witnesses are genuinely load-bearing, not key-equality tautologies, and the
+  shared helper is the single point both paths depend on (`:606`, `:1065`; grep finds no residual
+  inline copy anywhere in `app/src`).
+
+**Correction to §4 (measured, not assumed).** An instrumented probe of the witness setup
+(`scrolledTwoPageSurface()`) gives `scale=0.909091`, `scroll=(201,290)`, `visibleDoc=330×440` —
+not the "scale 1, scrollX=60, scrollY=100" stated above.
+
+| page | doc∩viewport (measured) | correct `visibleUserRect` | pre-fix formula |
+|---|---|---|---|
+| 0 | y ∈ [290, 400] of [0,400] (partial) | `(201, 0, 110, 531)` | `(201, 290, 400, 531)` |
+| 1 | y ∈ [416, 730] of [416,816] (partial) | `(201, 86, 400, 531)` | `(201, 0, 314, 531)` |
+
+Both pages are partially visible (so neither is a vacuous case), the old and new rects differ by
+100–290 pt on both pages, and P3-a is confirmed for the right reason (`scrollY=290 ≠ 0` today).
+`x` bounds agree old/new only because `dr.left = 0` — the bug is vertical, as diagnosed.
+
+## 2. Fix 2 — crop math verified numerically (P2-b is a witness gap, **not** a defect)
+
+Direct probe of the `internal` helpers with a quadrant-coloured 1024² bitmap (RED/GREEN top,
+BLUE/YELLOW bottom), page 500×120 pt:
+
+| case | covering cell | crop | result |
+|---|---|---|---|
+| orig `(0,3,0,8)` = x[384,500] | `(0,1,0,4)` = x[256,500], clipped width **244** (not 256) | **486×1024**, srcX≈537 | top-left **green**, bottom-left **yellow** ⇒ right half, y-flip correct |
+| orig `(0,0,2,8)` on an 800-pt page = y-band 2 (256..384 from top) | `(0,0,1,4)` = y[288,544] | **512×512** | top-left **red**, bottom-left **red** ⇒ upper half, no accidental flip |
+| orig `(0,0,0,8)` = full 128 cell | `(0,0,0,4)` | 512×1024 | not identical (`same=false`) — correct, only a full 256 cell can be a no-op |
+
+Both MediaBox-clipped (`cell.width = 244 < 256`) and clean cases map correctly, so the P1 fix is
+sound. What is *not* sound is the evidence: the new witness's fake serves a uniform `0xFF404040`
+4×4 tile, so any non-empty crop — a 1×1, an offset-0, a transposed crop — would still paint a
+non-placeholder pixel and pass. P2-b stands: adopt ~25 lines of the probe above (quadrant bitmap +
+the three cases) as the JVM witness.
+
+Two further confirmations: the cropped bitmap comes from `Bitmap.createBitmap(src, …)` (new buffer,
+no shared pixels), so the `byteCount` cost model (`:97`) stays honest; and nothing in the cache
+reads a tile's pixel dimensions — the only consumers are presence checks (`:147`, `:168`, `:208`)
+and the single draw (`:608`), so a cropped tile cannot trip a size assumption.
+
+## 3. New P3s (all small, none blocking)
+
+| # | Finding | Evidence |
+|---|---|---|
+| P3-d | `coveringFallbackRequest` hard-codes `TileGrid.TILE_PT` (256) instead of `TileGrid.tilePt(FALLBACK_TILE_ZOOM)`, contradicting TileGrid's "single geometry owner" KDoc; silent drift if `DENSE_TILE_ZOOM` ever drops to ≤ 4. | `DocumentSurface.kt:1178-1179` |
+| P3-e | `cropToOriginalRect` truncates with `.toInt()` on `srcX/srcY/srcW/srcH`; measured 486 px where 487 is exact ⇒ ≤1 px (0.25 pt) shortfall at the far edge, masked by the dst stretch. `roundToInt` would be exact. | `DocumentSurface.kt:1241-1244` |
+| P3-f | `coveringFallbackRequest` reads `transform?.layout?.mediaBoxes` while the caller derived `originalRect` from the captured `t.layout`; same `PageLayout` instance today, but the helper should take the box explicitly. | `DocumentSurface.kt:1154`, `:1178` |
+| P3-g | `witnessB` (`:486`) and `witnessB pixel` (`:533`) `continue` on a non-visible page without a counter; only witness A asserts `checked == 2` (`:481`). A future gesture-setup drift could leave both B-witnesses verifying nothing. Add the same counter. | `Fr15SurfaceWitnessTest.kt:470-472`, `:494-495`, `:552` |
+
+## 4. Fix 3 / scope — re-checked, no drift
+
+Canary: per-page MediaBoxes via the production engine, `pageCount == 5` asserted, 3 mid cells per
+page at density 8, geometry compared against `TileGrid` (no hard-coded 1024) — sane; thresholds are
+canary-loose (one of three cells can satisfy `dark > 50`), which is acceptable for a canary, and
+P3-b ("compiled, not executed") remains the honest caveat. Delta touches only
+`DocumentSurface.kt` (+ `docRectOf`/`visibleUserRect`/`coveringFallbackRequest`/`cropToOriginalRect`
+visibilities), the witness class, the canary and `reports/FR15_FIX.md`; `TileGrid.kt`,
+`SurfaceTransform.kt`, `PageLayout.kt`, the matrix and the blank handling are untouched, as the
+ruling required.
+
+**Merge condition unchanged:** P2-b (crop witness) + P2-a (MiB/MB strings and the 4.01/8.01 sweep
+samples) or an explicit `OWED_ITEMS` entry for P2-a. P3-a…P3-g may ride along.
