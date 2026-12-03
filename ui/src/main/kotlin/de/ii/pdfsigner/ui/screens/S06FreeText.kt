@@ -259,7 +259,7 @@ val FreeTextSizeRange: ClosedRange<Int> = 6..72
 
 /** Stepper pill of S06: 52×48 `surfaceContainerHighest` full pill, 16 sp `onSurface` label. */
 @Composable
-private fun StepperPill(label: String, contentDescription: String, enabled: Boolean, onClick: () -> Unit) {
+fun StepperPill(label: String, contentDescription: String, enabled: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val alpha = if (enabled) 1f else 0.38f
     Box(

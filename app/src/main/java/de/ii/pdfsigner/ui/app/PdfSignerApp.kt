@@ -24,6 +24,16 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.unit.IntOffset
+import de.ii.pdfsigner.ui.chrome.FreeTextPreviewFrame
+import de.ii.pdfsigner.ui.screens.StepperPill
+import kotlin.math.roundToInt
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -888,20 +898,58 @@ private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
     val remaining = candidates.toMutableList()
     val ordered = sortedSteps.mapNotNull { key -> remaining.firstOrNull { step(it) == key }?.also { remaining.remove(it) } }
     val index = ordered.indexOf(field).coerceAtLeast(0)
+    val density = LocalDensity.current
+    val focusRequester = remember(field.qualifiedName) { FocusRequester() }
+    var sheetTop by remember { mutableStateOf<Float?>(null) }
+    @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
+    val widget = field.widgets.firstOrNull()
+    val transform = graph.surface.surfaceTransform
+    val location = IntArray(2).also { graph.surface.getLocationInWindow(it) }
+    val rect = if (widget != null && transform != null) {
+        val a = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.left, widget.rect.top))
+        val b = transform.userToScreen(widget.pageIndex, PdfPoint(widget.rect.right, widget.rect.bottom))
+        androidx.compose.ui.geometry.Rect(minOf(a.first, b.first), minOf(a.second, b.second), maxOf(a.first, b.first), maxOf(a.second, b.second))
+    } else null
+    LaunchedEffect(field.qualifiedName, sheetTop) {
+        val top = sheetTop
+        if (top != null && rect != null) {
+            val excess = location[1] + rect.bottom + with(density) { 8.dp.toPx() } - top
+            if (excess > 0) graph.surface.panSurfaceBy(0f, -excess)
+        }
+    }
+    LaunchedEffect(field.qualifiedName) {
+        if (field.type == de.ii.pdfsigner.forms.FormFieldType.TEXT) focusRequester.requestFocus()
+    }
     Box(Modifier.fillMaxSize()) {
         SurfaceHostScreen(graph, openPdf)
-        SheetOverlay(onDismissRequest = graph::exitToBrowse, sheet = {
-            PdfSignerSheet(paneTitle = label, bottomPadding = 18.dp) {
+        SheetOverlay(onDismissRequest = graph::exitToBrowse, overScrim = {
+            if (rect != null) {
+                Box(Modifier.offset { IntOffset(location[0], location[1]) }.size(
+                    with(density) { graph.surface.width.toDp() }, with(density) { graph.surface.height.toDp() },
+                ).clipToBounds()) {
+                    Box(Modifier.offset { IntOffset(rect.left.roundToInt(), rect.top.roundToInt()) }.size(
+                        with(density) { rect.width.toDp() }, with(density) { rect.height.toDp() },
+                    )) {
+                        FreeTextPreviewFrame(text = graph.fieldEditorText(field), sizePt = graph.editingSizePt.toInt(), modifier = Modifier.fillMaxSize())
+                    }
+                }
+            }
+        }, sheet = {
+            Box(Modifier.onGloballyPositioned { sheetTop = it.boundsInWindow().top }) {
+            PdfSignerSheet(paneTitle = "Form field", bottomPadding = 18.dp) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
                     Spacer(Modifier.height(16.dp))
-                    Text(label, style = MaterialTheme.typography.titleLarge)
+                    Text("Form field", style = MaterialTheme.typography.titleLarge)
+                    Text("$label · field ${index + 1} of ${ordered.size}", style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(8.dp))
                     if (field.type == de.ii.pdfsigner.forms.FormFieldType.TEXT) {
-                        PdfSignerTextField(value = graph.fieldEditorText(field), onValueChange = { graph.setFieldEditorText(field, it) }, modifier = Modifier.fillMaxWidth(), contentDescription = label)
+                        PdfSignerTextField(value = graph.fieldEditorText(field), onValueChange = { graph.setFieldEditorText(field, it) }, modifier = Modifier.fillMaxWidth().focusRequester(focusRequester), contentDescription = label)
+                        Spacer(Modifier.height(12.dp))
+                        Text("Size", style = MaterialTheme.typography.bodySmall)
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            TextButton(onClick = { graph.stepFieldSize(false) }, enabled = graph.editingSizePt > 6f) { Text("A-") }
-                            Text("${graph.editingSizePt.toInt()} pt")
-                            TextButton(onClick = { graph.stepFieldSize(true) }, enabled = graph.editingSizePt < 72f) { Text("A+") }
+                            StepperPill("A-", "Smaller text", graph.editingSizePt > 6f) { graph.stepFieldSize(false) }
+                            Box(Modifier.width(68.dp), contentAlignment = Alignment.Center) { Text("${graph.editingSizePt.toInt()} pt") }
+                            StepperPill("A+", "Larger text", graph.editingSizePt < 72f) { graph.stepFieldSize(true) }
                         }
                     } else {
                         field.options.forEach { option ->
@@ -911,16 +959,17 @@ private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
                             }) { Text(option) }
                         }
                     }
+                    Spacer(Modifier.height(8.dp))
+                    FieldNavRow(index = index, count = ordered.size, fieldLabel = label,
+                        onPrevious = { ordered.getOrNull(index - 1)?.let(graph::navigateField) },
+                        onNext = { ordered.getOrNull(index + 1)?.let(graph::navigateField) })
                     Row(Modifier.fillMaxWidth()) {
                         PdfSignerButton(text = "Cancel", onClick = graph::exitToBrowse)
                         Spacer(Modifier.weight(1f))
                         PdfSignerButton(text = "Done", onClick = graph::commitFieldEditor)
                     }
-                    Spacer(Modifier.height(8.dp))
-                    FieldNavRow(index = index, count = ordered.size, fieldLabel = label,
-                        onPrevious = { ordered.getOrNull(index - 1)?.let(graph::navigateField) },
-                        onNext = { ordered.getOrNull(index + 1)?.let(graph::navigateField) })
                 }
+            }
             }
         })
     }

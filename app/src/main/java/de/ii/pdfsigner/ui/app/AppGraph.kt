@@ -147,6 +147,7 @@ class AppGraph internal constructor(
     val fieldEditorDrafts = mutableStateMapOf<String, String>()
     // Sizes are memory-only; reopening a document restores engine-computed defaults.
     private val formTextSizes = FormTextSizes()
+    @Volatile private var exportTextSizes: Map<String, Float> = emptyMap()
     var editingSizePt by mutableStateOf(12f)
         private set
     fun stepFieldSize(up: Boolean) {
@@ -358,6 +359,7 @@ class AppGraph internal constructor(
 
     private fun onOpened(session: RealDocumentSession, uri: Uri, prepared: OpenedDocument) {
         formTextSizes.clearAll()
+        exportTextSizes = emptyMap()
         this.session = session
         fileName = queryDisplayName(uri)
         openUriString = uri.toString()
@@ -433,6 +435,7 @@ class AppGraph internal constructor(
         { uri, name ->
             val exporter = de.ii.pdfsigner.export.PdfBoxExporter(
                 opener = de.ii.pdfsigner.saveshare.resolverOpener(appContext),
+                textSizes = { exportTextSizes },
                 signatureInk = de.ii.pdfsigner.export.SignatureInkProvider { placement ->
                     // FR-3: the export reads the placement's OWN ink snapshot — a
                     // recapture after placement can never alter the exported ink.
@@ -1314,6 +1317,7 @@ class AppGraph internal constructor(
         if (field.type == FormFieldType.TEXT) {
             val draft = fieldEditorText(field)
             formTextSizes.retain(field.qualifiedName, editingSizePt)
+            exportTextSizes = exportTextSizes + (field.qualifiedName to editingSizePt)
             applyFieldFill(field.qualifiedName, FieldValue.Text(draft))
         }
         exitToBrowse()

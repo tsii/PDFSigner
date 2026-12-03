@@ -8,3 +8,12 @@
 - **Incomplete:** widget-anchored over-scrim ghost, auto-pan/focus and S08-accurate controls are not wired.
 - **Incomplete:** retained sizes are applied to the live form engine but are not passed to the exporter, which reopens the source PDF; exported custom sizes therefore are not guaranteed.
 - The gate does not establish visual acceptance or cover these missing paths. Not ready for handover.
+
+## FINAL
+- Added widget-rect over-scrim ghost using the surface transform and document clip.
+- Added Form field title, label, shared S06 stepper, navigation and Cancel/Done controls.
+- Added focus and sheet-position-driven pan; bounded surface scrolling can still leave bottom-of-document widgets obscured.
+- Threaded in-memory committed sizes to the exporter for both modes; no session-format change.
+- Descoped dedicated new export/geometry witnesses and visual matching-state acceptance; existing green tests do not establish either.
+- Offline gate: all seven requested tasks BUILD SUCCESSFUL; D8 warns API 37 unsupported (maximum 36).
+- Not ready for handover: auto-pan edge cases and S08 visual acceptance remain unverified.

@@ -52,6 +52,7 @@ class PdfBoxExporter(
     private val signatureInk: SignatureInkProvider,
     /** The fill engine seam (default = the production :forms engine). */
     private val formEngine: PdfBoxFormEngine = PdfBoxFormEngine(),
+    private val textSizes: () -> Map<String, Float> = { emptyMap() },
 ) : Exporter {
 
     /** The frozen contract call: exactly the exported bytes. */
@@ -178,7 +179,7 @@ class PdfBoxExporter(
             )
         }
         return try {
-            formEngine.applyFieldValues(document, state.fieldValues)
+            formEngine.applyFieldValues(document, state.fieldValues, textSizes())
         } catch (e: IllegalArgumentException) {
             // Unknown field / type mismatch / invalid option — the contract demands
             // ExportException, and the message keeps the evidence.
