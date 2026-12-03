@@ -276,22 +276,33 @@ class Fr15SurfaceWitnessTest {
     // ------------------------------------------------------------------ T2: eviction recovery (fix 4)
 
     @Test
-    fun `T2 settle at scale 5 keeps every visible tile cached - no placeholder at quiescence`() {
-        // The client's defect band as a deterministic in-emulator repro (comparison
-        // report §5): viewport 1236×2748, fit-width scale 5 → density 8. Pre-fix the
-        // visible demand (~72 MiB in 256-pt tiles) exceeded the 64 MiB surface cache —
-        // eviction was an invariant and a visible tile was ALWAYS missing at quiescence
-        // (painted 0xFFE8E8E8). Post-fix (128-pt cells + 128 MiB bound) the whole
-        // visible set fits.
+    fun `T2 pinch into the defect band - every visible tile cached at quiescence`() {
+        // The client's defect scenario, deterministic in-emulator (comparison §5):
+        // viewport 1236×2748 over the fw4 A4 page (611.98×791.97 pt), fit scale 2.02,
+        // ONE calm pinch to ~4.25 px/pt → density 8. Pre-fix (256-pt cells, 64 MiB) the
+        // visible set there demands ~104 MiB (2 full columns × 3 full rows of 16 MiB
+        // tiles + partials — a tile costs its full page-clipped size even when only a
+        // sliver is visible) — eviction is an invariant, a visible tile is ALWAYS
+        // missing at quiescence (0xFFE8E8E8 placeholder). Post-fix (128-pt cells,
+        // 128 MiB) the same viewport demands ~64-78 MiB — the whole set fits.
         val source = de.ii.pdfsigner.ui.document.fake.FakeTileSource(pageCount = 1)
-        val box = PdfRect(0f, 0f, 549.6f, 247.2f) // fit scale = 1236/247.2 = 5
+        val box = PdfRect(0f, 0f, 791.97f, 611.98f)
         val surface = layout(surface(source, listOf(box)), 1236, 2748)
-        // The fake provider renders on a REAL thread (Robolectric's idleFor advances
-        // only the shadow clock) — poll with wallclock sleeps like DocumentSurfaceUiTest.
+        looper().idle()
+        pinchStorm(surface, steps = 40, spanFactor = 2.6f) // fit 2.02 → ~4.6-5 → density 8
+
+        // The fake provider renders on a REAL thread (idleFor advances only the
+        // shadow clock) — wait for QUIESCENCE with wallclock sleeps: cached-count
+        // stable for 5 s (the churn of heal rounds and evictions shows up as changes).
+        var last = -1
+        var stableMs = 0
         var waited = 0
-        while (surface.cachedTileCount < 10 && waited < 30_000) {
+        while (waited < 120_000 && stableMs < 5_000) {
             Thread.sleep(100)
             looper().idle()
+            val c = surface.cachedTileCount
+            stableMs = if (c == last) stableMs + 100 else 0
+            last = c
             waited += 100
         }
         looper().idleFor(2, TimeUnit.SECONDS)
