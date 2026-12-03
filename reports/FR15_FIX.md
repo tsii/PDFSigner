@@ -12,6 +12,60 @@ contract `reports/FR15_E2E_PLAN.md` (`/home/dev/PDFSigner/reports/FR15_E2E_PLAN.
 
 ---
 
+## POST-MERGE ADDENDUM — root cause of the E2E pre-merge RED + three fixes
+(ruling exec-b2c3c456, commits `0559ce7`, `85b9643`, `c3ce954`)
+
+The E2E pre-merge run was RED although every unit gate was green. The client-ordered Kimi
+expert ruling (booked in `docs/ADVISORY_LOG.md`, main checkout) + the DeepSeek review established
+the root cause — a **pre-existing viewport bug that the FR-15 segmentation exposed**:
+
+> `DocumentSurface.kt:607-608` and `1075-1076` compute `vTop = dr.bottom - visBottom` — this
+> misuses a PDF-user-space bottom as a top-relative offset, producing a wrong `userVis` on BOTH
+> the request and draw path (that is why `cachedVisible == visible` with valid bitmaps while the
+> screen shows the wrong region white).
+
+Because request and draw shared the SAME wrong `userVis`, every key-equality witness stayed
+green while the screen showed the wrong region: for a page only PARTIALLY visible
+(scrolled/pinched) the tiles covered the wrong user-space band, and the on-screen band no tile
+enumerated showed the white page sheet (or placeholder) — with a fully healthy audit line.
+
+- **Fix 1 (root cause):** corrected in BOTH places — `vTop = (visTop - dr.top).coerceIn(0f, dr.h)`,
+  `vBottom = (visBottom - dr.top).coerceIn(0f, dr.h)`, keeping `bottom = mb.top - vBottom`,
+  `top = mb.top - vTop` — and extracted into ONE shared `internal visibleUserRect(t, page)`
+  helper (`DocumentSurface.kt:1091`) so request and draw can never diverge again. TileGrid,
+  matrix math and blank handling untouched, per the ruling.
+- **Fix 2 (review P1, fix-3 fallback):** the density-4 fallback reused the 128-pt `tileX/tileY`
+  indices in the 256-pt zoom-4 grid → wrong (or degenerate) cell. The fallback request is now the
+  density-4 cell that COVERS the original rect (`coveringFallbackRequest`), and the delivered
+  covering cell is CROPPED to the original rect (`cropToOriginalRect` — the request-based-contract
+  equivalent of fix 2's explicit-rect render inside the provider) before caching under the
+  requested key.
+- **Fix 3 (T9 canary):** the first cut constructed ONE MediaBox for the FIVE-page fw4 renderer
+  (the source constructor rejects that) and sampled one cell — corrected to per-page MediaBoxes
+  from the production PdfBox engine and three mid-page cells sampled per page.
+
+**Ruling witnesses (key-equality alone is insufficient):**
+- **A (coverage/geometry):** non-centred, non-zero scroll with pages 0 AND 1 partially visible
+  (two 600×400 pt pages, 300×400 px viewport, real 2× pinch + pan): `visibleUserRect` must equal
+  `PageLayout.docToUser` of the actual viewport∩page bounds, per page.
+- **B (coverage):** every sampled point of the TRUE visible intersection (including the exact
+  bottom/right edges) belongs to an enumerated tile whose `docRectOf` destination contains it.
+- **B (pixel):** the scrolled, partially visible pages are fully painted by served tiles — no
+  white sheet, no placeholder anywhere in the visible page intersection (the E2E RED mode,
+  pixel-level).
+- **Fix-2 witness:** the failed cell (0,3,0,8f) (user x ∈ [384,500]) falls back to the COVERING
+  cell (0,1,0,4f), never the index-reused (0,3,0,4f) (empty rect), and the cropped tile is drawn
+  as content in the failed cell's screen band.
+
+All existing witnesses stayed green without conscious updates for fix 1; the fix-2/fix-3 changes
+are additive. Gates re-run offline, one at a time, all green: `:app:testDebugUnitTest`,
+`:app:frHarnessTest` (forced rerun), `:ui:testDebugUnitTest` (35 tests), `:forms:test` (64),
+`:export:test` (22), `:session:test` (43), `:app:assembleDebug`; `:app:assembleDebugAndroidTest`
+green for the corrected canary. The orchestrator re-runs the identical A/B E2E protocol on this
+branch.
+
+---
+
 ## Fix 1 — `FR15TileRender` / `FR15TileAudit` diagnostic log lines (E2E contract)
 
 - **Where:** new `app/src/main/java/de/ii/pdfsigner/ui/document/surface/Fr15TileLog.kt` (pure
