@@ -66,6 +66,9 @@ import de.ii.pdfsigner.ui.screens.FieldEditorSheetHeight
 import de.ii.pdfsigner.ui.theme.caption
 import de.ii.pdfsigner.ui.theme.fieldText
 import de.ii.pdfsigner.ui.theme.sheetTitle
+import de.ii.pdfsigner.ui.placeholder.SampleData
+import de.ii.pdfsigner.ui.screens.FreeTextSizeRange
+import de.ii.pdfsigner.ui.theme.PdfSignerDimensions
 import de.ii.pdfsigner.ui.screens.FieldNavRow
 import de.ii.pdfsigner.ui.screens.FieldStep
 import de.ii.pdfsigner.ui.screens.fieldReadingOrder
@@ -959,7 +962,10 @@ private fun FieldEditorHost(graph: AppGraph, openPdf: () -> Unit) {
                         onNext = { ordered.getOrNull(index + 1)?.let(graph::navigateField) })
                     Spacer(Modifier.height(8.dp))
                     if (field.type == de.ii.pdfsigner.forms.FormFieldType.TEXT) {
-                        PdfSignerTextField(value = graph.fieldEditorText(field), onValueChange = { graph.setFieldEditorText(field, it) }, modifier = Modifier.fillMaxWidth().focusRequester(focusRequester), contentDescription = ordinal)
+                        // Master (S05/S08): focused editor 364×52, page fill, 2 dp `primary` stroke,
+                        // caret + draft text. The sheet requests focus on open (TEXT), so the
+                        // focused style is the one the user sees (ACC it-1 P2).
+                        PdfSignerTextField(value = graph.fieldEditorText(field), onValueChange = { graph.setFieldEditorText(field, it) }, modifier = Modifier.fillMaxWidth().focusRequester(focusRequester), height = PdfSignerDimensions.FieldEditorHeight, borderWidth = 2.dp, borderColor = colors.primary, contentDescription = ordinal)
                         Spacer(Modifier.height(14.dp))
                         Text("Size", style = MaterialTheme.typography.caption, color = colors.onSurfaceVariant)
                         Spacer(Modifier.height(5.dp))
@@ -1005,6 +1011,18 @@ private fun FreeTextHost(graph: AppGraph, openPdf: () -> Unit) {
     // regime, so without this read the ghost would transiently diverge from the item
     // frame (DocumentStateOverlay reads the same counter).
     @Suppress("UNUSED_EXPRESSION") graph.surfaceFrame
+    // ACC it-2 (board P2 note, S06 regression): an engine default OUTSIDE the ladder
+    // (the harness page's surrounding-text inference resolved 1 pt) must not open S06
+    // with an out-of-ladder stepper ("1 pt", A- dead because 1 > 6 is false). Snap the
+    // placement to the accepted 18 pt default ONCE per selection, through the SAME
+    // seam the A+/A- taps use — ghost, item frame and stepper then agree. Idempotent:
+    // the resized placement re-runs the effect in-ladder and does nothing.
+    LaunchedEffect(selected) {
+        val size = selected.effectiveSizePt
+        if (size < FreeTextSizeRange.start || size > FreeTextSizeRange.endInclusive) {
+            graph.resizeSelectedFreeText(SampleData.SampleTextSizePt)
+        }
+    }
     FreeTextScreen(
         onDone = graph::commitFreeText,
         onBack = graph::exitToBrowse,
