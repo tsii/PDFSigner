@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| run_id | fr12-14-form-fields |
-| phase | FROZEN candidate 50a0393 — FR-12/13/14 merged, central battery green; ACC + T14R pending |
-| state | READY_ORCHESTRATOR |
-| next approved step | ACC capture on 5560 from the frozen APK -> ONE ACC board (S08 light/dark + IME, S05-amended, S06 regression) -> ONE T14R on 5560 -> APK pin + MAIL + smtp_delivery.py -> COMPLETE booking -> push |
-| wake armed | watchdog task-h8qzj4 (*/10, GPT 6.1 Terra seat) |
-| recorded_at | 2026-12-03T01:00:00Z (source: clock, date -u) |
-| evidence | main = `acca289` (model switch booked; masters beae7e9, L1 2b6b95d, L2 8a1639d on their lanes); plans: reports/DESIGN_FORM_FIELDS.md, reports/UX_FORM_FIELDS.md, docs/WALLCLOCK.md (exec-9833d113), reports/FR13_ENGINE.md, reports/FR14_LANE.md, reports/FR14_L4_PATCH.md |
+| run_id | closeout-2026-12-04 |
+| phase | CLOSEOUT — FR-1..17 delivered; remaining oweds + formal verdict follow-up |
+| state | WAITING_SUBAGENT |
+| next approved step | Await closeout planner exec-79db2782 -> wallclock sequencing consult -> execute approved closeout plan -> formal delivery follow-up -> COMPLETE booking |
+| wake armed | none (live planner; completion notice is the trigger) |
+| recorded_at | 2026-12-04T12:02:33Z (source: clock, date -u) |
+| evidence | main = `ed882ce` (model-staffing directive); FR-17 spot-E2E 5/5 PASS (reports/E2E_FR17_CANDIDATE.md); FR-15/16 T14R 11/11 GREEN; preview MAIL_v8 queue 836F083890B; planner output docs/PLAN_CLOSEOUT_2026-12-04.md |
 
 ## State log
 | UTC (source: clock) | Transition | Note |
