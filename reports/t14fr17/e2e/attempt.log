@@ -1,0 +1,2 @@
+FR17-SPOT-E2E attempt attempt=FR17-SPOT-E2E-A1 2026-12-04T08:14:11Z seat=FR-17 candidate spot-e2e
+FR17-SPOT-E2E attempt attempt=FR17-SPOT-E2E-RETRY-A1 2026-12-04T08:40:46Z seat=FR-17 candidate spot-e2e (retry; previous seat A1 aborted at spawn with no output)
