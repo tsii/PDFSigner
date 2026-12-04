@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import de.ii.pdfsigner.ui.R
 import de.ii.pdfsigner.ui.theme.FullWidthDimensions
@@ -43,9 +42,6 @@ enum class DocumentTool(val labelRes: Int) {
     Text(R.string.ps_tool_text),
     Sign(R.string.ps_tool_sign),
 }
-
-/** Glyph offsets of the pager arrows inside their 48 dp targets (master quirk, see reports/T13a.md). */
-private val PagerGlyphOffset = DpOffset((-6).dp, (-6).dp)
 
 /**
  * Control range of the dock slider in percent of fit-width (master labels "100 %" … "400 %") —
@@ -100,7 +96,11 @@ fun DocumentBottomBar(
 }
 
 /**
- * Row 1 — zoom: prev target x 8, next x 64 (48 dp each, 8 dp apart), the slider track x 120–316
+ * Row 1 — zoom: prev target x 8, next x 64 (48 dp each, 8 dp apart) with the 24 dp chevrons
+ * CENTRED in their targets — the frozen master's `<g transform='translate(20,736)'>` /
+ * `(76,736)` put the triangles at x 27–35 / 85–93, y 742–754, centres (31, 748) / (89, 748) on
+ * the slider axis (ACC FR-16 F3: the legacy −6/−6 dp quirk of the pre-FR-16 S02 master is not in
+ * `S02_fullwidth_*`; the landscape rail keeps its own, G8). Then the slider track x 120–316
  * (the thumb centre maps linearly over the track; 100 % = fit-width at the left end, 400 % at
  * the right), the zoom label "100 %" 13 sp `onSurface` at x 324, 24 dp end inset. The slider
  * fills the row height so its touch target is the full 48 dp (A1).
@@ -127,7 +127,6 @@ fun ZoomRow(
             contentDescription = stringResource(R.string.ps_action_previous_page),
             onClick = { onPageChange((page - 1).coerceAtLeast(1)) },
             enabled = page > 1,
-            glyphOffset = PagerGlyphOffset,
         )
         Spacer(Modifier.width(FullWidthDimensions.DockActionGap))
         PdfSignerIconButton(
@@ -135,7 +134,6 @@ fun ZoomRow(
             contentDescription = stringResource(R.string.ps_action_next_page),
             onClick = { onPageChange((page + 1).coerceAtMost(pageCount)) },
             enabled = page < pageCount,
-            glyphOffset = PagerGlyphOffset,
         )
         Spacer(Modifier.width(FullWidthDimensions.DockActionGap))
         PdfSignerSlider(
