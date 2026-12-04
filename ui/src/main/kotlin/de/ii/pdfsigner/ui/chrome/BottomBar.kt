@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -73,6 +75,12 @@ fun DocumentBottomBar(
     onGoToPage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = MaterialTheme.colorScheme
+    // ACC FR-16 iter-2 F6 (deputy ruling exec-ceb198e9): the dock's icon buttons (the zoom row's
+    // pager arrows) must inherit the theme's onSurface — the top bar and the rail wrap their own
+    // LocalContentColor; the dock must too (untinted icons rendered #000000 on the #1D1B20 dark
+    // dock, contrast 1.23:1 — the master inks them #E6E0E9 / #1D1B20).
+    CompositionLocalProvider(LocalContentColor provides colors.onSurface) {
     Column(
         modifier
             .fillMaxWidth()
@@ -92,6 +100,7 @@ fun DocumentBottomBar(
         PageLabelRow(page = page, pageCount = pageCount, onGoToPage = onGoToPage)
         Spacer(Modifier.height(FullWidthDimensions.DockRowGap))
         ToolPills(selected = selectedTool, onSelect = onToolSelect)
+    }
     }
 }
 

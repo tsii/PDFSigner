@@ -128,6 +128,48 @@ class DockPagerGlyphWitnessTest {
         }
     }
 
+    /** Index of the `}` closing the `{` at [openIndex], or -1. */
+    private fun matchingBrace(text: String, openIndex: Int): Int {
+        var depth = 0
+        for (i in openIndex until text.length) {
+            when (text[i]) {
+                '{' -> depth++
+                '}' -> {
+                    depth--
+                    if (depth == 0) return i
+                }
+            }
+        }
+        return -1
+    }
+
+    /**
+     * F6 (ACC FR-16 iteration 2, reports/ACC_FR16_ITER2.md; deputy ruling exec-ceb198e9): the arrows
+     * rendered `#000000` in BOTH themes — `DocumentBottomBar` provided no `LocalContentColor` and the
+     * `Icon` default is black (1.23:1 on the #1D1B20 dark dock; master #E6E0E9 / #1D1B20). The bar
+     * must wrap ALL its rows — the zoom row with the arrows first — in the provider the top bar
+     * (TopBar.kt) and the rail (SideRail.kt) use: `CompositionLocalProvider(LocalContentColor provides
+     * colors.onSurface)`. The pixel proof of the rendered ink lives in the :app battery
+     * (`DockPagerTintWitnessTest`); this pins the structure.
+     */
+    @Test
+    fun `F6 - DocumentBottomBar wraps all three rows in the onSurface LocalContentColor provider - the top bar and rail pattern`() {
+        val bar = source("ui/src/main/kotlin/de/ii/pdfsigner/ui/chrome/BottomBar.kt")
+        assertTrue("the material3 LocalContentColor import", bar.contains("import androidx.compose.material3.LocalContentColor\n"))
+        assertTrue("the CompositionLocalProvider import", bar.contains("import androidx.compose.runtime.CompositionLocalProvider\n"))
+        val block = bar.substringAfter("fun DocumentBottomBar(").substringBefore("/**\n * Row 1")
+        val provider = "CompositionLocalProvider(LocalContentColor provides colors.onSurface)"
+        val open = block.indexOf(provider)
+        assertTrue("DocumentBottomBar provides colors.onSurface (the TopBar / SideRail line verbatim)", open >= 0)
+        assertTrue("the colour comes from the theme", block.contains("val colors = MaterialTheme.colorScheme"))
+        val close = matchingBrace(block, block.indexOf('{', open))
+        assertTrue("the provider's brace closes", close > open)
+        val rows = listOf("ZoomRow(", "PageLabelRow(", "ToolPills(").map { block.indexOf(it) }
+        assertTrue("every row is composed INSIDE the provider (zoom row first)", rows.all { it in (open + 1) until close })
+        assertTrue("the provider is the last statement of the bar", block.substring(close + 1).trim() == "}")
+        assertFalse("no per-icon tint workaround — the provider is the fix", bar.contains("tint ="))
+    }
+
     @Test
     fun `the slider axis the arrows sit on is the master track - x 120 y 744 h 8, axis y 748`() {
         val track = Regex("""<rect x='120' y='(\d+)' width='196' height='(\d+)'""").find(source("docs/design/S02_fullwidth_light.svg"))
