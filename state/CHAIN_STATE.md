@@ -5,10 +5,10 @@
 | run_id | closeout-2026-12-04 |
 | phase | CLOSEOUT — FR-1..17 delivered; remaining oweds + formal verdict follow-up |
 | state | WAITING_SUBAGENT |
-| next approved step | Await closeout planner retry exec-b6d0c19f (attempt 1 failed 402; R2 fallback ladder applies on second failure) -> wallclock sequencing consult -> execute approved closeout plan -> formal delivery follow-up -> COMPLETE booking |
-| wake armed | none (live planner retry; completion notice is the trigger) |
-| recorded_at | 2026-12-04T12:26:07Z (source: clock, date -u) |
-| evidence | main = `ed882ce` (model-staffing directive); FR-17 spot-E2E 5/5 PASS (reports/E2E_FR17_CANDIDATE.md); FR-15/16 T14R 11/11 GREEN; preview MAIL_v8 queue 836F083890B; planner attempt 1 exec-79db2782 failed 402 Insufficient Balance, no plan file; retry exec-b6d0c19f |
+| next approved step | Await closeout planner on R2 fallback route exec-07a1717c (Cortecs) -> wallclock sequencing consult -> execute approved closeout plan -> formal delivery follow-up -> COMPLETE booking |
+| wake armed | none (live planner on fallback route; completion notice is the trigger) |
+| recorded_at | 2026-12-04T12:26:34Z (source: clock, date -u) |
+| evidence | main = `ed882ce` (model-staffing directive); FR-17 spot-E2E 5/5 PASS (reports/E2E_FR17_CANDIDATE.md); FR-15/16 T14R 11/11 GREEN; preview MAIL_v8 queue 836F083890B; China-route planner failed twice 402 (exec-79db2782, exec-b6d0c19f); R2 fallback to cortecs/deepseek-v4-pro-0813 = exec-07a1717c |
 
 ## State log
 | UTC (source: clock) | Transition | Note |
