@@ -13,6 +13,11 @@ import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
  * gesture glue (T13 wires the visual handles per the S04b master) can only drive legal
  * transitions.
  *
+ * FR-17 (client order 2026-12-04): "Place on page" inserts WITHOUT a page tap —
+ * [insertAuto] lands the signature centred in the bottom third of the current page
+ * through the same insert path; the tap insert ([insertAt]) is unchanged and remains
+ * the fallback when the page geometry is unknown.
+ *
  * States:
  * - [Phase.Idle] — nothing is being placed;
  * - [Phase.Placing] — exactly ONE unfinalized placement is active; drag/pinch/handle
@@ -119,6 +124,31 @@ class SignaturePlacementController(
         )
         phase = Phase.Placing(clampInsidePage(placement))
         return (phase as Phase.Placing).placement
+    }
+
+    // ------------------------------------------------------------------ insert (auto, FR-17)
+
+    /**
+     * FR-17 (client order 2026-12-04): inserts the saved signature WITHOUT a page tap
+     * — "Place on page" lands it centred in the bottom third of [page]
+     * ([SignatureGeometry.autoPlacementPoint] over that page's MediaBox). The point is
+     * then inserted through the machine's ONE insert path ([insertAt], as the page hit
+     * the user would have given): page, position, `scale = 1.0` (OW-1 natural size),
+     * rotation 0, the placement's OWN ink snapshot stamped now (FR-3), the MediaBox
+     * clamp (P2-1) — so drag, pinch/handle rescale and finalize behave exactly as for a
+     * tapped placement.
+     *
+     * @return the new active placement, or `null` when the page's MediaBox is unknown
+     *   ([pageMediaBox]): there is no page frame to derive the position from. The
+     *   machine then stays [Phase.Idle] (nothing inserted) and the caller keeps the
+     *   tap-to-insert available — never a guess, never a crash.
+     * @throws IllegalStateException no signature loaded, or a placement is already active.
+     */
+    fun insertAuto(page: Int): SignaturePlacement? {
+        signature ?: error("no saved signature loaded — nothing to insert")
+        check(phase is Phase.Idle) { "a placement is already being placed — finalize or delete first" }
+        val mediaBox = pageMediaBox(page) ?: return null
+        return insertAt(PageHit(page, SignatureGeometry.autoPlacementPoint(mediaBox)))
     }
 
     // ------------------------------------------------------------------ move (drag)

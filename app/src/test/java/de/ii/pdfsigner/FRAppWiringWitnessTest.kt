@@ -280,7 +280,9 @@ class FRAppWiringWitnessTest {
     fun `FR-4 seam - the app-bound cancel reference rolls an edit back to the committed original and returns to Browse`() {
         val graph = openDoc()
         graph.setSavedSignatureForTesting(sigA)
-        graph.placeSavedSignature()
+        // The tap-to-insert entry (FR-17: the production "Place on page" auto-places —
+        // Fr17AutoPlaceWitnessTest); the cancel seam under test is position-independent.
+        graph.beginPlacementForTesting(sigA)
         tapAt(graph, PdfPoint(150f, 650f))
         assertNotNull("the tap must insert a placement", graph.activePlacement)
         graph.finalizePlacement()
@@ -304,10 +306,10 @@ class FRAppWiringWitnessTest {
         )
         assertNull("the edit bookkeeping is cleared", graph.editingPlacementIndex)
 
-        // The machine stays reusable: a fresh placement session works afterwards.
+        // The machine stays reusable: a fresh placement session works afterwards — the
+        // PRODUCTION entry, FR-17: placed at once, without a page tap.
         graph.placeSavedSignature()
-        tapAt(graph, PdfPoint(400f, 500f))
-        assertNotNull("a fresh session still inserts a draft", graph.activePlacement)
+        assertNotNull("a fresh session still places a draft (FR-17: no tap)", graph.activePlacement)
     }
 
     // ---------------------------------------------------------------- FR-5: S06 preview wiring

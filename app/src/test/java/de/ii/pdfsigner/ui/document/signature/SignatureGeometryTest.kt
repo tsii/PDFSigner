@@ -6,6 +6,7 @@ import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.SignaturePlacement
 import de.ii.pdfsigner.core.StrokePoint
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -164,5 +165,54 @@ class SignatureGeometryTest {
         val a = SignatureGeometry.placedBounds(signature, p)
         val b = SignatureGeometry.placedBounds(shifted, p)
         assertEquals(a, b)
+    }
+
+    // ------------------------------------------------------ FR-17: auto placement anchor
+
+    @Test
+    fun autoPlacementPointIsThePageMiddleOfTheBottomThird() {
+        // A4, zero origin (595.276 × 841.89): x = the page's horizontal middle; y = the
+        // middle of the bottom-third band (0 .. 841.89/3), i.e. one sixth of the height.
+        val a4 = SignatureGeometry.autoPlacementPoint(PdfRect(0f, 0f, 841.89f, 595.276f))
+        assertEquals(595.276f / 2f, a4.x, 1e-4f)
+        assertEquals(841.89f / 6f, a4.y, 1e-4f)
+        // The three page-relative relations of the client's wording, made explicit:
+        // centred horizontally, inside the bottom third, at that band's middle.
+        assertEquals(a4.x - 0f, 595.276f - a4.x, 1e-3f)
+        assertTrue(a4.y < 841.89f / 3f)
+        assertEquals(841.89f / 3f / 2f, a4.y, 1e-4f)
+        // Landscape and square pages follow the same rule (no orientation special case).
+        assertEquals(PdfPoint(421f, 46.5f), SignatureGeometry.autoPlacementPoint(PdfRect(0f, 0f, 279f, 842f)))
+        assertEquals(PdfPoint(50f, 50f / 3f), SignatureGeometry.autoPlacementPoint(PdfRect(0f, 0f, 100f, 100f)))
+    }
+
+    @Test
+    fun autoPlacementPointHonoursANonZeroMediaBoxOrigin() {
+        // MediaBox (50, 20) .. (120, 150): 70 × 130 — the anchor is page-relative.
+        val p = SignatureGeometry.autoPlacementPoint(PdfRect(50f, 20f, 150f, 120f))
+        assertEquals(85f, p.x, 1e-4f) // 50 + 70 / 2
+        assertEquals(20f + 130f / 6f, p.y, 1e-4f)
+    }
+
+    @Test
+    fun autoPlacedInkIsCentredInTheBottomThirdBand() {
+        // The anchor is the ink's natural centre: at scale 1 the placed bounds are
+        // centred on it, so the signature sits centred in the page's bottom third —
+        // for every page shape (the test ink is 12 × 2 pt, natural centre (5, 0)).
+        for (mediaBox in listOf(
+            PdfRect(0f, 0f, 841.89f, 595.276f), // A4 portrait
+            PdfRect(0f, 0f, 419.53f, 595.28f), // A5 portrait
+            PdfRect(36f, 18f, 306f, 468f), // non-zero origin, 432 × 288
+        )) {
+            val anchor = SignatureGeometry.autoPlacementPoint(mediaBox)
+            val bounds = SignatureGeometry.placedBounds(signature, SignaturePlacement(0, anchor, 1f, 0f))
+            val cx = (bounds.left + bounds.right) / 2f
+            val cy = (bounds.bottom + bounds.top) / 2f
+            assertEquals("horizontally centred on $mediaBox", anchor.x, cx, 1e-3f)
+            assertEquals(anchor.x, (mediaBox.left + mediaBox.right) / 2f, 1e-3f)
+            assertEquals("at the middle of the bottom-third band", anchor.y, cy, 1e-3f)
+            val bandTop = mediaBox.bottom + mediaBox.height / 3f
+            assertTrue("ink inside the bottom third: $bounds vs $mediaBox", bounds.bottom >= mediaBox.bottom && bounds.top <= bandTop)
+        }
     }
 }

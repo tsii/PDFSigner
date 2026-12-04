@@ -77,6 +77,10 @@ import org.robolectric.annotation.Config
  *   unchanged by this lane) STILL resizes the re-activated placement on top of the
  *   handle drag (the pre-existing green witness FrPlaceEditWitnessTest.kt:341-356
  *   stays green alongside this one).
+ * - W-HANDLE-AUTO (FR-17): the same handle drag on an AUTO-placed draft — the
+ *   PRODUCTION "Place on page" entry, no page tap (S04b opens in the handles state).
+ *   The tap-to-insert entry stays exercised through the test seam
+ *   (AppGraph.beginPlacementForTesting) by W-HANDLE-FRESH / W-HANDLE-REACT.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(shadows = [de.ii.pdfsigner.saveshare.PortAssetsShadow::class])
@@ -200,10 +204,15 @@ class Fr10HandleResizeWitnessTest {
         ),
     )
 
-    /** The production S04b insert flow: stored signature → tap → (no finalize: draft). */
+    /**
+     * The tap-to-insert S04b flow: stored signature → tap → (no finalize: draft).
+     * FR-17: the production "Place on page" AUTO-places (no page tap —
+     * Fr17AutoPlaceWitnessTest); this witness keeps the TAP-to-insert entry through
+     * its test seam, so the tapped positions its gestures start from stay exact.
+     */
     private fun insertDraft(graph: AppGraph, at: PdfPoint) {
         graph.setSavedSignatureForTesting(sigA)
-        graph.placeSavedSignature()
+        graph.beginPlacementForTesting(sigA)
         tapAt(graph, at)
         assertNotNull("the tap must insert a placement", graph.activePlacement)
     }
@@ -453,6 +462,31 @@ class Fr10HandleResizeWitnessTest {
         assertTrue(
             "the pinch still resizes after the handle wiring (scale=${afterPinch.scale})",
             afterPinch.scale > scaleBeforePinch * 1.2f,
+        )
+    }
+
+    // ---------------------------------------------------------------- W-HANDLE-AUTO (FR-17)
+
+    @Test
+    fun `handle drag on an AUTO-placed draft (FR-17 production Place on page, no page tap) rescales it`() {
+        val graph = openDoc()
+        // The PRODUCTION "Place on page" entry (S04c: the STORED signature): FR-17
+        // places it at once — centred in the bottom third of the current page — and
+        // S04b opens in the handles state without any page tap.
+        graph.setSavedSignatureForTesting(sigA)
+        graph.placeSavedSignature()
+        val draft = graph.activePlacement ?: error("FR-17: the signature must be placed without a page tap")
+        assertEquals(0, draft.page)
+        assertEquals(SignatureGeometry.autoPlacementPoint(graph.surface.mediaBoxes[0]), draft.position)
+        assertEquals("precondition: a fresh draft inserts at natural size", 1f, draft.scale, 0.001f)
+
+        val view = composeFrameOverlay(graph)
+        dragBottomRightHandle(graph, view)
+
+        val after = graph.activePlacement!!
+        assertTrue(
+            "the corner-handle drag rescaled the AUTO-placed draft (scale=${after.scale})",
+            after.scale > 1.2f,
         )
     }
 }

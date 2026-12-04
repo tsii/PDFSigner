@@ -56,6 +56,25 @@ object SignatureGeometry {
     }
 
     /**
+     * FR-17 (client order 2026-12-04): the placement ANCHOR
+     * ([SignaturePlacement.position] — the ink's natural centre, the very point a
+     * tapped placement receives from the hit) for "Place on page" WITHOUT a page tap:
+     * the signature appears **centred in the bottom third of the page** —
+     *  - `x` = the page's horizontal middle (`left + width / 2`),
+     *  - `y` = the middle of the bottom-third band (`bottom + height / 6`; the band
+     *    spans `bottom .. bottom + height / 3`).
+     *
+     * Everything is in the page's own PDF user space, read off its MediaBox
+     * ([mediaBox], y-up): a non-zero MediaBox origin is honoured, and the viewport
+     * (scroll/zoom) plays no part — the point is page-relative, as the requirement is.
+     */
+    fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint =
+        PdfPoint(
+            x = mediaBox.left + mediaBox.width / 2f,
+            y = mediaBox.bottom + mediaBox.height / 6f,
+        )
+
+    /**
      * Maps one stroke point of the placement's OWN ink snapshot ([placement.ink])
      * into the user space of [placement]'s page (the placement render transform
      * above). Stroke widths are scaled uniformly. FR-3: the snapshot's geometry is
