@@ -1,0 +1,23 @@
+next arrow (ROI x192-320): ink bbox px x 255-278 y 2154-2189 -> dp x 85.0-93.0 y 718.0-730.0; non-bg px=468; exact #E6E0E9 px=396
+   row 2154 (718.0 dp): x 255-256
+   row 2160 (720.0 dp): x 255-264
+   row 2166 (722.0 dp): x 255-272
+   row 2172 (724.0 dp): x 255-278
+   row 2178 (726.0 dp): x 255-270
+   row 2184 (728.0 dp): x 255-262
+   row 2189 (729.7 dp): x 255-256
+MASTER next arrow: ink bbox px x 255-278 y 2226-2261 -> dp x 85.0-93.0 y 742.0-754.0; non-bg px=468; exact #E6E0E9 px=396
+frame slider row 2172 (724.0 dp): track #37343E x 390-947 (130.0-316.0 dp); #D0BCFF x 331-389
+      track column x=700 (233.3 dp): #37343E rows 2160-2183 (720.0-728.0 dp)
+master slider row 2244 (748.0 dp): track #37343E x 567-946 (189.0-315.7 dp); #D0BCFF x 361-565
+      track column x=700 (233.3 dp): #37343E rows 2232-2255 (744.0-752.0 dp)
+frame zoom label #E6E0E9 bbox px x 976-1063 y 2157-2184 -> dp x 325.3-354.7 y 719.0-728.3
+master zoom label #E6E0E9 bbox px x 974-1041 y 2228-2255 -> dp x 324.7-347.3 y 742.7-752.0
+frame pills row 2450: pill#37343E runs 77-382 (25.7-127.7 dp), 465-770 (155.0-257.0 dp), 853-1158 (284.3-386.3 dp)
+master pills row 2522: pill#37343E runs 464-767 (154.7-256.0 dp), 851-1157 (283.7-386.0 dp)
+master pills row 2522: pen#4F378B runs 78-380 (26.0-127.0 dp)
+tool pills @ (40dp,836dp)/(205dp,860dp-24): reports/t14fr17/e2e/s1_01_open.png: Pen=#E6E0E9 Text=#E6E0E9 Sign=#E6E0E9
+tool pills @ (40dp,836dp)/(205dp,860dp-24): reports/t14fr17/e2e/s3_01_after_done.png: Pen=#E6E0E9 Text=#E6E0E9 Sign=#E6E0E9
+tool pills @ (40dp,836dp)/(205dp,860dp-24): reports/t14fr17/e2e/s4_02_light_back.png: Pen=#E6E0E9 Text=#E6E0E9 Sign=#E6E0E9
+tool pills @ (40dp,836dp)/(205dp,860dp-24): reports/t14fr17/e2e/s5_15_fw4_landed_p3.png: Pen=#E6E0E9 Text=#E6E0E9 Sign=#E6E0E9
+tool pills @ (40dp,836dp)/(205dp,860dp-24): reports/t14fr1516/e2e/s1_fitwidth_start.png: Pen=#E6E0E9 Text=#E6E0E9 Sign=#E6E0E9

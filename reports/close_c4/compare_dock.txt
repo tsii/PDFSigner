@@ -1,0 +1,124 @@
+ROI                                | master top colours | frame top colours
+status bar 0-24dp                  | #1C1A1Fx6184, #121114x6180, #171519x5765 | #1C1A1Fx6646, #121114x6334, #131215x5407  [frame px (0, 0, 1236, 72)]
+top bar 24-80dp                    | #1D1B20x199992, #E6E0E9x3680, #CAC4D0x895 | #1D1B20x199354, #E6E0E9x4116, #CAC4D0x761  [frame px (0, 72, 1236, 240)]
+gap 80-88dp                        | #141218x27192, #2F2C34x1236, #49454Fx1236 | #141218x29664  [frame px (0, 240, 1236, 264)]
+page window 88-670dp               | #2B2930x1840012, #49454Fx217442, #4F378Bx77900 | #FFFFFFx2099658, #1D4ED8x8956, #000000x8687  [frame px (0, 264, 1236, 2010)]
+peep band 678-716dp                | #1D1B21x114012, #29272Ex24114, #232128x2684 | #1D1B20x85119, #FEFAFFx35728, #FEF7FFx11124  [frame px (0, 2034, 1236, 2148)]
+dock outline 716-717dp             | #49454Fx3708 | #49454Fx3708  [frame px (0, 2076, 1236, 2079)]
+dock fill 717-892dp                | #1D1B20x483324, #37343Ex102575, #4F378Bx46500 | #1D1B20x482475, #37343Ex153600, #E6E0E9x4029  [frame px (0, 2079, 1236, 2604)]
+prev arrow TT 8-56x724-772         | #1D1B20x20268, #E6E0E9x396, #C2BDC6x12 | #1D1B20x20232, #E6E0E9x396, #1F1D22x36  [frame px (24, 2100, 168, 2244)]
+next arrow TT 64-112x724-772       | #1D1B20x20268, #E6E0E9x396, #413E43x12 | #1D1B20x20104, #E6E0E9x396, #D0BCFFx126  [frame px (192, 2100, 336, 2244)]
+slider track 120-316x744-752       | #37343Ex9068, #D0BCFFx4837, #1D1B20x92 | #37343Ex13326, #D0BCFFx686, #1D1B20x46  [frame px (360, 2160, 948, 2184)]
+zoom label 324-388x740-756         | #1D1B20x8411, #E6E0E9x330, #B1ABB4x32 | #1D1B20x8128, #E6E0E9x440, #1F1D22x51  [frame px (972, 2148, 1164, 2196)]
+row2 label 24-95x796-812           | #1D1B20x8058, #E6E0E9x1218, #7A767Cx32 | #1D1B20x7934, #E6E0E9x1196, #E4DEE7x66  [frame px (72, 2316, 290, 2364)]
+row2 value 156-164x796-812         | #1D1B20x847, #E6E0E9x178, #E2DCE5x5 | #1D1B20x969, #E6E0E9x144, #27252Ax32  [frame px (468, 2316, 493, 2364)]
+row2 ofN 196-221x796-812           | #1D1B20x2958, #CAC4D0x323, #BDB7C2x29 | #1D1B20x2782, #CAC4D0x407, #514E55x23  [frame px (588, 2316, 663, 2364)]
+Pen pill 16-137x836-884            | #4F378Bx46500, #1D1B20x4212, #EADDFFx630 | #37343Ex46878, #1D1B20x4124, #E6E0E9x436  [frame px (48, 2436, 411, 2580)]
+Text pill 145-266x836-884          | #37343Ex46622, #1D1B20x4234, #E6E0E9x495 | #37343Ex46762, #1D1B20x4158, #E6E0E9x451  [frame px (435, 2436, 798, 2580)]
+Sign pill 274-396x836-884          | #37343Ex46885, #1D1B20x4234, #E6E0E9x570 | #37343Ex46602, #1D1B20x4532, #E6E0E9x570  [frame px (822, 2436, 1188, 2580)]
+nav band 892-916dp                 | #141218x85116, #938F99x3832, #7B7781x6 | #17171Ex86169, #FFFFFFx2533, #8B8B8Fx67  [frame px (0, 2676, 1236, 2748)]
+
+== arrow geometry: per-row x-extent of non-dock pixels (frame) vs master triangle ==
+prev: frame ink bbox px x 81-104 y 2154-2189 -> dp x 27.0-35.0 y 718.0-730.0; px=468
+     row 2154 (718.0 dp): x 103-104
+     row 2155 (718.3 dp): x 102-104
+     row 2156 (718.7 dp): x 101-104
+     row 2157 (719.0 dp): x 99-104
+     row 2158 (719.3 dp): x 98-104
+     row 2159 (719.7 dp): x 97-104
+     row 2160 (720.0 dp): x 95-104
+     row 2161 (720.3 dp): x 94-104
+     row 2162 (720.7 dp): x 93-104
+     row 2163 (721.0 dp): x 91-104
+     row 2164 (721.3 dp): x 90-104
+     row 2165 (721.7 dp): x 89-104
+     row 2166 (722.0 dp): x 87-104
+     row 2167 (722.3 dp): x 86-104
+     row 2168 (722.7 dp): x 85-104
+     row 2169 (723.0 dp): x 83-104
+     row 2170 (723.3 dp): x 82-104
+     row 2171 (723.7 dp): x 81-104
+     row 2172 (724.0 dp): x 81-104
+     row 2173 (724.3 dp): x 82-104
+     row 2174 (724.7 dp): x 83-104
+     row 2175 (725.0 dp): x 85-104
+     row 2176 (725.3 dp): x 86-104
+     row 2177 (725.7 dp): x 87-104
+     row 2178 (726.0 dp): x 89-104
+     row 2179 (726.3 dp): x 90-104
+     row 2180 (726.7 dp): x 91-104
+     row 2181 (727.0 dp): x 93-104
+     row 2182 (727.3 dp): x 94-104
+     row 2183 (727.7 dp): x 95-104
+     row 2184 (728.0 dp): x 97-104
+     row 2185 (728.3 dp): x 98-104
+     row 2186 (728.7 dp): x 99-104
+     row 2187 (729.0 dp): x 101-104
+     row 2188 (729.3 dp): x 102-104
+     row 2189 (729.7 dp): x 103-104
+next: frame ink bbox px x 255-335 y 2154-2189 -> dp x 85.0-112.0 y 718.0-730.0; px=632
+     row 2154 (718.0 dp): x 255-335
+     row 2155 (718.3 dp): x 255-335
+     row 2156 (718.7 dp): x 255-335
+     row 2157 (719.0 dp): x 255-335
+     row 2158 (719.3 dp): x 255-335
+     row 2159 (719.7 dp): x 255-335
+     row 2160 (720.0 dp): x 255-335
+     row 2161 (720.3 dp): x 255-335
+     row 2162 (720.7 dp): x 255-335
+     row 2163 (721.0 dp): x 255-335
+     row 2164 (721.3 dp): x 255-335
+     row 2165 (721.7 dp): x 255-335
+     row 2166 (722.0 dp): x 255-335
+     row 2167 (722.3 dp): x 255-335
+     row 2168 (722.7 dp): x 255-335
+     row 2169 (723.0 dp): x 255-335
+     row 2170 (723.3 dp): x 255-335
+     row 2171 (723.7 dp): x 255-335
+     row 2172 (724.0 dp): x 255-335
+     row 2173 (724.3 dp): x 255-335
+     row 2174 (724.7 dp): x 255-335
+     row 2175 (725.0 dp): x 255-335
+     row 2176 (725.3 dp): x 255-335
+     row 2177 (725.7 dp): x 255-335
+     row 2178 (726.0 dp): x 255-335
+     row 2179 (726.3 dp): x 255-335
+     row 2180 (726.7 dp): x 255-335
+     row 2181 (727.0 dp): x 255-335
+     row 2182 (727.3 dp): x 255-335
+     row 2183 (727.7 dp): x 255-335
+     row 2184 (728.0 dp): x 255-335
+     row 2185 (728.3 dp): x 255-335
+     row 2186 (728.7 dp): x 255-335
+     row 2187 (729.0 dp): x 255-335
+     row 2188 (729.3 dp): x 255-335
+     row 2189 (729.7 dp): x 255-335
+MASTER prev: ink bbox px x 81-104 y 2226-2261 -> dp x 27.0-35.0 y 742.0-754.0; px=468
+     row 2226 (742.0 dp): x 103-104
+     row 2232 (744.0 dp): x 95-104
+     row 2238 (746.0 dp): x 87-104
+     row 2244 (748.0 dp): x 81-104
+     row 2250 (750.0 dp): x 89-104
+     row 2256 (752.0 dp): x 97-104
+MASTER next: ink bbox px x 255-278 y 2226-2261 -> dp x 85.0-93.0 y 742.0-754.0; px=468
+     row 2226 (742.0 dp): x 255-256
+     row 2232 (744.0 dp): x 255-264
+     row 2238 (746.0 dp): x 255-272
+     row 2244 (748.0 dp): x 255-278
+     row 2250 (750.0 dp): x 255-270
+     row 2256 (752.0 dp): x 255-262
+
+== ink colour census inside the two arrow touch targets (frame) ==
+prev distinct colours: 15 | #1D1B20x20232, #E6E0E9x396, #1F1D22x36, #242227x12, #69656Cx12, #403E43x10, #DFD9E2x8, #9A969Dx8, #C3BDC6x4, #98949Bx4
+   pure-black (<20 all ch): 0 | max channel deviation of #E6E0E9 px: 0
+next distinct colours: 33 | #1D1B20x20104, #E6E0E9x396, #D0BCFFx126, #9A969Dx12, #DFD9E2x12, #69656Cx10, #242227x10, #C3BDC6x8, #413E44x6, #403E43x4
+   pure-black (<20 all ch): 0 | max channel deviation of #E6E0E9 px: 0
+
+== slider / pills geometry (frame), translated to master ledger (+24 dp) ==
+slider band: track/fill #37343E: (np.int64(388), np.int64(2160), np.int64(1034), np.int64(2185), 13329, 'dp', np.float64(129.3), np.float64(720.0), np.float64(345.0), np.float64(728.7))
+slider band: thumb/fill #D0BCFF: (np.int64(331), np.int64(2142), np.int64(389), np.int64(2195), 2602, 'dp', np.float64(110.3), np.float64(714.0), np.float64(130.0), np.float64(732.0))
+slider band: Pen selected #4F378B: None
+pill band: Pen selected #4F378B: None
+pill band: pill #37343E: (np.int64(48), np.int64(2436), np.int64(1187), np.int64(2579), 140400, 'dp', np.float64(16.0), np.float64(812.0), np.float64(396.0), np.float64(860.0))
+pill band: label #EADDFF: None
+pill band: label #E6E0E9: (np.int64(198), np.int64(2493), np.int64(1043), np.int64(2530), 1587, 'dp', np.float64(66.0), np.float64(831.0), np.float64(348.0), np.float64(843.7))

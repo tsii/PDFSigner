@@ -1,0 +1,18 @@
+reports/t14fr17/e2e/s4_01_dark.png fa965005a9b5 1236x2748
+    dark#49454F full-width rows 2076-2078 (692.0-693.0 dp)
+    dock#1D1B20 last run 2079-2603 (693.0-868.0 dp)
+    rows 2604-2676 (868-892 dp) dominant #17171E light-px=2652
+reports/t14fr17/e2e/s1_01_open.png 47b35b58d88f 1236x2748
+    dock#F7F2FA last run 2079-2603 (693.0-868.0 dp)
+    rows 2604-2676 (868-892 dp) dominant #FFFEFF light-px=86398
+reports/t14fr17/e2e/s4_02_light_back.png 9a364ee82193 1236x2748
+    dock#F7F2FA last run 2079-2603 (693.0-868.0 dp)
+    rows 2604-2676 (868-892 dp) dominant #FFFEFF light-px=86398
+reports/s4_01_dark.png ERR [Errno 2] No such file or directory: 'reports/s4_01_dark.png'
+reports/s1_01_open.png ERR [Errno 2] No such file or directory: 'reports/s1_01_open.png'
+reports/t14fr1516/e2e/s1_fitwidth_start.png 3f89effdfd9e 1236x2748
+    dock#F7F2FA last run 2079-2603 (693.0-868.0 dp)
+    rows 2604-2676 (868-892 dp) dominant #FFFEFF light-px=86398
+reports/t14fr1516/e2e/s5_p1_fit.png ecc8caad2da1 1236x2748
+    dock#F7F2FA last run 2079-2603 (693.0-868.0 dp)
+    rows 2604-2676 (868-892 dp) dominant #FFFEFF light-px=86398
