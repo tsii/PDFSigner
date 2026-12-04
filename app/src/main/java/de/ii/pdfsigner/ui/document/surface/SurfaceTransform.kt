@@ -149,20 +149,43 @@ class SurfaceTransform(val layout: PageLayout) {
 
     // ---------------------------------------------------------------- page observation
 
-    /** Page occupying the viewport center — the surface's current page (quick jump D-F1). */
-    fun currentPage(): Int = layout.pageAtDocY(scrollY + visibleDocH / 2f)
+    /**
+     * The surface's current page — the page the readout announces and the peep blends against
+     * (quick jump D-F1; `DocumentSurface.onPageChanged`).
+     *
+     * The rule is the page under the viewport centre, with ONE exception the FR-16 aligned stop
+     * needs (ACC FR-16 F1, reports/ACC_FR16.md; frozen masters `S02_fullwidth_*`: page
+     * `<rect x='0' y='88' …>` with NOTHING above it and the following page's strip in the bottom
+     * 38 dp): a page too short to reach the centre line even when pinned to the viewport top
+     * (`h + gap < visibleDocH / 2` — e.g. a landscape page at fit-width) is the page being read
+     * for as long as it owns the viewport's top edge. Without it, a jump onto such a page would
+     * land on it and announce its successor. Taller pages are unaffected: pinned to the top they
+     * contain the centre line, so both rules agree at every scroll position (the manual scroll
+     * path keeps its centre-line page flips).
+     */
+    fun currentPage(): Int {
+        val centrePage = layout.pageAtDocY(scrollY + visibleDocH / 2f)
+        // The half-pixel slack absorbs the smooth jump's landing on a whole pixel.
+        val topPage = layout.pageAtDocY(scrollY + if (scale > 0f) TOP_EDGE_SLACK_PX / scale else 0f)
+        if (topPage < centrePage && layout.pageHeights[topPage] + layout.gapPt < visibleDocH / 2f) return topPage
+        return centrePage
+    }
 
     /**
-     * Scroll target (document y) for the quick page jump: page [page]'s top edge at the
-     * viewport top — or the page vertically centred when it is shorter than the
-     * viewport (a top-aligned short page would leave the viewport centre — and thus
-     * [currentPage] — on the *next* page). [scrollTo] clamps the result to the bounds.
+     * Scroll target (document y) for the quick page jump: the FR-16 ALIGNED STOP — page [page]'s
+     * top edge at the viewport top, the same position the manual scroll path shows a page at a
+     * stop (frozen masters `S02_fullwidth_*` §4.2: page `y 88–670` with nothing above it; the
+     * next page's strip inside the bottom 38 dp band `y 678–716`, painted by
+     * `DocumentSurface.drawPeepDim`). ONE geometry for every page: pages shorter than the
+     * viewport are no longer centred (ACC FR-16 F1: that rule left the previous page's strip
+     * above the page and a 12 dp peep instead of the 38 dp band); [currentPage] keeps the
+     * readout on such a page. [scrollTo] clamps the result to the bounds: page 0 rests at the
+     * document top, the last page cannot overscroll (it rests with its bottom at the viewport
+     * bottom).
      */
     fun scrollTargetForPage(page: Int): Float {
         require(page in 0 until layout.pageCount) { "page $page out of range" }
-        val top = layout.pageTop[page]
-        val h = layout.pageHeights[page]
-        return if (h >= visibleDocH) top else top - (visibleDocH - h) / 2f
+        return layout.pageTop[page]
     }
 
     // ---------------------------------------------------------------- clamping
@@ -233,6 +256,14 @@ class SurfaceTransform(val layout: PageLayout) {
 
         /** FR-16: the double-tap toggle's zoomed-in level (UX_FR16 Z3: fit-width ↔ 200 %). */
         const val DOUBLE_TAP_PERCENT: Float = 200f
+
+        /**
+         * FR-16 aligned stop: how far (screen px) a page top may sit ABOVE the viewport top and
+         * still own the viewport's top edge for [currentPage]. The smooth jump lands on a whole
+         * pixel, i.e. up to half a pixel short of the exact page top; the rest is float-noise
+         * room for the comparison.
+         */
+        const val TOP_EDGE_SLACK_PX: Float = 0.501f
     }
 }
 

@@ -38,18 +38,23 @@ class PageJumpMathTest {
     }
 
     @Test
-    fun `short pages centre instead of top-aligning`() {
-        // Page 6 (A4 landscape, 595pt) at fit-width zoom is shorter than the viewport
-        // (≈1496pt): the target must pull the page towards the viewport centre.
+    fun `short pages top-align at the aligned stop like every other page - and stay the readout's page`() {
+        // FR-16 aligned stop (ACC FR-16 F1; frozen master S02_fullwidth: page y 88–670 with NOTHING
+        // above it, the next page's strip in the bottom 38 dp band). Page 6 (A4 landscape, 595 pt)
+        // at fit-width is shorter than half the viewport (≈1496 pt): its target is STILL its top
+        // edge — no centring pull, which left the previous page's strip above the page — and the
+        // readout names page 6 (a short page owning the viewport top is the page being read).
         transform.reset()
-        val t6 = transform.scrollTargetForPage(6)
-        val top6 = layout.pageTop[6]
-        assertTrue("page 6 target must precede its top edge", t6 < top6)
-        val centreDocY = t6 + transform.visibleDocH / 2f
-        assertTrue(
-            "centre must land inside page 6",
-            centreDocY in layout.pageTop[6]..(layout.pageTop[6] + layout.pageHeights[6]),
-        )
+        assertEquals("the target is the page's top edge", layout.pageTop[6], transform.scrollTargetForPage(6), 0f)
+        transform.scrollTo(0f, transform.scrollTargetForPage(6))
+        assertEquals("page 6's top at the viewport top", layout.pageTop[6], transform.scrollY, 0f)
+        assertEquals("the readout's page", 6, transform.currentPage())
+        // It stays the readout's page while it owns the viewport top; page 7 takes over at its own
+        // aligned stop.
+        transform.panBy(0f, -(layout.pageHeights[6] / 2f) * transform.scale)
+        assertEquals("still page 6 while it owns the viewport top", 6, transform.currentPage())
+        transform.scrollTo(0f, transform.scrollTargetForPage(7))
+        assertEquals(7, transform.currentPage())
     }
 
     @Test
