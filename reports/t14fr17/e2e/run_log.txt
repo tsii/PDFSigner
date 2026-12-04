@@ -1,0 +1,296 @@
+08:53:29 SHOT s1_01_open 1236x2748 sha16=47b35b58d88fcb4e
+08:53:31 XML s1_01_open nodes=50
+  texts: multipage.pdf|Page 1 of 6|100%|Go to page:|1|of 6|Pen|Text|Sign
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '1' bounds=(468,2314)-(493,2367)
+  node 'of 6' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+08:53:33 SESS s1_01 sha16=eef8dcc9131e5eb1 size=80 decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/multipage.pdf pageCount=6 currentPage=0 inkStrokes=0 freeTexts=0 signaturePlacements=0 atEnd=True 
+08:53:37 NOTE S1: Sign pill -> expect S04 capture (no stored signature)
+08:53:37 TAP 1006 2508
+08:53:39 SHOT s1_02_sign_tapped 1236x2748 sha16=df557abb571d937b
+08:53:40 XML s1_02_sign_tapped nodes=38
+  texts: multipage.pdf|Page 1 of 6|Draw signature|Sign with your finger inside the box.|Clear|Place on page|A saved signature can be placed later from Sign.
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node 'Draw signature' bounds=(72,996)-(474,1067)
+  node 'Sign with your finger inside the box.' bounds=(72,1679)-(641,1721)
+  node 'Clear' bounds=(284,1806)-(388,1859)
+  node 'Place on page' bounds=(759,1806)-(1042,1859)
+  node 'A saved signature can be placed later from Sign.' bounds=(72,1976)-(847,2018)
+08:53:56 SWIPE 250 1180 950 1330 700
+08:53:58 SWIPE 300 1560 900 1430 600
+08:54:00 SHOT s1_03_two_strokes 1236x2748 sha16=4d5ded07b2b4a3b4
+08:54:01 XML s1_03_two_strokes nodes=38
+  texts: multipage.pdf|Page 1 of 6|Draw signature|Sign with your finger inside the box.|Clear|Place on page|A saved signature can be placed later from Sign.
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node 'Draw signature' bounds=(72,996)-(474,1067)
+  node 'Sign with your finger inside the box.' bounds=(72,1679)-(641,1721)
+  node 'Clear' bounds=(284,1806)-(388,1859)
+  node 'Place on page' bounds=(759,1806)-(1042,1859)
+  node 'A saved signature can be placed later from Sign.' bounds=(72,1976)-(847,2018)
+09:00:35 NOTE S1: tapping 'Place on page' (900,1832); NO page tap will follow (FR-17)
+09:00:35 TAP 900 1832
+09:00:38 SHOT s1_04_place_on_page 1236x2748 sha16=7098d99fefb0ea9d
+09:00:40 XML s1_04_place_on_page nodes=39
+  texts: multipage.pdf|Page 1 of 6|Placed signature|Drag to move; drag a corner handle or pinch with two fingers to rescale.|Cancel|Delete|Done
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node 'Placed signature' bounds=(72,2016)-(521,2087)
+  node 'Drag to move; drag a corner handle or pinch with two fingers to rescale.' bounds=(72,2111)-(1164,2211)
+  node 'Cancel' bounds=(174,2308)-(310,2361)
+  node 'Delete' bounds=(555,2308)-(682,2361)
+  node 'Done' bounds=(943,2308)-(1047,2361)
+09:01:27 NOTE S2: drag auto-placed signature (619,1720)->(450,950)
+09:01:27 SWIPE 619 1720 450 950 800
+09:01:30 SHOT s2_01_dragged 1236x2748 sha16=5988b1542875f6e3
+09:01:31 XML s2_01_dragged nodes=39
+  texts: multipage.pdf|Page 1 of 6|Placed signature|Drag to move; drag a corner handle or pinch with two fingers to rescale.|Cancel|Delete|Done
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node 'Placed signature' bounds=(72,2016)-(521,2087)
+  node 'Drag to move; drag a corner handle or pinch with two fingers to rescale.' bounds=(72,2111)-(1164,2211)
+  node 'Cancel' bounds=(174,2308)-(310,2361)
+  node 'Delete' bounds=(555,2308)-(682,2361)
+  node 'Done' bounds=(943,2308)-(1047,2361)
+09:01:49 SHOT s2_02_after_pinch 1236x2748 sha16=5988b1542875f6e3
+09:17:09 SHOT s2_02b_after_spreadpinch 1236x2748 sha16=ce14a2c0baa6ff36
+09:17:24 XML s2_02b_state nodes=39
+  texts: multipage.pdf|Page 1 of 6|Placed signature|Drag to move; drag a corner handle or pinch with two fingers to rescale.|Cancel|Delete|Done
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node 'Placed signature' bounds=(72,2016)-(521,2087)
+  node 'Drag to move; drag a corner handle or pinch with two fingers to rescale.' bounds=(72,2111)-(1164,2211)
+  node 'Cancel' bounds=(174,2308)-(310,2361)
+  node 'Delete' bounds=(555,2308)-(682,2361)
+  node 'Done' bounds=(943,2308)-(1047,2361)
+09:40:07 SWIPE 454 967 700 1300 600
+09:40:09 SHOT s2_03_dragcheck 1236x2748 sha16=816600a20b5342a3
+09:40:29 SHOT s2_05_after_pinch 1236x2748 sha16=7e4f71698312c2be
+09:40:51 NOTE S2: corner-handle drag rescale (bottom-right handle ~(846,1386))
+09:40:51 SWIPE 846 1386 1046 1586 900
+09:40:53 SHOT s2_06_handle_drag 1236x2748 sha16=ba1df0458b3a6b00
+09:40:59 NOTE S3: Done -> commit placement
+09:40:59 TAP 995 2334
+09:41:01 SHOT s3_01_after_done 1236x2748 sha16=aeecd9d178182e2d
+09:41:02 XML s3_01_after_done nodes=50
+  texts: multipage.pdf|Page 1 of 6|100%|Go to page:|1|of 6|Pen|Text|Sign
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '1' bounds=(468,2314)-(493,2367)
+  node 'of 6' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+09:41:04 SESS s3_done sha16=a03c70b6c75af35c size=3897 decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/multipage.pdf pageCount=6 currentPage=0 inkStrokes=0 freeTexts=0 signaturePlacements=1   placement page=0 pos=(382.8,321.4) scale=2.136 rot=0.0 atEnd=False 
+09:41:25 SHOT s3_02_relaunch 1236x2748 sha16=68d9de881abc5adb
+09:41:26 XML s3_02_relaunch nodes=50
+  texts: multipage.pdf|Page 1 of 6|100%|Go to page:|1|of 6|Pen|Text|Sign
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '1' bounds=(468,2314)-(493,2367)
+  node 'of 6' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+09:41:26 SESS s3_relaunch sha16=a03c70b6c75af35c size=3897 decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/multipage.pdf pageCount=6 currentPage=0 inkStrokes=0 freeTexts=0 signaturePlacements=1   placement page=0 pos=(382.8,321.4) scale=2.136 rot=0.0 atEnd=False 
+09:48:13 SHOT s3_02b_relaunch_settled 1236x2748 sha16=dd517b6d696d71d4
+09:48:33 XML s3_02b_state nodes=22
+  texts: Gallery|Phone|Messaging|WebView Browser Tester|Camera
+  node 'Gallery' bounds=(263,1768)-(500,2184)
+  node 'Phone' bounds=(26,2259)-(263,2448)
+  node 'Messaging' bounds=(263,2259)-(500,2448)
+  node 'WebView Browser Tester' bounds=(737,2259)-(974,2448)
+  node 'Camera' bounds=(974,2259)-(1210,2448)
+09:49:22 NOTE INCIDENT: force-stop at 09:41:16 triggered system_server TaskSnapshotPer SIGABRT (09:41:18, documented image defect; app 0 FATAL). s3_02 dump was a stale xml pull; redoing relaunch.
+09:49:31 SHOT s3_03_relaunch_redo 1236x2748 sha16=05525ce8177b6047
+09:49:32 XML s3_03_relaunch_redo nodes=50
+  texts: multipage.pdf|Page 1 of 6|100%|Go to page:|1|of 6|Pen|Text|Sign
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '1' bounds=(468,2314)-(493,2367)
+  node 'of 6' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+09:49:34 SESS s3_relaunch_redo sha16=a03c70b6c75af35c size=3897 decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/multipage.pdf pageCount=6 currentPage=0 inkStrokes=0 freeTexts=0 signaturePlacements=1   placement page=0 pos=(382.8,321.4) scale=2.136 rot=0.0 atEnd=False 
+09:53:25 SHOT s4_01_dark 1236x2748 sha16=fa965005a9b50665
+09:53:28 XML s4_01_dark nodes=50
+  texts: multipage.pdf|Page 1 of 6|100%|Go to page:|1|of 6|Pen|Text|Sign
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '1' bounds=(468,2314)-(493,2367)
+  node 'of 6' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+10:00:29 NOTE S4 done: dark glyphs #E6E0E9, 0 pure-black; night restored to no
+10:00:29 SHOT s4_02_light_back 1236x2748 sha16=9a364ee82193f3b4
+10:00:30 NOTE S5: FR-16 spot: tap 'Go to page' label
+10:00:30 TAP 180 2340
+10:00:32 SHOT s5_01_jump_dialog 1236x2748 sha16=7a2ef0f853062ae7
+10:00:33 XML s5_01_jump_dialog nodes=19
+  texts: Go to page|1|of 6|Cancel|Go
+  node 'Go to page' bounds=(270,1098)-(562,1169)
+  node '1' bounds=(270,1217)-(438,1361)
+  node 'of 6' bounds=(462,1265)-(535,1314)
+  node 'Cancel' bounds=(578,1479)-(714,1532)
+  node 'Go' bounds=(842,1479)-(899,1532)
+10:00:40 XML s5_02_field nodes=19
+  texts: Go to page|13|of 6|Cancel|Go
+  node 'Go to page' bounds=(270,715)-(562,786)
+  node '13' bounds=(270,834)-(438,978)
+  node 'of 6' bounds=(462,882)-(535,931)
+  node 'Cancel' bounds=(578,1096)-(714,1149)
+  node 'Go' bounds=(842,1096)-(899,1149)
+10:00:46 SHOT s5_03_landed_p3 1236x2748 sha16=9a364ee82193f3b4
+10:00:47 XML s5_03_landed_p3 nodes=50
+  texts: multipage.pdf|Page 1 of 6|100%|Go to page:|1|of 6|Pen|Text|Sign
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '1' bounds=(468,2314)-(493,2367)
+  node 'of 6' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+10:00:49 SESS s5_after sha16=a03c70b6c75af35c size=3897 decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/multipage.pdf pageCount=6 currentPage=0 inkStrokes=0 freeTexts=0 signaturePlacements=1   placement page=0 pos=(382.8,321.4) scale=2.136 rot=0.0 atEnd=False 
+10:01:07 NOTE S5 retry: reopen dialog; prior attempt typed 13 (ctrl+A no-op) and Go-tap missed (IME shift)
+10:01:07 TAP 180 2340
+10:01:09 XML s5_04_dialog2 nodes=19
+  texts: Go to page|1|of 6|Cancel|Go
+  node 'Go to page' bounds=(270,1098)-(562,1169)
+  node '1' bounds=(270,1217)-(438,1361)
+  node 'of 6' bounds=(462,1265)-(535,1314)
+  node 'Cancel' bounds=(578,1479)-(714,1532)
+  node 'Go' bounds=(842,1479)-(899,1532)
+10:01:13 XML s5_05_after_back nodes=15
+  texts: PDF Signer|No document open|Open a PDF from your files&#10;or share one into the app.|Open PDF
+  node 'PDF Signer' bounds=(48,130)-(1236,207)
+  node 'No document open' bounds=(0,1320)-(1236,1397)
+  node 'Open a PDF from your files&#10;or share one into the app.' bounds=(0,1427)-(1236,1536)
+  node 'Open PDF' bounds=(519,1669)-(718,1722)
+10:07:53 SHOT s5_06_reopened 1236x2748 sha16=0ad8e7891fc39fd0
+10:07:56 XML s5_06_reopened nodes=50
+  texts: multipage.pdf|Page 1 of 6|100%|Go to page:|1|of 6|Pen|Text|Sign
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 1 of 6' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '1' bounds=(468,2314)-(493,2367)
+  node 'of 6' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+10:07:58 TAP 180 2340
+10:08:00 XML s5_07_dialog3 nodes=19
+  texts: Go to page|1|of 6|Cancel|Go
+  node 'Go to page' bounds=(270,1098)-(562,1169)
+  node '1' bounds=(270,1217)-(438,1361)
+  node 'of 6' bounds=(462,1265)-(535,1314)
+  node 'Cancel' bounds=(578,1479)-(714,1532)
+  node 'Go' bounds=(842,1479)-(899,1532)
+10:08:07 XML s5_08_field3 nodes=19
+  texts: Go to page|31|of 6|Cancel|Go
+  node 'Go to page' bounds=(270,715)-(562,786)
+  node '31' bounds=(270,834)-(438,978)
+  node 'of 6' bounds=(462,882)-(535,931)
+  node 'Cancel' bounds=(578,1096)-(714,1149)
+  node 'Go' bounds=(842,1096)-(899,1149)
+10:08:16 XML s5_09_field3b nodes=19
+  texts: Go to page|3|of 6|Cancel|Go
+  node 'Go to page' bounds=(270,715)-(562,786)
+  node '3' bounds=(270,834)-(438,978)
+  node 'of 6' bounds=(462,882)-(535,931)
+  node 'Cancel' bounds=(578,1096)-(714,1149)
+  node 'Go' bounds=(842,1096)-(899,1149)
+10:08:25 SHOT s5_10_landed_p3 1236x2748 sha16=6e7458027de60c43
+10:08:26 XML s5_10_landed_p3 nodes=50
+  texts: multipage.pdf|Page 3 of 6|100%|Go to page:|3|of 6|Pen|Text|Sign
+  node 'multipage.pdf' bounds=(192,102)-(489,174)
+  node 'Page 3 of 6' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '3' bounds=(468,2314)-(493,2367)
+  node 'of 6' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+10:08:28 SESS s5_final sha16=a03c70b6c75af35c size=3897 decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/multipage.pdf pageCount=6 currentPage=0 inkStrokes=0 freeTexts=0 signaturePlacements=1   placement page=0 pos=(382.8,321.4) scale=2.136 rot=0.0 atEnd=False 
+10:17:19 XML s5_11_after_back nodes=15
+  texts: PDF Signer|No document open|Open a PDF from your files&#10;or share one into the app.|Open PDF
+  node 'PDF Signer' bounds=(48,130)-(1236,207)
+  node 'No document open' bounds=(0,1320)-(1236,1397)
+  node 'Open a PDF from your files&#10;or share one into the app.' bounds=(0,1427)-(1236,1536)
+  node 'Open PDF' bounds=(519,1669)-(718,1722)
+10:17:23 TAP 619 1695
+10:17:26 SHOT s5_12_saf 1236x2748 sha16=96f6522da8839f56
+10:17:27 XML s5_12_saf nodes=117
+  texts: Downloads|Large files|This week|Files in Downloads|Downloads|t14fr11|t14fr|fw4-signed.pdf|419 kB|Dec 3|fw4.pdf|209 kB|Dec 3|form-signed (1).pdf|8.86 kB|Dec 2|form-signed.pdf|8.65 kB|Dec 2
+  node 'Downloads' bounds=(0,216)-(329,360)
+  node 'Large files' bounds=(72,360)-(427,504)
+  node 'This week' bounds=(451,360)-(799,504)
+  node 'Files in Downloads' bounds=(72,504)-(1020,684)
+  node 'Downloads' bounds=(180,103)-(477,184)
+  node 't14fr11' bounds=(213,739)-(352,796)
+  node 't14fr' bounds=(771,739)-(862,796)
+  node 'fw4-signed.pdf' bounds=(222,1422)-(504,1479)
+  node '419 kB' bounds=(222,1479)-(331,1528)
+  node 'Dec 3' bounds=(343,1479)-(434,1528)
+  node 'fw4.pdf' bounds=(780,1422)-(925,1479)
+  node '209 kB' bounds=(780,1479)-(889,1528)
+  node 'Dec 3' bounds=(901,1479)-(992,1528)
+  node 'form-signed (1).pdf' bounds=(222,2134)-(570,2191)
+  node '8.86 kB' bounds=(222,2191)-(341,2240)
+  node 'Dec 2' bounds=(353,2191)-(444,2240)
+  node 'form-signed.pdf' bounds=(780,2134)-(1081,2191)
+  node '8.65 kB' bounds=(780,2191)-(899,2240)
+  node 'Dec 2' bounds=(911,2191)-(1002,2240)
+10:21:20 TAP 852 1450
+10:21:25 SHOT s5_13_fw4_open 1236x2748 sha16=618fb04c6f03e1cc
+10:21:26 XML s5_13_fw4_open nodes=50
+  texts: fw4.pdf|Page 1 of 5|100%|Go to page:|1|of 5|Pen|Text|Sign
+  node 'fw4.pdf' bounds=(192,102)-(356,174)
+  node 'Page 1 of 5' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '1' bounds=(468,2314)-(493,2367)
+  node 'of 5' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
+10:31:38 TAP 180 2340
+10:31:43 XML s5_14_fw4_dialog nodes=19
+  texts: Go to page|3|of 5|Cancel|Go
+  node 'Go to page' bounds=(270,715)-(562,786)
+  node '3' bounds=(270,834)-(438,978)
+  node 'of 5' bounds=(462,882)-(535,931)
+  node 'Cancel' bounds=(578,1096)-(714,1149)
+  node 'Go' bounds=(842,1096)-(899,1149)
+10:31:49 SHOT s5_15_fw4_landed_p3 1236x2748 sha16=d74beb9ad4bfce18
+10:31:51 XML s5_15_fw4_landed_p3 nodes=50
+  texts: fw4.pdf|Page 3 of 5|100%|Go to page:|3|of 5|Pen|Text|Sign
+  node 'fw4.pdf' bounds=(192,102)-(356,174)
+  node 'Page 3 of 5' bounds=(192,174)-(375,222)
+  node '100%' bounds=(972,2149)-(1164,2195)
+  node 'Go to page:' bounds=(72,2316)-(286,2365)
+  node '3' bounds=(468,2314)-(493,2367)
+  node 'of 5' bounds=(588,2316)-(661,2365)
+  node 'Pen' bounds=(194,2484)-(266,2533)
+  node 'Text' bounds=(578,2484)-(658,2533)
+  node 'Sign' bounds=(965,2484)-(1047,2533)
