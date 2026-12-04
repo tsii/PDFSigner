@@ -1,0 +1,141 @@
+01:18:01 T14R START (attempt T14R-2, 2026-12-04). APK provenance GREEN: main-worktree app-debug.apk sha256 11cb41e9… == installed base.apk (pulled, byte-identical). Fixtures pushed sha-verified (multipage fce01545, form 64b1b1c2). App running pid 18350.
+01:18:05 LOGCAT T0: 142504 lines; app FATAL: 1
+01:18:07 SESS T0_pre: sha256 6455140f57f4d911… 313 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=content://com.android.providers.downloads.documents/document/msf%3A30;pageCount=5 currentPage=0;  field topmostSubform[0].Page1[0].c1_1[0] = {'type': 'Checkbox', 'checked': False};  field topmostSubform[0].Page1[0].c1_1[1] = {'type': 'Checkbox', 'checked': False};  field topmostSubform[0].Page1[0].c1_1[2] = {'type': 'Checkbox', 'checked': False};  fiel
+01:18:19 ROUND F1 (multipage.pdf, fresh open — doubles as FR-16 fit-width full-bleed spot check)
+01:18:22 SHOT f1_open sha16=e02ba55cc058f64f
+01:18:25 XML f1_open: 
+01:20:28 XML f1_open_retry: 
+01:21:53 XML f1_controls: 
+01:21:57 SHOT f1_fling_p2 sha16=8ee2ea550b5d4e8c
+01:21:57 SHOTDIFF f1_fling_p2: sha16 8ee2ea550b5d4e8c (differs from e02ba55cc058f64f on attempt 1)
+01:21:59 XML f1_fling: 
+01:22:05 XML f1_fling_settled: 
+01:22:09 SHOT f1_next_p2 sha16=f33dea3047110ebc
+01:22:09 SHOTDIFF f1_next_p2: sha16 f33dea3047110ebc (differs from 8ee2ea550b5d4e8c on attempt 1)
+01:22:11 XML f1_next: 
+01:22:16 XML f1_jumpfield: 
+01:24:41 SHOT f1_jump_p4 sha16=791ea8ee435e3156
+01:24:41 SHOTDIFF f1_jump_p4: sha16 791ea8ee435e3156 (differs from f33dea3047110ebc on attempt 1)
+01:24:43 XML f1_jump: 
+01:24:48 XML f1_after: 
+01:25:00 XML f1_jump2: 
+01:27:29 XML f1_jump2b: 
+01:28:45 XML f1_jump2c: 
+01:28:54 SHOT f1_jump_p5 sha16=6e21996a7446f3f8
+01:28:54 SHOTDIFF f1_jump_p5: sha16 6e21996a7446f3f8 (differs from 791ea8ee435e3156 on attempt 1)
+01:29:31 XML f1_jump_result: 
+01:29:37 SHOT f1_fling2 sha16=6d1564e7aa0084f9
+01:29:37 SHOTDIFF f1_fling2: sha16 6d1564e7aa0084f9 (differs from 6e21996a7446f3f8 on attempt 1)
+01:29:39 XML f1_fling2: 
+01:29:47 SHOT f1_fling_p6 sha16=9676cfbb8f6f1c4c
+01:29:47 SHOTDIFF f1_fling_p6: sha16 9676cfbb8f6f1c4c (differs from 6d1564e7aa0084f9 on attempt 1)
+01:29:49 XML f1_fling_p6: 
+01:29:51 SESS f1_end: sha256 eef8dcc9131e5eb1… 80 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/multipage.pdf;pageCount=6 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+01:30:28 XML f1_back_p2: 
+01:30:32 SHOT f15_pre sha16=e0ca4a7576eee7c6
+01:32:49 FR-15 SPOT: 3 chained pinches f=1.15 (span 700->805), centres alternating cy=1090/1170, 20 steps/250ms each
+01:33:00 SHOT f15_after3pinch_plus2 sha16=714fc81801b91baf
+01:33:03 SHOT f15_after3pinch_plus5 sha16=81db00da46ecd12f
+01:33:05 XML f15_zoom: 
+01:33:14 SHOT f15_settle_plus10 sha16=81db00da46ecd12f
+01:33:17 SHOT f15_settle_plus13 sha16=81db00da46ecd12f
+01:33:31 FR-15 SPOT (dense-content witness): fresh open fw4.pdf, 3 chained pinches f=1.15, settle + M2
+01:33:34 SHOT f15b_freshopen sha16=f8d78158996dcf6c
+01:33:36 XML f15b_open: 
+01:33:49 SHOT f15b_settle1 sha16=00bd4aadbd3e4960
+01:33:53 SHOT f15b_settle2 sha16=9f8e6315128a0e49
+01:33:57 XML f15b_zoom: 
+01:34:01 ROUND F2 (form.pdf fresh open — also FR-16 fresh-open fit-width full-bleed on the working doc)
+01:34:05 SHOT f2_freshopen sha16=3077438e8db15324
+01:34:07 XML f2_fields: 
+01:36:53 XML f2_editor: 
+01:37:02 XML f2_typed: 
+01:37:05 SESS f2_text_committed: sha256 7384bb556229147d… 164 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+01:37:06 SHOT f2_text_done sha16=bd5c817ea436c8d8
+01:37:06 SHOTDIFF f2_text_done: sha16 bd5c817ea436c8d8 (differs from 3077438e8db15324 on attempt 1)
+01:37:07 FR-16 SPOT: mid-flow pinch ~200% on form.pdf (centre 450,550, span 700->1400), then continue F2 (checkbox)
+01:37:14 XML f2_zoomed: 
+01:37:14 SHOT f2_at200 sha16=d12a5040477101b4
+01:37:38 SHOT f2_at200_settle2 sha16=63a609651ff35e6b
+01:37:44 SHOT f2_at200_settle3 sha16=63a609651ff35e6b
+01:37:49 SESS f2_cb_toggled: sha256 c8ba64d6164c24f8… 164 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': False};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+01:37:49 SHOT f2_cb_off sha16=6ea07e5610b01c62
+01:37:49 SHOTDIFF f2_cb_off: sha16 6ea07e5610b01c62 (differs from 63a609651ff35e6b on attempt 1)
+01:37:51 SESS f2_cb_back: sha256 7384bb556229147d… 164 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+01:37:51 SHOT f2_cb_on sha16=63a609651ff35e6b
+01:37:52 SHOTDIFF f2_cb_on: sha16 63a609651ff35e6b (differs from none on attempt 1)
+01:37:58 XML f3_pen_sheet: 
+01:38:05 SHOT f3_stroke_on_page sha16=49440ae9a8062732
+01:38:05 SHOTDIFF f3_stroke_on_page: sha16 49440ae9a8062732 (differs from 63a609651ff35e6b on attempt 1)
+01:38:05 SESS f3_ink: sha256 6dcb6c4ee33944b1… 2796 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:38:07 XML f3_after: 
+01:44:28 XML f4_ft: 
+01:44:35 XML f4_typed: 
+01:44:37 SESS f4_done: sha256 6dcb6c4ee33944b1… 2796 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:44:38 SHOT f4_note_committed sha16=316b66b6404f10e3
+01:44:38 SHOTDIFF f4_note_committed: sha16 316b66b6404f10e3 (differs from 49440ae9a8062732 on attempt 1)
+01:44:51 XML f4_ft2: 
+01:45:02 XML f4_backcheck: 
+01:45:07 XML f4_pillstate: 
+01:45:11 XML f4_s06: 
+01:45:24 XML f4_typed2: 
+01:45:27 SESS f4_committed: sha256 c74e3d7ff80e8ae4… 2879 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:45:28 SHOT f4_note sha16=561a446cb6f2c44b
+01:45:28 SHOTDIFF f4_note: sha16 561a446cb6f2c44b (differs from 49440ae9a8062732 on attempt 1)
+01:45:35 F5: pre-capture store sha: c04b4656797fbdc5
+01:45:35 F5: Sign pill -> S04c -> Capture new
+01:45:39 XML f5_s04c: 
+01:45:48 XML f5_after_done: 
+01:45:52 XML f5_s04c2: 
+01:45:57 XML f5_capture: 
+01:46:03 SHOT f5_strokes sha16=3945208b3c9ccf70
+01:46:03 F5: store sha before Place (should still be old c04b4656): c04b4656797fbdc5
+01:46:07 XML f5_place: 
+01:46:12 SESS f5_committed: sha256 5b5f08b35e8539ef… 2880 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:46:12 F5: store sha AFTER capture+place: 12a82656ade9c159 (pre-capture: c04b4656797fbdc5)
+01:46:12 F5: files dir: profileInstalled save_target.txt session.pss signature.sig 
+01:48:28 XML f5_state: 
+01:48:34 SHOT f5_page_after sha16=a8e3ffaa0d0782e9
+01:48:48 XML f5_retry_s04c: 
+01:48:55 XML f5_retry_place: 
+01:48:55 SHOT f5_retry_s04b sha16=80a50669062aa5c4
+01:49:02 SESS f5_retry_done: sha256 5b5f08b35e8539ef… 2880 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:49:05 SESS f5_retry_done2: sha256 5b5f08b35e8539ef… 2880 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:49:05 SHOT f5_retry_after sha16=4e69b7b8a662a5b8
+01:49:36 F5 redo with tap-insert: Sign -> S04c -> Place on page -> TAP PAGE (insert draft) -> Done
+01:49:44 XML f5b_s04b: 
+01:49:49 SESS f5b_committed: sha256 3ab359d8de58949b… 5413 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:49:49 SHOT f5b_placed sha16=56ae9767d56623f4
+01:49:49 SHOTDIFF f5b_placed: sha16 56ae9767d56623f4 (differs from 4e69b7b8a662a5b8 on attempt 1)
+01:49:49 F5: files dir: profileInstalled save_target.txt session.pss signature.sig ; store count: 1; store sha: 12a82656ade9c159
+01:49:52 F6 part 1: suspend/resume. pid before: 18350; session sha: 3ab359d8de58949b
+01:49:55 SHOT f6_screen_off_probe sha16=e2b4316be9773201
+01:50:01 XML f6_resume: 
+01:50:01 F6: pid after wake: 18350 (same: YES)
+01:50:01 SESS f6_resume: sha256 3ab359d8de58949b… 5413 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:50:02 SHOT f6_resumed sha16=f6386006d265b427
+01:52:32 F6 part 2: COLD RESTART (force-stop sanctioned here) + relaunch same URI + >=20s settle
+01:52:34 F6: after force-stop pid='' (empty=dead)
+01:52:56 F6: relaunched, new pid:  (old 18350)
+01:52:56 SESS f6_cold_restart: sha256 3ab359d8de58949b… 5413 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:52:57 SHOT f6_cold_restored sha16=73ba2e37a2a86713
+01:52:57 XML f6_cold: 
+01:53:02 F6: pid recheck: ''
+01:56:41 F6 part 2 REDO on soft-rebooted system: relaunch same URI after process death (killed by system_server cascade)
+01:57:04 F6: relaunched pid: 23055 (pre-crash pid 18350 dead)
+01:57:06 SESS f6_cold2: sha256 3ab359d8de58949b… 5413 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form.pdf;pageCount=1 currentPage=0;  field full_name = {'type': 'Text', 'text': 'T14R Appleseed'};  field subscribe = {'type': 'Checkbox', 'checked': True};  field colour = {'type': 'Radio', 'on': 'blue'};  field country = {'type': 'Dropdown', 'option': 'Germany'};inkStrokes=1;  stroke page=0 color=0xff000000 baseWidth=5.353 poin
+01:57:06 SHOT f6_cold_restored2 sha16=3379b1497416e2ec
+01:57:18 XML f6_cold2_ui: 
+01:57:20 SHOT f6_cold_restored3 sha16=3379b1497416e2ec
+01:57:35 F6 GREEN: suspend/resume same pid 18350 + session sha 3ab359d8 identical; process death (system_server cascade at force-stop, image TaskSnapshotPer defect disclosed) -> relaunch pid 23055, session sha 3ab359d8 BYTE-IDENTICAL, WIP fully restored (live ui dump above)
+01:57:37 LOGCAT f6_end: 142360 lines; app FATAL: 2
+01:57:47 XML f7_s07: 
+01:58:06 SHOT f7_share_chooser sha16=d30b6a42c1c34df8
+01:58:09 F7: staged dir after share dismissal: ls: /data/data/de.ii.pdfsigner/cache/share/: No such file or directory
+01:58:15 XML f7_reopen: 
+01:58:15 SESS f7_reopen: sha256 65ece36e43319fe0… 91 B; decode: schema=1 marker=50535646 payloadVersion=3 uri=file:///data/local/tmp/form_signed_exported.pdf;pageCount=1 currentPage=0;inkStrokes=0;freeTexts=0;signaturePlacements=0;atEnd=True;
+02:00:32 SHOT f7_tap_before sha16=3c36b9c24dd4a0d1
+02:00:34 SHOT f7_tap_after sha16=3c36b9c24dd4a0d1
+02:00:37 SHOT f7_tap_cb_after sha16=3c36b9c24dd4a0d1
+02:01:12 LOGCAT final: 138643 lines; app FATAL: 2
+02:01:59 T14R COMPLETE: report reports/T14R_FR1516.md written; 120 evidence files; verdict 8/8 + 3/3 GREEN, no app defect

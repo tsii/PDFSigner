@@ -1,0 +1,203 @@
+Activity Resolver Table:
+  Full MIME Types:
+      application/pdf:
+        ce7e432 de.ii.pdfsigner/.MainActivity filter 9e2c300
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+        ce7e432 de.ii.pdfsigner/.MainActivity filter ef73739
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/pdf"
+
+  Base MIME Types:
+      application:
+        ce7e432 de.ii.pdfsigner/.MainActivity filter 9e2c300
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+        ce7e432 de.ii.pdfsigner/.MainActivity filter ef73739
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/pdf"
+
+  Schemes:
+      file:
+        ce7e432 de.ii.pdfsigner/.MainActivity filter 9e2c300
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+      content:
+        ce7e432 de.ii.pdfsigner/.MainActivity filter 9e2c300
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        ce7e432 de.ii.pdfsigner/.MainActivity filter 6ef9583
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+  MIME Typed Actions:
+      android.intent.action.SEND:
+        ce7e432 de.ii.pdfsigner/.MainActivity filter ef73739
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/pdf"
+      android.intent.action.VIEW:
+        ce7e432 de.ii.pdfsigner/.MainActivity filter 9e2c300
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          Scheme: "file"
+          StaticType: "application/pdf"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        12c117e de.ii.pdfsigner/androidx.profileinstaller.ProfileInstallReceiver filter 28b0df5
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        12c117e de.ii.pdfsigner/androidx.profileinstaller.ProfileInstallReceiver filter 28c06df
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        12c117e de.ii.pdfsigner/androidx.profileinstaller.ProfileInstallReceiver filter f310f2c
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        12c117e de.ii.pdfsigner/androidx.profileinstaller.ProfileInstallReceiver filter 3f3c78a
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (3320083):
+    sourcePackage=de.ii.pdfsigner
+    uid=10157 gids=[] type=0 prot=signature
+    perm=PermissionInfo{566652c de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  de.ii.pdfsigner/androidx.core.content.FileProvider:
+    Provider{b74abf5 de.ii.pdfsigner/androidx.core.content.FileProvider}
+  de.ii.pdfsigner/androidx.startup.InitializationProvider:
+    Provider{1900d8a de.ii.pdfsigner/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [de.ii.pdfsigner.fileprovider]:
+    Provider{b74abf5 de.ii.pdfsigner/androidx.core.content.FileProvider}
+      applicationInfo=ApplicationInfo{c45200 de.ii.pdfsigner}
+  [de.ii.pdfsigner.androidx-startup]:
+    Provider{1900d8a de.ii.pdfsigner/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{931a39 de.ii.pdfsigner}
+
+Key Set Manager:
+  [de.ii.pdfsigner]
+      Signing KeySets: 23
+
+Packages:
+  Package [de.ii.pdfsigner] (8311271):
+    appId=10157
+    pccId=-1
+    pkg=Package{4e97856 de.ii.pdfsigner}
+    codePath=/data/app/~~CjRIESkfTsp4VP-Ahn6aFQ==/de.ii.pdfsigner-nVtiRFIoYA4YwyV8DRJ98w==
+    resourcePath=/data/app/~~CjRIESkfTsp4VP-Ahn6aFQ==/de.ii.pdfsigner-nVtiRFIoYA4YwyV8DRJ98w==
+    legacyNativeLibraryDir=/data/app/~~CjRIESkfTsp4VP-Ahn6aFQ==/de.ii.pdfsigner-nVtiRFIoYA4YwyV8DRJ98w==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=x86_64
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=37 targetSdk=37
+    minExtensionVersions=[]
+    versionName=0.1.0
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-12-03 23:33:59
+    lastUpdateTime=2026-12-03 23:33:59
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{296a0d7 version:2, signatures:[2fef786f], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      de.ii.pdfsigner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+    User 0: ceDataInode=7899 deDataInode=29413 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/de.ii.pdfsigner
+      firstInstallTime=2026-12-02 00:00:05
+      uninstallReason=0
+      overlay paths:
+        /data/resource-cache/com.android.systemui-neutral-4nQB.frro
+        /data/resource-cache/com.android.systemui-accent-WTPJ.frro
+        /data/resource-cache/com.android.systemui-dynamic-NCQK.frro
+      runtime permissions:
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+    de.ii.pdfsigner:
+      de.ii.pdfsigner.test
+    de.ii.pdfsigner.test:
+      de.ii.pdfsigner
+  queries via component:
+    com.android.settings.intelligence:
+      de.ii.pdfsigner
+  queryable via interaction:
+    User 0:
+      [com.android.dynsystem,com.android.providers.settings,com.android.localtransport,android,com.android.server.telecom,com.android.emulator.multidisplay,com.android.settings,com.android.DeviceAsWebcam,com.android.keychain,com.android.inputdevices,com.android.location.fused]:
+        de.ii.pdfsigner
+      com.android.intentresolver:
+        de.ii.pdfsigner
+      com.android.inputmethod.latin:
+        de.ii.pdfsigner
+      de.ii.pdfsigner:
+        com.android.intentresolver
+      de.ii.pdfsigner:
+        [com.android.mtp,com.android.providers.downloads.ui,com.android.providers.downloads,com.android.soundpicker]
+        com.android.providers.media.module
+  queryable via uses-library:
+
+Dexopt state:
+  [de.ii.pdfsigner]
+    path: /data/app/~~CjRIESkfTsp4VP-Ahn6aFQ==/de.ii.pdfsigner-nVtiRFIoYA4YwyV8DRJ98w==/base.apk
+      x86_64: [status=run-from-apk] [reason=unknown] [primary-abi]
+        [location is error]

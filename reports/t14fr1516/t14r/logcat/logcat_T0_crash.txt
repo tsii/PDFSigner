@@ -1,0 +1,121 @@
+--------- beginning of crash
+12-03 16:38:50.950 11284 11725 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 11725 (TaskSnapshotPer), pid 11284 (system_server)
+12-03 16:38:58.064 14068 14068 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-03 16:38:58.064 14068 14068 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys'
+12-03 16:38:58.064 14068 14068 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-03 16:38:58.064 14068 14068 F DEBUG   : Revision: '0'
+12-03 16:38:58.064 14068 14068 F DEBUG   : ABI: 'x86_64'
+12-03 16:38:58.064 14068 14068 F DEBUG   : Timestamp: 2026-12-03 16:38:51.221947866+0000
+12-03 16:38:58.064 14068 14068 F DEBUG   : Process uptime: 47909s
+12-03 16:38:58.064 14068 14068 F DEBUG   : Executable: /system/bin/app_process64
+12-03 16:38:58.064 14068 14068 F DEBUG   : Cmdline: system_server
+12-03 16:38:58.064 14068 14068 F DEBUG   : pid: 11284, ppid: 11204, tid: 11725, name: TaskSnapshotPer  >>> system_server <<<
+12-03 16:38:58.064 14068 14068 F DEBUG   : uid: 1000
+12-03 16:38:58.064 14068 14068 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-03 16:38:58.064 14068 14068 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-03 16:38:58.064 14068 14068 F DEBUG   :     rax 0000000000000000  rbx 0000000000002c14  rcx 0000731985c97add  rdx 0000000000000006
+12-03 16:38:58.064 14068 14068 F DEBUG   :     r8  001a000000000029  r9  001a000000000029  r10 00007315be47a980  r11 0000000000000207
+12-03 16:38:58.064 14068 14068 F DEBUG   :     r12 0000000000000000  r13 000073159cc2b010  r14 0000000000002dcd  r15 00007315be47a980
+12-03 16:38:58.064 14068 14068 F DEBUG   :     rdi 0000000000002c14  rsi 0000000000002dcd
+12-03 16:38:58.064 14068 14068 F DEBUG   :     rbp 00007315be47aa30  rsp 00007315be47a980  rip 0000731985c97add  err 0000000000000004
+12-03 16:38:58.064 14068 14068 F DEBUG   : 39 total frames
+12-03 16:38:58.064 14068 14068 F DEBUG   : backtrace:
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #01 pc 00000000008ea8f7  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+1607) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #02 pc 00000000000165be  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+62) (BuildId: 2ecca23d34d49b8e847226a61f55ed7d)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #03 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #04 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #05 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #06 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #07 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #08 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #09 pc 000000000002d4cd  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned int, android::Rect const&, void**, int, int*, int*)+29) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #10 pc 000000000017e926  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::sp<android::GraphicBuffer>, unsigned int, android::Rect const&, int, android::CpuConsumer::LockedBuffer*)+374) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #11 pc 000000000017e6f1  /system/lib64/libandroid_runtime.so (android::lockImageFromBuffer(android::BufferItem*, unsigned int, int, android::CpuConsumer::LockedBuffer*)+113) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #12 pc 00000000001000ee  /system/lib64/libandroid_runtime.so (Image_createSurfacePlanes(_JNIEnv*, _jobject*, int, int, unsigned long) (.__uniq.88697204270599846072908047188773788973)+302) (BuildId: e2564b9361f25203d4d8bb218bfef57e)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #13 pc 000000000083825e  /system/framework/x86_64/boot-framework.oat (art_jni_trampoline+142) (BuildId: 352c2c5738847a4a02974ce476488c8b226cafc1)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #14 pc 0000000000209f97  /apex/com.android.art/lib64/libart.so (nterp_helper+5643) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #15 pc 00000000004b4afa  /system/framework/framework.jar (offset 0x96b000) (android.media.ImageReader$SurfaceImage.getPlanes+50)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #16 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #17 pc 000000000027ecc0  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copyToSwBitmapDirect+56)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #18 pc 00000000002125d6  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #19 pc 0000000000476428  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+264) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #20 pc 000000000061c02c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2300) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #21 pc 00000000002351f7  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+16615) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #22 pc 0000000000210c55  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #23 pc 000000000027ec40  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.TaskSnapshotConvertUtil.copySWBitmap+0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #24 pc 0000000000613361  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238)+513) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #25 pc 0000000000a09149  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+777) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #26 pc 000000000022ce3c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #27 pc 0000000000208a31  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #28 pc 0000000000266c42  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.writeBuffer+66)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #29 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #30 pc 00000000002671a8  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$StoreWriteQueueItem.write+140)
+12-03 16:38:58.064 14068 14068 F DEBUG   :       #31 pc 0000000000209824  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.065 14068 14068 F DEBUG   :       #32 pc 000000000026641e  /system/framework/services.jar (offset 0x12f4000) (com.android.server.wm.SnapshotPersistQueue$1.run+186)
+12-03 16:38:58.065 14068 14068 F DEBUG   :       #33 pc 0000000000212274  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.065 14068 14068 F DEBUG   :       #34 pc 00000000004763e1  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+193) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.065 14068 14068 F DEBUG   :       #35 pc 000000000093bf03  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1603) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.065 14068 14068 F DEBUG   :       #36 pc 000000000093b8b8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: ee39087e94b33f52a6702ae4ffb86dc0)
+12-03 16:38:58.065 14068 14068 F DEBUG   :       #37 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-03 16:38:58.065 14068 14068 F DEBUG   :       #38 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-03 16:38:58.065 14068 14068 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-03 16:38:58.065 14068 14068 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: FATAL EXCEPTION: main
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: Process: de.ii.pdfsigner, PID: 17728
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: java.lang.IllegalStateException: The specified child already has a parent. You must call removeView() on the child's parent first.
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.addViewInner(ViewGroup.java:5424)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.addView(ViewGroup.java:5253)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.addView(ViewGroup.java:5193)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.addView(ViewGroup.java:5165)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.viewinterop.AndroidViewHolder.<init>(AndroidViewHolder.android.kt:115)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.viewinterop.ViewFactoryHolder.<init>(AndroidView.android.kt:306)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.viewinterop.ViewFactoryHolder.<init>(AndroidView.android.kt:307)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.viewinterop.ViewFactoryHolder.<init>(AndroidView.android.kt:327)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.viewinterop.AndroidView_androidKt$createAndroidViewNodeFactory$1$1.invoke(AndroidView.android.kt:261)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.viewinterop.AndroidView_androidKt$createAndroidViewNodeFactory$1$1.invoke(AndroidView.android.kt:260)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.changelist.Operation$InsertNodeFixup.execute(Operation.kt:732)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.changelist.Operation.executeWithComposeStackTrace(Operation.kt:63)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.changelist.Operations.executeAndFlushAllPendingOperations(Operations.kt:350)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.changelist.FixupList.executeAndFlushAllPendingFixups(FixupList.kt:54)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.changelist.Operation$InsertSlotsWithFixups.execute(Operation.kt:683)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.changelist.Operation.executeWithComposeStackTrace(Operation.kt:63)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.changelist.Operations.executeAndFlushAllPendingOperations(Operations.kt:350)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.changelist.ChangeList.executeAndFlushAllPendingChanges(ChangeList.kt:90)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.CompositionImpl.applyChangesInLocked(Composition.kt:1120)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.CompositionImpl.applyChanges(Composition.kt:1160)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.Recomposer.composeInitial$runtime(Recomposer.kt:1299)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.CompositionImpl.composeInitial(Composition.kt:672)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.runtime.CompositionImpl.setContent(Composition.kt:639)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.platform.WrappedComposition$setContent$1.invoke(Wrapper.android.kt:125)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.platform.WrappedComposition$setContent$1.invoke(Wrapper.android.kt:116)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.platform.AndroidComposeView.setOnViewTreeOwnersAvailable(AndroidComposeView.android.kt:2153)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.platform.WrappedComposition.setContent(Wrapper.android.kt:116)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.platform.WrappedComposition.onStateChanged(Wrapper.android.kt:170)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.lifecycle.LifecycleRegistry$ObserverWithState.dispatchEvent(LifecycleRegistry.jvm.kt:313)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.lifecycle.LifecycleRegistry.addObserver(LifecycleRegistry.jvm.kt:191)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.platform.WrappedComposition$setContent$1.invoke(Wrapper.android.kt:123)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.platform.WrappedComposition$setContent$1.invoke(Wrapper.android.kt:116)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at androidx.compose.ui.platform.AndroidComposeView.onAttachedToWindow(AndroidComposeView.android.kt:2248)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.View.dispatchAttachedToWindow(View.java:23535)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3627)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3634)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3634)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3634)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3634)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:4017)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:3351)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.ViewRootImpl$TraversalCallback.onVsync(ViewRootImpl.java:11448)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1664)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.Choreographer.doCallbacks(Choreographer.java:1252)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.Choreographer.doFrame(Choreographer.java:1209)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1640)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:397)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9523)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+12-03 18:14:32.175 17728 17728 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
