@@ -5,10 +5,10 @@
 | run_id | closeout-2026-12-04 |
 | phase | CLOSEOUT — FR-1..17 delivered; remaining oweds + formal verdict follow-up |
 | state | WAITING_SUBAGENT |
-| next approved step | Await closeout planner exec-79db2782 -> wallclock sequencing consult -> execute approved closeout plan -> formal delivery follow-up -> COMPLETE booking |
-| wake armed | none (live planner; completion notice is the trigger) |
-| recorded_at | 2026-12-04T12:02:33Z (source: clock, date -u) |
-| evidence | main = `ed882ce` (model-staffing directive); FR-17 spot-E2E 5/5 PASS (reports/E2E_FR17_CANDIDATE.md); FR-15/16 T14R 11/11 GREEN; preview MAIL_v8 queue 836F083890B; planner output docs/PLAN_CLOSEOUT_2026-12-04.md |
+| next approved step | Await closeout planner retry exec-b6d0c19f (attempt 1 failed 402; R2 fallback ladder applies on second failure) -> wallclock sequencing consult -> execute approved closeout plan -> formal delivery follow-up -> COMPLETE booking |
+| wake armed | none (live planner retry; completion notice is the trigger) |
+| recorded_at | 2026-12-04T12:26:07Z (source: clock, date -u) |
+| evidence | main = `ed882ce` (model-staffing directive); FR-17 spot-E2E 5/5 PASS (reports/E2E_FR17_CANDIDATE.md); FR-15/16 T14R 11/11 GREEN; preview MAIL_v8 queue 836F083890B; planner attempt 1 exec-79db2782 failed 402 Insufficient Balance, no plan file; retry exec-b6d0c19f |
 
 ## State log
 | UTC (source: clock) | Transition | Note |
