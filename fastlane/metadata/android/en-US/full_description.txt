@@ -1,0 +1,9 @@
+PDF Signer lets you fill in and sign PDF documents right on your device.
+
+Fill in AcroForm forms of all common field types, add a velocity-sensitive freehand pen signature or a saved signature stamp, place free text, and navigate multi-page documents. Export or share the finished PDF when you are done.
+
+Privacy-respecting by design: PDF Signer works fully offline, requests zero internet permission, and needs no account. No ads, no tracking.
+
+Built with Material 3. English user interface with i18n architecture for more languages.
+
+Free and open source software under the BSD-3-Clause license.

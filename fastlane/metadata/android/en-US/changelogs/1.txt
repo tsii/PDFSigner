@@ -1,0 +1,1 @@
+Initial release (0.1.0): fill AcroForm forms, freehand pen and saved signatures, free text, multi-page navigation, export and share. Fully offline.

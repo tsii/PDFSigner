@@ -1,0 +1,1 @@
+Erste Version (0.1.0): AcroForm-Formulare ausfüllen, Freihandstift und gespeicherte Unterschrift, freier Text, mehrseitige Navigation, Export und Teilen. Vollständig offline.
