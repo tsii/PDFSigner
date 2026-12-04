@@ -64,7 +64,8 @@ import kotlin.math.sin
  *   strokes land in [DocState.inkStrokes].
  * - [FreeText] — S06: the selected free-text item's edit sheet.
  * - [SignCapture] — S04: the signature capture sheet.
- * - [SignPlace] — S04b: insert-by-tap / drag / pinch via the T8 controller.
+ * - [SignPlace] — S04b: FR-17 auto-insert on entry (centred in the bottom third of
+ *   the current page, no page tap) / drag / pinch via the T8 controller.
  * - [FieldEditor] — S05: the tapped field's editor sheet.
  * - [ExportShare] — S07 (Phase D).
  */
@@ -1044,13 +1045,19 @@ class AppGraph internal constructor(
         captureRecapturing = true
     }
 
-    /** S04c "Place on page": place the STORED signature (no capture round-trip). */
+    /**
+     * S04c "Place on page": place the STORED signature (no capture round-trip).
+     * FR-17: the placement is inserted at once — centred in the bottom third of the
+     * current page, no page tap needed (see [beginPlacement]).
+     */
     fun placeSavedSignature() {
         val sig = savedSignature ?: return
         beginPlacement(sig)
     }
 
-    /** S04 "Place on page": capture → store → the S04b placement mode. */
+    /** S04 "Place on page": capture → store → the S04b placement mode (FR-17: the
+     * captured signature is placed at once, centred in the bottom third of the current
+     * page — no page tap needed; see [beginPlacement]). */
     fun placeCapturedSignature() {
         val strokes = captureSurface.strokes
         if (strokes.isEmpty()) return
@@ -1061,22 +1068,58 @@ class AppGraph internal constructor(
         beginPlacement(signature)
     }
 
-    /** T13 test seam: enter placement with a given signature (capture needs real ink input). */
-    internal fun beginPlacementForTesting(signature: SavedSignature) = beginPlacement(signature)
+    /**
+     * T13 test seam: enter placement with a given signature (capture needs real ink
+     * input). FR-17: this is the pre-FR-17 TAP-to-insert entry — S04b opens with an
+     * idle machine and the next page tap inserts
+     * ([de.ii.pdfsigner.ui.document.signature.SignaturePlacementController.insertAt]);
+     * the production "Place on page" entries ([placeSavedSignature] /
+     * [placeCapturedSignature]) auto-place instead ([beginPlacement]).
+     */
+    internal fun beginPlacementForTesting(signature: SavedSignature) =
+        enterPlacement(signature, autoPlace = false)
 
     /** R2 test seam (DR-4): put a stored signature live (the S04c review keys on it). */
     internal fun setSavedSignatureForTesting(signature: SavedSignature?) {
         savedSignature = signature
     }
 
-    private fun beginPlacement(signature: SavedSignature) {
+    /**
+     * The production "Place on page" commit step. FR-17 (client order 2026-12-04):
+     * "When the user taps Sign and then 'Place on page', the signature shall appear
+     * centered in the bottom third of the page — WITHOUT requiring the user to first
+     * tap on the PDF." S04b opens with the signature ALREADY placed; the existing
+     * S04b state (drag to move, pinch / corner handles to rescale, Delete / Done /
+     * Cancel) then applies unchanged.
+     */
+    private fun beginPlacement(signature: SavedSignature) =
+        enterPlacement(signature, autoPlace = true)
+
+    /**
+     * Opens S04b for [signature]. With [autoPlace] (production, FR-17) the signature
+     * is inserted at once, centred in the bottom third of the current page — no page
+     * tap. Without it (test seam) the machine stays idle and the next page tap inserts
+     * (the pre-FR-17 entry, kept as the fallback for unknown page geometry).
+     */
+    private fun enterPlacement(signature: SavedSignature, autoPlace: Boolean) {
         // FR-2: a fresh placement session is a NEW draft — never an edit (defensive;
         // the edit bookkeeping is cleared on every SignPlace exit anyway).
         editingPlacementIndex = null
         editingPlacementOriginal = null
         placementController.use(signature)
         activePlacement = null
+        // The page the viewport shows at commit time — read BEFORE the mode switch;
+        // it is the page a tap in the middle of the viewport would have resolved to.
+        val currentPage = surface.currentPage
         enterMode(AppMode.SignPlace)
+        if (autoPlace) {
+            // FR-17: the machine's one insert path (insertAuto → insertAt: scale 1.0,
+            // own ink snapshot, MediaBox clamp) — the draft, the S04b frame/handles and
+            // the eventual session write are those of a tapped placement. Without page
+            // geometry for the page nothing is inserted and the tap insert stays
+            // available (the machine is idle) — never a guess, never a crash.
+            activePlacement = placementController.insertAuto(currentPage)
+        }
     }
 
     /**
