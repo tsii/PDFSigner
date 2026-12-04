@@ -179,10 +179,15 @@ class FrPlaceEditWitnessTest {
         ),
     )
 
-    /** The production S04b insert flow: stored signature → tap → Done. */
+    /**
+     * The tap-to-insert S04b flow: stored signature → tap → Done.
+     * FR-17: the production "Place on page" AUTO-places (no page tap —
+     * Fr17AutoPlaceWitnessTest); this witness keeps the TAP-to-insert entry through
+     * its test seam, so the tapped positions its gestures start from stay exact.
+     */
     private fun placeStoredSignature(graph: AppGraph, at: PdfPoint) {
         graph.setSavedSignatureForTesting(sigA)
-        graph.placeSavedSignature()
+        graph.beginPlacementForTesting(sigA)
         tapAt(graph, at)
         assertNotNull("the tap must insert a placement", graph.activePlacement)
         graph.finalizePlacement()

@@ -19,6 +19,7 @@ import de.ii.pdfsigner.pdfbox.freeTextDefaults
 import de.ii.pdfsigner.ui.document.DocumentSurface
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
 import de.ii.pdfsigner.ui.document.signature.SignatureGeometry
+import de.ii.pdfsigner.ui.document.signature.asPlacementInk
 import de.ii.pdfsigner.saveshare.SaveShareTestSupport
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -333,6 +334,13 @@ class AppInteractionModesTest {
         graph.placeCapturedSignature()
         assertNotNull(graph.savedSignature)
         assertEquals(AppMode.SignPlace, graph.mode)
+        // FR-17: "Place on page" places the CAPTURED signature at once — centred in
+        // the bottom third of the current page, no page tap (its own ink snapshot).
+        val auto = graph.activePlacement
+        assertNotNull("FR-17: the captured signature is placed without a page tap", auto)
+        assertEquals(0, auto!!.page)
+        assertEquals(SignatureGeometry.autoPlacementPoint(graph.surface.mediaBoxes.first()), auto.position)
+        assertEquals(graph.savedSignature!!.asPlacementInk(), auto.ink)
         // The captured ink commits in y-UP user space (a y-down capture would mirror).
         val strokes = graph.savedSignature!!.strokes
         val first = strokes.first().points.first()

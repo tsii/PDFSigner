@@ -10,6 +10,8 @@ import de.ii.pdfsigner.ui.document.surface.PageHit
 import de.ii.pdfsigner.ui.document.surface.PageLayout
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -155,6 +157,114 @@ class SignaturePlacementControllerTest {
         assertEquals(PdfPoint(6f, 70f), c.insertAt(PageHit(0, PdfPoint(2f, 70f))).position)
         // Without page geometry (the default provider) the exact hit is kept.
         assertEquals(PdfPoint(2f, 70f), controller().insertAt(PageHit(0, PdfPoint(2f, 70f))).position)
+    }
+
+    // ------------------------------------------------------------------ insert (auto, FR-17)
+
+    @Test
+    fun autoInsertIsTheEquivalentTapInsertCentredInTheBottomThird() {
+        val auto = clampedController()
+        val tapped = clampedController()
+        val placement = auto.insertAuto(1) ?: error("FR-17: page geometry is wired — must insert")
+        // Page 1 (left 50, bottom 20, top 150, right 120): x = 50 + 70/2 = 85,
+        // y = 20 + 130/6 = 41.667.
+        assertEquals(PdfPoint(85f, 20f + 130f / 6f), placement.position)
+        assertEquals(SignatureGeometry.autoPlacementPoint(layout.mediaBoxes[1]), placement.position)
+        // … and it IS the tap insert of that page point: same page, natural size, no
+        // rotation, the placement's OWN ink snapshot (FR-3), same machine state.
+        assertEquals(placement, tapped.insertAt(PageHit(1, placement.position)))
+        assertEquals(1, placement.page)
+        assertEquals(1f, placement.scale, 0f) // OW-1
+        assertEquals(0f, placement.rotationDegrees, 0f)
+        assertEquals(signature.asPlacementInk(), placement.ink)
+        assertEquals(placement, auto.activePlacement)
+        assertEquals(SignaturePlacementController.Phase.Placing(placement), auto.phase)
+        // The natural ink (12 × 2) lies centred in the page's bottom third band (20 .. 63.33).
+        val bounds = auto.placedBounds()
+        assertEquals(79f, bounds.left, 1e-3f)
+        assertEquals(91f, bounds.right, 1e-3f)
+        assertTrue(bounds.bottom >= 20f && bounds.top <= 20f + 130f / 3f)
+    }
+
+    @Test
+    fun autoInsertClampsOversizedInkInsideTheMediaBoxLikeATap() {
+        fun machine(vararg points: StrokePoint) = InkStroke(
+            page = 0,
+            points = points.toList(),
+            colorArgb = 0xFF1A1A1A.toInt(),
+            baseWidth = 3f,
+        ).let { stroke ->
+            SavedSignature.capture(listOf(stroke)).let { sig ->
+                SignaturePlacementController(pageMediaBox = { layout.mediaBoxes[it] }).apply { use(sig) }
+            }
+        }
+        // Wider than page 0 (100 pt): a 142 pt ink centred on x = 50 would start at −21 —
+        // shifted flush to the left edge (P2-1), like a tapped one.
+        val wideMachine = machine(StrokePoint(0f, 0f, 2f), StrokePoint(140f, 0f, 2f))
+        val wideAuto = wideMachine.insertAuto(0)!!
+        assertEquals(PdfPoint(71f, 100f / 6f), wideAuto.position)
+        assertEquals(0f, wideMachine.placedBounds().left, 1e-3f)
+        assertEquals(
+            wideAuto.position,
+            machine(StrokePoint(0f, 0f, 2f), StrokePoint(140f, 0f, 2f))
+                .insertAt(PageHit(0, PdfPoint(50f, 100f / 6f))).position,
+        )
+        // Taller than the band: a 62 pt ink centred on y = 16.67 would start at −14.33 —
+        // lifted flush to the bottom edge.
+        val tallMachine = machine(StrokePoint(0f, 0f, 2f), StrokePoint(0f, 60f, 2f))
+        val tallAuto = tallMachine.insertAuto(0)!!
+        assertEquals(PdfPoint(50f, 31f), tallAuto.position)
+        assertEquals(0f, tallMachine.placedBounds().bottom, 1e-3f)
+    }
+
+    @Test
+    fun autoAndTappedPlacementsTakeIdenticalMoveRescaleFinalizePaths() {
+        val auto = clampedController()
+        val tapped = clampedController()
+        val placement = auto.insertAuto(1)!!
+        assertEquals(placement, tapped.insertAt(PageHit(1, placement.position)))
+        // The S04b gestures (rescale behaves identically: same anchor semantics).
+        auto.moveBy(3f, -2f)
+        tapped.moveBy(3f, -2f)
+        assertEquals(tapped.activePlacement, auto.activePlacement)
+        val focus = PdfPoint(85f, 41f)
+        auto.beginRescale(focus)
+        tapped.beginRescale(focus)
+        assertEquals(tapped.rescaleBy(1.5f), auto.rescaleBy(1.5f))
+        auto.endRescale()
+        tapped.endRescale()
+        assertEquals(tapped.moveBy(-40f, 30f), auto.moveBy(-40f, 30f))
+        // Finalize hands back the same contract placement → the same session record.
+        assertEquals(tapped.finalize(), auto.finalize())
+        assertEquals(SignaturePlacementController.Phase.Idle, auto.phase)
+    }
+
+    @Test
+    fun autoInsertWithoutPageGeometryInsertsNothingAndKeepsTheTapAvailable() {
+        val controller = controller() // the default provider: no page geometry
+        assertNull(controller.insertAuto(0))
+        assertNull(controller.activePlacement)
+        assertEquals(SignaturePlacementController.Phase.Idle, controller.phase)
+        // … the tap insert stays available (the fallback entry).
+        assertNotNull(controller.insertAt(transform().screenToUser(80f, 60f)!!))
+    }
+
+    @Test
+    fun autoInsertGuardsMatchTheTapInsert() {
+        // No saved signature → refused loudly (nothing to insert).
+        assertThrows(IllegalStateException::class.java) { SignaturePlacementController().insertAuto(0) }
+        // A draft is already active → refused (exactly one placement at a time).
+        val controller = controller()
+        controller.insertAt(transform().screenToUser(80f, 60f)!!)
+        assertThrows(IllegalStateException::class.java) { controller.insertAuto(0) }
+        // Unknown page index → no geometry → nothing inserted, machine untouched.
+        assertEquals(PdfPoint(40f, 70f), controller.activePlacement!!.position)
+        // A page the geometry seam knows nothing about (out of range under a getOrNull
+        // provider — the production shape) → no insert, the machine stays Idle.
+        val productionShape = SignaturePlacementController(pageMediaBox = { layout.mediaBoxes.getOrNull(it) })
+            .apply { use(this@SignaturePlacementControllerTest.signature) }
+        assertNull(productionShape.insertAuto(7))
+        assertEquals(SignaturePlacementController.Phase.Idle, productionShape.phase)
     }
 
     // ------------------------------------------------------------------ rescale (pinch / handle)
