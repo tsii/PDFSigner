@@ -165,8 +165,9 @@ class SurfaceTransform(val layout: PageLayout) {
      */
     fun currentPage(): Int {
         val centrePage = layout.pageAtDocY(scrollY + visibleDocH / 2f)
-        // The half-pixel slack absorbs the smooth jump's landing on a whole pixel.
-        val topPage = layout.pageAtDocY(scrollY + if (scale > 0f) TOP_EDGE_SLACK_PX / scale else 0f)
+        // The half-POINT slack absorbs the smooth jump's doc-point-rounded landing
+        // (OWED-F16-P2-1: scrollToPage/OverScroller round DOCUMENT points, not pixels).
+        val topPage = layout.pageAtDocY(scrollY + TOP_EDGE_SLACK_PX)
         if (topPage < centrePage && layout.pageHeights[topPage] + layout.gapPt < visibleDocH / 2f) return topPage
         return centrePage
     }
@@ -258,10 +259,12 @@ class SurfaceTransform(val layout: PageLayout) {
         const val DOUBLE_TAP_PERCENT: Float = 200f
 
         /**
-         * FR-16 aligned stop: how far (screen px) a page top may sit ABOVE the viewport top and
-         * still own the viewport's top edge for [currentPage]. The smooth jump lands on a whole
-         * pixel, i.e. up to half a pixel short of the exact page top; the rest is float-noise
-         * room for the comparison.
+         * FR-16 aligned stop: how far (DOCUMENT POINTS) a page top may sit ABOVE the viewport
+         * top and still own the viewport's top edge for [currentPage]. The smooth jump is
+         * doc-point-quantised (scrollToPage feeds the OverScroller rounded document coordinates
+         * and lands on an integer doc point), so it lands up to half a POINT short of the exact
+         * page top; the rest is float-noise room for the comparison. Name carried over from the
+         * old pixel interpretation for source compatibility.
          */
         const val TOP_EDGE_SLACK_PX: Float = 0.501f
     }

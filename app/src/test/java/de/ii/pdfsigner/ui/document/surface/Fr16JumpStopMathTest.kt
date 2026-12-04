@@ -2,6 +2,8 @@ package de.ii.pdfsigner.ui.document.surface
 
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.ui.theme.FullWidthDimensions
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -105,7 +107,7 @@ class Fr16JumpStopMathTest {
     }
 
     @Test
-    fun `a landscape page at fit-width lands top-aligned too and the readout stays on it - also for the smooth jump's whole-pixel landing`() {
+    fun `a landscape page at fit-width lands top-aligned too and the readout stays on it - also for the smooth jump's doc-point landing`() {
         // Mixed document: the fit scale follows the widest (landscape) page; the landscape page
         // then spans the full 412 dp width and is 291.3 dp tall — too short to reach the window
         // centre (314 dp) even when pinned to the top (291.3 + 7.8 < 314).
@@ -122,12 +124,55 @@ class Fr16JumpStopMathTest {
         assertEquals(0f, dp((mixed.pageTop[1] - m.scrollY) * m.scale), 0.001f)
         assertEquals("the readout names the landscape page", 1, m.currentPage())
 
-        // The smooth jump (OverScroller) lands on a whole pixel: at most half a pixel short of the
-        // exact page top — inside the top-edge slack the page still owns the viewport top …
-        m.scrollTo(0f, mixed.pageTop[1] - 0.4f / m.scale)
+        // scrollToPage feeds the OverScroller integer DOCUMENT coordinates, so its final landing
+        // is the page top rounded to a whole doc point — at most half a point off, not half a px.
+        val landed = mixed.pageTop[1].roundToInt().toFloat()
+        val landingErrorPt = abs(landed - mixed.pageTop[1])
+        assertTrue("OverScroller landing error is doc-point-quantised", landingErrorPt <= 0.5f)
+        m.scrollTo(0f, landed)
         assertEquals(1, m.currentPage())
-        // … a whole pixel short the top line is in the gap above: the centre rule's page.
-        m.scrollTo(0f, mixed.pageTop[1] - 1f / m.scale)
+        // One whole document point below the aligned stop is outside the 0.501 pt slack: the
+        // top line is in the gap above and the centre rule owns the readout again.
+        m.scrollTo(0f, mixed.pageTop[1] - 1f)
         assertEquals(2, m.currentPage())
+    }
+
+    @Test
+    fun `smooth jump onto a short landscape page keeps the readout on it - OverScroller doc-point slack`() {
+        // OWED-F16-P2-1 fail-before/green-after witness. At scale 2.0763 px/pt the old
+        // px-converted slack was only 0.501 / scale = 0.2413 pt, while scrollToPage rounds the
+        // OverScroller start and target in DOCUMENT POINTS: the landing error is up to 0.5 pt.
+        // The page below is chosen so the real landing error is 0.498 pt = 1.034 px: outside the
+        // old slack but inside the correct 0.501 pt doc-point slack. Page 7 (index 6) is short
+        // and follows a tall page, so the old readout announced its successor, page 8 (index 7).
+        val mixed = PageLayout(listOf(a4, a4, a4Landscape, a4Landscape, a4Landscape, a4, a4Landscape, a4))
+        val m = SurfaceTransform(mixed).also {
+            it.setViewport(1748f, 2665f) // same aspect as the master window, at the review's scale
+            it.reset()
+        }
+        val target = 6
+        val exactTop = mixed.pageTop[target]
+        val landed = exactTop.roundToInt().toFloat() // OverScroller final currY
+        val landingErrorPt = abs(landed - exactTop)
+        val landingErrorPx = landingErrorPt * m.scale
+        val oldSlackPt = 0.501f / m.scale
+
+        assertEquals(2.0763f, m.scale, 0.001f)
+        assertEquals(0.2413f, oldSlackPt, 0.001f)
+        assertTrue("precondition: a short page", mixed.pageHeights[target] + mixed.gapPt < m.visibleDocH / 2f)
+        assertTrue("precondition: the page above is tall", mixed.pageHeights[target - 1] + mixed.gapPt >= m.visibleDocH / 2f)
+        assertTrue(
+            "the landing error ($landingErrorPt pt / $landingErrorPx px) must discriminate the old slack ($oldSlackPt pt)",
+            landingErrorPt > oldSlackPt && landingErrorPt <= 0.5f,
+        )
+        assertEquals(0.4980f, landingErrorPt, 0.001f)
+        assertEquals(1.0341f, landingErrorPx, 0.001f)
+
+        m.scrollTo(0f, landed)
+        assertEquals(
+            "no successor announcement after the smooth jump (landing error $landingErrorPt pt, old slack $oldSlackPt pt)",
+            target,
+            m.currentPage(),
+        )
     }
 }
