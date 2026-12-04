@@ -1,0 +1,246 @@
+C1 board evidence facts - own measurements (PIL pixel sampling), 1 dp = 3 px, frame 1236x2748 = 412x916 dp
+inputs: reports/t14fr17/e2e/s4_01_dark.png sha256=fa965005a9b50665bee5c9d336553d9ee98c7562b1da88a649ed58c749808c5e
+master: docs/design/S02_fullwidth_dark.svg sha256=464a0bd66a0f112b0a940c473eefc133438de0eb3d7d271cf179df888adf29be -> reports/close_c1/work/S02_fullwidth_dark@3x.png (1236x2748)
+master: docs/design/S02_document_surface_dark.svg sha256=92b18334fe3253a6feebdbb6dfe6e949bf3248fde38d70b84a92bfb1ddaaa2bc -> reports/close_c1/work/S02_document_surface_dark@3x.png (1236x2748)
+
+== A. CURRENT dark frame s4_01_dark.png (centre column x=618 px = 206 dp; row runs >= 2 px) ==
+  y  228- 239 dp   76.0-  80.0 h=  4.0dp #1D1B20
+  y  240- 263 dp   80.0-  88.0 h=  8.0dp #141218
+  y  266- 620 dp   88.7- 207.0 h=118.3dp #FFFFFF
+  y  634- 654 dp  211.3- 218.3 h=  7.0dp #FFFFFF
+  y  667- 687 dp  222.3- 229.3 h=  7.0dp #FFFFFF
+  y  700- 720 dp  233.3- 240.3 h=  7.0dp #FFFFFF
+  y  722- 723 dp  240.7- 241.3 h=  0.7dp #010101
+  y  734- 753 dp  244.7- 251.3 h=  6.7dp #FFFFFF
+  y  767-1224 dp  255.7- 408.3 h=152.7dp #FFFFFF
+  y 1225-1234 dp  408.3- 411.7 h=  3.3dp #1D4ED8
+  y 1235-1460 dp  411.7- 487.0 h= 75.3dp #FFFFFF
+  y 1461-1470 dp  487.0- 490.3 h=  3.3dp #1D4ED8
+  y 1471-2009 dp  490.3- 670.0 h=179.7dp #FFFFFF
+  y 2011-2012 dp  670.3- 671.0 h=  0.7dp #CAC4D0
+  y 2014-2017 dp  671.3- 672.7 h=  1.3dp #D0CAD1
+  y 2019-2042 dp  673.0- 681.0 h=  8.0dp #FEF7FF
+  y 2044-2045 dp  681.3- 682.0 h=  0.7dp #E9E2EC
+  y 2047-2075 dp  682.3- 692.0 h=  9.7dp #FEFAFF
+  y 2076-2078 dp  692.0- 693.0 h=  1.0dp #49454F
+  y 2079-2159 dp  693.0- 720.0 h= 27.0dp #1D1B20
+  y 2160-2183 dp  720.0- 728.0 h=  8.0dp #37343E
+  y 2184-2200 dp  728.0- 733.7 h=  5.7dp #1D1B20
+-- page edges (current): left/right edge columns and top/bottom edge rows --
+  dp y=120: left x0..x5=#CAC4D0 #E4E1E7 #FFFFFF #FFFFFF #FFFFFF #FFFFFF | right x1230..x1235=#FFFFFF #FFFFFF #FFFFFF #FFFFFF #E4E1E7 #CAC4D0
+  dp y=400: left x0..x5=#CAC4D0 #E4E1E7 #FFFFFF #FFFFFF #FFFFFF #FFFFFF | right x1230..x1235=#FFFFFF #FFFFFF #FFFFFF #FFFFFF #E4E1E7 #CAC4D0
+  dp y=660: left x0..x5=#CAC4D0 #E4E1E7 #FFFFFF #FFFFFF #FFFFFF #FFFFFF | right x1230..x1235=#FFFFFF #FFFFFF #FFFFFF #FFFFFF #E4E1E7 #CAC4D0
+  top edge y=262 (dp 87.3) centre=#141218 left=#141218
+  top edge y=263 (dp 87.7) centre=#141218 left=#141218
+  top edge y=264 (dp 88.0) centre=#CAC4D0 left=#CAC4D0
+  top edge y=265 (dp 88.3) centre=#E4E1E7 left=#CAC4D0
+  top edge y=266 (dp 88.7) centre=#FFFFFF left=#CAC4D0
+  top edge y=267 (dp 89.0) centre=#FFFFFF left=#CAC4D0
+  top edge y=268 (dp 89.3) centre=#FFFFFF left=#CAC4D0
+  top edge y=269 (dp 89.7) centre=#FFFFFF left=#CAC4D0
+  bottom edge y=2006 (dp 668.7) centre=#FFFFFF left=#CAC4D0
+  bottom edge y=2007 (dp 669.0) centre=#FFFFFF left=#CAC4D0
+  bottom edge y=2008 (dp 669.3) centre=#FFFFFF left=#CAC4D0
+  bottom edge y=2009 (dp 669.7) centre=#FFFFFF left=#CAC4D0
+  bottom edge y=2010 (dp 670.0) centre=#E8E5EA left=#CAC4D0
+  bottom edge y=2011 (dp 670.3) centre=#CAC4D0 left=#CAC4D0
+  bottom edge y=2012 (dp 670.7) centre=#CAC4D0 left=#CAC4D0
+  bottom edge y=2013 (dp 671.0) centre=#CDC7D0 left=#CDC7D0
+  bottom edge y=2014 (dp 671.3) centre=#D0CAD1 left=#D0CAD1
+  bottom edge y=2015 (dp 671.7) centre=#D0CAD1 left=#D0CAD1
+  bottom edge y=2016 (dp 672.0) centre=#D0CAD1 left=#D0CAD1
+  bottom edge y=2017 (dp 672.3) centre=#D0CAD1 left=#D0CAD1
+  bottom edge y=2018 (dp 672.7) centre=#FBF4FC left=#FBF4FC
+  bottom edge y=2019 (dp 673.0) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2020 (dp 673.3) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2021 (dp 673.7) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2022 (dp 674.0) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2023 (dp 674.3) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2024 (dp 674.7) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2025 (dp 675.0) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2026 (dp 675.3) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2027 (dp 675.7) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2028 (dp 676.0) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2029 (dp 676.3) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2030 (dp 676.7) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2031 (dp 677.0) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2032 (dp 677.3) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2033 (dp 677.7) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2034 (dp 678.0) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2035 (dp 678.3) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2036 (dp 678.7) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2037 (dp 679.0) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2038 (dp 679.3) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2039 (dp 679.7) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2040 (dp 680.0) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2041 (dp 680.3) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2042 (dp 680.7) centre=#FEF7FF left=#FEF7FF
+  bottom edge y=2043 (dp 681.0) centre=#F3ECF5 left=#F3ECF5
+  bottom edge y=2044 (dp 681.3) centre=#E9E2EC left=#E9E2EC
+  bottom edge y=2045 (dp 681.7) centre=#E9E2EC left=#E9E2EC
+  bottom edge y=2046 (dp 682.0) centre=#EEE8F1 left=#E9E2EC
+  bottom edge y=2047 (dp 682.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2048 (dp 682.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2049 (dp 683.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2050 (dp 683.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2051 (dp 683.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2052 (dp 684.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2053 (dp 684.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2054 (dp 684.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2055 (dp 685.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2056 (dp 685.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2057 (dp 685.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2058 (dp 686.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2059 (dp 686.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2060 (dp 686.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2061 (dp 687.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2062 (dp 687.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2063 (dp 687.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2064 (dp 688.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2065 (dp 688.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2066 (dp 688.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2067 (dp 689.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2068 (dp 689.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2069 (dp 689.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2070 (dp 690.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2071 (dp 690.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2072 (dp 690.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2073 (dp 691.0) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2074 (dp 691.3) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2075 (dp 691.7) centre=#FEFAFF left=#E9E2EC
+  bottom edge y=2076 (dp 692.0) centre=#49454F left=#49454F
+  bottom edge y=2077 (dp 692.3) centre=#49454F left=#49454F
+  bottom edge y=2078 (dp 692.7) centre=#49454F left=#49454F
+  bottom edge y=2079 (dp 693.0) centre=#1D1B20 left=#1D1B20
+  bottom edge y=2080 (dp 693.3) centre=#1D1B20 left=#1D1B20
+  bottom edge y=2081 (dp 693.7) centre=#1D1B20 left=#1D1B20
+-- content fidelity samples (current): page paper / body text / ink / chrome --
+  paper (206,200)        #FFFFFF
+  paper (100,600)        #FFFFFF
+  title glyph (38,90)    #FFFFFF
+  ink stroke (206,308)   #FFFFFF
+  top bar (206,40)       #1D1B20
+  window strip (206,84)  #141218
+  dock (206,730)         #1D1B20
+  pen pill (60,826)      #37343E
+  nav bar (206,905)      #17171E
+
+== B. MASTER S02_fullwidth_dark.svg @3x (same sampling grid) ==
+  y  228- 239 dp   76.0-  80.0 h=  4.0dp #1D1B20
+  y  240- 261 dp   80.0-  87.3 h=  7.3dp #141218
+  y  263- 264 dp   87.7-  88.3 h=  0.7dp #49454F
+  y  266- 350 dp   88.7- 117.0 h= 28.3dp #2B2930
+  y  351- 374 dp  117.0- 125.0 h=  8.0dp #49454F
+  y  375- 407 dp  125.0- 136.0 h= 11.0dp #2B2930
+  y  408- 431 dp  136.0- 144.0 h=  8.0dp #49454F
+  y  432- 467 dp  144.0- 156.0 h= 12.0dp #2B2930
+  y  468- 491 dp  156.0- 164.0 h=  8.0dp #49454F
+  y  492-1052 dp  164.0- 351.0 h=187.0dp #2B2930
+  y 1053-1058 dp  351.0- 353.0 h=  2.0dp #D0BCFF
+  y 1059-1184 dp  353.0- 395.0 h= 42.0dp #4F378B
+  y 1185-1190 dp  395.0- 397.0 h=  2.0dp #D0BCFF
+  y 1191-1409 dp  397.0- 470.0 h= 73.0dp #2B2930
+  y 1410-1433 dp  470.0- 478.0 h=  8.0dp #49454F
+  y 1434-1457 dp  478.0- 486.0 h=  8.0dp #2B2930
+  y 1458-1481 dp  486.0- 494.0 h=  8.0dp #49454F
+  y 1482-1505 dp  494.0- 502.0 h=  8.0dp #2B2930
+  y 1506-1529 dp  502.0- 510.0 h=  8.0dp #49454F
+  y 1530-1739 dp  510.0- 580.0 h= 70.0dp #2B2930
+  y 1740-1763 dp  580.0- 588.0 h=  8.0dp #49454F
+  y 1764-1787 dp  588.0- 596.0 h=  8.0dp #2B2930
+  y 1788-1811 dp  596.0- 604.0 h=  8.0dp #49454F
+  y 1812-1835 dp  604.0- 612.0 h=  8.0dp #2B2930
+  y 1836-1859 dp  612.0- 620.0 h=  8.0dp #49454F
+  y 1860-2007 dp  620.0- 669.3 h= 49.3dp #2B2930
+  y 2009-2010 dp  669.7- 670.3 h=  0.7dp #49454F
+  y 2012-2015 dp  670.7- 672.0 h=  1.3dp #0B0A0D
+  y 2016-2031 dp  672.0- 677.3 h=  5.3dp #141218
+  y 2033-2034 dp  677.7- 678.3 h=  0.7dp #29272E
+  y 2036-2063 dp  678.7- 688.0 h=  9.3dp #1D1B21
+  y 2064-2087 dp  688.0- 696.0 h=  8.0dp #29272E
+  y 2088-2145 dp  696.0- 715.3 h= 19.3dp #1D1B21
+  y 2148-2150 dp  716.0- 717.0 h=  1.0dp #49454F
+  y 2151-2200 dp  717.0- 733.7 h= 16.7dp #1D1B20
+  top edge y=260 (dp 86.7) centre=#141218 left=#141218
+  top edge y=261 (dp 87.0) centre=#141218 left=#141218
+  top edge y=262 (dp 87.3) centre=#2F2C34 left=#2F2C34
+  top edge y=263 (dp 87.7) centre=#49454F left=#49454F
+  top edge y=264 (dp 88.0) centre=#49454F left=#49454F
+  top edge y=265 (dp 88.3) centre=#3A3740 left=#49454F
+  top edge y=266 (dp 88.7) centre=#2B2930 left=#49454F
+  top edge y=267 (dp 89.0) centre=#2B2930 left=#49454F
+  top edge y=268 (dp 89.3) centre=#2B2930 left=#49454F
+  top edge y=269 (dp 89.7) centre=#2B2930 left=#49454F
+  bottom edge y=2004 (dp 668.0) centre=#2B2930 left=#49454F
+  bottom edge y=2005 (dp 668.3) centre=#2B2930 left=#49454F
+  bottom edge y=2006 (dp 668.7) centre=#2B2930 left=#49454F
+  bottom edge y=2007 (dp 669.0) centre=#2B2930 left=#49454F
+  bottom edge y=2008 (dp 669.3) centre=#3A3740 left=#49454F
+  bottom edge y=2009 (dp 669.7) centre=#49454F left=#49454F
+  bottom edge y=2010 (dp 670.0) centre=#49454F left=#49454F
+  bottom edge y=2011 (dp 670.3) centre=#2A282E left=#2A282E
+  bottom edge y=2012 (dp 670.7) centre=#0B0A0D left=#0B0A0D
+  bottom edge y=2013 (dp 671.0) centre=#0B0A0D left=#0B0A0D
+  bottom edge y=2014 (dp 671.3) centre=#0B0A0D left=#0B0A0D
+  bottom edge y=2015 (dp 671.7) centre=#0B0A0D left=#0B0A0D
+  bottom edge y=2016 (dp 672.0) centre=#141218 left=#141218
+  bottom edge y=2017 (dp 672.3) centre=#141218 left=#141218
+  bottom edge y=2018 (dp 672.7) centre=#141218 left=#141218
+  bottom edge y=2019 (dp 673.0) centre=#141218 left=#141218
+  bottom edge y=2020 (dp 673.3) centre=#141218 left=#141218
+  bottom edge y=2021 (dp 673.7) centre=#141218 left=#141218
+  bottom edge y=2022 (dp 674.0) centre=#141218 left=#141218
+  bottom edge y=2023 (dp 674.3) centre=#141218 left=#141218
+  bottom edge y=2024 (dp 674.7) centre=#141218 left=#141218
+  bottom edge y=2025 (dp 675.0) centre=#141218 left=#141218
+  bottom edge y=2026 (dp 675.3) centre=#141218 left=#141218
+  bottom edge y=2027 (dp 675.7) centre=#141218 left=#141218
+  bottom edge y=2028 (dp 676.0) centre=#141218 left=#141218
+  bottom edge y=2029 (dp 676.3) centre=#141218 left=#141218
+  bottom edge y=2030 (dp 676.7) centre=#141218 left=#141218
+  bottom edge y=2031 (dp 677.0) centre=#141218 left=#141218
+  bottom edge y=2032 (dp 677.3) centre=#1F1C23 left=#1F1C23
+  bottom edge y=2033 (dp 677.7) centre=#29272E left=#29272E
+  bottom edge y=2034 (dp 678.0) centre=#29272E left=#29272E
+  bottom edge y=2035 (dp 678.3) centre=#232128 left=#29272E
+  bottom edge y=2036 (dp 678.7) centre=#1D1B21 left=#29272E
+  bottom edge y=2037 (dp 679.0) centre=#1D1B21 left=#29272E
+  bottom edge y=2038 (dp 679.3) centre=#1D1B21 left=#29272E
+  bottom edge y=2039 (dp 679.7) centre=#1D1B21 left=#29272E
+  page fill (206,300)    #2B2930
+  page fill (4,300)      #2B2930
+  gap (206,675)          #141218
+  gap (4,675)            #141218
+  peep (206,700)         #1D1B21
+  window strip (206,84)  #141218
+  top bar (206,40)       #1D1B20
+  dock (206,730)         #1D1B20
+== B'. MASTER S02_document_surface_dark.svg @3x ==
+  gutter left (18,400)   #141218
+  page fill (206,400)    #2B2930
+  gutter right (394,400) #141218
+  below page (206,628)   #141218
+  page strip (206,106)   #1D1B20
+  dock (206,700)         #1D1B20
+
+== C. Colour-role arithmetic ==
+  window #141218                   L*=  5.8
+  page/placeholder #2B2930         L*= 17.1
+  outline #49454F                  L*= 30.0
+  current light window #FEF7FF     L*= 98.0
+  current light outline #CAC4D0    L*= 79.9
+  hardcoded placeholder #E8E8E8    L*= 92.0
+  white paper @40% over window #141218 (app peep)      = #727174
+  page #2B2930 @40% over window #141218 (master peep)  = #1D1B22
+  black @45% over window #141218 (master page shadow)  = #0B0A0D
+  white paper @40% over light window #FEF7FF (current)  = #FEFAFF
+
+== D. Custody dark renders (ACC FR-16 iter 2), same sampling grid ==
+  artifacts/acc_fr16_iter2/renders/B0_initial_fit_dark.png 1236x2748 sha256=c5f9156ad243f01f
+    last pure-white centre row y=2009 (dp 669.7); following rows: 2010:#AEACB1 2011:#49454F 2012:#49454F 2013:#2D2A32 2014:#0B0A0D 2015:#0B0A0D 2016:#0B0A0D 2017:#0B0A0D 2018:#131217 2019:#141218 2020:#141218 2021:#141218 2022:#141218 2023:#141218 2024:#141218 2025:#141218 2026:#141218 2027:#141218 2028:#141218 2029:#141218 2030:#141218 2031:#141218 2032:#141218 2033:#141218 2034:#141218 2035:#141218 2036:#141218 2037:#141218 2038:#141218
+    left edge x0..x2 @dp300: #49454F #A3A1A6 #FFFFFF
+    top edge centre y=262..270: #141218 #141218 #49454F #A3A1A6 #FFFFFF #FFFFFF #FFFFFF #FFFFFF #FFFFFF
+  artifacts/acc_fr16_iter2/renders/B2_fit_dark_jump_p6_last.png 1236x2748 sha256=c47e04c2f6dd9c76
+    last pure-white centre row y=2145 (dp 715.0); following rows: 2146:#A4A2A7 2147:#49454F 2148:#49454F 2149:#49454F 2150:#49454F 2151:#1D1B20 2152:#1D1B20 2153:#1D1B20 2154:#1D1B20 2155:#1D1B20 2156:#1D1B20 2157:#1D1B20 2158:#1D1B20 2159:#1D1B20 2160:#1D1B20 2161:#1D1B20 2162:#1D1B20 2163:#1D1B20 2164:#1D1B20 2165:#1D1B20 2166:#1D1B20 2167:#1D1B20 2168:#1D1B20 2169:#1D1B20 2170:#1D1B20 2171:#1D1B20 2172:#1D1B20 2173:#1D1B20 2174:#1D1B20
+    left edge x0..x2 @dp300: #49454F #A3A1A6 #FFFFFF
+    top edge centre y=262..270: #141218 #141218 #FFFFFF #FFFFFF #FFFFFF #FFFFFF #FFFFFF #FFFFFF #FFFFFF
