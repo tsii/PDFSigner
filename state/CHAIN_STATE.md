@@ -6,7 +6,7 @@
 | phase | CLOSEOUT + F-DROID PREP — FR-1..17 delivered; history privacy rewrite complete; oweds + marketing revision in flight |
 | state | WAITING_SUBAGENT |
 | next approved step | F1/F2/D1/C1 results -> cherry-pick lane commits onto rewritten main -> reviews/gates; C2 readout fix after F1; marketing revision 2 (bank/authority form + dynamic signature, icon unchanged) -> preview -> commit/push; then COMPLETE + cancel task-niumly |
-| wake armed | task-niumly (*/10 closeout watchdog, Ergo seat via sipgate) |
+| wake armed | task-25akam (*/10 closeout watchdog, Ergo seat via sipgate; replaces task-niumly after the provider-route change) |
 | recorded_at | 2026-12-04T14:32:32Z (source: clock, date -u) |
 | evidence | main = origin/main = 43111bb after privacy history rewrite (AGENTS.md + ORCHESTRATOR_HARNESS.md absent from public tree and history; local copies retained + state/private backup; bundle artifacts/pre-privacy-rewrite.bundle); Ergo route = sipgate/Amazon-FMR/Ergo (smoke OK); M1 queue 1DC0683890B; F-Droid materials 708104c, revision 2 in flight |
 
