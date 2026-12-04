@@ -1,3 +1,4 @@
+<!-- 2026-12-04 amendment (deputy exec-4c8e4e7e, ACC F2): dock row 2 page-field + Go pill de-scoped per UX_FR16 §4; plain Page-N-of-N indicator per built app. -->
 <svg xmlns='http://www.w3.org/2000/svg' width='412' height='916' viewBox='0 0 412 916'>
 <defs><linearGradient id='scrim' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#000000' stop-opacity='0.4'/><stop offset='1' stop-color='#000000' stop-opacity='0'/></linearGradient></defs>
 <rect x='0' y='0' width='412' height='916' fill='#FEF7FF'/>
@@ -51,11 +52,8 @@
 <circle cx='179' cy='748' r='10' fill='#6750A4'/>
 <text x='324' y='752' font-size='13' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif'>75%</text>
 <text x='24' y='810' font-size='14' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif'>Go to page:</text>
-<rect x='132' y='780' width='56' height='48' rx='4' fill='none' stroke='#79747E'/>
 <text x='160' y='811' font-size='15' fill='#1D1B20' font-family='Roboto,system-ui,sans-serif' text-anchor='middle'>3</text>
-<rect x='196' y='780' width='64' height='48' rx='24' fill='#6750A4'/>
-<text x='228' y='810' font-size='15' fill='#FFFFFF' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Go</text>
-<text x='268' y='810' font-size='14' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>of 12</text>
+<text x='196' y='810' font-size='14' fill='#49454F' font-family='Roboto,system-ui,sans-serif'>of 12</text>
 <rect x='16' y='836' width='121' height='48' rx='24' fill='#EADDFF'/>
 <text x='76.5' y='866' font-size='14' fill='#21005D' font-family='Roboto,system-ui,sans-serif' text-anchor='middle' font-weight='500'>Pen</text>
 <rect x='145' y='836' width='121' height='48' rx='24' fill='#E6E0E9'/>
