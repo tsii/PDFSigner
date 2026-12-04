@@ -5,10 +5,10 @@
 | run_id | closeout-2026-12-04 |
 | phase | CLOSEOUT — FR-1..17 delivered; remaining oweds + formal verdict follow-up |
 | state | WAITING_SUBAGENT |
-| next approved step | Await closeout planner on R2 fallback route exec-07a1717c (Cortecs) -> wallclock sequencing consult -> execute approved closeout plan -> formal delivery follow-up -> COMPLETE booking |
-| wake armed | none (live planner on fallback route; completion notice is the trigger) |
-| recorded_at | 2026-12-04T12:26:34Z (source: clock, date -u) |
-| evidence | main = `ed882ce` (model-staffing directive); FR-17 spot-E2E 5/5 PASS (reports/E2E_FR17_CANDIDATE.md); FR-15/16 T14R 11/11 GREEN; preview MAIL_v8 queue 836F083890B; China-route planner failed twice 402 (exec-79db2782, exec-b6d0c19f); R2 fallback to cortecs/deepseek-v4-pro-0813 = exec-07a1717c |
+| next approved step | Wave 1 in flight (F1/F2/D1 Ergo; C1/C3 Muse; C2/C4 GLM 5.4 board) -> reviews/merges -> conditional fixes -> final bookkeeping + push; M1 already sent |
+| wake armed | task-niumly (*/10 closeout watchdog, Ergo seat) |
+| recorded_at | 2026-12-04T12:39:43Z (source: clock, date -u) |
+| evidence | main = `ed882ce` (model-staffing directive); FR-17 spot-E2E 5/5 PASS (reports/E2E_FR17_CANDIDATE.md); FR-15/16 T14R 11/11 GREEN; preview MAIL_v8 queue 836F083890B; formal verdict MAIL_v9 queue 1DC0683890B (deputy option A); closeout plan exec-07a1717c; wallclock exec-4c3e5289; wave 1 live |
 
 ## State log
 | UTC (source: clock) | Transition | Note |
