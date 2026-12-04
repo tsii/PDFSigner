@@ -107,3 +107,4 @@ R6 before T7/T8 acceptance; R7 before affected-screen comparisons.
 - OWED-F16-P3-2 (review): companion-rule readout flip at top edge also occurs on the manual path for wide pages — UI/UX board to record a stance.
 - OWED-F16-P3-LASTPAGE: last page bottom-aligns (34.2 dp of page N-1 undimmed above) — master has no end-of-document variant; design seat to decide whether to freeze a variant.
 - OWED-FR15-SEAM: faint lighter seams at tile-dst abutment (rows 531/1063/1594 at fit-width in tile-less frames) reclassified by review as production tile-dst abutment, not harness-only — P3 diagnostic owed to FR-15 owner (check with real bitmaps at quiescence).
+- OWED-ACC-B0-DARK (F6 review, 2026-12-04): whole-screen dark B0 re-check (whole-screen dark frame vs amended S02_fullwidth_dark after the F6 tint fix) owed to the ACC board — rides the FR-17 wave's acceptance spot check; not silently closed.
