@@ -699,6 +699,7 @@ class DocumentSurface @JvmOverloads constructor(
                         placeholderPaint,
                     )
                 } else {
+                    snapTileAbutmentsToDevicePixels(dst, userRect, mb, t)
                     canvas.drawBitmap(cached.bitmap, null, dst, tilePaint)
                 }
             }
@@ -756,6 +757,52 @@ class DocumentSurface @JvmOverloads constructor(
             canvas.drawRect(dr.left, top, dr.right, bottom, peepPaint)
         }
     }
+
+    /**
+     * D1 / OWED-FR15-SEAM: abutting tile destinations must share a WHOLE device-pixel
+     * edge. A fractional destination edge makes Skia give each of the two opaque tile
+     * draws only partial coverage of the boundary pixel, leaving a one-pixel bright
+     * compositing impulse (measured on emulator-5560 at fit-width: rows 781/1298/828,
+     * columns 517/1034/531; reports/close_d1/D1_CLASSIFICATION.md). The impulse is
+     * independent of bitmap filtering and of the renderer: solid-colour tiles show it
+     * too, and it disappears when the shared edge is snapped.
+     *
+     * Only edges that actually abut another tile are snapped. MediaBox-boundary edges
+     * stay on the page rect, so page content keeps its exact relationship to the page
+     * sheet/outline (which are drawn with the same fractional geometry). The snap is
+     * done in DEVICE space — including the scroll translation — because snapping the
+     * doc-space coordinate alone leaves the device edge fractional as soon as the
+     * scroll offset has a fractional pixel phase.
+     *
+     * Both tiles of an abutment compute the same doc-space edge and therefore the
+     * same snapped device coordinate: no gap, no overlap, no duplicated content.
+     */
+    private fun snapTileAbutmentsToDevicePixels(
+        dst: RectF,
+        userRect: PdfRect,
+        mediaBox: PdfRect,
+        t: SurfaceTransform,
+    ) {
+        val scale = t.scale
+        val scrollPxX = t.scrollX * scale
+        val scrollPxY = t.scrollY * scale
+        if (userRect.left > mediaBox.left) {
+            dst.left = snapEdgeToDevicePixel(dst.left, scale, scrollPxX)
+        }
+        if (userRect.right < mediaBox.right) {
+            dst.right = snapEdgeToDevicePixel(dst.right, scale, scrollPxX)
+        }
+        if (userRect.top < mediaBox.top) {
+            dst.top = snapEdgeToDevicePixel(dst.top, scale, scrollPxY)
+        }
+        if (userRect.bottom > mediaBox.bottom) {
+            dst.bottom = snapEdgeToDevicePixel(dst.bottom, scale, scrollPxY)
+        }
+    }
+
+    /** Doc-space edge → nearest whole view-pixel edge (view space, y-down, px). */
+    private fun snapEdgeToDevicePixel(docEdge: Float, scale: Float, scrollPx: Float): Float =
+        ((docEdge * scale - scrollPx).roundToInt() + scrollPx) / scale
 
     /** User-space rect → doc-space destination rect for the scaled tile draw (FR-15 witness-B seam). */
     internal fun docRectOf(page: Int, layout: PageLayout, r: PdfRect): RectF {
