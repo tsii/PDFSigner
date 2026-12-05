@@ -47,6 +47,8 @@ android {
 
     buildFeatures {
         compose = true
+        // SF-06: AppLog gates release log suppression on BuildConfig.DEBUG.
+        buildConfig = true
     }
 
     androidResources {
