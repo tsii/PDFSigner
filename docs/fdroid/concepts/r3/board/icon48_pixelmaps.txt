@@ -1,0 +1,110 @@
+== direction_a/icon_48.png  (# = pixel within tol 40 of a palette colour, + = blended edge pixel)
+   t = #0B5563
+   n = #102A43
+   W = #FFFFFF
+   a = #FFB300
+   d = #00BFA5
+   N = #12203E
+   00 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   01 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   02 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   03 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   04 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   05 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   06 |ttttttttttt++++++++++++++++++++++++++ttttttttttt|
+   07 |tttttttttt+WWWWWWWWWWWWWWWWWWWWWWWWWW+tttttttttt|
+   08 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWWtttttttttt|
+   09 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   10 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   11 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   12 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   13 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   14 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   15 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   16 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   17 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   18 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   19 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   20 |ttttttttttWWWWWWWW++WWWWWWWWWWWWWWWWWW+ttttttttt|
+   21 |ttttttttttWWWWWWW+aaWWWWW++WWWWWWWWWWW+ttttttttt|
+   22 |ttttttttttWWWWW+aaaa+WWW+aa+WWWWWWWWWW+ttttttttt|
+   23 |ttttttttttWWWW+aaa+aaWWW+aaa+WWWWWWWWW+ttttttttt|
+   24 |ttttttttttWWW+aaa+Waa+W+aa+aa+WWWWWWWW+ttttttttt|
+   25 |ttttttttttWWWWa+WWW+aa+aa+W+aa+WWWWWWW+ttttttttt|
+   26 |ttttttttttWWWWWWWWWWaaaa+WWW+aa+WWWWWW+ttttttttt|
+   27 |ttttttttttWWWWWWWWWW+aaa+WWWW++WWWWWWW+ttttttttt|
+   28 |ttttttttttWWWWWWWWWWWaa+WWWWWWWWWWWWWW+ttttttttt|
+   29 |ttttttttttWWWWWWWWWWW++WWWWWWWWWWWWWWW+ttttttttt|
+   30 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   31 |ttttttttttWWWWW++++++++++++++++++WWWWW+ttttttttt|
+   32 |ttttttttttWWWWW++++++++++++++++ntWWWWW+ttttttttt|
+   33 |ttttttttttWWWWWWWWWWWWWWWWWWWW+nn+++WW+ttttttttt|
+   34 |ttttttttttWWWWWWWWWWWWWWWWWWWWtnn+aa+W+ttttttttt|
+   35 |ttttttttttWWWWWWWWWWWWWWWWWWWWnnn+aaWW+ttttttttt|
+   36 |ttttttttttWWWWWWWWWWWWWWWWWWW+nnnnnn+W+ttttttttt|
+   37 |ttttttttttWWWWWWWWWWWWWWWWWWWWW++++++W+ttttttttt|
+   38 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWW+ttttttttt|
+   39 |ttttttttttWWWWWWWWWWWWWWWWWWWWWWWWWWWWtttttttttt|
+   40 |tttttttttt+WWWWWWWWWWWWWWWWWWWWWWWWWW+tttttttttt|
+   41 |ttttttttttt++++++++++++++++++++++++++ttttttttttt|
+   42 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   43 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   44 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   45 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   46 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+   47 |tttttttttttttttttttttttttttttttttttttttttttttttt|
+== direction_b/icon_48.png  (# = pixel within tol 40 of a palette colour, + = blended edge pixel)
+   t = #0B5563
+   n = #102A43
+   W = #FFFFFF
+   a = #FFB300
+   d = #00BFA5
+   N = #12203E
+   00 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   01 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   02 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   03 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   04 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   05 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   06 |NNNNNNNNNNNNNNNNNNNN+++dd++++NNNNNNNNNNNNNNNNNNN|
+   07 |NNNNNNNNNNNNNNNNN+dddddddddddd+NNNNNNNNNNNNNNNNN|
+   08 |NNNNNNNNNNNNNNN+dddddddddddddddd+NNNNNNNNNNNNNNN|
+   09 |NNNNNNNNNNNNN+dddddddddddddddddddd+NNNNNNNNNNNNN|
+   10 |NNNNNNNNNNNN+dddddddddddddddddddddd+NNNNNNNNNNNN|
+   11 |NNNNNNNNNNN+dddddddddddddddddddddddd+NNNNNNNNNNN|
+   12 |NNNNNNNNNN+dddddddddddddddddddddddddd+NNNNNNNNNN|
+   13 |NNNNNNNNN+dddddddddddddddddddddddddddd+NNNNNNNNN|
+   14 |NNNNNNNNNddddddddddddddddddddddddddddddNNNNNNNNN|
+   15 |NNNNNNNN+dddddddd++dddddddddddddddddddd+NNNNNNNN|
+   16 |NNNNNNNNdddddddd+WW+ddddddddddddddddddddNNNNNNNN|
+   17 |NNNNNNN+ddddddddWWW+dddddd++dddddddddddd+NNNNNNN|
+   18 |NNNNNNNdddddddd+WWW+ddddd+WW+ddddddddddddNNNNNNN|
+   19 |NNNNNNNdddddddd+WWWWddddd+WWW+ddddddddddd+NNNNNN|
+   20 |NNNNNN+ddddddd+WWWWW+ddd+WWWWWddddddddddd+NNNNNN|
+   21 |NNNNNN+ddddddd+WW+WW+ddd+WWWWW+dddddddddd+NNNNNN|
+   22 |NNNNNN+dddddddWWW+WW+dddWWW+WWW+ddddddddddNNNNNN|
+   23 |NNNNNNddddddd+WW+d+WWdd+WW+d+WWWddddddddddNNNNNN|
+   24 |NNNNNNddddddd+WW+d+WW+dWWWddd+WW+dddddddddNNNNNN|
+   25 |NNNNNN+ddddd+WW+dd+WW++WW+ddddWWW+ddddddddNNNNNN|
+   26 |NNNNNN+ddddd+WW+dddWWWWWW+dddd+WW+dd+dddd+NNNNNN|
+   27 |NNNNNN+dddddWWWdddd+WWWW+dddddd++dd+N+ddd+NNNNNN|
+   28 |NNNNNN+dddddd++dddd+WWWW+ddddddddd+NNN+dd+NNNNNN|
+   29 |NNNNNNNdddddddddddd+WWW+ddddddddd+NNN+dddNNNNNNN|
+   30 |NNNNNNN+ddddddddddddWWW+dddddddddNNNNddd+NNNNNNN|
+   31 |NNNNNNNNdddddddddddd+W+dddddddddNNNNdddd+NNNNNNN|
+   32 |NNNNNNNN+dddddddddddd+ddd+N+ddd+NNN+ddddNNNNNNNN|
+   33 |NNNNNNNNNddddddddddddddd+NNN+d+NNN+ddddNNNNNNNNN|
+   34 |NNNNNNNNN+dddddddddddddd+NNNN+NNN+dddd+NNNNNNNNN|
+   35 |NNNNNNNNNN+dddddddddddddddNNNNNNNdddd+NNNNNNNNNN|
+   36 |NNNNNNNNNNN+dddddddddddddddNNNNNdddddNNNNNNNNNNN|
+   37 |NNNNNNNNNNNN+dddddddddddddddNNN+ddd+NNNNNNNNNNNN|
+   38 |NNNNNNNNNNNNN+ddddddddddddddd++ddd+NNNNNNNNNNNNN|
+   39 |NNNNNNNNNNNNNNN+dddddddddddddddddNNNNNNNNNNNNNNN|
+   40 |NNNNNNNNNNNNNNNNN+dddddddddddd++NNNNNNNNNNNNNNNN|
+   41 |NNNNNNNNNNNNNNNNNNN+++dddd+++NNNNNNNNNNNNNNNNNNN|
+   42 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   43 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   44 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   45 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   46 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|
+   47 |NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN|

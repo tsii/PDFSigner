@@ -1,1 +1,3 @@
 R3-BOARD-20261205T084642Z-18337 2026-12-05T08:46:42Z R3 concept selection board (GLM 5.4 fresh) started; read-only except docs/fdroid/concepts/r3/
+R3 BOARD attempt=2 (exec attempt 2; attempt 1 exec-b3798adb aborted harness-side, no output) start=2026-12-05T09:11:22Z role=R3-concept-selection-board model=GLM-5.4(fresh) scope=docs/fdroid/concepts/r3/
+R3 BOARD attempt=2 end=2026-12-05T09:31:11Z verdict=CHANGES_REQUIRED open_P1=A-1,A-2,A-3,B-1 report=docs/fdroid/concepts/r3/BOARD_SELECTION.md evidence=docs/fdroid/concepts/r3/board/

@@ -1,0 +1,839 @@
+{
+ "generated_utc": "2026-12-05T09:19:56Z",
+ "inputs_sha256": {
+  "docs/fdroid/concepts/r3/direction_a/DejaVu_LICENSE_note.txt": "e9287e9e00d9ce21d353919452fc5a4c2684b198c6d5358c74f615b316ba41de",
+  "docs/fdroid/concepts/r3/direction_a/concept.md": "5c337ab86917b839b1cd0ae31d393e9a7db5bec9c33c26744f6df13153ffd103",
+  "docs/fdroid/concepts/r3/direction_a/featureGraphic.png": "188a6e9f3928e605648997c5bd287d57f381c9b8bca97140b0d350f454d7551a",
+  "docs/fdroid/concepts/r3/direction_a/icon.png": "28bab8d64cdd533800285d03504667cb16e614a03d1b8af95c86c8325c1cd6b8",
+  "docs/fdroid/concepts/r3/direction_a/icon.svg": "12db4a45b3f07e1aedd451adcd7371594fcb22cb6470dffa30621057bac18792",
+  "docs/fdroid/concepts/r3/direction_a/icon_48.png": "fe89878faf177a9a1e1b4bf1c585fa338c197123f0bd058b3a1071d1296f642c",
+  "docs/fdroid/concepts/r3/direction_a/screenshot_styleframe.png": "1c86105edf9d3b0fe0cadaadfeb0d447e78848cf3b46e820328c7cb5d85a2294",
+  "docs/fdroid/concepts/r3/direction_b/DejaVu_LICENSE_note.txt": "e9287e9e00d9ce21d353919452fc5a4c2684b198c6d5358c74f615b316ba41de",
+  "docs/fdroid/concepts/r3/direction_b/concept.md": "56d17d044cca270d4cb048e86b080a08ec8192b3d2b8b4e9fa4288751aaf4c23",
+  "docs/fdroid/concepts/r3/direction_b/featureGraphic.png": "94622a9f608ca467b2dd57639acc44e5b441afdbcb39bc59a9f5452d8392403b",
+  "docs/fdroid/concepts/r3/direction_b/icon.png": "1051d88469425d286c032050e16e1ab80e8895d89b57441b9aa6db00cc07d01c",
+  "docs/fdroid/concepts/r3/direction_b/icon.svg": "158ad34787ece472832e9a3df7e7073f95586f32d74d5c80b4fc7d5fff94d61e",
+  "docs/fdroid/concepts/r3/direction_b/icon_48.png": "3747513d434f39cb06c7ba46b3461a9294811129d0000056debaae7e19a08010",
+  "docs/fdroid/concepts/r3/direction_b/screenshot_styleframe.png": "ab0d97ca80d0cd2bf9e55f37d8b102f488dd27a96d28afe6f215b89488ef150e"
+ },
+ "icons_512": {
+  "A": {
+   "file": "docs/fdroid/concepts/r3/direction_a/icon.png",
+   "sha256": "28bab8d64cdd533800285d03504667cb16e614a03d1b8af95c86c8325c1cd6b8",
+   "mode": "P",
+   "size": [
+    512,
+    512
+   ],
+   "bg": "#0B5563",
+   "unique_colours": 4,
+   "top_colours": [
+    [
+     "#0B5563",
+     150567
+    ],
+    [
+     "#FFFFFF",
+     99553
+    ],
+    [
+     "#FFB300",
+     7771
+    ],
+    [
+     "#102A43",
+     4253
+    ]
+   ],
+   "fg_bbox": [
+    106,
+    70,
+    406,
+    442
+   ],
+   "fg_bbox_pct_of_canvas": [
+    58.8,
+    72.9
+   ],
+   "centre_of_fg_mass": [
+    0.5,
+    0.5
+   ],
+   "max_radius_px": 228.6,
+   "p999_radius_px": 226.2,
+   "safe_zone_radius_px": 156.4,
+   "visible_radius_px": 170.7,
+   "fg_px_outside_safe_zone": 35363,
+   "fg_px_outside_visible_circle": 24445,
+   "fg_px_total": 111577,
+   "corner_radius_of_outer_shape_note": "see colour_components",
+   "colour_components": [
+    {
+     "colour": "#102A43",
+     "pixels": 4253,
+     "components": 1,
+     "component_areas_px": [
+      4252
+     ]
+    },
+    {
+     "colour": "#FFB300",
+     "pixels": 7771,
+     "components": 2,
+     "component_areas_px": [
+      7114,
+      657
+     ]
+    },
+    {
+     "colour": "#FFFFFF",
+     "pixels": 99553,
+     "components": 1,
+     "component_areas_px": [
+      99553
+     ]
+    }
+   ],
+   "contrast_vs_bg": {
+    "#102A43": 1.74,
+    "#FFB300": 4.69,
+    "#FFFFFF": 8.42
+   }
+  },
+  "B": {
+   "file": "docs/fdroid/concepts/r3/direction_b/icon.png",
+   "sha256": "1051d88469425d286c032050e16e1ab80e8895d89b57441b9aa6db00cc07d01c",
+   "mode": "P",
+   "size": [
+    512,
+    512
+   ],
+   "bg": "#12203E",
+   "unique_colours": 3,
+   "top_colours": [
+    [
+     "#12203E",
+     154713
+    ],
+    [
+     "#00BFA5",
+     92221
+    ],
+    [
+     "#FFFFFF",
+     15210
+    ]
+   ],
+   "fg_bbox": [
+    66,
+    66,
+    446,
+    446
+   ],
+   "fg_bbox_pct_of_canvas": [
+    74.4,
+    74.4
+   ],
+   "centre_of_fg_mass": [
+    -4.4,
+    -5.4
+   ],
+   "max_radius_px": 191.1,
+   "p999_radius_px": 190.8,
+   "safe_zone_radius_px": 156.4,
+   "visible_radius_px": 170.7,
+   "fg_px_outside_safe_zone": 36648,
+   "fg_px_outside_visible_circle": 22429,
+   "fg_px_total": 107431,
+   "corner_radius_of_outer_shape_note": "see colour_components",
+   "colour_components": [
+    {
+     "colour": "#00BFA5",
+     "pixels": 92221,
+     "components": 1,
+     "component_areas_px": [
+      92220
+     ]
+    },
+    {
+     "colour": "#FFFFFF",
+     "pixels": 15210,
+     "components": 1,
+     "component_areas_px": [
+      15210
+     ]
+    }
+   ],
+   "contrast_vs_bg": {
+    "#00BFA5": 6.91,
+    "#FFFFFF": 16.13
+   }
+  }
+ },
+ "icons_48": {
+  "A": {
+   "file": "docs/fdroid/concepts/r3/direction_a/icon_48.png",
+   "sha256": "fe89878faf177a9a1e1b4bf1c585fa338c197123f0bd058b3a1071d1296f642c",
+   "mode": "P",
+   "size": [
+    48,
+    48
+   ],
+   "bg": "#0B5563",
+   "unique_colours": 226,
+   "anti_aliased": true,
+   "fg_bbox": [
+    9,
+    5,
+    39,
+    42
+   ],
+   "fg_pixels": 1157,
+   "fg_pixels_of_2304": 50.2,
+   "origin_check_mad_vs_512_resample": {
+    "NEAREST": {
+     "mad": 6.411,
+     "max": 203
+    },
+    "BILINEAR": {
+     "mad": 2.012,
+     "max": 35
+    },
+    "BICUBIC": {
+     "mad": 0.77,
+     "max": 13
+    },
+    "LANCZOS": {
+     "mad": 0.0,
+     "max": 0
+    },
+    "BOX": {
+     "mad": 1.334,
+     "max": 30
+    }
+   },
+   "pixels_nearest_palette_colour_tol10": {
+    "teal_bg_A": 1185,
+    "navy_bg_B": 3,
+    "white": 778,
+    "amber": 40,
+    "ink_navy": 7,
+    "disc_teal": 0
+   },
+   "features_at_48px": [
+    {
+     "colour": "white",
+     "bbox": [
+      10,
+      7,
+      37,
+      40
+     ],
+     "w": 28,
+     "h": 34,
+     "px": 778
+    },
+    {
+     "colour": "amber",
+     "bbox": [
+      17,
+      21,
+      30,
+      28
+     ],
+     "w": 14,
+     "h": 8,
+     "px": 34
+    },
+    {
+     "colour": "ink_navy",
+     "bbox": [
+      30,
+      34,
+      32,
+      36
+     ],
+     "w": 3,
+     "h": 3,
+     "px": 6
+    },
+    {
+     "colour": "amber",
+     "bbox": [
+      14,
+      23,
+      16,
+      24
+     ],
+     "w": 3,
+     "h": 2,
+     "px": 4
+    },
+    {
+     "colour": "amber",
+     "bbox": [
+      34,
+      34,
+      35,
+      34
+     ],
+     "w": 2,
+     "h": 1,
+     "px": 2
+    }
+   ]
+  },
+  "B": {
+   "file": "docs/fdroid/concepts/r3/direction_b/icon_48.png",
+   "sha256": "3747513d434f39cb06c7ba46b3461a9294811129d0000056debaae7e19a08010",
+   "mode": "RGB",
+   "size": [
+    48,
+    48
+   ],
+   "bg": "#12203E",
+   "unique_colours": 315,
+   "anti_aliased": true,
+   "fg_bbox": [
+    5,
+    5,
+    42,
+    42
+   ],
+   "fg_pixels": 1060,
+   "fg_pixels_of_2304": 46.0,
+   "origin_check_mad_vs_512_resample": {
+    "NEAREST": {
+     "mad": 3.747,
+     "max": 209
+    },
+    "BILINEAR": {
+     "mad": 1.695,
+     "max": 31
+    },
+    "BICUBIC": {
+     "mad": 0.641,
+     "max": 11
+    },
+    "LANCZOS": {
+     "mad": 0.0,
+     "max": 0
+    },
+    "BOX": {
+     "mad": 1.024,
+     "max": 22
+    }
+   },
+   "pixels_nearest_palette_colour_tol10": {
+    "teal_bg_A": 14,
+    "navy_bg_B": 1266,
+    "white": 84,
+    "amber": 0,
+    "ink_navy": 1173,
+    "disc_teal": 642
+   },
+   "features_at_48px": [
+    {
+     "colour": "ink_navy",
+     "bbox": [
+      0,
+      0,
+      47,
+      47
+     ],
+     "w": 48,
+     "h": 48,
+     "px": 1137
+    },
+    {
+     "colour": "disc_teal",
+     "bbox": [
+      7,
+      7,
+      40,
+      40
+     ],
+     "w": 34,
+     "h": 34,
+     "px": 642
+    },
+    {
+     "colour": "white",
+     "bbox": [
+      13,
+      16,
+      32,
+      31
+     ],
+     "w": 20,
+     "h": 16,
+     "px": 84
+    },
+    {
+     "colour": "ink_navy",
+     "bbox": [
+      33,
+      30,
+      35,
+      31
+     ],
+     "w": 3,
+     "h": 2,
+     "px": 4
+    },
+    {
+     "colour": "ink_navy",
+     "bbox": [
+      42,
+      23,
+      42,
+      24
+     ],
+     "w": 1,
+     "h": 2,
+     "px": 2
+    },
+    {
+     "colour": "ink_navy",
+     "bbox": [
+      28,
+      34,
+      28,
+      35
+     ],
+     "w": 1,
+     "h": 2,
+     "px": 2
+    },
+    {
+     "colour": "ink_navy",
+     "bbox": [
+      23,
+      42,
+      24,
+      42
+     ],
+     "w": 2,
+     "h": 1,
+     "px": 2
+    }
+   ]
+  }
+ },
+ "feature": {
+  "A": {
+   "file": "docs/fdroid/concepts/r3/direction_a/featureGraphic.png",
+   "sha256": "188a6e9f3928e605648997c5bd287d57f381c9b8bca97140b0d350f454d7551a",
+   "mode": "RGB",
+   "size": [
+    1024,
+    500
+   ],
+   "bg": "#0B5563",
+   "unique_colours": 648,
+   "icon_glyph_bbox": [
+    132,
+    141,
+    308,
+    359
+   ],
+   "accent_rule_bbox": [
+    70,
+    392,
+    370,
+    404
+   ],
+   "accent_rule_colour": "#FFB300",
+   "accent_rule_contrast_vs_bg": 4.69,
+   "text_lines": [
+    {
+     "bbox": [
+      427,
+      164,
+      945,
+      245
+     ],
+     "height_px": 82,
+     "dominant_colour": "#FFFFFF",
+     "core_colour_median": "#FFFFFF",
+     "contrast_vs_bg": 8.42
+    },
+    {
+     "bbox": [
+      423,
+      268,
+      858,
+      305
+     ],
+     "height_px": 38,
+     "dominant_colour": "#DCE6EB",
+     "core_colour_median": "#DCE6EB",
+     "contrast_vs_bg": 6.64
+    },
+    {
+     "bbox": [
+      422,
+      335,
+      931,
+      355
+     ],
+     "height_px": 21,
+     "dominant_colour": "#B4C3CD",
+     "core_colour_median": "#B4C3CD",
+     "contrast_vs_bg": 4.66
+    }
+   ],
+   "content_bbox": [
+    70,
+    141,
+    945,
+    404
+   ],
+   "margins_l_r_t_b": [
+    70,
+    78,
+    141,
+    95
+   ],
+   "content_centre_offset_px": [
+    -4.0,
+    23.0
+   ],
+   "icon_square_300_offset_xy": [
+    71,
+    101
+   ],
+   "icon_square_300_bbox": [
+    71,
+    101,
+    370,
+    400
+   ],
+   "icon_mad_in_place": 11.512,
+   "icon_max_abs_diff_in_place": 255,
+   "icon_bg_equals_feature_bg": true,
+   "icon_glyph_height_px": 219,
+   "icon_glyph_height_pct_of_500": 43.8,
+   "icon_square_pct_of_500": 60.0
+  },
+  "B": {
+   "file": "docs/fdroid/concepts/r3/direction_b/featureGraphic.png",
+   "sha256": "94622a9f608ca467b2dd57639acc44e5b441afdbcb39bc59a9f5452d8392403b",
+   "mode": "RGB",
+   "size": [
+    1024,
+    500
+   ],
+   "bg": "#12203E",
+   "unique_colours": 682,
+   "icon_glyph_bbox": [
+    108,
+    138,
+    331,
+    361
+   ],
+   "accent_rule_bbox": [
+    70,
+    392,
+    370,
+    404
+   ],
+   "accent_rule_colour": "#00BFA5",
+   "accent_rule_contrast_vs_bg": 6.91,
+   "text_lines": [
+    {
+     "bbox": [
+      427,
+      164,
+      945,
+      245
+     ],
+     "height_px": 82,
+     "dominant_colour": "#FFFFFF",
+     "core_colour_median": "#FFFFFF",
+     "contrast_vs_bg": 16.13
+    },
+    {
+     "bbox": [
+      423,
+      268,
+      858,
+      305
+     ],
+     "height_px": 38,
+     "dominant_colour": "#DCE6EB",
+     "core_colour_median": "#DCE6EB",
+     "contrast_vs_bg": 12.72
+    },
+    {
+     "bbox": [
+      422,
+      335,
+      931,
+      355
+     ],
+     "height_px": 21,
+     "dominant_colour": "#B4C3CD",
+     "core_colour_median": "#B4C3CD",
+     "contrast_vs_bg": 8.93
+    }
+   ],
+   "content_bbox": [
+    70,
+    138,
+    945,
+    404
+   ],
+   "margins_l_r_t_b": [
+    70,
+    78,
+    138,
+    95
+   ],
+   "content_centre_offset_px": [
+    -4.0,
+    21.5
+   ],
+   "icon_square_300_offset_xy": [
+    71,
+    101
+   ],
+   "icon_square_300_bbox": [
+    71,
+    101,
+    370,
+    400
+   ],
+   "icon_mad_in_place": 9.123,
+   "icon_max_abs_diff_in_place": 255,
+   "icon_bg_equals_feature_bg": true,
+   "icon_glyph_height_px": 224,
+   "icon_glyph_height_pct_of_500": 44.8,
+   "icon_square_pct_of_500": 60.0
+  }
+ },
+ "styleframe": {
+  "A": {
+   "file": "docs/fdroid/concepts/r3/direction_a/screenshot_styleframe.png",
+   "sha256": "1c86105edf9d3b0fe0cadaadfeb0d447e78848cf3b46e820328c7cb5d85a2294",
+   "mode": "RGB",
+   "size": [
+    864,
+    1920
+   ],
+   "source": "reports/t14fr17/e2e/s3_01_after_done.png",
+   "source_sha256": "aeecd9d178182e2d426b241bb44b92350ec775f82499fa620c8acb91275a4cf2",
+   "source_mode": "RGBA",
+   "source_size": [
+    1236,
+    2748
+   ],
+   "scale": 0.69903,
+   "mad_vs_source_resized": {
+    "NEAREST": {
+     "mad": 0.793,
+     "max": 167
+    },
+    "BILINEAR": {
+     "mad": 0.409,
+     "max": 65
+    },
+    "BICUBIC": {
+     "mad": 0.14,
+     "max": 24
+    },
+    "LANCZOS": {
+     "mad": 0.0,
+     "max": 0
+    },
+    "BOX": {
+     "mad": 0.484,
+     "max": 119
+    },
+    "HAMMING": {
+     "mad": 0.272,
+     "max": 45
+    }
+   },
+   "block32_max_mean_abs_diff_lanczos": 0.0,
+   "blocks32_mean_over_2pct_of_blocks": 0.0,
+   "saturated_blue_ink_pixels": 5325,
+   "ink_bbox": [
+    231,
+    847,
+    721,
+    1537
+   ]
+  },
+  "B": {
+   "file": "docs/fdroid/concepts/r3/direction_b/screenshot_styleframe.png",
+   "sha256": "ab0d97ca80d0cd2bf9e55f37d8b102f488dd27a96d28afe6f215b89488ef150e",
+   "mode": "RGB",
+   "size": [
+    864,
+    1920
+   ],
+   "source": "reports/t14fr17/e2e/s1_01_open.png",
+   "source_sha256": "47b35b58d88fcb4e655c9bcbf4272756c3073291ebf282779fb3b97c926edb67",
+   "source_mode": "RGBA",
+   "source_size": [
+    1236,
+    2748
+   ],
+   "scale": 0.69903,
+   "mad_vs_source_resized": {
+    "NEAREST": {
+     "mad": 0.754,
+     "max": 167
+    },
+    "BILINEAR": {
+     "mad": 0.394,
+     "max": 65
+    },
+    "BICUBIC": {
+     "mad": 0.134,
+     "max": 24
+    },
+    "LANCZOS": {
+     "mad": 0.0,
+     "max": 0
+    },
+    "BOX": {
+     "mad": 0.459,
+     "max": 114
+    },
+    "HAMMING": {
+     "mad": 0.258,
+     "max": 45
+    }
+   },
+   "block32_max_mean_abs_diff_lanczos": 0.0,
+   "blocks32_mean_over_2pct_of_blocks": 0.0,
+   "saturated_blue_ink_pixels": 1308,
+   "ink_bbox": [
+    231,
+    1497,
+    271,
+    1537
+   ]
+  }
+ },
+ "addendum_stroke_on_ground_contrast": {
+  "A_signature_#FFB300_on_paper_#FFFFFF": 1.79,
+  "A_signature_#FFB300_on_bg_#0B5563": 4.69,
+  "A_ink_#102A43_on_paper_#FFFFFF": 14.64,
+  "A_ink_#102A43_on_bg_#0B5563": 1.74,
+  "B_signature_#FFFFFF_on_disc_#00BFA5": 2.33,
+  "B_check_#12203E_on_disc_#00BFA5": 6.91,
+  "B_disc_#00BFA5_on_bg_#12203E": 6.91,
+  "feature_A_line3_#B4C3CD_on_#0B5563": 4.66,
+  "feature_B_line3_#B4C3CD_on_#12203E": 8.93,
+  "candidate_#EF6C00_on_paper": 3.08,
+  "candidate_#E65100_on_paper": 3.79,
+  "candidate_#F57C00_on_paper": 2.7
+ },
+ "addendum_element_radii_512": {
+  "A": {
+   "white_sheet": {
+    "bbox": [
+     106,
+     70,
+     406,
+     442
+    ],
+    "max_r": 228.6,
+    "px_outside_safe": 33985,
+    "px_outside_visible_circle": 23804
+   },
+   "amber_zigzag": {
+    "bbox": [
+     142,
+     218,
+     339,
+     312
+    ],
+    "max_r": 113.6,
+    "px_outside_safe": 0,
+    "px_outside_visible_circle": 0
+   },
+   "amber_dot": {
+    "bbox": [
+     358,
+     358,
+     386,
+     386
+    ],
+    "max_r": 178.9,
+    "px_outside_safe": 558,
+    "px_outside_visible_circle": 166
+   },
+   "navy_rule_and_nib": {
+    "bbox": [
+     165,
+     330,
+     399,
+     399
+    ],
+    "max_r": 202.9,
+    "px_outside_safe": 855,
+    "px_outside_visible_circle": 460
+   }
+  },
+  "B": {
+   "white_zigzag": {
+    "bbox": [
+     126,
+     166,
+     362,
+     344
+    ],
+    "max_r": 135.4,
+    "px_outside_safe": 0,
+    "px_outside_visible_circle": 0
+   },
+   "teal_disc": {
+    "bbox": [
+     66,
+     66,
+     446,
+     446
+    ],
+    "max_r": 191.1,
+    "px_outside_safe": 36686,
+    "px_outside_visible_circle": 22405
+   },
+   "check_knockout": {
+    "bbox": [
+     259,
+     280,
+     412,
+     411
+    ],
+    "max_r": 167.8,
+    "px_outside_safe": null,
+    "px_outside_visible_circle": 0
+   }
+  },
+  "radii": {
+   "safe_circle_r_px": 156.4,
+   "visible_circle_r_px": 170.7,
+   "visible_square_px": [
+    85,
+    426
+   ]
+  }
+ },
+ "addendum_type_metrics": {
+  "note": "font px estimated from glyph-run heights using DejaVu Sans vertical metrics (ascender .760 em, cap .729 em, x-height .547 em, descender .240 em)",
+  "headline_px": 82,
+  "headline_cap_px": 59.8,
+  "subline_px": 38,
+  "subline_x_px": 20.8,
+  "line3_px": 27.6,
+  "line3_x_px": 15.1,
+  "line3_dp_at_360dp": 9.7,
+  "line3_dp_at_411dp": 11.1,
+  "subline_dp_at_360dp": 13.4,
+  "headline_dp_at_360dp": 28.8
+ }
+}
