@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PDF Signer — dark-theme overrides of the non-Compose behaviour switches (C1 OWED-DARK-PAGE). -->
+<resources>
+    <bool name="page_outline_inset">true</bool>
+    <bool name="page_placeholder_skeleton_bars">true</bool>
+</resources>

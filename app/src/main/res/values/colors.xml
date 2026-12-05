@@ -14,6 +14,27 @@
     <color name="page_outline">#FFCAC4D0</color>
     <color name="page_shadow">#2E000000</color>
 
+    <!-- C1 OWED-DARK-PAGE (reports/BOARD_C1_DARK_PAGE_VERDICT.md, AC-2/AC-4/AC-7): the
+         document surface's page tokens. LIGHT keeps every historical literal, so the
+         light theme renders pixel-identically; values-night carries the masters' treatment.
+         page_placeholder: a page rect from its first frame until its first tile is painted,
+         and in empty/error states. Light = the historical white sheet. -->
+    <color name="page_placeholder">#FFFFFFFF</color>
+    <!-- page_paper: a STARTED page's whole rect under the tiles — opaque true white in
+         BOTH themes (AC-4: PDF paper is never tinted, alpha'd or inverted). -->
+    <color name="page_paper">#FFFFFFFF</color>
+    <!-- page_tile_placeholder: a still-pending tile inside a STARTED page (the remaining
+         tiles stream). Light = the historical #E8E8E8; dark = paper white so no patch
+         shows inside a started page (AC-4). -->
+    <color name="page_tile_placeholder">#FFE8E8E8</color>
+    <!-- page_placeholder_tile: a pending tile of a page that has NOT started yet (drawn over
+         page_placeholder). Light = the historical #E8E8E8; dark = transparent — the dark
+         placeholder sheet and its skeleton bars show through (AC-2). -->
+    <color name="page_placeholder_tile">#FFE8E8E8</color>
+    <!-- page_skeleton_bar: the placeholder's skeleton bars (master S02_fullwidth_dark.svg
+         l.25 ff.). Only drawn where page_placeholder_skeleton_bars is true (night). -->
+    <color name="page_skeleton_bar">#FFE8E8E8</color>
+
     <!-- ACC3 F5: the S04 capture surface paints the masters' `page` colour (light:
          PdfSignerLightPalette.page), not the document-surface grey. -->
     <color name="capture_surface_background">#FFFFFFFF</color>
