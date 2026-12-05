@@ -57,6 +57,9 @@ class SaveShareEngine(
     /** OW-77: restore the persisted SAF target after a cold process restart. */
     fun restoreSavedTarget(target: String) = safSave.restoreSavedTarget(Uri.parse(target))
 
+    /** SF-02: no-target state before any document-bound restore (see AppGraph.onOpened). */
+    fun clearSavedTarget() = safSave.clearSavedTarget()
+
     /** The remembered SAF target, if a save already happened (re-save without picker). */
     val hasSavedTarget: Boolean get() = safSave.savedTarget != null
 

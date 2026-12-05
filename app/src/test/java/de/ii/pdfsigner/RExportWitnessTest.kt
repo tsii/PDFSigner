@@ -270,8 +270,12 @@ class RExportWitnessTest {
         assertNull("pendingSave consumed after the write", graph.pendingSave)
         assertTrue("the engine remembers the target (re-save capability)", graph.saveShare!!.hasSavedTarget)
 
-        // OW-77: the target persists with the session (cold-restart re-save chain).
-        assertEquals(target.toString(), File(appContext.filesDir, "save_target.txt").readText())
+        // OW-77 / SF-02: the target persists with the session as a document-bound record
+        // (cold-restart re-save chain) — the exact open URI + the exact target URI.
+        val savedRecord = org.json.JSONObject(File(appContext.filesDir, "save_target.txt").readText())
+        assertEquals(1, savedRecord.getInt("version"))
+        assertEquals("file://" + formPdfPath.toAbsolutePath(), savedRecord.getString("documentUri"))
+        assertEquals(target.toString(), savedRecord.getString("targetUri"))
 
         // DR-8: the save path staged NO share bytes.
         assertFalse("save must never stage share files", stagedShareDir().list()?.isNotEmpty() == true)

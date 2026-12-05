@@ -297,6 +297,9 @@ class AppGraph internal constructor(
     /** The persisted SAF save target (OW-77) — lives with the session. */
     private val saveTargetFile = java.io.File(appContext.filesDir, "save_target.txt")
 
+    /** SF-02 (F-02): the save target is persisted as a document-bound record. */
+    private val saveTargetStore = de.ii.pdfsigner.saveshare.SaveTargetStore(saveTargetFile)
+
     /** A persisted WIP waiting for its document to reopen (cold-start restore). */
     private var pendingRestore: SessionState? = null
 
@@ -420,16 +423,21 @@ class AppGraph internal constructor(
         inklessPlacementCount = 0
         selectedFreeText = null
         selectedTool = null
-        saveShare = buildSaveShareEngine(uri)
-        // OW-77: restore the persisted save target with the session (re-save survives
-        // a cold process restart — same destination, no picker again).
-        if (saveTargetFile.isFile) {
-            saveTargetFile.readText().takeIf { it.isNotBlank() }?.let { saved ->
-                try {
-                    saveShare?.restoreSavedTarget(saved)
-                } catch (e: Exception) {
-                    AppLog.w("AppGraph", "persisted_save_target_unreadable", e)
-                }
+        // SF-02: never carry a previous document's engine/target across an open. The
+        // freshly built engine starts null; clear explicitly as the no-target baseline
+        // before any restore (also covers a future reusable-engine implementation).
+        saveShare = null
+        val engine = buildSaveShareEngine(uri)
+        saveShare = engine
+        engine.clearSavedTarget()
+        // SF-02: restore only when the persisted record names THIS exact document URI.
+        // Legacy bare targets, malformed/newer records and foreign documents all yield
+        // no target (the Save entry then follows the normal SAF picker path).
+        saveTargetStore.load(uri.toString())?.let { saved ->
+            try {
+                engine.restoreSavedTarget(saved)
+            } catch (e: Exception) {
+                AppLog.w("AppGraph", "persisted_save_target_unreadable", e)
             }
         }
         surface.attach(session.tileSource, session.mediaBoxes)
@@ -607,7 +615,7 @@ class AppGraph internal constructor(
     /** Forgets the persisted WIP entirely (e.g. after a successful export). */
     fun forgetWip() {
         sessionStore.clear()
-        saveTargetFile.delete()
+        saveTargetStore.clear()
         pendingRestore = null
         restoreInFlight = null
     }
@@ -742,12 +750,14 @@ class AppGraph internal constructor(
     fun onSaveTargetPicked(target: android.net.Uri?) {
         val engine = saveShare
         val payload = pendingSave
+        val documentUri = openUriString
         pendingSave = null
-        if (target == null || engine == null || payload == null) return
+        if (target == null || engine == null || payload == null || documentUri == null) return
         try {
             engine.save(target, payload)
-            // OW-77: the target is persisted with the session (survives cold restart).
-            saveTargetFile.writeText(target.toString())
+            // SF-02: the target is persisted WITH its document (survives cold restart
+            // only for the exact same URI); a bare target is never written again.
+            saveTargetStore.save(documentUri, target.toString())
         } catch (e: Exception) {
             // Refuse + inform, never fake success (the honest-loss rule): logged
             // loudly; the armed state was consumed above, the sheet stays open AND
@@ -1740,9 +1750,12 @@ class AppGraph internal constructor(
         sessionStore.save(SessionState(SESSION_SCHEMA_VERSION, CoreUri(uriString), state))
         val target = saveShare?.savedTargetString()
         if (target != null) {
-            saveTargetFile.writeText(target)
+            // SF-02: persist the (current document, target) pair, never a bare target.
+            saveTargetStore.save(uriString, target)
         } else {
-            saveTargetFile.delete()
+            // Only this document's own stale record may be cleared; a foreign pair
+            // (A while B is open) survives for a later A open.
+            saveTargetStore.clearFor(uriString)
         }
     }
 
