@@ -1,0 +1,336 @@
+{
+  "x_range": [
+    2,
+    1233
+  ],
+  "definition": "residual = green[y] - max(green[y-1],green[y+1]); equal means green[y-1] == green[y+1]",
+  "cases": [
+    {
+      "id": "fw4_fit_p1",
+      "top_rows_by_equal_gt10": [
+        {
+          "row": 781,
+          "equal_gt10": 81,
+          "gt10": 133,
+          "positive_residual_sum": 4094
+        },
+        {
+          "row": 1298,
+          "equal_gt10": 62,
+          "gt10": 98,
+          "positive_residual_sum": 2251
+        },
+        {
+          "row": 663,
+          "equal_gt10": 3,
+          "gt10": 88,
+          "positive_residual_sum": 7868
+        },
+        {
+          "row": 375,
+          "equal_gt10": 3,
+          "gt10": 64,
+          "positive_residual_sum": 5655
+        },
+        {
+          "row": 1046,
+          "equal_gt10": 3,
+          "gt10": 37,
+          "positive_residual_sum": 1218
+        },
+        {
+          "row": 910,
+          "equal_gt10": 2,
+          "gt10": 57,
+          "positive_residual_sum": 2036
+        },
+        {
+          "row": 1808,
+          "equal_gt10": 2,
+          "gt10": 34,
+          "positive_residual_sum": 2213
+        },
+        {
+          "row": 1368,
+          "equal_gt10": 2,
+          "gt10": 34,
+          "positive_residual_sum": 1362
+        }
+      ],
+      "seams": [
+        {
+          "row": 781,
+          "all_page_rank_by_equal_gt10": 1,
+          "equal_gt10": 81,
+          "equal_gt10_and_neighbours_below_128": 80,
+          "equal_gt10_and_neighbours_at_most_10": 44,
+          "equal_gt10_longest_x_run": 2,
+          "equal_gt10_residual_min_median_max": [
+            11,
+            15.0,
+            59
+          ],
+          "equal_gt10_by_x_bin": [
+            {
+              "x_range": [
+                2,
+                155
+              ],
+              "equal_gt10": 7
+            },
+            {
+              "x_range": [
+                156,
+                309
+              ],
+              "equal_gt10": 8
+            },
+            {
+              "x_range": [
+                310,
+                463
+              ],
+              "equal_gt10": 10
+            },
+            {
+              "x_range": [
+                464,
+                617
+              ],
+              "equal_gt10": 11
+            },
+            {
+              "x_range": [
+                618,
+                771
+              ],
+              "equal_gt10": 10
+            },
+            {
+              "x_range": [
+                772,
+                925
+              ],
+              "equal_gt10": 14
+            },
+            {
+              "x_range": [
+                926,
+                1079
+              ],
+              "equal_gt10": 17
+            },
+            {
+              "x_range": [
+                1080,
+                1233
+              ],
+              "equal_gt10": 4
+            }
+          ],
+          "max_non_seam_row_equal_gt10": 3
+        },
+        {
+          "row": 1298,
+          "all_page_rank_by_equal_gt10": 2,
+          "equal_gt10": 62,
+          "equal_gt10_and_neighbours_below_128": 62,
+          "equal_gt10_and_neighbours_at_most_10": 30,
+          "equal_gt10_longest_x_run": 2,
+          "equal_gt10_residual_min_median_max": [
+            11,
+            14.0,
+            16
+          ],
+          "equal_gt10_by_x_bin": [
+            {
+              "x_range": [
+                2,
+                155
+              ],
+              "equal_gt10": 0
+            },
+            {
+              "x_range": [
+                156,
+                309
+              ],
+              "equal_gt10": 5
+            },
+            {
+              "x_range": [
+                310,
+                463
+              ],
+              "equal_gt10": 13
+            },
+            {
+              "x_range": [
+                464,
+                617
+              ],
+              "equal_gt10": 7
+            },
+            {
+              "x_range": [
+                618,
+                771
+              ],
+              "equal_gt10": 16
+            },
+            {
+              "x_range": [
+                772,
+                925
+              ],
+              "equal_gt10": 15
+            },
+            {
+              "x_range": [
+                926,
+                1079
+              ],
+              "equal_gt10": 6
+            },
+            {
+              "x_range": [
+                1080,
+                1233
+              ],
+              "equal_gt10": 0
+            }
+          ],
+          "max_non_seam_row_equal_gt10": 3
+        }
+      ]
+    },
+    {
+      "id": "multipage_p2_fit_pre_pinch",
+      "top_rows_by_equal_gt10": [
+        {
+          "row": 828,
+          "equal_gt10": 99,
+          "gt10": 195,
+          "positive_residual_sum": 9759
+        },
+        {
+          "row": 725,
+          "equal_gt10": 3,
+          "gt10": 26,
+          "positive_residual_sum": 1332
+        },
+        {
+          "row": 824,
+          "equal_gt10": 2,
+          "gt10": 20,
+          "positive_residual_sum": 1029
+        },
+        {
+          "row": 658,
+          "equal_gt10": 1,
+          "gt10": 20,
+          "positive_residual_sum": 1163
+        },
+        {
+          "row": 793,
+          "equal_gt10": 1,
+          "gt10": 17,
+          "positive_residual_sum": 351
+        },
+        {
+          "row": 660,
+          "equal_gt10": 1,
+          "gt10": 12,
+          "positive_residual_sum": 304
+        },
+        {
+          "row": 790,
+          "equal_gt10": 1,
+          "gt10": 7,
+          "positive_residual_sum": 448
+        },
+        {
+          "row": 830,
+          "equal_gt10": 1,
+          "gt10": 2,
+          "positive_residual_sum": 161
+        }
+      ],
+      "seams": [
+        {
+          "row": 828,
+          "all_page_rank_by_equal_gt10": 1,
+          "equal_gt10": 99,
+          "equal_gt10_and_neighbours_below_128": 82,
+          "equal_gt10_and_neighbours_at_most_10": 48,
+          "equal_gt10_longest_x_run": 3,
+          "equal_gt10_residual_min_median_max": [
+            11,
+            60.0,
+            63
+          ],
+          "equal_gt10_by_x_bin": [
+            {
+              "x_range": [
+                2,
+                155
+              ],
+              "equal_gt10": 3
+            },
+            {
+              "x_range": [
+                156,
+                309
+              ],
+              "equal_gt10": 26
+            },
+            {
+              "x_range": [
+                310,
+                463
+              ],
+              "equal_gt10": 20
+            },
+            {
+              "x_range": [
+                464,
+                617
+              ],
+              "equal_gt10": 18
+            },
+            {
+              "x_range": [
+                618,
+                771
+              ],
+              "equal_gt10": 22
+            },
+            {
+              "x_range": [
+                772,
+                925
+              ],
+              "equal_gt10": 10
+            },
+            {
+              "x_range": [
+                926,
+                1079
+              ],
+              "equal_gt10": 0
+            },
+            {
+              "x_range": [
+                1080,
+                1233
+              ],
+              "equal_gt10": 0
+            }
+          ],
+          "max_non_seam_row_equal_gt10": 3
+        }
+      ]
+    }
+  ],
+  "note": "max_non_seam_row_equal_gt10 is the maximum over the complete page-row scan, not only listed top rows."
+}

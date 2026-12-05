@@ -1,0 +1,2 @@
+--------- beginning of main
+12-05 22:52:52.711  3874  3874 I FR15TileAudit: gen=2 zoom=4.0 scale=2.02 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=41048064

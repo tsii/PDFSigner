@@ -1,0 +1,17 @@
+--------- beginning of main
+12-05 22:52:52.463  3874  3903 I FR15TileRender: tile=0:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=20 queueDepth=14
+12-05 22:52:52.472  3874  3903 I FR15TileRender: tile=0:0:1 zoom=4.0 px=1024x1024 outcome=ok ms=8 queueDepth=13
+12-05 22:52:52.479  3874  3903 I FR15TileRender: tile=0:0:2 zoom=4.0 px=1024x1024 outcome=ok ms=7 queueDepth=12
+12-05 22:52:52.481  3874  3903 I FR15TileRender: tile=0:0:3 zoom=4.0 px=1024x96 outcome=ok ms=1 queueDepth=11
+12-05 22:52:52.488  3874  3903 I FR15TileRender: tile=0:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=7 queueDepth=10
+12-05 22:52:52.495  3874  3903 I FR15TileRender: tile=0:1:1 zoom=4.0 px=1024x1024 outcome=ok ms=6 queueDepth=9
+12-05 22:52:52.503  3874  3903 I FR15TileRender: tile=0:1:2 zoom=4.0 px=1024x1024 outcome=ok ms=8 queueDepth=8
+12-05 22:52:52.505  3874  3903 I FR15TileRender: tile=0:1:3 zoom=4.0 px=1024x96 outcome=ok ms=1 queueDepth=7
+12-05 22:52:52.509  3874  3903 I FR15TileRender: tile=0:2:0 zoom=4.0 px=400x1024 outcome=ok ms=3 queueDepth=6
+12-05 22:52:52.513  3874  3903 I FR15TileRender: tile=0:2:1 zoom=4.0 px=400x1024 outcome=ok ms=4 queueDepth=5
+12-05 22:52:52.517  3874  3903 I FR15TileRender: tile=0:2:2 zoom=4.0 px=400x1024 outcome=ok ms=3 queueDepth=4
+12-05 22:52:52.519  3874  3903 I FR15TileRender: tile=0:2:3 zoom=4.0 px=400x96 outcome=ok ms=1 queueDepth=3
+12-05 22:52:52.527  3874  3903 I FR15TileRender: tile=1:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=8 queueDepth=2
+12-05 22:52:52.535  3874  3903 I FR15TileRender: tile=1:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=7 queueDepth=1
+12-05 22:52:52.538  3874  3903 I FR15TileRender: tile=1:2:0 zoom=4.0 px=400x1024 outcome=ok ms=2 queueDepth=0
+12-05 22:52:52.711  3874  3874 I FR15TileAudit: gen=2 zoom=4.0 scale=2.02 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=41048064

@@ -1,0 +1,9 @@
+evidence_utc=2026-12-05T23:06:24Z
+device=emulator-5560 only
+Physical size: 1236x2748
+Physical density: 480
+37
+package:/data/app/~~MlEEsxpjAIHacom70g_MyA==/de.ii.pdfsigner-cmyDv84GzFr5OTjMqe7TsA==/base.apk
+2f1c683ed7adfabf246077ab8995bca3be7e4e8784e5ae08ceace71db77ca943  app/build/outputs/apk/debug/app-debug.apk
+92444d8856ce55d9e25dca8b6d1420634fc68b11e1ab1f760916ea29ddd312b2  fixtures/out/fw4.pdf
+fce01545e58e2cd1a18c3e48463554ec4e022a816d0d2949ef5e4e0e37ad1da3  fixtures/out/multipage.pdf

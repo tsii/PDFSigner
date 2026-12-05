@@ -1,0 +1,296 @@
+[
+  {
+    "id": "fw4_fit_p1",
+    "source_pixels_per_screen_pixel": 1.980504854368932,
+    "samples": [
+      {
+        "screen_xy": [
+          81,
+          781
+        ],
+        "mapped_reference_xy": [
+          160,
+          1024
+        ],
+        "screen_above_at_below_rgba": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            15,
+            15,
+            15,
+            255
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "reference_above_at_below_rgb": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "screen_xy": [
+          206,
+          781
+        ],
+        "mapped_reference_xy": [
+          408,
+          1024
+        ],
+        "screen_above_at_below_rgba": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            15,
+            15,
+            15,
+            255
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "reference_above_at_below_rgb": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "screen_xy": [
+          267,
+          1298
+        ],
+        "mapped_reference_xy": [
+          529,
+          2048
+        ],
+        "screen_above_at_below_rgba": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            15,
+            15,
+            15,
+            255
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "reference_above_at_below_rgb": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multipage_p2_fit_pre_pinch",
+    "source_pixels_per_screen_pixel": 1.926459546925566,
+    "samples": [
+      {
+        "screen_xy": [
+          152,
+          828
+        ],
+        "mapped_reference_xy": [
+          293,
+          1025
+        ],
+        "screen_above_at_below_rgba": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            63,
+            63,
+            63,
+            255
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "reference_above_at_below_rgb": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "screen_xy": [
+          197,
+          828
+        ],
+        "mapped_reference_xy": [
+          380,
+          1025
+        ],
+        "screen_above_at_below_rgba": [
+          [
+            5,
+            5,
+            5,
+            255
+          ],
+          [
+            65,
+            65,
+            65,
+            255
+          ],
+          [
+            5,
+            5,
+            5,
+            255
+          ]
+        ],
+        "reference_above_at_below_rgb": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "screen_xy": [
+          500,
+          828
+        ],
+        "mapped_reference_xy": [
+          963,
+          1025
+        ],
+        "screen_above_at_below_rgba": [
+          [
+            2,
+            2,
+            2,
+            255
+          ],
+          [
+            65,
+            65,
+            65,
+            255
+          ],
+          [
+            8,
+            8,
+            8,
+            255
+          ]
+        ],
+        "reference_above_at_below_rgb": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+]

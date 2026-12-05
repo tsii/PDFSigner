@@ -1,0 +1,229 @@
+{
+  "x_range": "4..width-5; green channel",
+  "cases": [
+    {
+      "id": "fw4_reference",
+      "path": "reports/close_d1/reference/fw4_p1_z4.png",
+      "size": [
+        2448,
+        3168
+      ],
+      "rows": [
+        {
+          "row": 1023,
+          "mean_green": 199.085,
+          "gt10": 0,
+          "equal_gt10": 0,
+          "positive_residual_sum": 0,
+          "max_residual": 0
+        },
+        {
+          "row": 1024,
+          "mean_green": 192.023,
+          "gt10": 8,
+          "equal_gt10": 0,
+          "positive_residual_sum": 189,
+          "max_residual": 22
+        },
+        {
+          "row": 1025,
+          "mean_green": 189.255,
+          "gt10": 0,
+          "equal_gt10": 0,
+          "positive_residual_sum": 0,
+          "max_residual": 0
+        },
+        {
+          "row": 2047,
+          "mean_green": 207.731,
+          "gt10": 0,
+          "equal_gt10": 0,
+          "positive_residual_sum": 0,
+          "max_residual": 0
+        },
+        {
+          "row": 2048,
+          "mean_green": 216.048,
+          "gt10": 7,
+          "equal_gt10": 0,
+          "positive_residual_sum": 232,
+          "max_residual": 32
+        },
+        {
+          "row": 2049,
+          "mean_green": 216.665,
+          "gt10": 0,
+          "equal_gt10": 0,
+          "positive_residual_sum": 8,
+          "max_residual": 5
+        }
+      ],
+      "top_equal_rows": [
+        [
+          10,
+          28,
+          1174,
+          1018
+        ],
+        [
+          8,
+          25,
+          1068,
+          1493
+        ],
+        [
+          8,
+          22,
+          864,
+          2188
+        ],
+        [
+          8,
+          18,
+          343,
+          2334
+        ],
+        [
+          7,
+          20,
+          831,
+          1281
+        ],
+        [
+          7,
+          18,
+          727,
+          1590
+        ],
+        [
+          6,
+          20,
+          739,
+          1238
+        ],
+        [
+          6,
+          18,
+          749,
+          2634
+        ],
+        [
+          5,
+          32,
+          1308,
+          931
+        ],
+        [
+          5,
+          30,
+          1146,
+          888
+        ]
+      ]
+    },
+    {
+      "id": "multipage_reference",
+      "path": "reports/close_d1/reference/multipage_p2_z4.png",
+      "size": [
+        2382,
+        3368
+      ],
+      "rows": [
+        {
+          "row": 1023,
+          "mean_green": 218.872,
+          "gt10": 0,
+          "equal_gt10": 0,
+          "positive_residual_sum": 0,
+          "max_residual": 0
+        },
+        {
+          "row": 1024,
+          "mean_green": 213.758,
+          "gt10": 4,
+          "equal_gt10": 0,
+          "positive_residual_sum": 52,
+          "max_residual": 13
+        },
+        {
+          "row": 1025,
+          "mean_green": 212.38,
+          "gt10": 0,
+          "equal_gt10": 0,
+          "positive_residual_sum": 30,
+          "max_residual": 10
+        },
+        {
+          "row": 1026,
+          "mean_green": 209.325,
+          "gt10": 1,
+          "equal_gt10": 0,
+          "positive_residual_sum": 72,
+          "max_residual": 72
+        }
+      ],
+      "top_equal_rows": [
+        [
+          2,
+          6,
+          126,
+          192
+        ],
+        [
+          1,
+          26,
+          499,
+          891
+        ],
+        [
+          1,
+          6,
+          452,
+          822
+        ],
+        [
+          1,
+          2,
+          24,
+          359
+        ],
+        [
+          0,
+          24,
+          386,
+          1019
+        ],
+        [
+          0,
+          24,
+          386,
+          955
+        ],
+        [
+          0,
+          24,
+          386,
+          827
+        ],
+        [
+          0,
+          24,
+          386,
+          763
+        ],
+        [
+          0,
+          24,
+          386,
+          699
+        ],
+        [
+          0,
+          14,
+          292,
+          515
+        ]
+      ]
+    }
+  ]
+}

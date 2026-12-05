@@ -1,0 +1,1471 @@
+--------- beginning of main
+12-05 22:58:46.814   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:am start -W -a android.intent.action.VIEW -t application/pdf -d file:///data/local/tmp/multipage.pdf -n de.ii.pdfsigner/.MainActivity'
+--------- beginning of system
+12-05 22:58:46.822   685  3044 W ActivityTaskManager: callingPackage for (uid=2000, pid=3935) has no WPC
+12-05 22:58:46.823   685  3044 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10163, packageName = null, attributionTag = null, token = android.os.Binder@902fb8b, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-05 22:58:46.824   685  3044 V WindowManager: Aborting Transition: 51
+12-05 22:58:46.824  3360  3369 D KeyguardService: setOccluded(false)
+12-05 22:58:46.824  3360  3369 D KeyguardViewMediator: setOccluded(false)
+12-05 22:58:46.824  3360  3360 D KeyguardViewMediator: handleSetOccluded(false)
+12-05 22:58:46.824  3360  3360 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-05 22:58:46.825   685  3044 V ActivityTaskManager: TaskLaunchParamsModifier: phase=3 task=Task{a37f36d #55 type=standard A=10163:de.ii.pdfsigner} activity=ActivityRecord{181382051 u0 de.ii.pdfsigner/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@128399963 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@128399963 skip-bounds-fullscreen
+12-05 22:58:46.825   685  3044 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///... typ=application/pdf flg=0x10000000 xflg=0x4 cmp=de.ii.pdfsigner/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=3
+12-05 22:58:46.825  3360  3375 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{de.ii.pdfsigner/de.ii.pdfsigner.MainActivity}, wasVisible=true, displayId=0, pipDisplayLayoutState#displayId=0
+12-05 22:58:46.829  3874  3891 D pdf_document_jni: Creating FPDF_DOCUMENT from fd: 5
+12-05 22:58:46.831  3874  3891 D pdf_document_jni: Deleting Document: 0x79130c035a10
+12-05 22:58:46.832  3874  3891 D pdf_document_jni: Destroyed Document: 0x79130c035a10
+12-05 22:58:46.834  3874  3891 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 22:58:46.834  3874  3891 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 22:58:46.834  3874  3891 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 22:58:46.834  3874  3891 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 22:58:46.840  3874  3874 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@e1048dc
+12-05 22:58:46.840   685  2564 D CoreBackPreview: Window{deb0c75 u0 de.ii.pdfsigner/de.ii.pdfsigner.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@36f8a59, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-05 22:58:46.853  3874  3938 I FR15TileRender: tile=0:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=6 queueDepth=14
+12-05 22:58:46.856  3874  3938 I FR15TileRender: tile=0:0:1 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=13
+12-05 22:58:46.859  3874  3938 I FR15TileRender: tile=0:0:2 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=12
+12-05 22:58:46.859  3874  3938 I FR15TileRender: tile=0:0:3 zoom=4.0 px=1024x296 outcome=ok ms=0 queueDepth=11
+12-05 22:58:46.862  3874  3874 D DocumentSurface: surface_theme_resolved night=false inset=false window=#fffef7ff placeholder=#ffffffff paper=#ffffffff tilePending=#ffe8e8e8 placeholderTile=#ffe8e8e8 outline=#ffcac4d0 shadow=#2e000000 attached=true
+12-05 22:58:46.863  3874  3938 I FR15TileRender: tile=0:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=10
+12-05 22:58:46.866  3874  3874 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@4ec5ae4
+12-05 22:58:46.866  3874  3938 I FR15TileRender: tile=0:1:1 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=9
+12-05 22:58:46.867   685  2564 D CoreBackPreview: Window{deb0c75 u0 de.ii.pdfsigner/de.ii.pdfsigner.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c7b361e, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-05 22:58:46.869  3874  3938 I FR15TileRender: tile=0:1:2 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=8
+12-05 22:58:46.870  3874  3938 I FR15TileRender: tile=0:1:3 zoom=4.0 px=1024x296 outcome=ok ms=0 queueDepth=7
+12-05 22:58:46.871  3874  3938 I FR15TileRender: tile=0:2:0 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=6
+12-05 22:58:46.873  3874  3938 I FR15TileRender: tile=0:2:1 zoom=4.0 px=333x1024 outcome=ok ms=0 queueDepth=5
+12-05 22:58:46.874  3874  3938 I FR15TileRender: tile=0:2:2 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=4
+12-05 22:58:46.874  3874  3938 I FR15TileRender: tile=0:2:3 zoom=4.0 px=333x296 outcome=ok ms=0 queueDepth=3
+12-05 22:58:46.878  3874  3938 I FR15TileRender: tile=1:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=2
+12-05 22:58:46.882  3874  3938 I FR15TileRender: tile=1:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=1
+12-05 22:58:46.883  3874  3938 I FR15TileRender: tile=1:2:0 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=0
+12-05 22:58:46.922  3874  3874 I FR15TileAudit: gen=5 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=41829408
+12-05 22:58:48.038   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:58:48.047   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:uiautomator dump /data/local/tmp/multipage_p1.xml'
+--------- beginning of kernel
+12-05 22:58:48.181     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3940 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:58:48.082  3944  3944 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 22:58:48.084  3944  3944 I AndroidRuntime: Using default boot image
+12-05 22:58:48.084  3944  3944 I AndroidRuntime: Leaving lock profiling enabled
+12-05 22:58:48.085  3944  3944 I app_process: Core platform API enforcement enabled from the hiddenapi_platform_enforcement flag and the device API level
+12-05 22:58:48.085  3944  3944 I app_process: Using generational CollectorTypeCMC GC.
+12-05 22:58:48.107  3944  3944 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-05 22:58:48.111  3944  3944 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 22:58:48.112  3944  3944 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
+12-05 22:58:48.112  3944  3944 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
+12-05 22:58:48.112  3944  3944 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 22:58:48.112  3944  3944 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 22:58:48.113  3944  3944 I app_process: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+12-05 22:58:48.113  3944  3944 W app_process: Unexpected CPU variant for x86: x86_64.
+12-05 22:58:48.113  3944  3944 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-05 22:58:48.113  3944  3944 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]} | PCL[])
+12-05 22:58:48.114  3944  3944 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*805256125]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]}#PCL[/system/framework/android.test.base.jar*736588042]} | PCL[/system/framework/android.test.runner.jar*805256125])
+12-05 22:58:48.122  3944  3944 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-05 22:58:48.122  3944  3944 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-05 22:58:48.123  3944  3944 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-05 22:58:48.123  3944  3944 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-05 22:58:48.123  3944  3944 I AconfigPackage: com.android.permissioncontroller.flags is mapped to com.android.permission
+12-05 22:58:48.123  3944  3944 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.uprobestats.flags is mapped to com.android.uprobestats
+12-05 22:58:48.124  3944  3944 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.crashrecovery.flags is mapped to com.android.crashrecovery
+12-05 22:58:48.124  3944  3944 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.art.rw.flags is mapped to com.android.art
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-05 22:58:48.124  3944  3944 I AconfigPackage: android.telecom.flags is mapped to com.android.telephonycore
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.internal.telecom.flags is mapped to com.android.telephonycore
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.telephony.flags is mapped to com.android.telephonycore
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.media.metrics.flags is mapped to com.android.media
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-05 22:58:48.124  3944  3944 I AconfigPackage: com.android.org.conscrypt.net.flags is mapped to com.android.conscrypt
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.nfc.module.nonexported.flags is mapped to com.android.nfcservices
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.adbd.flags is mapped to com.android.adbd
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.bluetooth.beta.flags is mapped to com.android.bt
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-05 22:58:48.125  3944  3944 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-05 22:58:48.125  3944  3944 I AconfigPackage: android.os.profiling.anomaly.flags is mapped to com.android.profiling
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-05 22:58:48.125  3944  3944 I AconfigPackage: com.android.webapp.flags is mapped to com.android.webapp
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.rkpd.flags is mapped to com.android.rkpd
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.cellbroadcastreceiver.flags is mapped to com.android.cellbroadcast
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-05 22:58:48.126  3944  3944 I AconfigPackage: android.app.sdksandbox.flags is mapped to com.android.adservices
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.npumanager is mapped to com.android.npumanager
+12-05 22:58:48.126  3944  3944 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-05 22:58:48.126  3944  3944 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.tethering.flags is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.tethering.beta.test is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-05 22:58:48.126  3944  3944 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-05 22:58:48.126  3944  3944 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-05 22:58:48.127  3944  3944 D UiAutomationConnection: Created on user UserHandle{0}
+12-05 22:58:48.127  3944  3944 I UiAutomation: Initialized for user 0 on display 0
+12-05 22:58:48.127  3944  3944 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-05 22:58:48.128   685  2564 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-05 22:58:48.128   685  2564 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-05 22:58:48.128   685  2564 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 22:58:48.128   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 22:58:48.128   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 22:58:48.128   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 22:58:48.128   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 22:58:48.128   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 22:58:48.128   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 22:58:48.128   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 22:58:48.128   685  2564 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.129   685   685 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-05 22:58:48.129  3944  3956 V UiAutomation: Init UiAutomation@1898c37[id=2, displayId=0, flags=0]
+12-05 22:58:48.130   685  2890 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 22:58:48.130   685  2890 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 22:58:48.130   685  2890 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 22:58:48.130   685  2890 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 22:58:48.130   685  2890 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 22:58:48.130   685  2890 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 22:58:48.130   685  2890 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 22:58:48.130   685  2890 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 22:58:48.130   685  2890 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 22:58:48.131   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.131   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.131   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.131   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.131   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.131   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:48.131   685  2564 D AccessibilityManagerService: .getAccessibilityShortcutTargets {shortcutType=0, userId=0}
+12-05 22:58:49.150  3944  3944 W AccessibilityNodeInfoDumper: Fetch time: 16ms
+12-05 22:58:49.150   685  2565 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 22:58:49.150   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 22:58:49.150   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 22:58:49.150   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 22:58:49.150   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 22:58:49.150   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 22:58:49.150   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 22:58:49.150   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 22:58:49.150   685  2565 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 22:58:49.150   685  2565 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-05 22:58:49.150   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.150   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.150   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.151   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.151   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.151   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.151   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.151   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.151   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:58:49.151   685   685 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-05 22:58:49.151  3944  3944 D AndroidRuntime: Shutting down VM
+12-05 22:58:49.151  3944  3957 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 22:58:49.151  3944  3953 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 22:58:49.151  3944  3954 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 22:58:49.426     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-05 22:58:49.480  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 22:58:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:58:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:49.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:58:49.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:58:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:58:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:58:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:58:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:49.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:58:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:58:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:49.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:58:49.481  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:58:49.481  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:58:49.481  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:49.481  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:49.481  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:58:49.481  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:58:49.481  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:49.481  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:49.481  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:58:49.961   487   487 I adbd    : adbd service requested 'sync:'
+12-05 22:58:54.655   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input tap 264 2172'
+12-05 22:58:54.751  3874  3938 I FR15TileRender: tile=1:0:1 zoom=4.0 px=1024x1024 outcome=ok ms=4 queueDepth=5
+12-05 22:58:54.754  3874  3938 I FR15TileRender: tile=1:0:2 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=4
+12-05 22:58:54.757  3874  3938 I FR15TileRender: tile=1:1:1 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=3
+12-05 22:58:54.760  3874  3938 I FR15TileRender: tile=1:1:2 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=2
+12-05 22:58:54.762  3874  3938 I FR15TileRender: tile=1:2:1 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=1
+12-05 22:58:54.763  3874  3938 I FR15TileRender: tile=1:2:2 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=0
+12-05 22:58:54.785  3874  3938 I FR15TileRender: tile=1:0:3 zoom=4.0 px=1024x296 outcome=ok ms=1 queueDepth=2
+12-05 22:58:54.787  3874  3938 I FR15TileRender: tile=1:1:3 zoom=4.0 px=1024x296 outcome=ok ms=1 queueDepth=1
+12-05 22:58:54.787  3874  3938 I FR15TileRender: tile=1:2:3 zoom=4.0 px=333x296 outcome=ok ms=0 queueDepth=0
+12-05 22:58:54.835  3874  3938 I FR15TileRender: tile=2:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=5 queueDepth=2
+12-05 22:58:54.841  3874  3938 I FR15TileRender: tile=2:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=5 queueDepth=1
+12-05 22:58:54.842  3874  3938 I FR15TileRender: tile=2:2:0 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=0
+12-05 22:58:54.946  3874  3874 I FR15TileAudit: gen=16 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 22:58:55.673   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:58:55.817     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3964 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:58:56.683   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:58:56.826     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3967 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:58:57.692   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:58:57.836     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3970 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:58:58.702   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:58:58.845     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3973 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:58:59.480  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 22:58:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:58:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:59.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:58:59.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:58:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:58:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:58:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:58:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:59.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:58:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:58:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:59.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:58:59.481  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:58:59.481  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:58:59.481  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:59.481  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:59.481  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:58:59.481  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:58:59.481  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:58:59.481  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:58:59.481  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:58:59.711   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:58:59.855     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3976 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:00.720   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:00.864     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3979 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:01.729   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:01.873     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3982 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:02.739   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:02.883     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3985 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:03.750   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:03.893     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3988 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:04.759   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:04.903     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3991 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:05.769   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:05.913     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3994 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:06.779   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:06.922     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3997 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:07.788   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:07.934     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4000 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:08.800   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:08.944     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4003 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:09.480  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 22:59:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:09.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:09.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:09.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:09.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:09.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:09.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:09.809   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:09.953     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4006 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:10.819   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:10.963     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4009 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:11.829   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:11.972     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4012 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:12.838   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:12.983     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4015 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:13.848   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:13.992     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4018 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:14.857   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:15.001     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4021 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:15.867   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:16.011     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4024 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:16.876   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:17.020     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4027 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:17.886   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:18.030     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4030 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:18.896   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:19.040     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4033 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:19.480  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 22:59:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:19.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:19.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:19.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:19.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:19.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:19.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:19.906   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:20.050     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4036 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:20.919   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:21.063     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4039 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:21.928   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:22.072     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4042 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:22.938   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:23.081     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4045 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:23.947   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:24.090     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4048 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:24.956   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 22:59:25.099     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4051 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:24.965   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:uiautomator dump /data/local/tmp/multipage_p2.xml'
+12-05 22:59:25.002  4054  4054 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 22:59:25.004  4054  4054 I AndroidRuntime: Using default boot image
+12-05 22:59:25.004  4054  4054 I AndroidRuntime: Leaving lock profiling enabled
+12-05 22:59:25.005  4054  4054 I app_process: Core platform API enforcement enabled from the hiddenapi_platform_enforcement flag and the device API level
+12-05 22:59:25.005  4054  4054 I app_process: Using generational CollectorTypeCMC GC.
+12-05 22:59:25.027  4054  4054 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-05 22:59:25.031  4054  4054 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 22:59:25.031  4054  4054 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
+12-05 22:59:25.031  4054  4054 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
+12-05 22:59:25.032  4054  4054 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 22:59:25.032  4054  4054 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 22:59:25.032  4054  4054 I app_process: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+12-05 22:59:25.033  4054  4054 W app_process: Unexpected CPU variant for x86: x86_64.
+12-05 22:59:25.033  4054  4054 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-05 22:59:25.033  4054  4054 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]} | PCL[])
+12-05 22:59:25.034  4054  4054 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*805256125]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]}#PCL[/system/framework/android.test.base.jar*736588042]} | PCL[/system/framework/android.test.runner.jar*805256125])
+12-05 22:59:25.042  4054  4054 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-05 22:59:25.042  4054  4054 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-05 22:59:25.043  4054  4054 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-05 22:59:25.043  4054  4054 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-05 22:59:25.043  4054  4054 I AconfigPackage: com.android.permissioncontroller.flags is mapped to com.android.permission
+12-05 22:59:25.043  4054  4054 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-05 22:59:25.043  4054  4054 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-05 22:59:25.043  4054  4054 I AconfigPackage: com.android.uprobestats.flags is mapped to com.android.uprobestats
+12-05 22:59:25.043  4054  4054 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.crashrecovery.flags is mapped to com.android.crashrecovery
+12-05 22:59:25.044  4054  4054 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.art.rw.flags is mapped to com.android.art
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-05 22:59:25.044  4054  4054 I AconfigPackage: android.telecom.flags is mapped to com.android.telephonycore
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.internal.telecom.flags is mapped to com.android.telephonycore
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.telephony.flags is mapped to com.android.telephonycore
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.media.metrics.flags is mapped to com.android.media
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.org.conscrypt.net.flags is mapped to com.android.conscrypt
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-05 22:59:25.044  4054  4054 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.nfc.module.nonexported.flags is mapped to com.android.nfcservices
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.adbd.flags is mapped to com.android.adbd
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.bluetooth.beta.flags is mapped to com.android.bt
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-05 22:59:25.045  4054  4054 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-05 22:59:25.045  4054  4054 I AconfigPackage: android.os.profiling.anomaly.flags is mapped to com.android.profiling
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.webapp.flags is mapped to com.android.webapp
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.rkpd.flags is mapped to com.android.rkpd
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.cellbroadcastreceiver.flags is mapped to com.android.cellbroadcast
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-05 22:59:25.045  4054  4054 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-05 22:59:25.045  4054  4054 I AconfigPackage: android.app.sdksandbox.flags is mapped to com.android.adservices
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.npumanager is mapped to com.android.npumanager
+12-05 22:59:25.046  4054  4054 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-05 22:59:25.046  4054  4054 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.tethering.flags is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.tethering.beta.test is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-05 22:59:25.046  4054  4054 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-05 22:59:25.046  4054  4054 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-05 22:59:25.047  4054  4054 D UiAutomationConnection: Created on user UserHandle{0}
+12-05 22:59:25.047  4054  4054 I UiAutomation: Initialized for user 0 on display 0
+12-05 22:59:25.047  4054  4054 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-05 22:59:25.047   685  2564 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-05 22:59:25.047   685  2564 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-05 22:59:25.047   685  2564 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 22:59:25.048   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 22:59:25.048   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 22:59:25.048   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 22:59:25.048   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 22:59:25.048   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 22:59:25.048   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 22:59:25.048   685  2564 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 22:59:25.048   685  2564 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 22:59:25.048   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.048   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.048   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.048   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.048   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.048   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.049   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.049   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.049   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.049   685   685 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-05 22:59:25.049  4054  4066 V UiAutomation: Init UiAutomation@5484b04[id=3, displayId=0, flags=0]
+12-05 22:59:25.049   685  3342 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 22:59:25.049   685  3342 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 22:59:25.049   685  3342 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 22:59:25.049   685  3342 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 22:59:25.049   685  3342 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 22:59:25.049   685  3342 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 22:59:25.049   685  3342 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 22:59:25.049   685  3342 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 22:59:25.049   685  3342 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 22:59:25.050   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.050   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.050   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.050   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.050   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.050   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:25.050   685  1297 D AccessibilityManagerService: .getAccessibilityShortcutTargets {shortcutType=0, userId=0}
+12-05 22:59:26.069  4054  4054 W AccessibilityNodeInfoDumper: Fetch time: 16ms
+12-05 22:59:26.070   685  2565 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 22:59:26.070   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 22:59:26.070   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 22:59:26.070   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 22:59:26.070   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 22:59:26.070   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 22:59:26.070   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 22:59:26.070   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 22:59:26.070   685  2565 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 22:59:26.070   685  2565 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070  4054  4054 D AndroidRuntime: Shutting down VM
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070  4054  4063 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 22:59:26.070   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 22:59:26.070  4054  4067 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 22:59:26.070  4054  4064 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 22:59:26.071   685   685 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-05 22:59:26.880   487   487 I adbd    : adbd service requested 'sync:'
+12-05 22:59:27.322   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' 'FR15TileRender:V' '*:S''
+12-05 22:59:27.330   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime''
+12-05 22:59:27.466     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4069 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:27.473     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4072 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 22:59:29.480  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 22:59:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:29.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:29.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:29.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:29.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:29.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:29.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:39.480  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 22:59:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:39.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:39.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:39.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:39.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:39.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:39.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:39.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:39.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:39.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:39.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:39.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:39.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:39.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:39.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:39.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:39.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:39.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:39.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:42.930   685   733 I WifiService: isFeatureSupported uid=1000 returns [WIFI_FEATURE_INFRA, WIFI_FEATURE_P2P, WIFI_FEATURE_MOBILE_HOTSPOT, WIFI_FEATURE_WPA3_SAE, WIFI_FEATURE_WPA3_SUITE_B, WIFI_FEATURE_OWE, WIFI_FEATURE_DPP, WIFI_FEATURE_AP_RAND_MAC, WIFI_FEATURE_MBO, WIFI_FEATURE_FILS_SHA256, WIFI_FEATURE_FILS_SHA384, WIFI_FEATURE_SAE_PK, WIFI_FEATURE_DPP_ENROLLEE_RESPONDER, WIFI_FEATURE_PASSPOINT_TERMS_AND_CONDITIONS, WIFI_FEATURE_WFD_R2, WIFI_FEATURE_DECORATED_IDENTITY, WIFI_FEATURE_TRUST_ON_FIRST_USE, WIFI_FEATURE_SET_TLS_MINIMUM_VERSION, WIFI_FEATURE_TLS_V1_3, WIFI_FEATURE_WEP, WIFI_FEATURE_WPA_PERSONAL]
+12-05 22:59:42.932   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/name (../../devices/platform/rtc-test.2/wakeup/wakeup26/name): Permission denied
+12-05 22:59:42.932   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/active_count (../../devices/platform/rtc-test.2/wakeup/wakeup26/active_count): Permission denied
+12-05 22:59:42.932   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/last_change_ms (../../devices/platform/rtc-test.2/wakeup/wakeup26/last_change_ms): Permission denied
+12-05 22:59:42.932   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/max_time_ms (../../devices/platform/rtc-test.2/wakeup/wakeup26/max_time_ms): Permission denied
+12-05 22:59:42.932   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/total_time_ms (../../devices/platform/rtc-test.2/wakeup/wakeup26/total_time_ms): Permission denied
+12-05 22:59:42.932   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/active_time_ms (../../devices/platform/rtc-test.2/wakeup/wakeup26/active_time_ms): Permission denied
+12-05 22:59:42.932   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/event_count (../../devices/platform/rtc-test.2/wakeup/wakeup26/event_count): Permission denied
+12-05 22:59:42.932   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/expire_count (../../devices/platform/rtc-test.2/wakeup/wakeup26/expire_count): Permission denied
+12-05 22:59:42.928   315   315 W binder:315_5: type=1400 audit(0.0:542): avc:  denied  { read } for  name="name" dev="sysfs" ino=35861 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-05 22:59:42.934   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/prevent_suspend_time_ms (../../devices/platform/rtc-test.2/wakeup/wakeup26/prevent_suspend_time_ms): Permission denied
+12-05 22:59:42.934   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup26/wakeup_count (../../devices/platform/rtc-test.2/wakeup/wakeup26/wakeup_count): Permission denied
+12-05 22:59:43.071     0     0 W audit   : audit_lost=405 audit_rate_limit=5 audit_backlog_limit=64
+12-05 22:59:43.073     0     0 E audit   : rate limit exceeded
+12-05 22:59:42.935   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/name (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/name): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/active_count (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/active_count): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/last_change_ms (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/last_change_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/max_time_ms (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/max_time_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/total_time_ms (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/total_time_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/active_time_ms (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/active_time_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/event_count (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/event_count): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/expire_count (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/expire_count): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/prevent_suspend_time_ms (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/prevent_suspend_time_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup19/wakeup_count (../../devices/pnp0/00:00/rtc/rtc0/alarmtimer.0.auto/wakeup/wakeup19/wakeup_count): Permission denied
+12-05 22:59:42.928   315   315 W binder:315_5: type=1400 audit(0.0:543): avc:  denied  { read } for  name="active_count" dev="sysfs" ino=35862 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/name (../../devices/platform/rtc-test.1/wakeup/wakeup25/name): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/active_count (../../devices/platform/rtc-test.1/wakeup/wakeup25/active_count): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/last_change_ms (../../devices/platform/rtc-test.1/wakeup/wakeup25/last_change_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/max_time_ms (../../devices/platform/rtc-test.1/wakeup/wakeup25/max_time_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/total_time_ms (../../devices/platform/rtc-test.1/wakeup/wakeup25/total_time_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/active_time_ms (../../devices/platform/rtc-test.1/wakeup/wakeup25/active_time_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/event_count (../../devices/platform/rtc-test.1/wakeup/wakeup25/event_count): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/expire_count (../../devices/platform/rtc-test.1/wakeup/wakeup25/expire_count): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/prevent_suspend_time_ms (../../devices/platform/rtc-test.1/wakeup/wakeup25/prevent_suspend_time_ms): Permission denied
+12-05 22:59:42.936   315  1150 E android.system.suspend-service: Error opening kernel wakelock stats for: wakeup25/wakeup_count (../../devices/platform/rtc-test.1/wakeup/wakeup25/wakeup_count): Permission denied
+12-05 22:59:42.928   315   315 W binder:315_5: type=1400 audit(0.0:544): avc:  denied  { read } for  name="last_change_ms" dev="sysfs" ino=35869 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-05 22:59:42.938   685  2548 I BluetoothPowerStatsCollector: BluetoothActivityEnergyInfo not supported.
+12-05 22:59:42.928   315   315 W binder:315_5: type=1400 audit(0.0:545): avc:  denied  { read } for  name="max_time_ms" dev="sysfs" ino=35868 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-05 22:59:42.928   315   315 W binder:315_5: type=1400 audit(0.0:546): avc:  denied  { read } for  name="total_time_ms" dev="sysfs" ino=35867 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-05 22:59:42.928   315   315 W binder:315_5: type=1400 audit(0.0:547): avc:  denied  { read } for  name="active_time_ms" dev="sysfs" ino=35866 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-05 22:59:42.928   315   315 W binder:315_5: type=1400 audit(0.0:548): avc:  denied  { read } for  name="event_count" dev="sysfs" ino=35863 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-05 22:59:42.928   315   315 W binder:315_5: type=1400 audit(0.0:549): avc:  denied  { read } for  name="expire_count" dev="sysfs" ino=35865 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-05 22:59:49.426     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-05 22:59:49.480  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 22:59:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:49.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:49.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:49.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:49.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:49.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:49.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:49.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:49.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:49.481  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:49.481  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:49.481  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:49.481  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:59.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 22:59:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:59.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:59.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:59.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 22:59:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:59.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 22:59:59.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 22:59:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 22:59:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 22:59:59.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 22:59:59.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 22:59:59.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 22:59:59.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:00.001   685   723 D ActivityManager: sync unfroze 1090 com.android.settings for 3
+12-05 23:00:00.002   685   723 D ActivityManager: sync unfroze 1496 com.android.keychain for 10
+12-05 23:00:00.007   685   723 D ActivityManager: sync unfroze 1937 com.android.dynsystem:dynsystem for 10
+12-05 23:00:00.007   685   723 D ActivityManager: sync unfroze 1924 com.android.dynsystem for 10
+12-05 23:00:00.007   685   723 D ActivityManager: sync unfroze 1750 com.android.localtransport for 10
+12-05 23:00:02.710   685   855 V WifiConnectivityManager: schedulePeriodicScanTimer intervalMs 160000
+12-05 23:00:02.710   685   859 I WifiScanningService: Registering listener= com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@52d2939 uid=1000 packageName=null workSource=WorkSource{1000}
+12-05 23:00:02.710   685   859 I WifiScanningService: start scan: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@52d2939] package null AttributionTag null
+12-05 23:00:02.711   685   859 I WifiScanningService: addSingleScanRequest: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@52d2939],WorkSource{1010}, ScanSettings {  type:HIGH ACCURACY band:24Ghz & 5Ghz (DFS incl) & 6Ghz ignoreLocationSettings:false period:0 reportEvents:3 numBssidsPerScan:0 maxScansToCache:0 rnrSetting:1 6GhzPscOnlyEnabled:true channels:[  ]  } 
+12-05 23:00:02.711   685   859 D WifiScanningService: replySucceeded onSuccess
+12-05 23:00:02.711   685   859 E Nl80211Native: getChannelsMhzForBand: Wiphy index not recorded for band 8
+12-05 23:00:02.711   685   859 E Nl80211Native: getChannelsMhzForBand: Wiphy index not recorded for band 16
+12-05 23:00:02.711   685   859 D Nl80211Native: Ignoring unsupported scan type 2
+12-05 23:00:02.711   685   859 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{352}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{247}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }, StructNlAttr{ nla_len{308}, nla_type{-32724}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-05 23:00:02.711   685   859 I Nl80211Proxy: Received NLMSG_ERROR with error 0 for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{352}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{247}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }, StructNlAttr{ nla_len{308}, nla_type{-32724}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-05 23:00:02.711   937   937 D wpa_supplicant: nl80211: Drv Event 33 (NL80211_CMD_TRIGGER_SCAN) received for wlan0
+12-05 23:00:02.711   937   937 D wpa_supplicant: wlan0: nl80211: Scan trigger
+12-05 23:00:02.711   937   937 D wpa_supplicant: wlan0: Event SCAN_STARTED (47) received
+12-05 23:00:02.711   937   937 D wpa_supplicant: wlan0: External program started a scan
+12-05 23:00:06.306  1090  1127 D BatteryUsageDataLoader: loadUsageDataSafely() in the AsyncTask
+12-05 23:00:06.437  1090  1090 D PeriodicJobReceiver: refresh periodic job from action=com.android.settings.battery.action.PERIODIC_JOB_UPDATE
+12-05 23:00:06.438  1090  1090 I Choreographer: Skipped 385 frames!  The application may be doing too much work on its main thread.
+12-05 23:00:06.451   937   937 D wpa_supplicant: nl80211: Drv Event 34 (NL80211_CMD_NEW_SCAN_RESULTS) received for wlan0
+12-05 23:00:06.451   937   937 D wpa_supplicant: wlan0: nl80211: New scan results available
+12-05 23:00:06.451   937   937 D wpa_supplicant: nl80211: Scan probed for SSID ''
+12-05 23:00:06.451   937   937 D wpa_supplicant: nl80211: Scan included frequencies: 2412 2417 2422 2427 2432 2437 2442 2447 2452 2457 2462 2467 2472 2484 5180 5200 5220 5240 5260 5280 5300 5320 5500 5520 5540 5560 5580 5600 5620 5640 5660 5680 5700 5745 5765 5785 5805 5825
+12-05 23:00:06.451   937   937 D wpa_supplicant: wlan0: Event SCAN_RESULTS (3) received
+12-05 23:00:06.451   937   937 D wpa_supplicant: nl80211: Received scan results (1 BSSes)
+12-05 23:00:06.451   685   855 D Nl80211Native: Received NL80211 broadcast: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{372}, nlmsg_type{30()}, nlmsg_flags{0()}, nlmsg_seq{0}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{34}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{1}, nla_value{00000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }, StructNlAttr{ nla_len{12}, nla_type{153}, nla_value{0100000000000000}, }, StructNlAttr{ nla_len{308}, nla_type{44}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{45}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-05 23:00:06.451   937   937 D wpa_supplicant: wlan0: BSS: Start scan result update 81
+12-05 23:00:06.451   937   937 D wpa_supplicant: BSS: last_scan_res_used=1/32
+12-05 23:00:06.451   937   937 D wpa_supplicant: wlan0: New scan results available (own=0 ext=1)
+12-05 23:00:06.451   937   937 D wpa_supplicant: wlan0: Do not use results from externally requested scan operation for network selection
+12-05 23:00:06.451   685   855 D WifiNative: Scan result ready event
+12-05 23:00:06.451   685   859 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{248}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-05 23:00:06.451   685   859 I Nl80211Proxy: Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{248}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-05 23:00:06.451   685   859 W Nl80211Utils: Malformed NEW_INTERFACE response: missing attributes
+12-05 23:00:06.451   685   859 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{249}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }]} }
+12-05 23:00:06.451   685   859 I Nl80211Proxy: Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{249}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }]} }
+12-05 23:00:06.451   685   859 D WifiNative: get 1 scan results from nl80211
+12-05 23:00:06.452   685   859 I WifiScanningService: singleScanResults: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@52d2939],results=1
+12-05 23:00:06.452   685   859 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@75c79ff],results=1
+12-05 23:00:06.452   685   855 D WifiScanRequestProxy: Scan results received
+12-05 23:00:06.452   685   859 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@208b71b],results=1
+12-05 23:00:06.452   685   855 D WifiScanRequestProxy: Received 1 scan results
+12-05 23:00:06.452   685   859 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@cc877e1],results=1
+12-05 23:00:06.452   685   859 I WifiScanningService: Unregistering listener= com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@52d2939 uid=1000 packageName=null workSource=WorkSource{1000}
+12-05 23:00:06.452   685   855 D WifiHealthMonitor:  2G scanResult count: 1, Above2g scanResult count: 0
+12-05 23:00:06.452   685   855 V WifiConfigManager: getSavedNetworkFromScanResult Found "AndroidWifi"NONE for AndroidWifi[[ESS]]
+12-05 23:00:06.452   685  2548 I WifiService: getScanResults uid=10124
+12-05 23:00:06.452   685  2890 I WifiService: getScanResults uid=10124
+12-05 23:00:06.452   685   855 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-05 23:00:06.452   685   855 V WifiConnectivityManager: Clearing blocklist for REASON_FRAMEWORK_DISCONNECT_FAST_RECONNECT
+12-05 23:00:06.452   685   855 V WifiConnectivityManager: AllSingleScanListener onResults: start network selection
+12-05 23:00:06.452   685   855 V WifiConfigManager: getSavedNetworkFromScanResult Found "AndroidWifi"NONE for AndroidWifi[[ESS]]
+12-05 23:00:06.452   685   855 V WifiConfigManager: Clear network candidate scan result for 0
+12-05 23:00:06.452   685   855 D WifiNetworkSelector: Disabled configured networks:
+12-05 23:00:06.452   685   855 D WifiNetworkSelector:   "AndroidWifi":0 reason=NETWORK_SELECTION_DISABLED_NO_INTERNET_PERMANENT, count=1; 
+12-05 23:00:06.452   685   855 D WifiNetworkSelector: 
+12-05 23:00:06.452   685   855 D WifiNetworkSelector: About to run SavedNetworkNominator :
+12-05 23:00:06.453   685   855 D WifiNetworkSelector: About to run NetworkSuggestionNominator :
+12-05 23:00:06.453   685   855 V WifiLastResortWatchdog: updateAvailableNetworks: size = 0
+12-05 23:00:06.453   685   855 V WifiLastResortWatchdog: mWatchdogFeatureEnabled: true
+12-05 23:00:06.453   685   855 V WifiLastResortWatchdog: mWatchdogAllowedToTrigger: true
+12-05 23:00:06.453   685   855 V WifiLastResortWatchdog: mRecentAvailableNetworks: 0
+12-05 23:00:06.453   685   855 V WifiLastResortWatchdog: mSsidFailureCount:
+12-05 23:00:06.453   685   855 V WifiConnectivityManager: AllSingleScanListener:  No candidates
+12-05 23:00:06.453   685   855 V WifiConfigManager: getSavedNetworkFromScanResult Found "AndroidWifi"NONE for AndroidWifi[[ESS]]
+12-05 23:00:06.739  1090  1127 D DataProcessor: getBatteryUsageStats() from BatteryStatsManager in 5/ms, maxStatsAgeMs=-1
+12-05 23:00:06.739  1090  1127 W DataProcessor: shouldShowBatteryAttributionList(): 0.1
+12-05 23:00:06.739  1090  1127 W BatteryUsageDataLoader: getBatteryEntryList() returns null or empty content
+12-05 23:00:06.739  1090  1127 D BatteryUsageDataLoader: getBatteryUsageStats() in 433/ms
+12-05 23:00:07.059  1090  1591 D PeriodicJobManager: schedule next alarm job at Dec 06, 2026, 00:00:00
+12-05 23:00:07.232   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1232 400'
+12-05 23:00:07.650  3874  3874 I FR15TileAudit: gen=21 zoom=4.0 scale=2.08 visible=12 cachedVisible=12 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:00:08.039  1090  1103 W ndroid.settings: Suspending all threads took: 54.359ms
+12-05 23:00:08.178  1090  1103 W ndroid.settings: Reducing the number of considered missed Gc histogram windows from 360 to 100
+12-05 23:00:09.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:00:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:09.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:09.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:09.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:09.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:09.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:09.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:09.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:09.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:09.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:12.948  1090  1127 D DatabaseUtils: insert() data into database with isFullChargeStart:false
+12-05 23:00:12.948  1090  1127 D DatabaseUtils: sendBatteryEntryData() size=1 in 6209/ms
+12-05 23:00:13.494  1090  1103 W ndroid.settings: Suspending all threads took: 316.215ms
+12-05 23:00:13.494  1090  1117 D SharedPreferencesImpl: Time required to fsync /data/user_de/0/com.android.settings/shared_prefs/battery_usage_historical_logs.xml: [<1: 0, <2: 1, <4: 0, <8: 0, <16: 1, <32: 1, <64: 2, <128: 5, <256: 4, <512: 0, <1024: 1, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-05 23:00:13.495  1090  1127 D BatteryUsageContentProvider: getQueryUserId from uri: content://com.android.settings.battery.usage.provider/appUsageLatestTimestamp?userid=0
+12-05 23:00:13.661  1090  1127 D BatteryUsageContentProvider: getAppUsageLatestTimestampMs() for user 0 in 166/ms
+12-05 23:00:14.474  1090  1127 D DatabaseUtils: getAppUsageStartTimestampOfUser() userId=0 latestTimestamp=Dec 05, 2026, 22:00:07 in 979/ms
+12-05 23:00:14.475  1090  1127 D DataProcessor: getAppUsageEventsForUser(): 0 from 1796508007284 to 1796511613495 in 1/ms
+12-05 23:00:14.475  1090  1127 D DataProcessor: getAppUsageEvents() for all unlocked users in 981/ms
+12-05 23:00:14.529  1090  1127 D DataProcessor: Read 15 relevant events (15 total) from UsageStatsManager for user 0
+12-05 23:00:14.529  1090  1127 W DataProcessor: Read 15 relevant events (15 total) from UsageStatsManager for all users
+12-05 23:00:14.530  1090  1127 D DataProcessor: getCurrentAppOnTopEvents() from ActivityManager in 0/ms
+12-05 23:00:14.530  1090  1127 D DataProcessor: Read 1 current on top events from ActivityManager running app processes
+12-05 23:00:14.530  1090  1127 D BatteryUsageDataLoader: loadAppUsageData() size=16 in 1036/ms
+12-05 23:00:14.791  1090  1127 D DatabaseUtils: insert() app usage events data into database
+12-05 23:00:14.791  1090  1127 D DatabaseUtils: sendAppUsageEventData() size=16 in 261/ms
+12-05 23:00:14.791  1090  1127 D BatteryUsageContentProvider: getLastFullChargeTimestampMs() in 0/ms
+12-05 23:00:14.791  1090  1127 D DatabaseUtils: getLastFullChargeTime() lastFullChargeTime=Dec 05, 2026, 12:00:06 in 0/ms
+12-05 23:00:14.791  1090  1127 D DatabaseUtils: getBatteryEvents for timestamp: 1796472006085
+12-05 23:00:14.890  1090  1127 D BatteryUsageContentProvider: getQueryBatteryEventTypes from uri: content://com.android.settings.battery.usage.provider/BatteryEvent?timestamp=1796472006085&batteryEventType=3%2C4
+12-05 23:00:14.890  1090  1127 D BatteryUsageContentProvider: getQueryTimestampMs from uri: content://com.android.settings.battery.usage.provider/BatteryEvent?timestamp=1796472006085&batteryEventType=3%2C4
+12-05 23:00:14.890  1090  1127 W BatteryUsageContentProvider: getBatteryEvents() in 0/ms
+12-05 23:00:14.891  1090  1127 D DatabaseUtils: getBatteryEvents size=10 in 100/ms
+12-05 23:00:14.891  1090  1127 D DataProcessManager: getPeriodBatteryLevelData() startTimestamp=Dec 05, 2026, 22:00:00
+12-05 23:00:14.891  1090  1127 D DataProcessManager: execute getBatteryLevelData in 100/ms, batteryLevelRecordEvents.size=10
+12-05 23:00:14.891  1090  1127 D BatteryUsageDataLoader: preprocessBatteryUsageSlots() no new battery usage data.
+12-05 23:00:14.891  1090  1127 D BatteryUsageDataLoader: loadUsageDataSafely() in 8585/ms
+12-05 23:00:19.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:00:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:19.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:19.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:19.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:19.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:19.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:19.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:19.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:19.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:19.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:20.057   685   792 D ActivityManager: freezing 1090 com.android.settings
+12-05 23:00:20.058   685   792 D ActivityManager: freezing 1496 com.android.keychain
+12-05 23:00:20.058   685   792 D ActivityManager: freezing 1937 com.android.dynsystem:dynsystem
+12-05 23:00:20.058   685   792 D ActivityManager: freezing 1924 com.android.dynsystem
+12-05 23:00:20.058   685   792 D ActivityManager: freezing 1750 com.android.localtransport
+12-05 23:00:28.028   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' '*:S''
+12-05 23:00:28.172     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4082 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 23:00:29.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:00:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:29.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:29.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:29.480  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:29.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:29.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:29.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:29.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:33.674   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1201 400'
+12-05 23:00:39.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:00:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:39.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:39.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:39.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:39.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:39.480  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:39.480  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:39.480  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:39.480  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:49.426     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-05 23:00:49.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:00:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:49.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:49.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:49.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:49.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:49.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:49.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:58.559   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1202 400'
+12-05 23:00:59.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:00:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:59.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:59.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:59.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:00:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:59.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:00:59.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:00:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:00:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:00:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:00:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:00:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:00:59.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:09.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:01:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:09.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:09.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:09.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:09.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:09.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:09.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:18.754   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1210 400'
+12-05 23:01:19.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:01:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:19.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:19.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:19.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:19.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:19.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:19.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:28.393  3360  3390 I QuickAccessWalletTile: QAW service is unavailable, recreating the wallet client.
+12-05 23:01:28.431  3360  3390 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-05 23:01:28.431  3360  3390 D ControlsListingControllerImpl: Unsubscribing callback
+12-05 23:01:29.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:01:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:29.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:29.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:39.479  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:01:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:39.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:39.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:39.495   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1233 400'
+12-05 23:01:39.914  3874  3874 I FR15TileAudit: gen=27 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:01:40.919   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1168 400'
+12-05 23:01:41.334  3874  3874 I FR15TileAudit: gen=32 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:01:49.426     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-05 23:01:49.478  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:01:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:49.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:49.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:49.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:49.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:49.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:49.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:49.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:49.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:49.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:49.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:49.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:52.047   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1167 400'
+12-05 23:01:52.464  3874  3874 I FR15TileAudit: gen=38 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:01:53.471   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1232 400'
+12-05 23:01:53.883  3874  3874 I FR15TileAudit: gen=43 zoom=4.0 scale=2.08 visible=12 cachedVisible=12 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:01:59.478  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:01:59.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:59.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:59.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:59.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:59.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:59.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:01:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:59.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:01:59.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:01:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:01:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:01:59.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:01:59.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:01:59.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:01:59.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:06.160   685   735 D AppOpHistoryHelper: MetricHandler reporting 1 records.
+12-05 23:02:09.478  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:02:09.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:09.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:09.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:09.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:09.478  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:09.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:09.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:09.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:09.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:09.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:09.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:09.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:09.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:09.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:09.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:09.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:09.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:09.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:09.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:09.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:09.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:09.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:19.478  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:02:19.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:19.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:19.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:19.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:19.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:19.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:19.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:19.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:19.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:19.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:19.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:19.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:29.478  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:02:29.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:29.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:29.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:29.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:29.478  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:29.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:29.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:29.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:29.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:29.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:29.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:29.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:29.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:39.478  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:02:39.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:39.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:39.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:39.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:39.478  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:39.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:39.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:39.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:39.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:39.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:39.479  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:39.479  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:39.479  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:39.479  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:39.479  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:42.724   685   859 I WifiScanningService: Registering listener= com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@93fbb53 uid=1000 packageName=null workSource=WorkSource{1000}
+12-05 23:02:42.725   685   855 V WifiConnectivityManager: schedulePeriodicScanTimer intervalMs 160000
+12-05 23:02:42.725   685   859 I WifiScanningService: start scan: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@93fbb53] package null AttributionTag null
+12-05 23:02:42.725   685   859 I WifiScanningService: addSingleScanRequest: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@93fbb53],WorkSource{1010}, ScanSettings {  type:HIGH ACCURACY band:24Ghz & 5Ghz (DFS incl) & 6Ghz ignoreLocationSettings:false period:0 reportEvents:3 numBssidsPerScan:0 maxScansToCache:0 rnrSetting:1 6GhzPscOnlyEnabled:true channels:[  ]  } 
+12-05 23:02:42.725   685   859 D WifiScanningService: replySucceeded onSuccess
+12-05 23:02:42.725   685   859 E Nl80211Native: getChannelsMhzForBand: Wiphy index not recorded for band 8
+12-05 23:02:42.725   685   859 E Nl80211Native: getChannelsMhzForBand: Wiphy index not recorded for band 16
+12-05 23:02:42.725   685   859 D Nl80211Native: Ignoring unsupported scan type 2
+12-05 23:02:42.725   685   859 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{352}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{250}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }, StructNlAttr{ nla_len{308}, nla_type{-32724}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-05 23:02:42.725   937   937 D wpa_supplicant: nl80211: Drv Event 33 (NL80211_CMD_TRIGGER_SCAN) received for wlan0
+12-05 23:02:42.725   685   859 I Nl80211Proxy: Received NLMSG_ERROR with error 0 for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{352}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{250}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }, StructNlAttr{ nla_len{308}, nla_type{-32724}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-05 23:02:42.725   937   937 D wpa_supplicant: wlan0: nl80211: Scan trigger
+12-05 23:02:42.725   937   937 D wpa_supplicant: wlan0: Event SCAN_STARTED (47) received
+12-05 23:02:42.725   937   937 D wpa_supplicant: wlan0: External program started a scan
+12-05 23:02:46.479   937   937 D wpa_supplicant: nl80211: Drv Event 34 (NL80211_CMD_NEW_SCAN_RESULTS) received for wlan0
+12-05 23:02:46.479   937   937 D wpa_supplicant: wlan0: nl80211: New scan results available
+12-05 23:02:46.479   937   937 D wpa_supplicant: nl80211: Scan probed for SSID ''
+12-05 23:02:46.479   937   937 D wpa_supplicant: nl80211: Scan included frequencies: 2412 2417 2422 2427 2432 2437 2442 2447 2452 2457 2462 2467 2472 2484 5180 5200 5220 5240 5260 5280 5300 5320 5500 5520 5540 5560 5580 5600 5620 5640 5660 5680 5700 5745 5765 5785 5805 5825
+12-05 23:02:46.479   937   937 D wpa_supplicant: wlan0: Event SCAN_RESULTS (3) received
+12-05 23:02:46.479   937   937 D wpa_supplicant: nl80211: Received scan results (1 BSSes)
+12-05 23:02:46.479   937   937 D wpa_supplicant: wlan0: BSS: Start scan result update 82
+12-05 23:02:46.479   937   937 D wpa_supplicant: BSS: last_scan_res_used=1/32
+12-05 23:02:46.479   937   937 D wpa_supplicant: wlan0: New scan results available (own=0 ext=1)
+12-05 23:02:46.479   937   937 D wpa_supplicant: wlan0: Do not use results from externally requested scan operation for network selection
+12-05 23:02:46.479   685   855 D Nl80211Native: Received NL80211 broadcast: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{372}, nlmsg_type{30()}, nlmsg_flags{0()}, nlmsg_seq{0}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{34}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{1}, nla_value{00000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }, StructNlAttr{ nla_len{12}, nla_type{153}, nla_value{0100000000000000}, }, StructNlAttr{ nla_len{308}, nla_type{44}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{45}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-05 23:02:46.479   685   855 D WifiNative: Scan result ready event
+12-05 23:02:46.479   685   859 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{251}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-05 23:02:46.479   685   859 I Nl80211Proxy: Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{251}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-05 23:02:46.479   685   859 W Nl80211Utils: Malformed NEW_INTERFACE response: missing attributes
+12-05 23:02:46.479   685   859 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{252}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }]} }
+12-05 23:02:46.479   685   859 I Nl80211Proxy: Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{252}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{0E000000}, }]} }
+12-05 23:02:46.480   685   859 D WifiNative: get 1 scan results from nl80211
+12-05 23:02:46.480   685   859 I WifiScanningService: singleScanResults: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@93fbb53],results=1
+12-05 23:02:46.480   685   859 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@75c79ff],results=1
+12-05 23:02:46.480   685   859 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@208b71b],results=1
+12-05 23:02:46.480   685   855 D WifiScanRequestProxy: Scan results received
+12-05 23:02:46.480   685   859 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@cc877e1],results=1
+12-05 23:02:46.480   685   855 D WifiScanRequestProxy: Received 1 scan results
+12-05 23:02:46.480   685   859 I WifiScanningService: Unregistering listener= com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@93fbb53 uid=1000 packageName=null workSource=WorkSource{1000}
+12-05 23:02:46.480   685   855 D WifiHealthMonitor:  2G scanResult count: 1, Above2g scanResult count: 0
+12-05 23:02:46.480   685   855 V WifiConfigManager: getSavedNetworkFromScanResult Found "AndroidWifi"NONE for AndroidWifi[[ESS]]
+12-05 23:02:46.480   685  1297 I WifiService: getScanResults uid=10124
+12-05 23:02:46.480   685  3206 I WifiService: getScanResults uid=10124
+12-05 23:02:46.481   685   855 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-05 23:02:46.481   685   855 V WifiConnectivityManager: Clearing blocklist for REASON_FRAMEWORK_DISCONNECT_FAST_RECONNECT
+12-05 23:02:46.481   685   855 V WifiConnectivityManager: AllSingleScanListener onResults: start network selection
+12-05 23:02:46.481   685   855 V WifiConfigManager: getSavedNetworkFromScanResult Found "AndroidWifi"NONE for AndroidWifi[[ESS]]
+12-05 23:02:46.481   685   855 V WifiConfigManager: Clear network candidate scan result for 0
+12-05 23:02:46.481   685   855 D WifiNetworkSelector: Disabled configured networks:
+12-05 23:02:46.481   685   855 D WifiNetworkSelector:   "AndroidWifi":0 reason=NETWORK_SELECTION_DISABLED_NO_INTERNET_PERMANENT, count=1; 
+12-05 23:02:46.481   685   855 D WifiNetworkSelector: 
+12-05 23:02:46.481   685   855 D WifiNetworkSelector: About to run SavedNetworkNominator :
+12-05 23:02:46.481   685   855 D WifiNetworkSelector: About to run NetworkSuggestionNominator :
+12-05 23:02:46.481   685   855 V WifiLastResortWatchdog: updateAvailableNetworks: size = 0
+12-05 23:02:46.481   685   855 V WifiLastResortWatchdog: mWatchdogFeatureEnabled: true
+12-05 23:02:46.481   685   855 V WifiLastResortWatchdog: mWatchdogAllowedToTrigger: true
+12-05 23:02:46.481   685   855 V WifiLastResortWatchdog: mRecentAvailableNetworks: 0
+12-05 23:02:46.481   685   855 V WifiLastResortWatchdog: mSsidFailureCount:
+12-05 23:02:46.481   685   855 V WifiConnectivityManager: AllSingleScanListener:  No candidates
+12-05 23:02:46.481   685   855 V WifiConfigManager: getSavedNetworkFromScanResult Found "AndroidWifi"NONE for AndroidWifi[[ESS]]
+12-05 23:02:47.326   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1233 400'
+12-05 23:02:47.552   685  3206 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=12784637 mSleepTimeMs=1260 mIdleTimeMs=420 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[30, 90, 180, 240, 270],mRxTimeMs=270}]}
+12-05 23:02:47.571   438   503 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-05 23:02:47.750  3874  3874 I FR15TileAudit: gen=49 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:02:48.755   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:input swipe 600 1200 600 1168 400'
+12-05 23:02:49.166  3874  3874 I FR15TileAudit: gen=54 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:02:49.426     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-05 23:02:49.478  1080  1254 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 23:02:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:49.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:49.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:49.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:49.478  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:49.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:49.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:49.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:49.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:49.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 23:02:49.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:49.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:49.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:49.478  1080  1254 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 23:02:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 23:02:49.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:49.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 23:02:49.478  1080  1254 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 23:02:49.478  1080  1254 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 23:02:49.478  1080  1254 V SatelliteController: satelliteConfigParser is not ready
+12-05 23:02:49.478  1080  1254 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 23:02:52.422   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color,raw:uiautomator dump /data/local/tmp/multipage_p2_fit.xml'
+12-05 23:02:52.461  4130  4130 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 23:02:52.463  4130  4130 I AndroidRuntime: Using default boot image
+12-05 23:02:52.463  4130  4130 I AndroidRuntime: Leaving lock profiling enabled
+12-05 23:02:52.464  4130  4130 I app_process: Core platform API enforcement enabled from the hiddenapi_platform_enforcement flag and the device API level
+12-05 23:02:52.464  4130  4130 I app_process: Using generational CollectorTypeCMC GC.
+12-05 23:02:52.489  4130  4130 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-05 23:02:52.494  4130  4130 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 23:02:52.494  4130  4130 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
+12-05 23:02:52.494  4130  4130 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
+12-05 23:02:52.495  4130  4130 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 23:02:52.495  4130  4130 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-05 23:02:52.496  4130  4130 I app_process: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+12-05 23:02:52.496  4130  4130 W app_process: Unexpected CPU variant for x86: x86_64.
+12-05 23:02:52.496  4130  4130 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-05 23:02:52.496  4130  4130 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]} | PCL[])
+12-05 23:02:52.497  4130  4130 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*805256125]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]}#PCL[/system/framework/android.test.base.jar*736588042]} | PCL[/system/framework/android.test.runner.jar*805256125])
+12-05 23:02:52.507  4130  4130 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-05 23:02:52.507  4130  4130 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-05 23:02:52.508  4130  4130 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-05 23:02:52.508  4130  4130 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-05 23:02:52.508  4130  4130 I AconfigPackage: com.android.permissioncontroller.flags is mapped to com.android.permission
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.uprobestats.flags is mapped to com.android.uprobestats
+12-05 23:02:52.509  4130  4130 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.crashrecovery.flags is mapped to com.android.crashrecovery
+12-05 23:02:52.509  4130  4130 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.art.rw.flags is mapped to com.android.art
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-05 23:02:52.509  4130  4130 I AconfigPackage: android.telecom.flags is mapped to com.android.telephonycore
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.internal.telecom.flags is mapped to com.android.telephonycore
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.telephony.flags is mapped to com.android.telephonycore
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.media.metrics.flags is mapped to com.android.media
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.org.conscrypt.net.flags is mapped to com.android.conscrypt
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.nfc.module.nonexported.flags is mapped to com.android.nfcservices
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.adbd.flags is mapped to com.android.adbd
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.bluetooth.beta.flags is mapped to com.android.bt
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-05 23:02:52.509  4130  4130 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-05 23:02:52.510  4130  4130 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-05 23:02:52.510  4130  4130 I AconfigPackage: android.os.profiling.anomaly.flags is mapped to com.android.profiling
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.webapp.flags is mapped to com.android.webapp
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.rkpd.flags is mapped to com.android.rkpd
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.cellbroadcastreceiver.flags is mapped to com.android.cellbroadcast
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-05 23:02:52.510  4130  4130 I AconfigPackage: android.app.sdksandbox.flags is mapped to com.android.adservices
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.npumanager is mapped to com.android.npumanager
+12-05 23:02:52.510  4130  4130 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-05 23:02:52.510  4130  4130 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.tethering.flags is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.tethering.beta.test is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-05 23:02:52.510  4130  4130 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-05 23:02:52.510  4130  4130 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-05 23:02:52.511  4130  4130 D UiAutomationConnection: Created on user UserHandle{0}
+12-05 23:02:52.511  4130  4130 I UiAutomation: Initialized for user 0 on display 0
+12-05 23:02:52.511  4130  4130 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-05 23:02:52.512   685  1297 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-05 23:02:52.512   685  1297 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-05 23:02:52.512   685  1297 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 23:02:52.512   685  1297 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 23:02:52.512   685  1297 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 23:02:52.512   685  1297 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 23:02:52.512   685  1297 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 23:02:52.512   685  1297 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 23:02:52.512   685  1297 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 23:02:52.512   685  1297 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 23:02:52.512   685  1297 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513  4130  4142 V UiAutomation: Init UiAutomation@57a5acb[id=4, displayId=0, flags=0]
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-05 23:02:52.513   685  2565 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 23:02:52.513   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 23:02:52.513   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 23:02:52.513   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 23:02:52.513   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 23:02:52.513   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 23:02:52.513   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 23:02:52.513   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 23:02:52.513   685  2565 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.513   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:52.517   685  2564 D AccessibilityManagerService: .getAccessibilityShortcutTargets {shortcutType=0, userId=0}
+12-05 23:02:53.531  4130  4130 W AccessibilityNodeInfoDumper: Fetch time: 14ms
+12-05 23:02:53.531   685  2565 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-05 23:02:53.532   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-05 23:02:53.532   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-05 23:02:53.532   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-05 23:02:53.532   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-05 23:02:53.532   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-05 23:02:53.532   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-05 23:02:53.532   685  2565 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-05 23:02:53.532   685  2565 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 23:02:53.532   685  2565 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-05 23:02:53.532   685   685 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-05 23:02:53.532  4130  4130 D AndroidRuntime: Shutting down VM
+12-05 23:02:53.532  4130  4139 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 23:02:53.532  4130  4143 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 23:02:53.532  4130  4140 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-05 23:02:54.342   487   487 I adbd    : adbd service requested 'sync:'
+12-05 23:02:54.344   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime' 'FR15TileAudit:V' 'FR15TileRender:V' '*:S''
+12-05 23:02:54.487     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4145 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 23:02:54.406   487   487 I adbd    : adbd service requested 'shell,v2,TERM=tmux-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'threadtime''

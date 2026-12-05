@@ -1,0 +1,37 @@
+--------- beginning of main
+12-05 22:58:46.853  3874  3938 I FR15TileRender: tile=0:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=6 queueDepth=14
+12-05 22:58:46.856  3874  3938 I FR15TileRender: tile=0:0:1 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=13
+12-05 22:58:46.859  3874  3938 I FR15TileRender: tile=0:0:2 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=12
+12-05 22:58:46.859  3874  3938 I FR15TileRender: tile=0:0:3 zoom=4.0 px=1024x296 outcome=ok ms=0 queueDepth=11
+12-05 22:58:46.863  3874  3938 I FR15TileRender: tile=0:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=10
+12-05 22:58:46.866  3874  3938 I FR15TileRender: tile=0:1:1 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=9
+12-05 22:58:46.869  3874  3938 I FR15TileRender: tile=0:1:2 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=8
+12-05 22:58:46.870  3874  3938 I FR15TileRender: tile=0:1:3 zoom=4.0 px=1024x296 outcome=ok ms=0 queueDepth=7
+12-05 22:58:46.871  3874  3938 I FR15TileRender: tile=0:2:0 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=6
+12-05 22:58:46.873  3874  3938 I FR15TileRender: tile=0:2:1 zoom=4.0 px=333x1024 outcome=ok ms=0 queueDepth=5
+12-05 22:58:46.874  3874  3938 I FR15TileRender: tile=0:2:2 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=4
+12-05 22:58:46.874  3874  3938 I FR15TileRender: tile=0:2:3 zoom=4.0 px=333x296 outcome=ok ms=0 queueDepth=3
+12-05 22:58:46.878  3874  3938 I FR15TileRender: tile=1:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=2
+12-05 22:58:46.882  3874  3938 I FR15TileRender: tile=1:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=1
+12-05 22:58:46.883  3874  3938 I FR15TileRender: tile=1:2:0 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=0
+12-05 22:58:46.922  3874  3874 I FR15TileAudit: gen=5 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=41829408
+12-05 22:58:54.751  3874  3938 I FR15TileRender: tile=1:0:1 zoom=4.0 px=1024x1024 outcome=ok ms=4 queueDepth=5
+12-05 22:58:54.754  3874  3938 I FR15TileRender: tile=1:0:2 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=4
+12-05 22:58:54.757  3874  3938 I FR15TileRender: tile=1:1:1 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=3
+12-05 22:58:54.760  3874  3938 I FR15TileRender: tile=1:1:2 zoom=4.0 px=1024x1024 outcome=ok ms=2 queueDepth=2
+12-05 22:58:54.762  3874  3938 I FR15TileRender: tile=1:2:1 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=1
+12-05 22:58:54.763  3874  3938 I FR15TileRender: tile=1:2:2 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=0
+12-05 22:58:54.785  3874  3938 I FR15TileRender: tile=1:0:3 zoom=4.0 px=1024x296 outcome=ok ms=1 queueDepth=2
+12-05 22:58:54.787  3874  3938 I FR15TileRender: tile=1:1:3 zoom=4.0 px=1024x296 outcome=ok ms=1 queueDepth=1
+12-05 22:58:54.787  3874  3938 I FR15TileRender: tile=1:2:3 zoom=4.0 px=333x296 outcome=ok ms=0 queueDepth=0
+12-05 22:58:54.835  3874  3938 I FR15TileRender: tile=2:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=5 queueDepth=2
+12-05 22:58:54.841  3874  3938 I FR15TileRender: tile=2:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=5 queueDepth=1
+12-05 22:58:54.842  3874  3938 I FR15TileRender: tile=2:2:0 zoom=4.0 px=333x1024 outcome=ok ms=1 queueDepth=0
+12-05 22:58:54.946  3874  3874 I FR15TileAudit: gen=16 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:00:07.650  3874  3874 I FR15TileAudit: gen=21 zoom=4.0 scale=2.08 visible=12 cachedVisible=12 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:01:39.914  3874  3874 I FR15TileAudit: gen=27 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:01:41.334  3874  3874 I FR15TileAudit: gen=32 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:01:52.464  3874  3874 I FR15TileAudit: gen=38 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:01:53.883  3874  3874 I FR15TileAudit: gen=43 zoom=4.0 scale=2.08 visible=12 cachedVisible=12 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:02:47.750  3874  3874 I FR15TileAudit: gen=49 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
+12-05 23:02:49.166  3874  3874 I FR15TileAudit: gen=54 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=73906240
