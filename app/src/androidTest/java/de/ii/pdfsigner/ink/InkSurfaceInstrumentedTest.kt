@@ -13,6 +13,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import de.ii.pdfsigner.core.InkStroke
 import de.ii.pdfsigner.inktest.InkTestActivity
 import de.ii.pdfsigner.ui.document.DocumentSurface
+import de.ii.pdfsigner.ui.document.Fr6ExpressiveCurve
 import de.ii.pdfsigner.ui.document.InkSurfaceTransform
 import de.ii.pdfsigner.ui.document.StrokeInputStats
 import org.junit.Assert.assertEquals
@@ -151,8 +152,13 @@ class InkSurfaceInstrumentedTest {
                 "velocity sensitivity violated: slow($slowMean) must beat fast($fastMean) by 50%",
                 slowMean > fastMean * 1.5f,
             )
-            val minAllowed = baseWidthPx * scale * 0.30f
-            val maxAllowed = baseWidthPx * scale * 1.65f
+            // FR-6 (client 2026-12-01) replaced the original 0.30..1.65 band with the
+            // expressive curve 0.22..1.90 (Fr6ExpressiveCurve). The old literals made
+            // this witness fail on the intentional 1.90 max (measured width 15.2 at
+            // base 8.0) even though the velocity response was correct. Derive the band
+            // from the one shared production curve so future curve changes stay in sync.
+            val minAllowed = baseWidthPx * scale * Fr6ExpressiveCurve.minWidthRatio
+            val maxAllowed = baseWidthPx * scale * Fr6ExpressiveCurve.maxWidthRatio
             for (p in stroke.points) {
                 assertTrue("width ${p.width} outside band [$minAllowed, $maxAllowed]", p.width in minAllowed..maxAllowed)
             }
