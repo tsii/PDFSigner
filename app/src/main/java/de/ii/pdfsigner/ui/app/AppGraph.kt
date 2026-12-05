@@ -33,6 +33,7 @@ import de.ii.pdfsigner.forms.PdfBoxFormEngine
 import de.ii.pdfsigner.freetext.FreeTextEngine
 import de.ii.pdfsigner.freetext.FreeTextPlacement
 import de.ii.pdfsigner.pdfbox.freeTextDefaults
+import de.ii.pdfsigner.saveshare.ShareSender
 import de.ii.pdfsigner.ui.chrome.DocumentTool
 import de.ii.pdfsigner.ui.chrome.PenColour
 import de.ii.pdfsigner.ui.chrome.FreeTextFrameMetrics
@@ -323,6 +324,12 @@ class AppGraph internal constructor(
         private set
 
     init {
+        // SF-07: AppGraph is process-scoped and constructed before MainActivity handles
+        // a hand-over or invokes restoreOnLaunch(). Clearing here therefore happens once
+        // per app/process start, including after process death when no chooser callback
+        // can arrive. The chooser callbacks keep their existing cleanup; no export-start
+        // cleanup races an active recipient.
+        ShareSender(appContext).clearStaged()
         when (val result = sessionStore.loadResult()) {
             is de.ii.pdfsigner.session.LoadResult.Loaded -> pendingRestore = result.state
             de.ii.pdfsigner.session.LoadResult.Empty -> Unit

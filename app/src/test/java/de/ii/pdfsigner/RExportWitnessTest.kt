@@ -203,6 +203,13 @@ class RExportWitnessTest {
 
     private fun stagedShareDir(): File = File(appContext.cacheDir, ShareSender.STAGE_PATH)
 
+    private fun stagedShareFiles(): List<File> =
+        if (stagedShareDir().isDirectory) {
+            stagedShareDir().walkTopDown().filter { it.isFile }.toList()
+        } else {
+            emptyList()
+        }
+
     private fun sha(bytes: ByteArray): String = SaveShareTestSupport.sha256(bytes)
 
     // -------------------------------------------------- OW-92: the Save entry end-to-end
@@ -313,11 +320,11 @@ class RExportWitnessTest {
         assertFalse("the share-out is never a SAF create-document", Intent.ACTION_CREATE_DOCUMENT == shareIntent.action)
 
         // OW-73: the staged copy is cleaned after the share resolves.
+        val staged = stagedShareFiles().single()
+        assertEquals("Shared Name.pdf", staged.name)
         graph.onShareCompleted()
-        assertFalse(
-            "staging cleaned after the share completes",
-            File(stagedShareDir(), "Shared Name.pdf").exists(),
-        )
+        assertFalse("staging cleaned after the share completes", staged.exists())
+        assertFalse("the staging root is removed", stagedShareDir().exists())
     }
 
     // -------------------------------------------------- OW-93: edited name, both modes × both destinations
@@ -342,8 +349,19 @@ class RExportWitnessTest {
             val sharePayload = exportFor(graph) { onReady -> graph.exportForShare(onReady) }
             assertEquals("share suggested name ($uiMode)", edited, sharePayload.suggestedFileName)
             val shareIntent = graph.shareIntentFor(sharePayload)!!
-            val staged = File(stagedShareDir(), edited)
-            assertTrue("staged share file must exist at ${staged.path}", staged.isFile)
+            val stagedFiles = stagedShareFiles()
+            assertEquals("exactly one staged share", 1, stagedFiles.size)
+            val staged = stagedFiles.single()
+            assertEquals(edited, staged.name)
+            assertEquals(
+                "the staged file must be in a random child below cache/share",
+                stagedShareDir().canonicalFile,
+                staged.parentFile!!.parentFile!!.canonicalFile,
+            )
+            assertFalse(
+                "the edited-name leaf must not use the old flat staging path",
+                staged.parentFile!!.canonicalFile == stagedShareDir().canonicalFile,
+            )
             assertEquals(sha(sharePayload.bytes), sha(staged.readBytes()))
             assertEquals(
                 "the share grant carries the edited name",
@@ -458,9 +476,14 @@ class RExportWitnessTest {
         val shareIntent = graph.shareIntentFor(payload)!!
         assertEquals(Intent.ACTION_SEND, shareIntent.action)
         assertEquals("application/pdf", shareIntent.type)
-        val staged = stagedShareDir().listFiles()
-        assertEquals("exactly the one staged share file", 1, staged?.size)
-        assertEquals(expected, staged!!.single().name)
+        val staged = stagedShareFiles()
+        assertEquals("exactly the one staged share file", 1, staged.size)
+        assertEquals(expected, staged.single().name)
+        assertEquals(
+            "the long-name share must also use a random staging child",
+            stagedShareDir().canonicalFile,
+            staged.single().parentFile!!.parentFile!!.canonicalFile,
+        )
         assertTrue(
             "staged name must fit NAME_MAX 255 bytes",
             staged.single().name.toByteArray(Charsets.UTF_8).size <= 255,

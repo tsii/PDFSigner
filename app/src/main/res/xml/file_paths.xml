@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   T10 (D-F5-share) — FileProvider paths for the share-out. Exactly ONE scope: the
-  staged share copies under cacheDir/share/ (ShareSender.STAGE_PATH). The app keeps
-  no other externally-shared file — SAF saves go straight to the user-chosen
-  content Uri and need no provider. Keep this file minimal: every entry here is a
-  place a share grant can read from.
+  staged share copies under cacheDir/share/ (ShareSender.STAGE_PATH), including
+  SF-07's per-share random child directories. The app keeps no other
+  externally-shared file — SAF saves go straight to the user-chosen content Uri and
+  need no provider. Keep this file minimal: every entry here is a place a share
+  grant can read from.
 -->
 <paths>
     <cache-path

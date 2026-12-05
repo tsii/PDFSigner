@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
 import java.io.File
+import java.io.IOException
+import java.util.UUID
 
 /**
  * T10 (duty D-F5-share, share half) — hands exported PDF bytes to the **system share
@@ -24,9 +26,15 @@ import java.io.File
  *  - the share intent carries `FLAG_GRANT_READ_URI_PERMISSION` so the receiving app
  *    can read the grant WITHOUT any permission of ours or of theirs.
  *
+ * **SF-07 isolation:** each share is written below its own
+ * `cache/share/<random UUID>/` child. A later share cannot enumerate or overwrite an
+ * earlier share's directory; the single FileProvider `<cache-path path="share/"/>`
+ * still covers the whole private tree without widening the provider scope.
+ *
  * **T13 wiring:** `context.startActivity(Intent.createChooser(share.shareIntent(...), title))`
  * and `share.clearStaged()` after the sheet resolves (housekeeping; staged bytes are
- * share copies, the source of truth stays the saved/exported document).
+ * share copies, the source of truth stays the saved/exported document). Cold app start
+ * performs the same cleanup before any hand-over/restore.
  *
  * **Test seam:** [contentUri] is injectable because the app-module Robolectric tier
  * runs with resources OFF (T3R evidence: the merged minSdk-37 manifest cannot be
@@ -44,25 +52,57 @@ class ShareSender(
 ) {
 
     /**
-     * Stages [bytes] under `cacheDir/<STAGE_PATH>` (the FileProvider cache-path scope)
-     * and returns the `ACTION_SEND` share intent: type `application/pdf`, the
-     * `EXTRA_STREAM` content grant, `FLAG_GRANT_READ_URI_PERMISSION`.
+     * Stages [bytes] under `cacheDir/<STAGE_PATH>/<random UUID>/` (inside the single
+     * FileProvider cache-path scope) and returns the `ACTION_SEND` share intent: type
+     * `application/pdf`, the `EXTRA_STREAM` content grant,
+     * `FLAG_GRANT_READ_URI_PERMISSION`.
      *
      * The staged file name is the export's suggested name ([ExportNaming] — sanitized,
      * mode-suffixed) when [fileName] has no `.pdf` extension, otherwise [fileName]
-     * itself (already a full suggested name from the payload).
+     * itself (already a full suggested name from the payload). The random child is
+     * created atomically; an existing child or any canonical path escape fails closed
+     * rather than overwriting another share.
      */
     fun shareIntent(fileName: String, bytes: ByteArray): Intent {
-        val stageDir = File(context.cacheDir, STAGE_PATH).apply { mkdirs() }
-        val staged = File(stageDir, stageName(fileName)).apply { writeBytes(bytes) }
-        return Intent(Intent.ACTION_SEND).apply {
-            type = ExportNaming.PDF_MIME
-            putExtra(Intent.EXTRA_STREAM, contentUri(staged))
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        val stageRoot = File(context.cacheDir, STAGE_PATH)
+        if (!stageRoot.isDirectory && !stageRoot.mkdirs() && !stageRoot.isDirectory) {
+            throw IOException("Cannot create private share staging root")
+        }
+        val canonicalRoot = stageRoot.canonicalFile
+        val shareDir = File(canonicalRoot, UUID.randomUUID().toString())
+        if (!shareDir.mkdir()) {
+            throw IOException("Cannot create isolated share staging directory")
+        }
+
+        try {
+            val canonicalShareDir = shareDir.canonicalFile
+            val staged = File(shareDir, stageName(fileName))
+            val canonicalStaged = staged.canonicalFile
+            val rootPrefix = canonicalRoot.path + File.separator
+            if (!canonicalStaged.path.startsWith(rootPrefix) ||
+                canonicalStaged.parentFile != canonicalShareDir
+            ) {
+                throw IOException("Staged share path escapes its isolated directory")
+            }
+
+            staged.writeBytes(bytes)
+            return Intent(Intent.ACTION_SEND).apply {
+                type = ExportNaming.PDF_MIME
+                putExtra(Intent.EXTRA_STREAM, contentUri(staged))
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        } catch (e: Exception) {
+            // No URI is returned on failure; do not leave an unreachable private copy.
+            shareDir.deleteRecursively()
+            throw e
         }
     }
 
-    /** Deletes every staged share file (T13 calls after the share sheet resolves). */
+    /**
+     * Deletes every staged share file. T13 calls this after the share sheet resolves
+     * (completed or cancelled); process-scoped app start calls it to remove trees left
+     * by process death, when no chooser callback can arrive.
+     */
     fun clearStaged() {
         File(context.cacheDir, STAGE_PATH).deleteRecursively()
     }
