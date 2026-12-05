@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PDF Signer — non-Compose behaviour switches resolved from the theme (C1 OWED-DARK-PAGE). -->
+<resources>
+    <!-- Light keeps the FR-16 centred 1 dp hairline outline (AC-7: zero visual change);
+         night draws the full 1 dp ring INSIDE the page rect on all four edges (AC-5). -->
+    <bool name="page_outline_inset">false</bool>
+
+    <!-- Light keeps the bare placeholder sheet (AC-7); night draws the masters' skeleton
+         bars on a page rect before its first tile (AC-2). -->
+    <bool name="page_placeholder_skeleton_bars">false</bool>
+</resources>

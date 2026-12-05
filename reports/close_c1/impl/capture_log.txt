@@ -1,0 +1,65 @@
+19:41:54 === BASELINE (main 6a5b728 debug APK sha256 1a109ba7…) light captures ===
+19:41:54 UIMODE night no
+19:41:56 COLD start file:///data/local/tmp/multipage.pdf
+19:41:58 SETTLED 12-05 19:41:56.966  2307  2307 I FR15TileAudit: gen=2 zoom=4.0 scale=2.08 visible=15 cachedVisible=15 pending=0 healRounds=0 cacheBytes=41829408
+19:42:09 SHOT before_e1_light_cold_p1
+    lastUpdateTime=2026-12-05 19:41:24
+20:46:37Z UIMODE night yes
+20:46:39Z COLD start file:///data/local/tmp/multipage.pdf (night=Night mode: yes)
+20:46:42Z STABLE after 1 polls
+20:46:47Z SHOT 01_night_cold_loaded_p1  sha256=ec5796a19e14e36a…
+20:47:50Z UIMODE night yes
+20:47:51Z COLD start file:///data/local/tmp/multipage.pdf (night=Night mode: yes)
+20:47:56Z STABLE after 1 polls
+20:47:58Z SHOT 01_night_cold_loaded_p1 (1236, 2748) sha256=a8387b5922dadb2c…
+20:48:36Z DRAG dy=800px (boundary below the viewport centre)
+20:48:39Z STABLE after 1 polls
+20:48:42Z SHOT 03_night_page_boundary_gap_peep (1236, 2748) sha256=b72b8c2861483ee4…
+20:49:57Z COLD start c1_heavy.pdf (night=Night mode: yes) frame sequence, console grabs
+20:49:59Z FRAME f01 t=0.74s centre(618,600)/(618,300)/(100,1000)/(618,250)=#141218 #141218 #141218 #141218
+20:50:00Z FRAME f02 t=2.7s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:01Z FRAME f03 t=3.46s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:01Z FRAME f04 t=4.17s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:02Z FRAME f05 t=4.91s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:03Z FRAME f06 t=5.64s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:04Z FRAME f07 t=6.37s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:04Z FRAME f08 t=7.09s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:05Z FRAME f09 t=7.82s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:06Z FRAME f10 t=8.55s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:07Z FRAME f11 t=9.27s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:07Z FRAME f12 t=9.99s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:08Z FRAME f13 t=10.71s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:09Z FRAME f14 t=11.43s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:09Z FRAME f15 t=12.15s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:10Z FRAME f16 t=12.87s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:11Z FRAME f17 t=13.59s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:12Z FRAME f18 t=14.31s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:12Z FRAME f19 t=15.03s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:13Z FRAME f20 t=15.75s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:14Z FRAME f21 t=16.46s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:14Z FRAME f22 t=17.18s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:15Z FRAME f23 t=17.89s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:16Z FRAME f24 t=18.61s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:17Z FRAME f25 t=19.33s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:17Z FRAME f26 t=20.05s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:18Z FRAME f27 t=20.76s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:19Z FRAME f28 t=21.49s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:19Z FRAME f29 t=22.21s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:50:20Z FRAME f30 t=22.92s centre(618,600)/(618,300)/(100,1000)/(618,250)=#FFFFFF #FFFFFF #FFFFFF #141218
+20:51:42Z UIMODE night yes
+20:51:46Z REC start 60fps (host console) then COLD start multipage.pdf night
+20:51:46Z am start -W returned (20:51:46.886)
+21:17:14Z AC-7/AC-8 capture sequence START: multipage.pdf, fit-width 100%, live toggles only after the initial light cold load
+21:17:14Z UIMODE night no
+21:17:16Z COLD start file:///data/local/tmp/multipage.pdf (night=Night mode: no)
+21:17:20Z STABLE after 1 polls
+21:17:23Z SHOT light_before_live_toggle (1236, 2748) sha256=f69dadd7e2d14c0e…
+21:17:23Z LIVE TOGGLE light -> night with document open (no force-stop/pm clear)
+21:17:23Z UIMODE night yes
+21:17:27Z STABLE after 1 polls
+21:17:29Z SHOT 04_night_live_toggle (1236, 2748) sha256=07008fc9f4cf9dbf…
+21:17:29Z LIVE TOGGLE night -> light with document open (no force-stop/pm clear)
+21:17:30Z UIMODE night no
+21:17:34Z STABLE after 1 polls
+21:17:36Z SHOT 05_light_regression (1236, 2748) sha256=f69dadd7e2d14c0e…
+21:17:36Z AC-7/AC-8 capture sequence DONE

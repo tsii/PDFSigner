@@ -1,0 +1,25 @@
+20:54:27.571 REC start; cold start /data/local/tmp/c1_heavy.pdf (night=Night mode: yes)
+20:54:28.224 am start -W returned
+  CHROME/WINDOW (no page rect yet): files f0001.png..f0044.png (44 frames)
+  splash/transition: files f0045.png..f0045.png (1 frames)
+  PLACEHOLDER: files f0046.png..f0063.png (18 frames)
+  PAPER: files f0064.png..f0858.png (795 frames)
+frames per phase with detail:
+   f0046.png t=0.750s {'white': 0, 'placeholder': 121023, 'window': 4029, 'outline': 12470, 'forbidden': 0, 'other': 4309} maxchannel=76
+   f0047.png t=0.767s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 13972, 'forbidden': 0, 'other': 2819} maxchannel=76
+   f0048.png t=0.783s {'white': 0, 'placeholder': 121022, 'window': 4017, 'outline': 14296, 'forbidden': 0, 'other': 2496} maxchannel=80
+   f0049.png t=0.800s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0050.png t=0.817s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0051.png t=0.833s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0052.png t=0.850s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0053.png t=0.867s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0054.png t=0.883s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0055.png t=0.900s {'white': 0, 'placeholder': 121020, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2497} maxchannel=81
+   f0056.png t=0.917s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0057.png t=0.933s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0058.png t=0.950s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0059.png t=0.967s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0060.png t=0.983s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0061.png t=1.000s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0062.png t=1.017s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0063.png t=1.033s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79

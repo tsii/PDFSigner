@@ -4,12 +4,25 @@
     <!-- Matches the Material 3 dark scheme surface. -->
     <color name="window_background">#FF141218</color>
 
-    <!-- Document-surface background = the FR-16 page viewport's `surface` (dark #141218). -->
+    <!-- Document-surface background = the FR-16 page viewport's `surface` (dark #141218).
+         C1 AC-1: everything behind and around pages (inter-page gap, gutters, overscroll, the
+         base of the peep blend). #2B2930 never appears in the window. -->
     <color name="document_surface_background">#FF141218</color>
 
     <!-- FR-16 page separation, dark: outlineVariant #49454F, drop shadow black @ 45 %. -->
     <color name="page_outline">#FF49454F</color>
     <color name="page_shadow">#73000000</color>
+
+    <!-- C1 OWED-DARK-PAGE (AC-2/AC-4): dark page tokens — the masters' page colour
+         (S02_fullwidth_dark.svg l.24 `fill='#2B2930'`) as the placeholder, true white paper
+         for started pages, and paper white (not #E8E8E8) for tiles still streaming. -->
+    <color name="page_placeholder">#FF2B2930</color>
+    <color name="page_paper">#FFFFFFFF</color>
+    <color name="page_tile_placeholder">#FFFFFFFF</color>
+    <!-- AC-2: before the first tile nothing covers the placeholder sheet + skeleton bars. -->
+    <color name="page_placeholder_tile">#00000000</color>
+    <!-- AC-2: skeleton bars in outlineVariant (master l.25 ff. `fill='#49454F'`). -->
+    <color name="page_skeleton_bar">#FF49454F</color>
 
     <!-- ACC3 F5: the S04 capture surface paints the masters' `page` colour (dark:
          PdfSignerDarkPalette.page #2B2930), not the document-surface grey. -->

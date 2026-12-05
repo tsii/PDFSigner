@@ -1,0 +1,14 @@
+21:00:08.639 REC start; cold start /data/local/tmp/c1_slow.pdf (night=Night mode: yes)
+21:00:09.243 am start -W returned
+  CHROME/WINDOW (no page rect yet): files f0001.png..f0014.png (14 frames)
+  PLACEHOLDER: files f0015.png..f0015.png (1 frames)
+  CHROME/WINDOW (no page rect yet): files f0016.png..f0042.png (27 frames)
+  PLACEHOLDER: files f0043.png..f0046.png (4 frames)
+  PAPER: files f0047.png..f0087.png (41 frames)
+  splash/transition: files f0088.png..f0914.png (827 frames)
+frames per phase with detail:
+   f0015.png t=0.233s {'white': 0, 'placeholder': 15882, 'window': 89100, 'outline': 0, 'forbidden': 5616, 'other': 36849} maxchannel=242
+   f0043.png t=0.700s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=77
+   f0044.png t=0.717s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0045.png t=0.733s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0046.png t=0.750s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79

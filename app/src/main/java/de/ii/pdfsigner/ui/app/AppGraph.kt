@@ -243,10 +243,16 @@ class AppGraph internal constructor(
         // ACC3 F5: the capture box's fill is the masters' `page` colour (theme-aware
         // resource), NOT the document-surface grey — the opaque capture surface
         // paints it over the chrome box's own background.
-        backgroundColourOverride = try {
-            appContext.getColor(de.ii.pdfsigner.R.color.capture_surface_background)
-        } catch (_: android.content.res.Resources.NotFoundException) {
-            android.graphics.Color.WHITE // JVM tests: the app resource table is absent
+        // C1 AC-8: a PROVIDER, not a value — the graph is process-scoped and outlives the
+        // activity, so a resolved colour would freeze the theme of the process's first
+        // launch; the surface re-invokes this on every theme resolution (re-attach after a
+        // system day↔night toggle, configuration change).
+        backgroundColourOverrideProvider = {
+            try {
+                appContext.getColor(de.ii.pdfsigner.R.color.capture_surface_background)
+            } catch (_: android.content.res.Resources.NotFoundException) {
+                android.graphics.Color.WHITE // JVM tests: the app resource table is absent
+            }
         }
     }
 

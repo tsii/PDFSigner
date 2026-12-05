@@ -1,0 +1,343 @@
+WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
+
+This Android Gradle plugin (8.13.2) was tested up to compile SDK version 36.1.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compile SDK version 37.2.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compile SDK version 37.2 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=37.2
+to this project's gradle.properties.
+WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
+
+This Android Gradle plugin (8.13.2) was tested up to compile SDK version 36.1.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compile SDK version 37.2.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compile SDK version 37.2 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=37.2
+to this project's gradle.properties.
+> Task :export:preBuild UP-TO-DATE
+> Task :forms:preBuild UP-TO-DATE
+> Task :pdfbox:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :font:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :session:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :freetext:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :export:preReleaseBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :forms:preReleaseBuild UP-TO-DATE
+> Task :pdfbox:preReleaseBuild UP-TO-DATE
+> Task :session:processResources NO-SOURCE
+> Task :font:processResources NO-SOURCE
+> Task :freetext:processResources NO-SOURCE
+> Task :ui:preBuild UP-TO-DATE
+> Task :ui:preReleaseBuild UP-TO-DATE
+> Task :ink:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :export:mergeReleaseJniLibFolders
+> Task :forms:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseJniLibFolders
+> Task :ink:compileKotlin UP-TO-DATE
+> Task :ink:compileJava NO-SOURCE
+> Task :ink:processResources NO-SOURCE
+> Task :ink:classes UP-TO-DATE
+> Task :forms:mergeReleaseNativeLibs NO-SOURCE
+> Task :export:mergeReleaseNativeLibs NO-SOURCE
+> Task :forms:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :forms:copyReleaseJniLibsProjectOnly
+> Task :export:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:mergeReleaseJniLibFolders
+> Task :ui:mergeReleaseNativeLibs NO-SOURCE
+> Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ink:jar UP-TO-DATE
+> Task :ui:copyReleaseJniLibsProjectOnly
+> Task :export:copyReleaseJniLibsProjectOnly
+> Task :pdfbox:mergeReleaseJniLibFolders
+> Task :pdfbox:mergeReleaseNativeLibs NO-SOURCE
+> Task :pdfbox:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :forms:generateReleaseResValues FROM-CACHE
+> Task :ui:generateReleaseResValues FROM-CACHE
+> Task :export:generateReleaseResValues FROM-CACHE
+> Task :pdfbox:generateReleaseResValues FROM-CACHE
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :forms:generateReleaseResources FROM-CACHE
+> Task :export:generateReleaseResources FROM-CACHE
+> Task :pdfbox:generateReleaseResources FROM-CACHE
+> Task :export:packageReleaseResources FROM-CACHE
+> Task :export:processReleaseNavigationResources FROM-CACHE
+> Task :forms:packageReleaseResources FROM-CACHE
+> Task :export:parseReleaseLocalResources FROM-CACHE
+> Task :ui:generateReleaseResources FROM-CACHE
+> Task :export:generateReleaseRFile FROM-CACHE
+> Task :pdfbox:packageReleaseResources FROM-CACHE
+> Task :forms:processReleaseNavigationResources FROM-CACHE
+> Task :forms:parseReleaseLocalResources FROM-CACHE
+> Task :pdfbox:processReleaseNavigationResources FROM-CACHE
+> Task :export:javaPreCompileRelease FROM-CACHE
+> Task :pdfbox:parseReleaseLocalResources FROM-CACHE
+> Task :ui:packageReleaseResources FROM-CACHE
+> Task :pdfbox:generateReleaseRFile FROM-CACHE
+> Task :pdfbox:javaPreCompileRelease FROM-CACHE
+> Task :forms:generateReleaseRFile FROM-CACHE
+> Task :forms:javaPreCompileRelease FROM-CACHE
+> Task :pdfbox:copyReleaseJniLibsProjectOnly
+> Task :ui:processReleaseNavigationResources FROM-CACHE
+> Task :ui:parseReleaseLocalResources FROM-CACHE
+> Task :ui:generateReleaseRFile FROM-CACHE
+> Task :font:compileKotlin UP-TO-DATE
+> Task :font:compileJava NO-SOURCE
+> Task :font:classes UP-TO-DATE
+> Task :session:compileKotlin UP-TO-DATE
+> Task :session:compileJava NO-SOURCE
+> Task :session:classes UP-TO-DATE
+> Task :session:jar UP-TO-DATE
+> Task :font:jar UP-TO-DATE
+> Task :pdfbox:writeReleaseAarMetadata
+> Task :export:writeReleaseAarMetadata
+> Task :export:extractReleaseSupportedLocales FROM-CACHE
+> Task :pdfbox:extractReleaseSupportedLocales FROM-CACHE
+> Task :forms:extractReleaseSupportedLocales FROM-CACHE
+> Task :pdfbox:extractDeepLinksRelease FROM-CACHE
+> Task :export:extractDeepLinksRelease FROM-CACHE
+> Task :forms:extractDeepLinksRelease FROM-CACHE
+> Task :export:processReleaseManifest FROM-CACHE
+> Task :export:compileReleaseLibraryResources FROM-CACHE
+> Task :pdfbox:processReleaseManifest FROM-CACHE
+> Task :export:prepareReleaseArtProfile
+> Task :forms:writeReleaseAarMetadata
+> Task :forms:processReleaseManifest FROM-CACHE
+> Task :freetext:compileKotlin UP-TO-DATE
+> Task :freetext:compileJava NO-SOURCE
+> Task :freetext:classes UP-TO-DATE
+> Task :forms:compileReleaseLibraryResources FROM-CACHE
+> Task :pdfbox:compileReleaseLibraryResources FROM-CACHE
+> Task :freetext:jar UP-TO-DATE
+> Task :forms:prepareReleaseArtProfile
+> Task :ui:compileReleaseKotlin FROM-CACHE
+> Task :ui:javaPreCompileRelease FROM-CACHE
+> Task :pdfbox:compileReleaseKotlin FROM-CACHE
+> Task :pdfbox:compileReleaseJavaWithJavac NO-SOURCE
+> Task :ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pdfbox:bundleLibRuntimeToDirRelease
+> Task :ui:bundleLibRuntimeToDirRelease
+> Task :ui:writeReleaseAarMetadata
+> Task :ui:extractReleaseSupportedLocales FROM-CACHE
+> Task :ui:extractDeepLinksRelease FROM-CACHE
+> Task :pdfbox:prepareReleaseArtProfile
+> Task :ui:processReleaseManifest FROM-CACHE
+> Task :ui:compileReleaseLibraryResources FROM-CACHE
+> Task :export:mergeReleaseShaders
+> Task :export:compileReleaseShaders NO-SOURCE
+> Task :export:generateReleaseAssets UP-TO-DATE
+> Task :forms:mergeReleaseShaders
+> Task :export:mergeReleaseAssets
+> Task :forms:compileReleaseShaders NO-SOURCE
+> Task :forms:generateReleaseAssets UP-TO-DATE
+> Task :app:buildKotlinToolingMetadata
+> Task :ui:prepareReleaseArtProfile
+> Task :forms:mergeReleaseAssets
+> Task :pdfbox:mergeReleaseShaders
+> Task :pdfbox:compileReleaseShaders NO-SOURCE
+> Task :pdfbox:generateReleaseAssets UP-TO-DATE
+> Task :pdfbox:mergeReleaseAssets
+> Task :ui:mergeReleaseShaders
+> Task :ui:compileReleaseShaders NO-SOURCE
+> Task :ui:generateReleaseAssets UP-TO-DATE
+> Task :ui:mergeReleaseAssets
+> Task :forms:extractProguardFiles
+> Task :export:extractProguardFiles
+> Task :forms:prepareLintJarForPublish
+> Task :export:prepareLintJarForPublish
+> Task :pdfbox:processReleaseJavaRes
+> Task :ui:processReleaseJavaRes
+> Task :pdfbox:bundleLibRuntimeToJarRelease
+> Task :pdfbox:bundleLibCompileToJarRelease
+> Task :pdfbox:extractProguardFiles
+> Task :ui:extractProguardFiles
+> Task :ui:bundleLibRuntimeToJarRelease
+> Task :ui:bundleLibCompileToJarRelease
+> Task :pdfbox:createFullJarRelease
+> Task :ui:createFullJarRelease
+> Task :export:checkReleaseAarMetadata
+> Task :forms:checkReleaseAarMetadata
+> Task :export:stripReleaseDebugSymbols NO-SOURCE
+> Task :export:copyReleaseJniLibsProjectAndLocalJars
+> Task :export:extractDeepLinksForAarRelease FROM-CACHE
+> Task :export:writeReleaseLintModelMetadata
+> Task :app:checkReleaseDuplicateClasses
+> Task :forms:compileReleaseKotlin FROM-CACHE
+> Task :forms:compileReleaseJavaWithJavac NO-SOURCE
+> Task :forms:bundleLibCompileToJarRelease
+> Task :forms:bundleLibRuntimeToDirRelease
+> Task :forms:bundleLibRuntimeToJarRelease
+> Task :forms:processReleaseJavaRes
+> Task :forms:createFullJarRelease
+> Task :forms:stripReleaseDebugSymbols NO-SOURCE
+> Task :forms:copyReleaseJniLibsProjectAndLocalJars
+> Task :forms:extractDeepLinksForAarRelease FROM-CACHE
+> Task :export:compileReleaseKotlin FROM-CACHE
+> Task :export:compileReleaseJavaWithJavac NO-SOURCE
+> Task :export:bundleLibRuntimeToDirRelease
+> Task :export:bundleLibCompileToJarRelease
+> Task :export:bundleLibRuntimeToJarRelease
+> Task :export:processReleaseJavaRes
+> Task :export:createFullJarRelease
+> Task :forms:extractReleaseAnnotations FROM-CACHE
+> Task :forms:mergeReleaseGeneratedProguardFiles
+> Task :forms:mergeReleaseConsumerProguardFiles
+> Task :forms:writeReleaseLintModelMetadata
+> Task :export:extractReleaseAnnotations FROM-CACHE
+> Task :export:mergeReleaseGeneratedProguardFiles
+> Task :export:mergeReleaseConsumerProguardFiles
+> Task :pdfbox:generateReleaseLintModel
+> Task :pdfbox:prepareLintJarForPublish
+> Task :pdfbox:checkReleaseAarMetadata
+> Task :pdfbox:stripReleaseDebugSymbols NO-SOURCE
+> Task :pdfbox:copyReleaseJniLibsProjectAndLocalJars
+> Task :pdfbox:extractDeepLinksForAarRelease FROM-CACHE
+> Task :pdfbox:extractReleaseAnnotations FROM-CACHE
+> Task :forms:generateReleaseLintModel
+> Task :pdfbox:mergeReleaseGeneratedProguardFiles
+> Task :pdfbox:mergeReleaseConsumerProguardFiles
+> Task :forms:generateReleaseLintVitalModel
+> Task :pdfbox:writeReleaseLintModelMetadata
+> Task :pdfbox:lintVitalAnalyzeRelease FROM-CACHE
+> Task :pdfbox:generateReleaseLintVitalModel
+> Task :forms:mergeReleaseJavaResource
+> Task :export:mergeReleaseJavaResource
+> Task :pdfbox:mergeReleaseJavaResource
+> Task :export:generateReleaseLintModel
+> Task :pdfbox:syncReleaseLibJars FROM-CACHE
+> Task :forms:syncReleaseLibJars FROM-CACHE
+> Task :export:syncReleaseLibJars FROM-CACHE
+> Task :pdfbox:bundleReleaseLocalLintAar
+> Task :forms:bundleReleaseLocalLintAar
+> Task :export:bundleReleaseLocalLintAar
+> Task :forms:lintVitalAnalyzeRelease FROM-CACHE
+> Task :export:lintVitalAnalyzeRelease FROM-CACHE
+> Task :export:generateReleaseLintVitalModel
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateReleaseBuildConfig FROM-CACHE
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseAarMetadata
+> Task :ui:generateReleaseLintModel
+> Task :ui:prepareLintJarForPublish
+> Task :ui:stripReleaseDebugSymbols NO-SOURCE
+> Task :ui:copyReleaseJniLibsProjectAndLocalJars
+> Task :ui:extractDeepLinksForAarRelease FROM-CACHE
+> Task :ui:checkReleaseAarMetadata
+> Task :app:processReleaseNavigationResources
+> Task :app:compileReleaseNavigationResources FROM-CACHE
+> Task :app:stripReleaseDebugSymbols
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mapReleaseSourceSetPaths
+> Task :ui:extractReleaseAnnotations FROM-CACHE
+> Task :ui:mergeReleaseGeneratedProguardFiles
+> Task :ui:mergeReleaseConsumerProguardFiles
+> Task :ui:lintVitalAnalyzeRelease FROM-CACHE
+> Task :ui:writeReleaseLintModelMetadata
+> Task :ui:generateReleaseLintVitalModel
+> Task :ui:mergeReleaseJavaResource
+> Task :ui:syncReleaseLibJars FROM-CACHE
+> Task :app:extractReleaseSupportedLocales
+> Task :app:generateReleaseLocaleConfig FROM-CACHE
+> Task :ui:bundleReleaseLocalLintAar
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:mergeReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:processReleaseMainManifest FROM-CACHE
+> Task :app:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:parseReleaseLocalResources
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:extractProguardFiles
+> Task :app:processReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
+
+> Task :app:compileReleaseKotlin
+w: file:///home/dev/PDFSigner/wt/close-c1impl/app/src/main/java/de/ii/pdfsigner/ui/document/DocumentSurface.kt:1240:9 'fun invalidate(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+
+> Task :app:compileReleaseJavaWithJavac
+
+> Task :app:dexBuilderRelease
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
+
+> Task :app:mergeDexRelease
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:processReleaseJavaRes
+> Task :app:compileReleaseArtProfile
+> Task :app:mergeReleaseJavaResource
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+[Incubating] Problems report is available at: file:///home/dev/PDFSigner/wt/close-c1impl/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 9s
+215 actionable tasks: 127 executed, 78 from cache, 10 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
+EXIT=0

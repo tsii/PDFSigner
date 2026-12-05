@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
@@ -26,6 +25,8 @@ import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
 import de.ii.pdfsigner.core.StrokePoint as ContractStrokePoint
 import de.ii.pdfsigner.core.SurfaceLayer
+import de.ii.pdfsigner.applog.AppLog
+import de.ii.pdfsigner.ui.document.surface.DocRect
 import de.ii.pdfsigner.ui.document.surface.Fr15TileLog
 import de.ii.pdfsigner.ui.document.surface.PageLayout
 import de.ii.pdfsigner.ui.document.surface.SurfaceTransform
@@ -36,6 +37,8 @@ import ink.InkParameters
 import ink.StrokeBuilder
 import ink.StrokeGeometry
 import ink.TouchSample
+import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -79,12 +82,22 @@ class DocumentSurface @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
+    /**
+     * C1 AC-8: the theme-token resolver — consulted at construction, on every (re)attach and on
+     * every configuration change, so a process-scoped surface that outlives its activity (the
+     * graph singleton: `AppGraphHolder`) never keeps a stale theme's paints. Production uses
+     * the resource table ([SurfaceColors.resolve]); witnesses inject a controllable table.
+     */
+    private val colorResolver: (Context) -> SurfaceColors = SurfaceColors::resolve,
 ) : View(context, attrs, defStyleAttr), SurfaceLayer {
 
     /**
      * ACC3 F5: optional background colour override — the S04 capture surface paints
      * the masters' `page` colour (theme-aware resource) instead of the document-surface
      * grey; `null` (default) keeps the standard document surface background.
+     *
+     * C1 AC-8: a fixed value is only for witnesses. Production installs a
+     * [backgroundColourOverrideProvider] so the override is RE-RESOLVED with the theme.
      */
     var backgroundColourOverride: Int? = null
         set(value) {
@@ -92,6 +105,25 @@ class DocumentSurface @JvmOverloads constructor(
             backgroundPaint.color = resolveBackgroundColor()
             invalidate()
         }
+
+    /**
+     * C1 AC-8: theme-aware source of the background override — consulted on every theme
+     * resolution ([resolveColors]) and whenever [backgroundColourOverride] is assigned. The S04
+     * capture surface reads `capture_surface_background` through it, so a live day↔night toggle
+     * re-resolves the capture box with every other paint. `null` (default): no provider.
+     */
+    var backgroundColourOverrideProvider: (() -> Int)? = null
+        set(value) {
+            field = value
+            backgroundPaint.color = resolveBackgroundColor()
+            invalidate()
+        }
+
+    /**
+     * C1 OWED-DARK-PAGE: the live theme tokens of every paint below. Re-resolved by
+     * [resolveColors] — never assigned per draw.
+     */
+    private var colors: SurfaceColors = colorResolver(context)
 
     /** Bounded LRU tile cache (N2) over drawable tiles — bound + rationale: [TileCache.DEFAULT_MAX_BYTES]. */
     private val tileCache = TileCache<CachedTile>(
@@ -233,27 +265,65 @@ class DocumentSurface @JvmOverloads constructor(
     }
     private var lastReportedPage = -1
 
-    // Neutral placeholder styling only; the design seat (screen masters) owns looks — except
-    // the FR-16 page separation (outline + shadow), whose tokens the frozen masters fix.
+    // Page treatment (C1 OWED-DARK-PAGE): every colour below is a [SurfaceColors] token; the
+    // design seat (screen masters) owns looks, the board verdict pins the values per theme.
     private val backgroundPaint = Paint().apply {
         style = Paint.Style.FILL
         color = resolveBackgroundColor()
     }
-    private val pagePaint = Paint().apply { style = Paint.Style.FILL; color = Color.WHITE }
 
-    /** FR-16: 1 dp `outlineVariant` page outline (DESIGN_FR16 §4.2); the width is set per draw in doc units. */
+    /**
+     * The sheet painted under each page rect, beneath the tiles: [SurfaceColors.pagePlaceholder]
+     * until the page's first tile is painted, then [SurfaceColors.pagePaper] (AC-2 / AC-4). The
+     * colour is assigned per page in [drawPages].
+     */
+    private val pagePaint = Paint().apply { style = Paint.Style.FILL; color = colors.pagePlaceholder }
+
+    /**
+     * FR-16 / AC-5: the page outline. Light: a 1 dp STROKE centred on the page edge, expressed in
+     * doc units (width set per draw). Night ([SurfaceColors.outlineInset]): a 1 dp ring INSIDE
+     * the page rect in view pixels ([drawPageOutlineRings]).
+     */
     private val pageBorderPaint = Paint().apply {
         style = Paint.Style.STROKE
         strokeWidth = 1f
-        color = resolvePageOutlineColor()
+        color = colors.outline
     }
 
-    /** FR-16: the 2 dp drop shadow under every page (black at the theme alpha 0.18 / 0.45). */
+    /** FR-16 / AC-5: the 2 dp drop shadow under every page (black at the theme alpha 0.18 / 0.45). */
     private val pageShadowPaint = Paint().apply {
         style = Paint.Style.FILL
-        color = resolvePageShadowColor()
+        color = colors.shadow
     }
-    private val placeholderPaint = Paint().apply { style = Paint.Style.FILL; color = 0xFFE8E8E8.toInt() }
+
+    /**
+     * A still-pending tile: light keeps the historical `#E8E8E8`; night paints paper white on a
+     * started page (AC-4) and nothing at all on a page that has not started (AC-2 — the
+     * placeholder sheet and its bars show through). The colour is assigned per page in
+     * [drawPages].
+     */
+    private val placeholderPaint = Paint().apply {
+        style = Paint.Style.FILL
+        color = colors.tilePlaceholder
+    }
+
+    /** C1 AC-2: the masters' skeleton bars on a page rect before its first tile (night only). */
+    private val skeletonPaint = Paint().apply {
+        style = Paint.Style.FILL
+        isAntiAlias = true
+        color = colors.skeletonBar
+    }
+    private val skeletonRect = RectF()
+    private val outlineRing = RectF()
+
+    /**
+     * C1 AC-2 / AC-4: per page of the attached document — `true` once ANY tile of that page has
+     * been delivered and cached in this document session (`deliver` / `deliverFallback`). A
+     * started page shows white paper for the rest of the session, even where its tiles are still
+     * pending or were evicted from the LRU: no dark patch, no dark→white pop. Reset by
+     * [attach] and [detach] (a new document starts dark; the tile cache is cleared with it).
+     */
+    private var pageStarted = BooleanArray(0)
 
     /**
      * FR-16 next-page peep (DESIGN_FR16 §4.2, review P1): the masters show the following page's
@@ -478,6 +548,7 @@ class DocumentSurface @JvmOverloads constructor(
         restoredStrokes.clear()
         tileCache.clear()
         pending.clear()
+        pageStarted = BooleanArray(mediaBoxes.size) // C1: a new document starts on its placeholder
         lastReportedPage = -1
         if (width > 0 && height > 0) initialize() else invalidate()
     }
@@ -502,6 +573,7 @@ class DocumentSurface @JvmOverloads constructor(
         initialized = false
         tileCache.clear()
         pending.clear()
+        pageStarted = BooleanArray(0)
         lastReportedPage = -1
         committedStrokes.clear()
         committedGeometries.clear()
@@ -581,33 +653,47 @@ class DocumentSurface @JvmOverloads constructor(
         }
     }
 
-    private fun resolveBackgroundColor(): Int = backgroundColourOverride ?: try {
-        context.getColor(R.color.document_surface_background)
-    } catch (_: android.content.res.Resources.NotFoundException) {
-        // Sandbox without the app resource table (JVM unit tests) — same light grey as
-        // the resource's value.
-        0xFFEEEEEE.toInt()
+    /** The window: a witness override, else the theme-aware provider (S04), else the [SurfaceColors.window] token. */
+    private fun resolveBackgroundColor(): Int =
+        backgroundColourOverride ?: backgroundColourOverrideProvider?.invoke() ?: colors.window
+
+    /**
+     * C1 AC-8: re-resolve EVERY surface paint from the live theme. Runs at construction, on
+     * every (re)attach to a window and on every configuration change. The surface is
+     * process-scoped (the graph singleton) and outlives its activity: after a system
+     * day↔night toggle the activity is recreated and the SAME view is attached into the new
+     * window — the new window's first traversal carries no configuration DIFF, so
+     * [onConfigurationChanged] alone never fires for it and the paints kept the old theme
+     * (the board's F4: dark chrome over light page tokens). The resource table itself was
+     * never stale: re-reading it at attach is the fix. Debug builds log the resolution
+     * (fixed codes + colour ints only).
+     */
+    private fun resolveColors() {
+        colors = colorResolver(context)
+        backgroundPaint.color = resolveBackgroundColor()
+        pageBorderPaint.color = colors.outline
+        pageShadowPaint.color = colors.shadow
+        skeletonPaint.color = colors.skeletonBar
+        AppLog.d(TAG) {
+            "surface_theme_resolved night=${(context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES} " +
+                "inset=${colors.outlineInset} window=#${Integer.toHexString(colors.window)} " +
+                "placeholder=#${Integer.toHexString(colors.pagePlaceholder)} paper=#${Integer.toHexString(colors.pagePaper)} " +
+                "tilePending=#${Integer.toHexString(colors.tilePlaceholder)} placeholderTile=#${Integer.toHexString(colors.placeholderTile)} " +
+                "outline=#${Integer.toHexString(colors.outline)} " +
+                "shadow=#${Integer.toHexString(colors.shadow)} attached=${isAttachedToWindow}"
+        }
     }
 
-    /** FR-16: `outlineVariant` page outline — #CAC4D0 light / #49454F dark (the masters). */
-    private fun resolvePageOutlineColor(): Int = try {
-        context.getColor(R.color.page_outline)
-    } catch (_: android.content.res.Resources.NotFoundException) {
-        0xFFCAC4D0.toInt() // JVM sandbox without the app resource table: the light token
-    }
-
-    /** FR-16: the page drop shadow — black 18 % light / 45 % dark (the masters). */
-    private fun resolvePageShadowColor(): Int = try {
-        context.getColor(R.color.page_shadow)
-    } catch (_: android.content.res.Resources.NotFoundException) {
-        0x2E000000 // JVM sandbox: black at 18 %
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        // C1 AC-8: a (re)attach into a new window is exactly the moment a recreated activity
+        // hands this process-scoped view its new theme — resolve BEFORE the first draw.
+        resolveColors()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        backgroundPaint.color = resolveBackgroundColor()
-        pageBorderPaint.color = resolvePageOutlineColor()
-        pageShadowPaint.color = resolvePageShadowColor()
+        resolveColors()
         invalidate()
     }
 
@@ -643,6 +729,12 @@ class DocumentSurface @JvmOverloads constructor(
             drawPages(canvas, t)
             drawPeepDim(canvas, t, density)
             canvas.restoreToCount(saved)
+            if (colors.outlineInset) {
+                // C1 AC-5 (night): the 1 dp outline as a full ring INSIDE each page rect, in
+                // view pixels, over the page stack AND the peep dim (the peeking page keeps its
+                // undimmed top outline).
+                drawPageOutlineRings(canvas, t, density)
+            }
         }
         // Ink layer (T4b) on top, always in view space — geometries are captured in
         // view space and never re-transformed; commit is the only conversion (OW-9).
@@ -684,7 +776,15 @@ class DocumentSurface @JvmOverloads constructor(
         for (page in 0 until layout.pageCount) {
             val dr = layout.docRect(page)
             if (dr.bottom < visTop || dr.top > visBottom) continue
+            // C1 AC-2 / AC-4: before the page's first tile the rect is the placeholder (dark
+            // #2B2930 + skeleton bars in night, the historical white sheet in light); once
+            // started it is white paper, whole, while the remaining tiles stream.
+            val started = page < pageStarted.size && pageStarted[page]
+            pagePaint.color = if (started) colors.pagePaper else colors.pagePlaceholder
             canvas.drawRect(dr.left, dr.top, dr.right, dr.bottom, pagePaint)
+            if (!started && colors.skeletonBars) drawPlaceholderSkeleton(canvas, dr)
+            placeholderPaint.color = if (started) colors.tilePlaceholder else colors.placeholderTile
+            val paintPendingTiles = placeholderPaint.color ushr 24 != 0
             val mb = layout.mediaBoxes[page]
             // Visible part of the page, in user space, for the tile grid — the ONE
             // shared helper (request and draw can never diverge again).
@@ -693,16 +793,77 @@ class DocumentSurface @JvmOverloads constructor(
                 val cached = tileCache.get(request)
                 val dst = docRectOf(page, layout, userRect)
                 if (cached == null) {
-                    canvas.drawRect(
-                        dst.left, dst.top,
-                        dst.right, dst.bottom,
-                        placeholderPaint,
-                    )
+                    if (paintPendingTiles) {
+                        canvas.drawRect(dst.left, dst.top, dst.right, dst.bottom, placeholderPaint)
+                    }
                 } else {
                     canvas.drawBitmap(cached.bitmap, null, dst, tilePaint)
                 }
             }
-            canvas.drawRect(dr.left, dr.top, dr.right, dr.bottom, pageBorderPaint)
+            if (!colors.outlineInset) {
+                // Light (AC-7): the historical 1 dp stroke centred on the page edge.
+                canvas.drawRect(dr.left, dr.top, dr.right, dr.bottom, pageBorderPaint)
+            }
+        }
+    }
+
+    /**
+     * C1 AC-5 (night, [SurfaceColors.outlineInset]): the page outline as a crisp 1 dp
+     * (`page_outline`, 3 px at the client density) ring INSIDE the page rect on all four
+     * edges, drawn in VIEW pixels: the page's screen rect is snapped outwards to whole
+     * pixels and stroked by half the 1 dp width, so every edge is exactly 1 dp of the token
+     * colour — no fractional-coverage blend at either edge (the centred doc-unit hairline
+     * measured 1–2 blended px on device) and no drift with the zoom (1 dp stays 1 dp). Runs
+     * after the page stack and the peep dim, so a page peeking into the bottom band keeps
+     * its undimmed top outline while its paper below reads at the peep alpha (AC-6).
+     */
+    private fun drawPageOutlineRings(canvas: Canvas, t: SurfaceTransform, density: Float) {
+        val stroke = density // 1 dp in view px
+        val half = stroke / 2f
+        val savedStyle = pageBorderPaint.style
+        val savedWidth = pageBorderPaint.strokeWidth
+        pageBorderPaint.style = Paint.Style.STROKE
+        pageBorderPaint.strokeWidth = stroke
+        val layout = t.layout
+        for (page in 0 until layout.pageCount) {
+            val dr = layout.docRect(page)
+            val top = (dr.top - t.scrollY) * t.scale
+            if (top > height) continue
+            val bottom = (dr.bottom - t.scrollY) * t.scale
+            if (bottom < 0f) continue
+            val left = (dr.left - t.scrollX) * t.scale
+            val right = (dr.right - t.scrollX) * t.scale
+            outlineRing.set(
+                floor(left) + half, floor(top) + half,
+                ceil(right) - half, ceil(bottom) - half,
+            )
+            canvas.drawRect(outlineRing, pageBorderPaint)
+        }
+        pageBorderPaint.style = savedStyle
+        pageBorderPaint.strokeWidth = savedWidth
+    }
+
+    /**
+     * C1 AC-2: the masters' placeholder skeleton bars (`S02_fullwidth_dark.svg` l.25 ff.) on a
+     * page rect before its first tile — 8 dp high, rx 4, inset 24 dp, at the master's page-
+     * relative rows (page top 88 on the 412 dp master frame). Expressed in doc units relative
+     * to the page rect (the page scaled to the master's 412 dp width), so the bars zoom and
+     * pan with the page; rows that would leave a shorter page are dropped. The field and
+     * checkbox of the master are sample FORM CONTENT, not placeholder bars, and are not drawn.
+     */
+    private fun drawPlaceholderSkeleton(canvas: Canvas, dr: DocRect) {
+        val k = dr.w / SKELETON_PAGE_WIDTH_DP // doc units per master dp
+        val inset = SKELETON_INSET_DP * k
+        val barHeight = SKELETON_BAR_HEIGHT_DP * k
+        val radius = SKELETON_BAR_RADIUS_DP * k
+        var i = 0
+        while (i < SKELETON_ROWS.size) {
+            val top = dr.top + (SKELETON_ROWS[i] - SKELETON_PAGE_TOP_DP) * k
+            if (top + barHeight > dr.bottom) break
+            val x = dr.left + inset
+            skeletonRect.set(x, top, x + SKELETON_ROWS[i + 1] * k, top + barHeight)
+            canvas.drawRoundRect(skeletonRect, radius, radius, skeletonPaint)
+            i += 2
         }
     }
 
@@ -746,8 +907,11 @@ class DocumentSurface @JvmOverloads constructor(
         val bandBottomDoc = t.scrollY + t.visibleDocH
         peepPaint.color = (backgroundPaint.color and 0x00FFFFFF) or
             (((1f - FullWidthDimensions.PeekAlpha) * 255f).roundToInt() shl 24)
-        // The 1 dp outline is centred on the page edge: its outer half belongs to the strip too.
-        val halfOutline = pageBorderPaint.strokeWidth / 2f
+        // The light 1 dp outline is centred on the page edge: its outer half belongs to the strip too.
+        // Night (AC-5): the outline is an inset ring INSIDE the page rect, so the strip starts
+        // AT the page edge — the window rows above a peeking page stay pure `surface` (AC-1:
+        // a fractional-edge dim over the window reads #141118 / #131218 in the CPU witness).
+        val halfOutline = if (colors.outlineInset) 0f else pageBorderPaint.strokeWidth / 2f
         for (page in current + 1 until layout.pageCount) {
             val dr = layout.docRect(page)
             if (dr.top - halfOutline > bandBottomDoc) break
@@ -1328,6 +1492,7 @@ class DocumentSurface @JvmOverloads constructor(
             val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
             bitmap.setPixels(tile.argb, 0, tile.widthPx, 0, 0, tile.widthPx, tile.heightPx)
             tileCache.put(CachedTile(request, bitmap))
+            if (request.page < pageStarted.size) pageStarted[request.page] = true // C1 AC-4
             retryCounts.remove(request)
         } else if (tile == null && !stale && request in visibleTiles) {
             // FR12_DIAG: a settled viewport otherwise never requests a failed tile again.
@@ -1406,6 +1571,7 @@ class DocumentSurface @JvmOverloads constructor(
             val bitmap = Bitmap.createBitmap(tile.widthPx, tile.heightPx, Bitmap.Config.ARGB_8888)
             bitmap.setPixels(tile.argb, 0, tile.widthPx, 0, 0, tile.widthPx, tile.heightPx)
             tileCache.put(CachedTile(original, cropToOriginalRect(bitmap, fallbackRequest, originalRect)))
+            if (original.page < pageStarted.size) pageStarted[original.page] = true // C1 AC-4
             retryCounts.remove(original)
         } else if (tile == null && !stale && original in visibleTiles) {
             val count = retryCounts[original] ?: 0
@@ -1502,6 +1668,20 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     companion object {
+        private const val TAG = "DocumentSurface"
+
+        /** C1 AC-2: the masters' skeleton rows — (master y dp, width dp) pairs, `S02_fullwidth_dark.svg` l.25 ff. */
+        private val SKELETON_ROWS = floatArrayOf(
+            117f, 354f, 136f, 315f, 156f, 334f, // l.25–27
+            470f, 354f, 486f, 315f, 502f, 334f, // l.33–35
+            580f, 354f, 596f, 280f, 612f, 320f, // l.36–38
+        )
+        private const val SKELETON_BAR_HEIGHT_DP = 8f
+        private const val SKELETON_BAR_RADIUS_DP = 4f
+        private const val SKELETON_INSET_DP = 24f
+        private const val SKELETON_PAGE_TOP_DP = 88f
+        private const val SKELETON_PAGE_WIDTH_DP = 412f
+
         private const val MAX_TILE_RETRIES = 6
 
     /** FR-12 round 3: delivery-independent self-heal cadence for a settled viewport. */

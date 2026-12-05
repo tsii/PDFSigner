@@ -1,0 +1,89 @@
+START 2026-12-05T21:20:22Z cwd=/home/dev/PDFSigner/wt/close-c1impl/ink
+CMD ../gradlew test --offline --no-build-cache
+Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin UP-TO-DATE
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+> Task :processTestResources NO-SOURCE
+> Task :compileTestKotlin
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test
+
+QuadSmootherTest > length invariant - smoothed length close to input length for dense samples PASSED
+
+QuadSmootherTest > output starts and ends exactly at input endpoints PASSED
+
+QuadSmootherTest > sizes 0,1,2 pass through unchanged PASSED
+
+QuadSmootherTest > output passes through edge midpoints PASSED
+
+QuadSmootherTest > collinear input stays collinear PASSED
+
+StrokeBuilderTest > non-finite samples are skipped PASSED
+
+StrokeBuilderTest > colour and base thickness are carried through PASSED
+
+StrokeBuilderTest > single sample gives a round dot PASSED
+
+StrokeBuilderTest > bounds contain all input points PASSED
+
+StrokeBuilderTest > historical batch order does not matter PASSED
+
+StrokeBuilderTest > duplicate timestamps and zero-dt batches do not produce NaN PASSED
+
+StrokeBuilderTest > stationary press gives a dot, not a NaN strip PASSED
+
+StrokeBuilderTest > slow stroke is wider than fast stroke PASSED
+
+StrokeBuilderTest > empty input gives empty geometry PASSED
+
+VelocityFilterTest > duplicate timestamps hold previous value and produce no NaN PASSED
+
+VelocityFilterTest > first sample has speed zero PASSED
+
+VelocityFilterTest > EMA reduces variance of a noisy speed signal PASSED
+
+VelocityFilterTest > constant speed converges to it PASSED
+
+WidthContrastTest > zero and infinite speed limits at exponent 1-5 PASSED
+
+WidthContrastTest > spread at least 2_8x between 189 dps and 1575 dps for exponent 1_5 PASSED
+
+WidthContrastTest > contrastExponent must be positive PASSED
+
+WidthContrastTest > FR-6 defaults are pinned PASSED
+
+WidthContrastTest > exponent 1-5 spread beats exponent 1-0 spread in the signing band PASSED
+
+WidthContrastTest > NaN and non-finite speeds stay in band at exponent 1-5 PASSED
+
+WidthContrastTest > midpoint of the band at v = halfWidthSpeed for exponent 1-5 PASSED
+
+WidthContrastTest > EMA step response at 0-50 follows the exact geometric ladder PASSED
+
+WidthContrastTest > monotonicity holds at exponent 1-5 PASSED
+
+WidthContrastTest > alpha 0-50 responds faster than 0-35 to a speed step PASSED
+
+WidthContrastTest > exponent 1-0 reproduces the classic hyperbolic curve PASSED
+
+WidthProfileTest > halfWidthSpeed is the midpoint of the band PASSED
+
+WidthProfileTest > zero speed gives max width, very high speed approaches min width PASSED
+
+WidthProfileTest > width is monotonically non-increasing in speed PASSED
+
+WidthProfileTest > width never leaves the ratio band PASSED
+
+WidthProfileTest > scaling base thickness scales width PASSED
+
+BUILD SUCCESSFUL in 43s
+4 actionable tasks: 3 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
+EXIT=0
+END 2026-12-05T21:21:06Z
