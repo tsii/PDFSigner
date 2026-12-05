@@ -141,16 +141,18 @@ dependencies {
 }
 
 // --- FR-0 harness JVM isolation (2026-12-02 reconciliation, reports/FR_REC.md) ---
-// The reproduction harness (Fr78910HarnessTest, Fr11JumpHarnessTest) composes REAL Compose overlays in
+// The reproduction harness (Fr78910HarnessTest, Fr11JumpHarnessTest,
+// FR10HandleResizeWitnessTest) composes REAL Compose overlays in
 // ComposeViews. Its pointer dispatch deterministically breaks when specific earlier
-// Robolectric+Compose tests ran in the same JVM (repro trio: Fr10HandleResizeWitnessTest
+// Robolectric+Compose tests ran in the same JVM (repro trio: FR10HandleResizeWitnessTest
 // + Fr3GraphSnapshotWitnessTest "recapture..." → the next AndroidComposeView composition
 // attaches EMPTY, DOWN handled=false — a JVM-static Robolectric+Compose fragility, not a
 // production defect: production FR-10 behaviour stays pinned in the shared-VM battery by
-// FR10HandleResizeWitnessTest (fresh + re-activated handle drags, pinch intact) and
-// FrPlaceEditWitnessTest). The harness therefore runs in its OWN fork so its fail-before
-// pins remain deterministic evidence. Full-suite gate = :app:testDebugUnitTest
-// + :app:frHarnessTest (both must pass).
+// FrPlaceEditWitnessTest, while the FR-10 handle-drag/pinch witness itself moves into the
+// isolated fork with the harness family). The harness therefore runs in its OWN fork
+// (one JVM per test class via forkEvery, so family members cannot pollute each other)
+// so its fail-before pins remain deterministic evidence. Full-suite gate =
+// :app:testDebugUnitTest + :app:frHarnessTest (both must pass).
 //
 // FR-11 fork decision (lane/fr11-harness): Fr11JumpHarnessTest joins the SAME isolated
 // fork, wired identically. Rationale: it is the same harness family — the same
@@ -160,11 +162,26 @@ dependencies {
 // family's JVM-static fragility profile and must stay order-independent
 // fail-before evidence, so it runs in the fork instead of polluting the shared-VM
 // battery (the frHarnessTest gate covers both classes).
+//
+// FR-10 fork decision (F2 test-isolation): FR10HandleResizeWitnessTest (test class
+// Fr10HandleResizeWitnessTest) is itself the first member of the repro trio above —
+// it both provokes the empty-composition failure
+// in later tests AND fails when scheduled after other Robolectric+Compose tests. It is
+// therefore order-dependent in the shared battery and joins the SAME isolated fork in
+// BOTH variants. It also pollutes Fr78910HarnessTest when both share one JVM, so the
+// harness tasks fork per test class. No coverage is dropped: the class is excluded
+// from the shared tasks and included in the harness tasks.
+//
+// Release mirror (F2 test-isolation): testReleaseUnitTest shares the same JVM-static
+// fragility (unfiltered it failed 1-3 tests of this family depending on order), so the
+// release battery gets the same split: testReleaseUnitTest excludes the family and
+// frHarnessReleaseTest runs it in its own fork, wired identically to frHarnessTest.
 afterEvaluate {
     val appTest = tasks.named<Test>("testDebugUnitTest")
     appTest.configure {
         exclude("de/ii/pdfsigner/Fr78910HarnessTest.class")
         exclude("de/ii/pdfsigner/Fr11JumpHarnessTest.class")
+        exclude("de/ii/pdfsigner/Fr10HandleResizeWitnessTest.class")
     }
     tasks.register<Test>("frHarnessTest") {
         group = "verification"
@@ -173,7 +190,28 @@ afterEvaluate {
         classpath = appTest.get().classpath
         include("de/ii/pdfsigner/Fr78910HarnessTest.class")
         include("de/ii/pdfsigner/Fr11JumpHarnessTest.class")
+        include("de/ii/pdfsigner/Fr10HandleResizeWitnessTest.class")
         maxHeapSize = "2g"
+        forkEvery = 1
         mustRunAfter(appTest)
+    }
+
+    val appReleaseTest = tasks.named<Test>("testReleaseUnitTest")
+    appReleaseTest.configure {
+        exclude("de/ii/pdfsigner/Fr78910HarnessTest.class")
+        exclude("de/ii/pdfsigner/Fr11JumpHarnessTest.class")
+        exclude("de/ii/pdfsigner/Fr10HandleResizeWitnessTest.class")
+    }
+    tasks.register<Test>("frHarnessReleaseTest") {
+        group = "verification"
+        description = "FR-7..FR-11 reproduction harness, release variant (isolated JVM; reports/FR_REC.md, reports/FR11_HARNESS.md)"
+        testClassesDirs = appReleaseTest.get().testClassesDirs
+        classpath = appReleaseTest.get().classpath
+        include("de/ii/pdfsigner/Fr78910HarnessTest.class")
+        include("de/ii/pdfsigner/Fr11JumpHarnessTest.class")
+        include("de/ii/pdfsigner/Fr10HandleResizeWitnessTest.class")
+        maxHeapSize = "2g"
+        forkEvery = 1
+        mustRunAfter(appReleaseTest)
     }
 }
