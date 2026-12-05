@@ -1,0 +1,481 @@
+{
+ "icon": {
+  "size": [
+   512,
+   512
+  ],
+  "mode": "RGB"
+ },
+ "IC1_components": {
+  "bg": 10,
+  "paper": 1,
+  "ink": 1,
+  "accent": 1,
+  "enclosed_bg_regions": [
+   2,
+   3,
+   1,
+   2,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   1,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   3,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3
+  ]
+ },
+ "IC1_token_px": {
+  "bg": 183107,
+  "paper": 62380,
+  "ink": 8482,
+  "accent": 8175
+ },
+ "IC2_svg": {
+  "elements": [
+   "rect",
+   "rect",
+   "path",
+   "polygon",
+   "polygon",
+   "clipPath",
+   "path"
+  ],
+  "path_commands": [
+   "C",
+   "M"
+  ],
+  "has_polyline_or_line": false,
+  "stroke_width": "40"
+ },
+ "IC2_ink_bbox": [
+  190,
+  284,
+  370,
+  380
+ ],
+ "IC3_pen": {
+  "axis_angle_deg": 135.0,
+  "length_px": 208,
+  "max_width_px": 51,
+  "width_profile_every_10pct": [
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   47,
+   29,
+   11
+  ],
+  "bbox": [
+   203,
+   166,
+   365,
+   328
+  ]
+ },
+ "IC4": {
+  "ink_max_r": 145.4,
+  "accent_max_r": 124.2,
+  "safe_circle_r": 156.4,
+  "ink_px_outside_safe_circle": 0,
+  "accent_px_outside_safe_circle": 0,
+  "ink_px_outside_visible_circle": 0,
+  "sheet_margins_to_visible_square": {
+   "left": 46.0,
+   "right": 46.0,
+   "top": 9.0,
+   "bottom": 8.0
+  }
+ },
+ "PC3_masks": {
+  "48": {
+   "circle_fg_px_clipped": 0,
+   "rounded_fg_px_clipped": 0,
+   "fg_px": 112
+  },
+  "96": {
+   "circle_fg_px_clipped": 0,
+   "rounded_fg_px_clipped": 0,
+   "fg_px": 515
+  },
+  "144": {
+   "circle_fg_px_clipped": 0,
+   "rounded_fg_px_clipped": 0,
+   "fg_px": 1208
+  }
+ },
+ "IC5_contrast": {
+  "paper_bg": 8.42,
+  "ink_paper": 14.64,
+  "accent_paper": 3.79,
+  "ink_bg": 1.74,
+  "ink_accent": 3.86
+ },
+ "PC1": {
+  "ink_px_outside_paper": 8482,
+  "accent_px_outside_paper": 8175,
+  "ink_px_adjacent_to_bg": 217,
+  "accent_px_adjacent_to_bg": 1,
+  "ink_margin_to_safe_circle_px": 11.0,
+  "accent_margin_to_safe_circle_px": 32.2
+ },
+ "at48": {
+  "bg": 1622,
+  "paper": 553,
+  "ink": 58,
+  "accent": 71,
+  "ink_or_accent_px_adjacent_to_bg": 23,
+  "ink_or_accent_px_outside_paper_dilated1": 88
+ },
+ "IC6_svg_colours": [
+  "#0B5563",
+  "#102A43",
+  "#E65100",
+  "#FFFFFF"
+ ],
+ "files": {
+  "icon.png": {
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGB",
+   "sha256": "8878b6023e33683b90e70cb9eead59eebf6e5fdd38cfa191ffe316310c184b1e"
+  },
+  "icon_48.png": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "RGB",
+   "sha256": "0e31128b7c52053f850527a6188698e5473c732186ec32cad3ca7f511a132887"
+  },
+  "icon_144.png": {
+   "size": [
+    144,
+    144
+   ],
+   "mode": "RGB",
+   "sha256": "106553fce186d164be6cadcb33580df0d8f5794c5eda408f898d63a9a17009cb"
+  },
+  "featureGraphic.png": {
+   "size": [
+    1024,
+    500
+   ],
+   "mode": "RGB",
+   "sha256": "ae531b6a0eef43208cc067195f93f26c7fdfc9d945a99473713da6bad20cd0bd"
+  }
+ },
+ "PC2_lanczos": {
+  "icon_48.png": {
+   "mad": 0.0,
+   "max": 0
+  },
+  "icon_144.png": {
+   "mad": 0.0,
+   "max": 0
+  }
+ },
+ "PC2_svg_vs_png": {
+  "mad": 0.0,
+  "max": 0
+ },
+ "PC2_rsvg_vs_png": {
+  "mad": 0.0023,
+  "max": 77
+ },
+ "PC2_fg_bbox": {
+  "icon_png": [
+   131,
+   94,
+   381,
+   419
+  ],
+  "cairosvg": [
+   131,
+   94,
+   381,
+   419
+  ],
+  "rsvg": [
+   131,
+   94,
+   381,
+   419
+  ]
+ },
+ "concept_md_claims_present": {
+  "8878b602": true,
+  "8.7": true,
+  "145.3": true,
+  "158.0": true,
+  "44.0": true,
+  "40": true,
+  "180": true,
+  "cairosvg": true
+ },
+ "FG1": {
+  "size": [
+   1024,
+   500
+  ],
+  "mode": "RGB",
+  "corner_px": [
+   11,
+   85,
+   99
+  ],
+  "bg_is_token": true
+ },
+ "FG2_icon_square": {
+  "max_abs_diff_excluding_rule_rows_291_303": 0,
+  "rows_with_any_diff": [
+   291,
+   292,
+   293,
+   "..."
+  ]
+ },
+ "FG2_rule": {
+  "bbox": [
+   70,
+   392,
+   371,
+   405
+  ],
+  "px": 3913
+ },
+ "FG2_text": {
+  "bbox": [
+   425,
+   164,
+   936,
+   357
+  ],
+  "right_margin_px": 88,
+  "left_margin_px": 425
+ },
+ "FG2_other_graphics_px_outside_tile_rule_text": 0,
+ "FG2_rule_colour_elsewhere": 0,
+ "FG3_text_lines": {
+  "headline": {
+   "core_px": 12770,
+   "bbox": [
+    430,
+    164,
+    935,
+    243
+   ],
+   "contrast_native": 8.42
+  },
+  "line2": {
+   "core_px": 2218,
+   "bbox": [
+    426,
+    277,
+    837,
+    313
+   ],
+   "contrast_native": 6.64
+  },
+  "line3": {
+   "core_px": 1618,
+   "bbox": [
+    426,
+    331,
+    792,
+    357
+   ],
+   "contrast_native": 4.66
+  }
+ },
+ "FG4_contrast_at_1080": {
+  "headline": 8.42,
+  "line2": 8.42,
+  "line3": 5.97
+ },
+ "FG3_licence_note_present": true,
+ "FG5_copy_in_svg_or_gen": [
+  "PDF Signer",
+  "Fill forms. Sign offline.",
+  "No account. No cloud."
+ ]
+}

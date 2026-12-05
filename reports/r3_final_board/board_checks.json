@@ -1,0 +1,859 @@
+{
+ "attempt": "R3-FINAL-BOARD-ATT1",
+ "repo": "/home/dev/PDFSigner/wt/r3-final",
+ "screenshots": {
+  "1": {
+   "src": "reports/r3_shots/src/1_form.png",
+   "src_sha256": "486b509943c918610476cba18e5098bdc2aa6692e591606588aa1e7bb1b8abf0",
+   "src_size": [
+    1236,
+    2748
+   ],
+   "src_mode": "RGBA",
+   "src_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "final": "reports/r3_shots/final/1.png",
+   "final_sha256": "afc28bba555189a8c464136d573a87e2a98ce52177920cc681e38663803f2604",
+   "final_size": [
+    864,
+    1920
+   ],
+   "final_mode": "RGBA",
+   "final_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "store": "fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+   "store_sha256": "afc28bba555189a8c464136d573a87e2a98ce52177920cc681e38663803f2604",
+   "store_cmp_final_identical": true,
+   "lanzos_mad": 0.0,
+   "lanzos_max_abs": 0,
+   "src_alpha_min": 255,
+   "final_alpha_min": 255,
+   "exif_chunk": false,
+   "text_chunks": [],
+   "custody": {
+    "src_in_SHA256SUMS": true,
+    "final_in_SHA256SUMS": true,
+    "src_in_verify_json": true,
+    "final_in_verify_json": true,
+    "store_in_FINAL_SET": true
+   }
+  },
+  "2": {
+   "src": "reports/r3_shots/src/2_pen.png",
+   "src_sha256": "b68658c6dfa6fd4b3426e471a0e681067db6aaf75fbb3b28c63c8e37a646f141",
+   "src_size": [
+    1236,
+    2748
+   ],
+   "src_mode": "RGBA",
+   "src_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "final": "reports/r3_shots/final/2.png",
+   "final_sha256": "07f77c4658c75c63300ec6ad865b3525d3723078db0cd92257b8464fc1653537",
+   "final_size": [
+    864,
+    1920
+   ],
+   "final_mode": "RGBA",
+   "final_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "store": "fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+   "store_sha256": "07f77c4658c75c63300ec6ad865b3525d3723078db0cd92257b8464fc1653537",
+   "store_cmp_final_identical": true,
+   "lanzos_mad": 0.0,
+   "lanzos_max_abs": 0,
+   "src_alpha_min": 255,
+   "final_alpha_min": 255,
+   "exif_chunk": false,
+   "text_chunks": [],
+   "custody": {
+    "src_in_SHA256SUMS": true,
+    "final_in_SHA256SUMS": true,
+    "src_in_verify_json": true,
+    "final_in_verify_json": true,
+    "store_in_FINAL_SET": true
+   }
+  },
+  "3": {
+   "src": "reports/r3_shots/src/3_signed_light.png",
+   "src_sha256": "e782b484e86d60719c165cb0a85be6121185c7a1507c05b29132c9bb0ee616e1",
+   "src_size": [
+    1236,
+    2748
+   ],
+   "src_mode": "RGBA",
+   "src_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "final": "reports/r3_shots/final/3.png",
+   "final_sha256": "2c2ff1986394a4b1e53c7668da21040dd87510489d888458841256920c8cd06f",
+   "final_size": [
+    864,
+    1920
+   ],
+   "final_mode": "RGBA",
+   "final_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "store": "fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+   "store_sha256": "2c2ff1986394a4b1e53c7668da21040dd87510489d888458841256920c8cd06f",
+   "store_cmp_final_identical": true,
+   "lanzos_mad": 0.0,
+   "lanzos_max_abs": 0,
+   "src_alpha_min": 255,
+   "final_alpha_min": 255,
+   "exif_chunk": false,
+   "text_chunks": [],
+   "custody": {
+    "src_in_SHA256SUMS": true,
+    "final_in_SHA256SUMS": true,
+    "src_in_verify_json": true,
+    "final_in_verify_json": true,
+    "store_in_FINAL_SET": true
+   }
+  },
+  "4": {
+   "src": "reports/r3_shots/src/4_signed_dark.png",
+   "src_sha256": "aa9787fc6b029347ee5939b0e4aeb1e04484981ba74aae4bdfe71c0fbfd5e66d",
+   "src_size": [
+    1236,
+    2748
+   ],
+   "src_mode": "RGBA",
+   "src_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "final": "reports/r3_shots/final/4.png",
+   "final_sha256": "b1518ef7768ee8d1f119956f073a075f39d9e89b32c5b4eeb09d73e6da89c011",
+   "final_size": [
+    864,
+    1920
+   ],
+   "final_mode": "RGBA",
+   "final_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "store": "fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+   "store_sha256": "b1518ef7768ee8d1f119956f073a075f39d9e89b32c5b4eeb09d73e6da89c011",
+   "store_cmp_final_identical": true,
+   "lanzos_mad": 0.0,
+   "lanzos_max_abs": 0,
+   "src_alpha_min": 255,
+   "final_alpha_min": 255,
+   "exif_chunk": false,
+   "text_chunks": [],
+   "custody": {
+    "src_in_SHA256SUMS": true,
+    "final_in_SHA256SUMS": true,
+    "src_in_verify_json": true,
+    "final_in_verify_json": true,
+    "store_in_FINAL_SET": true
+   }
+  }
+ },
+ "SHA256SUMS_entries": 133,
+ "clock": {
+  "1": {
+   "bg_lum": 190.9,
+   "fg_lum": 0.0,
+   "origin": [
+    51,
+    20
+   ],
+   "end": [
+    151,
+    50
+   ],
+   "mean_rgb": [
+    184.6,
+    180.9,
+    186.8
+   ]
+  },
+  "2": {
+   "bg_lum": 129.4,
+   "fg_lum": 0.0,
+   "origin": [
+    52,
+    20
+   ],
+   "end": [
+    151,
+    50
+   ],
+   "mean_rgb": [
+    125.2,
+    122.7,
+    126.8
+   ]
+  },
+  "3": {
+   "bg_lum": 190.9,
+   "fg_lum": 0.0,
+   "origin": [
+    51,
+    20
+   ],
+   "end": [
+    151,
+    50
+   ],
+   "mean_rgb": [
+    184.6,
+    180.9,
+    186.8
+   ]
+  },
+  "4": {
+   "bg_lum": 23.2,
+   "fg_lum": 255.0,
+   "origin": [
+    51,
+    19
+   ],
+   "end": [
+    152,
+    51
+   ],
+   "mean_rgb": [
+    40.3,
+    38.8,
+    42.5
+   ]
+  }
+ },
+ "clock_pairs": {
+  "1_vs_2": {
+   "raw_crop_mad": 59.1846,
+   "raw_crop_max": 80,
+   "registered_mask_xor_px": 1,
+   "mask_px": [
+    857,
+    856
+   ]
+  },
+  "1_vs_3": {
+   "raw_crop_mad": 0.0,
+   "raw_crop_max": 0,
+   "registered_mask_xor_px": 0,
+   "mask_px": [
+    857,
+    857
+   ]
+  },
+  "1_vs_4": {
+   "raw_crop_mad": 175.3434,
+   "raw_crop_max": 255,
+   "registered_mask_xor_px": 90,
+   "mask_px": [
+    857,
+    947
+   ]
+  },
+  "2_vs_3": {
+   "raw_crop_mad": 59.1846,
+   "raw_crop_max": 80,
+   "registered_mask_xor_px": 1,
+   "mask_px": [
+    856,
+    857
+   ]
+  },
+  "2_vs_4": {
+   "raw_crop_mad": 117.3844,
+   "raw_crop_max": 255,
+   "registered_mask_xor_px": 91,
+   "mask_px": [
+    856,
+    947
+   ]
+  },
+  "3_vs_4": {
+   "raw_crop_mad": 175.3434,
+   "raw_crop_max": 255,
+   "registered_mask_xor_px": 90,
+   "mask_px": [
+    857,
+    947
+   ]
+  }
+ },
+ "status_right_pairs": {
+  "1_vs_2": 51.9451,
+  "1_vs_3": 3.2388,
+  "1_vs_4": 143.8006,
+  "2_vs_3": 52.8803,
+  "2_vs_4": 93.8086,
+  "3_vs_4": 146.6659
+ },
+ "clock_ocr": {
+  "1": {
+   "fixed_crop_x4": "12:00"
+  },
+  "2": {
+   "fixed_crop_x4": "12:00"
+  },
+  "3": {
+   "fixed_crop_x4": "12:00"
+  },
+  "4": {
+   "fixed_crop_x4": "12:00"
+  }
+ },
+ "page_registration": {
+  "1": {
+   "best_ncc": 1.0,
+   "best_shift": [
+    0,
+    0
+   ],
+   "zero_shift_ncc": 1.0
+  },
+  "2": {
+   "best_ncc": 0.9797017,
+   "best_shift": [
+    0,
+    0
+   ],
+   "zero_shift_ncc": 0.9797017
+  },
+  "3": {
+   "best_ncc": 1.0,
+   "best_shift": [
+    0,
+    0
+   ],
+   "zero_shift_ncc": 1.0
+  },
+  "4": {
+   "best_ncc": 0.9999358,
+   "best_shift": [
+    0,
+    0
+   ],
+   "zero_shift_ncc": 0.9999358
+  }
+ },
+ "static_header_raw_mad": {
+  "1_vs_2": 72.705,
+  "1_vs_3": 0.0,
+  "1_vs_4": 0.0,
+  "3_vs_4": 0.0
+ },
+ "bars": {
+  "1": {
+   "statusbar_mean_rgb_top24": [
+    160.1,
+    160.0,
+    162.8
+   ],
+   "navbar_mean_rgb_bottom24": [
+    255.0,
+    254.0,
+    255.0
+   ]
+  },
+  "2": {
+   "statusbar_mean_rgb_top24": [
+    108.8,
+    109.7,
+    110.9
+   ],
+   "navbar_mean_rgb_bottom24": [
+    254.0,
+    254.0,
+    255.0
+   ]
+  },
+  "3": {
+   "statusbar_mean_rgb_top24": [
+    160.0,
+    159.9,
+    162.7
+   ],
+   "navbar_mean_rgb_bottom24": [
+    255.0,
+    254.0,
+    255.0
+   ]
+  },
+  "4": {
+   "statusbar_mean_rgb_top24": [
+    22.2,
+    24.1,
+    25.0
+   ],
+   "navbar_mean_rgb_bottom24": [
+    23.0,
+    23.0,
+    30.0
+   ]
+  }
+ },
+ "ink": {
+  "shot2_canvas": {
+   "canvas": [
+    72,
+    1094,
+    1164,
+    1634
+   ],
+   "exact_blue_px": 32523,
+   "bbox_in_canvas": [
+    111,
+    167,
+    999,
+    380
+   ],
+   "components": 1,
+   "stroke_width_px_median_max": [
+    16.0,
+    25.46
+   ],
+   "stroke_width_px_p10_p90": [
+    15.23,
+    18.44
+   ]
+  },
+  "shot3": {
+   "exact_blue_px": 3269,
+   "bbox": [
+    479,
+    1688,
+    756,
+    1755
+   ]
+  },
+  "shot4": {
+   "exact_blue_px": 3269,
+   "bbox": [
+    479,
+    1688,
+    756,
+    1755
+   ]
+  },
+  "shot2_ink_resampled_into_shot3_bbox_iou": 0.9011,
+  "signature_line_row_shot1": 1759,
+  "shot3_ink_bottom_gap_to_line_px": 4,
+  "account_holder_field_shot1_vs_shot3_mad": 32.277
+ },
+ "final_pairwise_diffs": {
+  "1_vs_2": {
+   "changed_px_gt24": 1066034,
+   "row_bands_with_changes": [
+    [
+     0,
+     1410
+    ],
+    [
+     1450,
+     1454
+    ],
+    [
+     1494,
+     1540
+    ],
+    [
+     1621,
+     1653
+    ],
+    [
+     1701,
+     1802
+    ],
+    [
+     1852,
+     1862
+    ],
+    [
+     1878,
+     1886
+    ]
+   ]
+  },
+  "1_vs_3": {
+   "changed_px_gt24": 22685,
+   "row_bands_with_changes": [
+    [
+     11,
+     38
+    ],
+    [
+     650,
+     705
+    ],
+    [
+     1179,
+     1226
+    ]
+   ]
+  },
+  "1_vs_4": {
+   "changed_px_gt24": 587357,
+   "row_bands_with_changes": [
+    [
+     0,
+     185
+    ],
+    [
+     650,
+     705
+    ],
+    [
+     1179,
+     1226
+    ],
+    [
+     1449,
+     1919
+    ]
+   ]
+  },
+  "3_vs_4": {
+   "changed_px_gt24": 585439,
+   "row_bands_with_changes": [
+    [
+     0,
+     185
+    ],
+    [
+     650,
+     705
+    ],
+    [
+     1449,
+     1919
+    ]
+   ]
+  }
+ },
+ "ui_texts": {
+  "1": [
+   "[Back] [60,120][132,192]",
+   "R3-sample-form.pdf [192,102][618,174]",
+   "Page 1 of 1 [192,174][375,222]",
+   "[Share] [948,120][1020,192]",
+   "[More options] [1104,120][1176,192]",
+   "[Previous page] [60,2136][132,2208]",
+   "[Next page] [228,2136][300,2208]",
+   "100% [972,2149][1164,2195]",
+   "Go to page: [72,2316][286,2365]",
+   "1 [468,2314][493,2367]",
+   "of 1 [588,2316][661,2365]",
+   "Pen [194,2484][266,2533]",
+   "Text [578,2484][658,2533]",
+   "Sign [965,2484][1047,2533]"
+  ],
+  "2": [
+   "[Back] [60,120][132,192]",
+   "R3-sample-form.pdf [192,102][618,174]",
+   "Page 1 of 1 [192,174][375,222]",
+   "[More options] [1104,120][1176,192]",
+   "Draw signature [72,996][474,1067]",
+   "Sign with your finger inside the box. [72,1679][641,1721]",
+   "Clear [284,1806][388,1859]",
+   "Place on page [759,1806][1042,1859]",
+   "A saved signature can be placed later from Sign. [72,1976][847,2018]"
+  ],
+  "3": [
+   "[Back] [60,120][132,192]",
+   "R3-sample-form.pdf [192,102][618,174]",
+   "Page 1 of 1 [192,174][375,222]",
+   "[Share] [948,120][1020,192]",
+   "[More options] [1104,120][1176,192]",
+   "Alex Example [116,947][356,994]",
+   "[Previous page] [60,2136][132,2208]",
+   "[Next page] [228,2136][300,2208]",
+   "100% [972,2149][1164,2195]",
+   "Go to page: [72,2316][286,2365]",
+   "1 [468,2314][493,2367]",
+   "of 1 [588,2316][661,2365]",
+   "Pen [194,2484][266,2533]",
+   "Text [578,2484][658,2533]",
+   "Sign [965,2484][1047,2533]"
+  ],
+  "4": [
+   "[Back] [60,120][132,192]",
+   "R3-sample-form.pdf [192,102][618,174]",
+   "Page 1 of 1 [192,174][375,222]",
+   "[Share] [948,120][1020,192]",
+   "[More options] [1104,120][1176,192]",
+   "Alex Example [116,947][356,994]",
+   "[Previous page] [60,2136][132,2208]",
+   "[Next page] [228,2136][300,2208]",
+   "100% [972,2149][1164,2195]",
+   "Go to page: [72,2316][286,2365]",
+   "1 [468,2314][493,2367]",
+   "of 1 [588,2316][661,2365]",
+   "Pen [194,2484][266,2533]",
+   "Text [578,2484][658,2533]",
+   "Sign [965,2484][1047,2533]"
+  ]
+ },
+ "saf_picker_texts": [
+  "Downloads [0,216][329,360]",
+  "Large files [72,360][427,504]",
+  "This week [451,360][799,504]",
+  "Files in Downloads [72,504][1020,684]",
+  "List view [1020,522][1164,666]",
+  "Show roots [0,72][168,216]",
+  "Downloads [180,103][477,184]",
+  "Search [948,72][1092,216]",
+  "More options [1092,72][1236,216]",
+  "Preview the file R3-sample-form.pdf [462,696][606,840]",
+  "R3-sample-form.pdf [222,1254][570,1311]",
+  "784 kB [222,1311][331,1360]",
+  "6:21 PM [343,1311][475,1360]",
+  "Preview the file B-target.pdf [1020,696][1164,840]",
+  "B-target.pdf [780,1254][1003,1311]",
+  "3.71 kB [780,1311][899,1360]",
+  "5:59 PM [911,1311][1043,1360]",
+  "Preview the file A-target.pdf [462,1408][606,1552]",
+  "A-target.pdf [222,1966][446,2023]",
+  "3.68 kB [222,2023][341,2072]",
+  "5:58 PM [353,2023][485,2072]"
+ ],
+ "saf_picker_packages": [
+  "com.android.documentsui"
+ ],
+ "art": {
+  "icon.svg": {
+   "sha256": "aeb4d7865b7906c41793fe7b6c0cba0e6ac25f454c5d98dd801c6e654bbceca0",
+   "blob_at_HEAD": "aeb4d7865b7906c41793fe7b6c0cba0e6ac25f454c5d98dd801c6e654bbceca0",
+   "blob_at_ART2_commit": "aeb4d7865b7906c41793fe7b6c0cba0e6ac25f454c5d98dd801c6e654bbceca0",
+   "size": null,
+   "chunks": null
+  },
+  "icon.png": {
+   "sha256": "8878b6023e33683b90e70cb9eead59eebf6e5fdd38cfa191ffe316310c184b1e",
+   "blob_at_HEAD": "8878b6023e33683b90e70cb9eead59eebf6e5fdd38cfa191ffe316310c184b1e",
+   "blob_at_ART2_commit": "8878b6023e33683b90e70cb9eead59eebf6e5fdd38cfa191ffe316310c184b1e",
+   "size": [
+    512,
+    512
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "store_cmp_identical": true,
+   "store_sha256": "8878b6023e33683b90e70cb9eead59eebf6e5fdd38cfa191ffe316310c184b1e"
+  },
+  "icon_48.png": {
+   "sha256": "0e31128b7c52053f850527a6188698e5473c732186ec32cad3ca7f511a132887",
+   "blob_at_HEAD": "0e31128b7c52053f850527a6188698e5473c732186ec32cad3ca7f511a132887",
+   "blob_at_ART2_commit": "0e31128b7c52053f850527a6188698e5473c732186ec32cad3ca7f511a132887",
+   "size": [
+    48,
+    48
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  "icon_144.png": {
+   "sha256": "106553fce186d164be6cadcb33580df0d8f5794c5eda408f898d63a9a17009cb",
+   "blob_at_HEAD": "106553fce186d164be6cadcb33580df0d8f5794c5eda408f898d63a9a17009cb",
+   "blob_at_ART2_commit": "106553fce186d164be6cadcb33580df0d8f5794c5eda408f898d63a9a17009cb",
+   "size": [
+    144,
+    144
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  "featureGraphic.png": {
+   "sha256": "ae531b6a0eef43208cc067195f93f26c7fdfc9d945a99473713da6bad20cd0bd",
+   "blob_at_HEAD": "ae531b6a0eef43208cc067195f93f26c7fdfc9d945a99473713da6bad20cd0bd",
+   "blob_at_ART2_commit": "ae531b6a0eef43208cc067195f93f26c7fdfc9d945a99473713da6bad20cd0bd",
+   "size": [
+    1024,
+    500
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "store_cmp_identical": true,
+   "store_sha256": "ae531b6a0eef43208cc067195f93f26c7fdfc9d945a99473713da6bad20cd0bd"
+  },
+  "DejaVu_LICENSE_note.txt": {
+   "sha256": "07b125531dbb9a5c66906ef7e587a871d9532ba9007754012221247b3be1a706",
+   "blob_at_HEAD": "07b125531dbb9a5c66906ef7e587a871d9532ba9007754012221247b3be1a706",
+   "blob_at_ART2_commit": "07b125531dbb9a5c66906ef7e587a871d9532ba9007754012221247b3be1a706",
+   "size": null,
+   "chunks": null
+  }
+ }
+}

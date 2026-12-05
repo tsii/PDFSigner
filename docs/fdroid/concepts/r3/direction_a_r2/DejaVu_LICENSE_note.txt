@@ -1,16 +1,27 @@
 DejaVu fonts licence note (feature graphic typography)
 -------------------------------------------------------
-The feature graphic uses DejaVu Sans Bold (headline) and DejaVu Sans
-regular (lines 2–3), rendered from the system fonts at
-/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf and
-/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf.
+Scope: featureGraphic.png (docs/fdroid/concepts/r3/direction_a_r2/featureGraphic.png and the byte-identical
+fastlane/metadata/android/en-US/images/featureGraphic.png). The store icon (icon.svg / icon.png) contains no text.
 
-DejaVu fonts are Copyright (c) 2003–2006 Bitstream, Inc. and others,
-licensed under the Bitstream Vera / DejaVu "Fonts Copyright" licence:
-permission is hereby granted, free of charge, to any person obtaining a
-copy of the fonts, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies, subject to the
-conditions in the full licence text (see
-/usr/share/fonts/truetype/dejavu/AUTHORS, LICENCE / DejaVu website:
-https://dejavu-fonts.github.io/License.html). No font files are
-redistributed here — only rasterised text in featureGraphic.png.
+Fonts used (system package fonts-dejavu-core 2.37-6, Debian; rendered by Pillow 12.3.0 / FreeType 2.14.3):
+  /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf  82 px  "PDF Signer"               white    #FFFFFF
+  sha256 0d977336a6d5fba34eab8e3199eb218327161b5143749f802982c2bc34df0c96
+  /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf       38 px  "Fill forms. Sign offline." #DCE6EB
+                                                        34 px  "No account. No cloud."     #B4C3CD
+  sha256 abdc775b21b1bc470d50c97e790d276f2054b7504e56e5bd3e64f48d68582322
+The pinned layout (FG-3) is reproduced from these files by gen.py (FEATURE["lines"]); selfcheck.py re-renders the
+three lines from the same files and requires a pixel-exact match (FG-3_typography).
+
+Licence (Debian copyright file, `Files: *`): Copyright (c) 2003 by Bitstream, Inc. All rights reserved; "Bitstream Vera" is a
+trademark of Bitstream, Inc.; DejaVu changes are in the public domain. Licence: bitstream-vera (permissive) —
+permission is granted, free of charge, to any person obtaining a copy of the Font Software to reproduce and
+distribute it, including to use, copy, merge, publish, distribute and/or sell copies, subject to: (1) the copyright,
+trademark and permission notices accompany all copies of the Font Software; (2) modified fonts must be renamed to
+names containing neither "Bitstream" nor "Vera"; (3) no typeface may be sold by itself. Full text:
+/usr/share/doc/fonts-dejavu-core/copyright and https://dejavu-fonts.github.io/License.html (authors:
+/usr/share/fonts/truetype/dejavu/AUTHORS).
+
+No font files are redistributed in this repository — only rasterised text in featureGraphic.png, which the licence
+permits without notice obligations (image output is not a copy of the Font Software). The same two font files were
+already used for every earlier R3 banner (pass 1 and R2); this note refreshes file hashes, package version and the
+licence conditions.

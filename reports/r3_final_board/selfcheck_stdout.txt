@@ -1,0 +1,23 @@
+[final] docs/fdroid/concepts/r3/direction_a_r2  sha256 icon.svg aeb4d7865b79  icon.png 8878b6023e33
+IC-1: True {'unique_colours': 377, 'components_ge_4px_total': 3, 'token_components': {'#FFFFFF': 1, '#102A43': 1, '#E65100': 1}, 'largest_component_of_non_token_colours_px': 0, 'components_ge_4px_total_rsvg_render': 3} holes 0 token px {'#FFFFFF': 61717, '#102A43': 8341, '#E65100': 7852}
+IC-2: True cubic 3 cmds ['C', 'M'] width 40.0 stroke bbox {'bbox': [190, 284, 369, 379], 'width': 180, 'height': 96} centre-line r 126.8 +hw 146.8
+IC-3: True {'length_px': 158.0, 'width_px': 44.0, 'A': (365.6, 196.5), 'B': (253.9, 308.2)} nib {'tip': (203.0, 328.0), 'base_width_px': 51.1, 'length_px': 54.6}
+IC-4: True radial {'paper': (61717, 199.5, 10327), 'ink': (8341, 145.3, 0), 'accent': (7852, 123.7, 0)} sheet margins {'left': 45.7, 'right': 46.7, 'top': 8.7, 'bottom': 8.7}
+IC-5: True {'paper_vs_bg': 8.42, 'ink_vs_paper': 14.64, 'accent_vs_paper': 3.79, 'ink_vs_bg': 1.74, 'ink_vs_accent': 3.86} ink|bg adj 0 acc|bg adj 0 ink-accent gap 1.0
+IC-6: True ['#0B5563', '#FFFFFF', '#102A43', '#E65100', '#E65100']
+PC-1: True {'ink_or_accent_px_outside_paper': 0, 'ink_px_adjacent_to_bg': 0, 'accent_px_adjacent_to_bg': 0} min dist to sheet edge {'ink': 12.0, 'accent': 17.0} margin to safe circle {'ink': 11.0, 'accent': 32.7}
+PC-2: True {'cairosvg': (0.0, 0), 'rsvg': (0.002, 77)} engine tol 0.002 fg bbox {'icon_png': [131, 94, 380, 418], 'cairosvg': [131, 94, 380, 418], 'rsvg': [131, 94, 380, 418]} downscale {'icon_48.png': {'mad': 0.0, 'max': 0}, 'icon_144.png': {'mad': 0.0, 'max': 0}}
+PC-3: True svg {'left': 45.7, 'right': 46.7, 'top': 8.7, 'bottom': 8.7} rendered {'left': 45.67, 'right': 46.67, 'top': 8.67, 'bottom': 8.67} masks {'circle': {'stroke_or_pen_px_clipped': 0, 'sheet_px_clipped': 4114, 'sheet_px_total': 61717}, 'rounded': {'stroke_or_pen_px_clipped': 0, 'sheet_px_clipped': 2, 'sheet_px_total': 61717}}
+PC-5: True {'nib_polygon_base_px': 51.1, 'nib_polygon_base_distance_from_tip_px': 63.4, 'nib_length_px': 54.6, 'nib_width_at_body_junction_px': 44.0, 'nib_base_at_48px': 4.12, 'body_length_at_48px': 14.81, 'pen_total_length_px': 212.6, 'body_aspect': 3.59}
+IC-8: True {'icon.png': ('RGB', [512, 512], ['IHDR', 'IDAT', 'IEND']), 'icon_48.png': ('RGB', [48, 48], ['IHDR', 'IDAT', 'IEND']), 'icon_144.png': ('RGB', [144, 144], ['IHDR', 'IDAT', 'IEND'])}
+a2_4_arch_profile_512 tops [(201, 318), (221, 322), (301, 284)] valleys [(212, 325), (245, 336)] notches [(None, 7), (3, 14), (52, None)]
+a2_4_arch_profile_48 tops [(20, 31), (28, 27)] valleys [(22, 32)] notches [(None, 1), (5, None)]
+48px: {'bg': 1622, 'paper': 553, 'ink': 58, 'accent': 71} blended 164 [('paper', [13, 9, 34, 38], 463), ('accent', [20, 16, 33, 29], 58), ('ink', [18, 27, 33, 34], 56), ('paper', [22, 29, 23, 30], 3)]
+144px: {'ink': (2, [619, 1], [54, 80, 103, 105]), 'accent': (1, [567], [59, 48, 100, 90])}
+FG: RGB [1024, 500] bg #0B5563 chunks ['IHDR', 'IDAT', 'IEND'] | icon square [71, 101, 370, 400] glyph [146, 155, 295, 347] | rule [70, 392, 370, 404] #FFB300 4.69 | text col x0 425 right margin 88 margins [70, 88, 155, 95]
+FG exact: icon max diff excl. rule rows 0 (board in-place MAD 7.32 includes the 9 rule rows) | rule exact True [301, 13] | text px 22006 max diff 0 | other graphics px 0 | full reproduction max diff 0
+   line 'PDF Signer' DejaVuSans-Bold.ttf 82 px 28.8 dp #FFFFFF ink bbox [429, 164, 935, 243] h 80 core #FFFFFF 8.42 | @1080 8.42
+   line 'Fill forms. Sign offline.' DejaVuSans.ttf 38 px 13.4 dp #DCE6EB ink bbox [425, 277, 837, 313] h 37 core #DCE6EB 6.64 | @1080 6.51
+   line 'No account. No cloud.' DejaVuSans.ttf 34 px 12.0 dp #B4C3CD ink bbox [425, 331, 792, 356] h 26 core #B4C3CD 4.66 | @1080 4.61
+FG criteria: {'FG-1_file_bg': True, 'FG-2_layout': True, 'FG-3_typography': True, 'FG-4_contrast_after_1080': True, 'FG-5_copy': True}
+ALL NUMERIC CRITERIA PASS: True 

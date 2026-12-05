@@ -1,0 +1,157 @@
+{
+ "icon_512": {
+  "size": [
+   512,
+   512
+  ],
+  "other_px": 2,
+  "max_residual_dist": 29.2,
+  "dominant_px": {
+   "bg": 182883,
+   "paper": 62407,
+   "ink": 8677,
+   "accent": 8175
+  },
+  "components_8conn": {
+   "bg": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 182883
+   },
+   "paper": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 62407
+   },
+   "ink": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 8677
+   },
+   "accent": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 8175
+   }
+  },
+  "blend_px_with_bg": {
+   "paper_bg": 119,
+   "ink_bg": 0,
+   "accent_bg": 0,
+   "ink_bg_dominant_ink": 0,
+   "accent_bg_dominant_accent": 0
+  },
+  "ink_dominant_px_4adjacent_to_bg_dominant_px": 0,
+  "accent_dominant_px_4adjacent_to_bg_dominant_px": 0,
+  "ink_or_accent_dominant_px_outside_sheet_silhouette": 0,
+  "sheet_silhouette_px": 79284,
+  "ink_max_r": 146.0,
+  "accent_max_r": 124.2,
+  "sheet_bbox": [
+   131,
+   94,
+   381,
+   419
+  ],
+  "sheet_margins_to_visible_square_85_427": [
+   46,
+   46,
+   9,
+   8
+  ]
+ },
+ "icon_144": {
+  "size": [
+   144,
+   144
+  ],
+  "other_px": 173,
+  "max_residual_dist": 53.0,
+  "dominant_px": {
+   "bg": 14406,
+   "paper": 4937,
+   "ink": 598,
+   "accent": 622
+  },
+  "components_8conn": {
+   "bg": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 14406
+   },
+   "paper": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 4937
+   },
+   "ink": {
+    "components_ge_4px": 1,
+    "components_total": 2,
+    "largest": 596
+   },
+   "accent": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 622
+   }
+  },
+  "blend_px_with_bg": {
+   "paper_bg": 310,
+   "ink_bg": 253,
+   "accent_bg": 0,
+   "ink_bg_dominant_ink": 1,
+   "accent_bg_dominant_accent": 0
+  },
+  "ink_dominant_px_4adjacent_to_bg_dominant_px": 0,
+  "accent_dominant_px_4adjacent_to_bg_dominant_px": 0,
+  "ink_or_accent_dominant_px_outside_sheet_silhouette": 0,
+  "sheet_silhouette_px": 6441
+ },
+ "icon_48": {
+  "size": [
+   48,
+   48
+  ],
+  "other_px": 95,
+  "max_residual_dist": 67.0,
+  "dominant_px": {
+   "bg": 1546,
+   "paper": 554,
+   "ink": 50,
+   "accent": 59
+  },
+  "components_8conn": {
+   "bg": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 1546
+   },
+   "paper": {
+    "components_ge_4px": 2,
+    "components_total": 2,
+    "largest": 548
+   },
+   "ink": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 50
+   },
+   "accent": {
+    "components_ge_4px": 1,
+    "components_total": 1,
+    "largest": 59
+   }
+  },
+  "blend_px_with_bg": {
+   "paper_bg": 106,
+   "ink_bg": 55,
+   "accent_bg": 0,
+   "ink_bg_dominant_ink": 1,
+   "accent_bg_dominant_accent": 0
+  },
+  "ink_dominant_px_4adjacent_to_bg_dominant_px": 0,
+  "accent_dominant_px_4adjacent_to_bg_dominant_px": 0,
+  "ink_or_accent_dominant_px_outside_sheet_silhouette": 0,
+  "sheet_silhouette_px": 744
+ }
+}

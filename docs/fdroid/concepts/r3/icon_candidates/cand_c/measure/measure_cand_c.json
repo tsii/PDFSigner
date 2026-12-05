@@ -1,0 +1,4373 @@
+{
+ "generated_utc": "2026-12-05T11:57:50Z",
+ "label": "cand_c",
+ "folder": "docs/fdroid/concepts/r3/icon_candidates/cand_c",
+ "method": "board/measure.py + board_r2/measure_r2.py imported unchanged (main() not called) + PC checks",
+ "inputs_sha256": {
+  "icon.svg": "a207c19d9d0d6a28297f4bae0b0c103245ab0824f91e1505d7557ed83fa87f47",
+  "icon.png": "1da78ede09a229465d4faf552ad30ac3cea7a676514b2c244b715ac2453a53c7",
+  "icon_48.png": "c099808449d6f6bc41404c6326551e7144ff626be2767e5771bdb3d3a7bf5aef",
+  "icon_144.png": "7eb79c11d9b297fab807357a3fef60c61448465599ad6913c2e5e77e2bad8d0a"
+ },
+ "tools": {
+  "python": "3.11.2",
+  "pillow": "12.3.0",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "cairosvg": "2.9.1",
+  "rsvg-convert": "rsvg-convert version 2.54.7"
+ },
+ "png_inventory": {
+  "icon.png": {
+   "mode": "RGB",
+   "size": [
+    512,
+    512
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  "icon_48.png": {
+   "mode": "RGB",
+   "size": [
+    48,
+    48
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  "icon_144.png": {
+   "mode": "RGB",
+   "size": [
+    144,
+    144
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  }
+ },
+ "icon512": {
+  "file": "docs/fdroid/concepts/r3/icon_candidates/cand_c/icon.png",
+  "sha256": "1da78ede09a229465d4faf552ad30ac3cea7a676514b2c244b715ac2453a53c7",
+  "mode": "RGB",
+  "size": [
+   512,
+   512
+  ],
+  "bg": "#0B5563",
+  "unique_colours": 478,
+  "top_colours": [
+   [
+    "#0B5563",
+    174488
+   ],
+   [
+    "#FFFFFF",
+    70308
+   ],
+   [
+    "#102A43",
+    8287
+   ],
+   [
+    "#E65100",
+    7773
+   ],
+   [
+    "#FEFEFE",
+    22
+   ],
+   [
+    "#E65201",
+    15
+   ],
+   [
+    "#2C4359",
+    13
+   ],
+   [
+    "#FFFEFE",
+    12
+   ]
+  ],
+  "fg_bbox": [
+   121,
+   94,
+   390,
+   418
+  ],
+  "fg_bbox_pct_of_canvas": [
+   52.7,
+   63.5
+  ],
+  "centre_of_fg_mass": [
+   0.0,
+   0.5
+  ],
+  "max_radius_px": 207.0,
+  "p999_radius_px": 204.5,
+  "safe_zone_radius_px": 156.4,
+  "visible_radius_px": 170.7,
+  "fg_px_outside_safe_zone": 15342,
+  "fg_px_outside_visible_circle": 7438,
+  "fg_px_total": 87650,
+  "corner_radius_of_outer_shape_note": "see colour_components",
+  "colour_components": [
+   {
+    "colour": "#0C5664",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#0F5865",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#102A43",
+    "pixels": 8287,
+    "components": 1,
+    "component_areas_px": [
+     8287
+    ]
+   },
+   {
+    "colour": "#105866",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#112A43",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#112B44",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#115967",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#122B42",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#122C44",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#132D45",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#142A42",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#142D46",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#152B42",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#152E47",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#162F47",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#165D6A",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#172C41",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#173048",
+    "pixels": 9,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#173149",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#18324A",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#192B40",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#19324A",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#195F6C",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1A334B",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1B344C",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1C354D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1C616E",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1D2C3F",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1D364D",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1E374E",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1F2D3E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#1F374F",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#203850",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#213950",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#223A51",
+    "pixels": 12,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#233B52",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#236672",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#243C52",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#252E3C",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#253C53",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#262F3C",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#263E55",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#266874",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#272E3C",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#276875",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#284056",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#286975",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#294157",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#2B2F3B",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#2B4258",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#2C4359",
+    "pixels": 13,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#2D445A",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#2E2F3A",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#2E455B",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#2F465B",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#30465C",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#31475D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#32485E",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#33495E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#344A5F",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#354B60",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#363137",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#364C61",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#384E63",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#393236",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#394F63",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#3A5064",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#3B5065",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#3C5166",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#3D5266",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#3E5367",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#3F5468",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#415569",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#423333",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#42566A",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#43576B",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#44586C",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#44596C",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#455A6D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#463332",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#465A6E",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#473432",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#485C6F",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#495D70",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#4A5E71",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#4D6073",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#4D838D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#4E6174",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#4F848E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#50352F",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#506375",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#51362F",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#516476",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#52362E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#536577",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#536678",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#546779",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#548891",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#55687A",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#558892",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#56697A",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#568993",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#57697B",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#578A93",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#586A7C",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#588A94",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#596B7D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#5A6C7D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#5B6D7E",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#5E6F80",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#5F392A",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#5F7081",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#607182",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#627383",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#627484",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#637485",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#647585",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#64939C",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#65949D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#677888",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#687988",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#697989",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#6A7A8A",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#6B7B8B",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#6D3B26",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#6D7D8C",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#6E7E8D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#6F9BA3",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#707F8E",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#709CA4",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#718190",
+    "pixels": 9,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#738391",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#739EA6",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#749EA6",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#758493",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#759FA7",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#768593",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#788795",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#798896",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#7A8896",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#7B3E21",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#7C3E21",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#7D3E21",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#7F8D9A",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#808D9B",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#808E9B",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#818F9C",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#82909D",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#83919E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8794A1",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8895A1",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8996A2",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8A401D",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8B898D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8B97A4",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8E9AA6",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8F411B",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8F9BA7",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#8F9CA7",
+    "pixels": 9,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#909CA8",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#929EA9",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#94A0AB",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#97A2AD",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#984218",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#994319",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#99A4AF",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9BA6B0",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9CA6B1",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9CBAC0",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9DA7B2",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9DBBC1",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9EA8B2",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9EA9B3",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9F4416",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9FAAB4",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#9FBCC2",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A0ABB5",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A0BDC2",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A1ABB5",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A1BEC3",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A2ACB6",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A2BEC4",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A3ADB7",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A4AEB7",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A64614",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A6B0B9",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A74514",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A7B0BA",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A84513",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#A8B1BA",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#AA4613",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#AAB3BC",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ABC4C9",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ACB5BD",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ADB5BE",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ADB6BF",
+    "pixels": 10,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#AFB8C0",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B0B9C1",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B0C8CC",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B1BAC2",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B1C8CD",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B2BBC3",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B3BBC3",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B4BCC4",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B5480F",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B5BDC5",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B6BEC5",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B7480F",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B8C0C7",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#B8CED2",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BAC1C8",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BACFD3",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BBD0D4",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BCC3CA",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BE5925",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BEC5CC",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BED2D5",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BFC6CD",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#BFD2D6",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C04A0C",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C0C7CE",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C1C8CE",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C34B0B",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C44B0B",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C4CAD1",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C5CBD1",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C6CCD2",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C7CDD3",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C8CED3",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#C9CFD4",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#CB4C08",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#CBD0D6",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#CBD1D6",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#CCD2D7",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#CD4C08",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#CFD4D9",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D0D5DA",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D24D06",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D24E06",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D2D7DC",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D34E06",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D3D8DC",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D3E0E3",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D4D9DD",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D54E05",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D5D9DE",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D5E2E4",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D6DADF",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D6E2E5",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D7E3E5",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D8DCE0",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D9DDE1",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#D9E4E7",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DA4F04",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DADEE2",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DAE5E7",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DBDFE3",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DC4F03",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DCE0E4",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DDE7E9",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DEE2E5",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DFE3E6",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#DFE9EB",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E05002",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E0E3E7",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E15002",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E1E4E7",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E35001",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E3E6E9",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E45001",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E5E8EA",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E65100",
+    "pixels": 7773,
+    "components": 1,
+    "component_areas_px": [
+     7773
+    ]
+   },
+   {
+    "colour": "#E65201",
+    "pixels": 15,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E65202",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E65303",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E65405",
+    "pixels": 11,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E6E8EB",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E75303",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E75506",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E75607",
+    "pixels": 11,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E75709",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E7580A",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E7590C",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E75A0D",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E75B0E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E75B0F",
+    "pixels": 10,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E7E9EC",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E85D11",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E85E13",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E85F14",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E85F15",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E86016",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E86117",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E86118",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E8EFF0",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E9631A",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E9631B",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E9641C",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E9651D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E96620",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E96720",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E9EBED",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E9ECEE",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#E9F0F1",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EA6A24",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EA6A25",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EA6B26",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EA6C27",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EA6D29",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EA6E2A",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EA702D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EAEDEF",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EB712F",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EB7535",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EB7636",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EB7737",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EB7738",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EBEDF0",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EC7839",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EC793B",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EC7A3C",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EC7B3D",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EC7C3F",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EC7D40",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ECEEF0",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ED8147",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ED8248",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ED8349",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ED834A",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ED844B",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#ED854C",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EDEFF1",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EE864D",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EE8851",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EE8952",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EE8A53",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EE8A54",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EEF0F2",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EF8E5A",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EF905C",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EF905D",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EF915E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EF925F",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EF9360",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#EFF1F2",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F09361",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F09462",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F09563",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F09564",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F09665",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F09766",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F09767",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F09868",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F0F2F3",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F19C6E",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F19D6F",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F19D70",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F19E71",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F19F72",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F19F73",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F1F2F4",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F1F5F6",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A277",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A378",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A479",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A47A",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A57B",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A67C",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A67D",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A77E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2A87F",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2F3F5",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F2F6F6",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F3A780",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F3A880",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F3A981",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F3AD87",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F3AE88",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F3AE89",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F3F4F5",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4AF8A",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4B08B",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4B18C",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4B390",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4B491",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4B592",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4B593",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4F5F6",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4F7F8",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F4F8F8",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5B694",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5B795",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5B796",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5B897",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5B998",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5B999",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5BA9A",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5BB9B",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F5F6F7",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F6BD9E",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F6BFA1",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F6C0A2",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F6C0A3",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F6C1A4",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F6C2A5",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F6C2A6",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F6F7F8",
+    "pixels": 9,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7C5AA",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7C6AB",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7C6AC",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7C7AD",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7C8AE",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7C8AF",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7C9B0",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7CAB1",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7CAB2",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7F8F9",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F7FAFA",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F8CDB5",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F8CDB6",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F8CEB7",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F8CFB8",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F8D1BC",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F8F9FA",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F9D2BD",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F9D5C2",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F9D7C4",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F9D7C5",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F9DDCC",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#F9FAFB",
+    "pixels": 11,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FADBCA",
+    "pixels": 5,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FADCCB",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FADCCC",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FADDCD",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FADECF",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FADFD0",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FAFBFB",
+    "pixels": 9,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FBE2D4",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FBE3D6",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FBE4D7",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FBE6DA",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FBE6DB",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FBFCFC",
+    "pixels": 10,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FBFCFD",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCE7DC",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCE8DD",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCE9DF",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCEAE0",
+    "pixels": 8,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCEBE1",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCEBE2",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCECE3",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCEDE5",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCFCFD",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FCFDFD",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDEFE7",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDF0E9",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDF1EA",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDF1EB",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDF2EC",
+    "pixels": 6,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDF3ED",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDF4EF",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDFDFE",
+    "pixels": 10,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FDFEFE",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FEF5F0",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FEF7F3",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FEF7F4",
+    "pixels": 7,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FEF8F5",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FEF9F6",
+    "pixels": 11,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FEFAF7",
+    "pixels": 4,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FEFAF8",
+    "pixels": 1,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FEFEFE",
+    "pixels": 22,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FFFCFA",
+    "pixels": 2,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FFFCFB",
+    "pixels": 11,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FFFDFC",
+    "pixels": 12,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FFFEFD",
+    "pixels": 3,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FFFEFE",
+    "pixels": 12,
+    "components": 0,
+    "component_areas_px": []
+   },
+   {
+    "colour": "#FFFFFF",
+    "pixels": 70308,
+    "components": 1,
+    "component_areas_px": [
+     70308
+    ]
+   }
+  ],
+  "contrast_vs_bg": {
+   "#0C5664": 1.01,
+   "#0F5865": 1.04,
+   "#102A43": 1.74,
+   "#105866": 1.05,
+   "#112A43": 1.74,
+   "#112B44": 1.72,
+   "#115967": 1.06,
+   "#122B42": 1.72,
+   "#122C44": 1.7,
+   "#132D45": 1.67,
+   "#142A42": 1.73,
+   "#142D46": 1.67,
+   "#152B42": 1.71,
+   "#152E47": 1.65,
+   "#162F47": 1.63,
+   "#165D6A": 1.13,
+   "#172C41": 1.69,
+   "#173048": 1.61,
+   "#173149": 1.59,
+   "#18324A": 1.56,
+   "#192B40": 1.71,
+   "#19324A": 1.56,
+   "#195F6C": 1.16,
+   "#1A334B": 1.54,
+   "#1B344C": 1.52,
+   "#1C354D": 1.5,
+   "#1C616E": 1.2,
+   "#1D2C3F": 1.68,
+   "#1D364D": 1.48,
+   "#1E374E": 1.46,
+   "#1F2D3E": 1.66,
+   "#1F374F": 1.45,
+   "#203850": 1.43,
+   "#213950": 1.41,
+   "#223A51": 1.39,
+   "#233B52": 1.37,
+   "#236672": 1.29,
+   "#243C52": 1.35,
+   "#252E3C": 1.62,
+   "#253C53": 1.35,
+   "#262F3C": 1.6,
+   "#263E55": 1.31,
+   "#266874": 1.33,
+   "#272E3C": 1.62,
+   "#276875": 1.33,
+   "#284056": 1.27,
+   "#286975": 1.35,
+   "#294157": 1.25,
+   "#2B2F3B": 1.59,
+   "#2B4258": 1.23,
+   "#2C4359": 1.21,
+   "#2D445A": 1.2,
+   "#2E2F3A": 1.57,
+   "#2E455B": 1.18,
+   "#2F465B": 1.16,
+   "#30465C": 1.16,
+   "#31475D": 1.14,
+   "#32485E": 1.12,
+   "#33495E": 1.11,
+   "#344A5F": 1.09,
+   "#354B60": 1.07,
+   "#363137": 1.51,
+   "#364C61": 1.06,
+   "#384E63": 1.02,
+   "#393236": 1.48,
+   "#394F63": 1.01,
+   "#3A5064": 1.01,
+   "#3B5065": 1.01,
+   "#3C5166": 1.03,
+   "#3D5266": 1.04,
+   "#3E5367": 1.06,
+   "#3F5468": 1.07,
+   "#415569": 1.09,
+   "#423333": 1.42,
+   "#42566A": 1.11,
+   "#43576B": 1.13,
+   "#44586C": 1.15,
+   "#44596C": 1.16,
+   "#455A6D": 1.18,
+   "#463332": 1.4,
+   "#465A6E": 1.18,
+   "#473432": 1.38,
+   "#485C6F": 1.22,
+   "#495D70": 1.24,
+   "#4A5E71": 1.26,
+   "#4D6073": 1.3,
+   "#4D838D": 1.98,
+   "#4E6174": 1.32,
+   "#4F848E": 2.01,
+   "#50352F": 1.32,
+   "#506375": 1.36,
+   "#51362F": 1.3,
+   "#516476": 1.38,
+   "#52362E": 1.29,
+   "#536577": 1.4,
+   "#536678": 1.42,
+   "#546779": 1.44,
+   "#548891": 2.13,
+   "#55687A": 1.46,
+   "#558892": 2.13,
+   "#56697A": 1.48,
+   "#568993": 2.16,
+   "#57697B": 1.49,
+   "#578A93": 2.19,
+   "#586A7C": 1.51,
+   "#588A94": 2.2,
+   "#596B7D": 1.53,
+   "#5A6C7D": 1.55,
+   "#5B6D7E": 1.58,
+   "#5E6F80": 1.63,
+   "#5F392A": 1.18,
+   "#5F7081": 1.65,
+   "#607182": 1.68,
+   "#627383": 1.72,
+   "#627484": 1.74,
+   "#637485": 1.75,
+   "#647585": 1.77,
+   "#64939C": 2.48,
+   "#65949D": 2.52,
+   "#677888": 1.85,
+   "#687988": 1.88,
+   "#697989": 1.88,
+   "#6A7A8A": 1.91,
+   "#6B7B8B": 1.94,
+   "#6D3B26": 1.08,
+   "#6D7D8C": 1.99,
+   "#6E7E8D": 2.02,
+   "#6F9BA3": 2.76,
+   "#707F8E": 2.05,
+   "#709CA4": 2.8,
+   "#718190": 2.1,
+   "#738391": 2.16,
+   "#739EA6": 2.88,
+   "#749EA6": 2.88,
+   "#758493": 2.2,
+   "#759FA7": 2.92,
+   "#768593": 2.22,
+   "#788795": 2.28,
+   "#798896": 2.32,
+   "#7A8896": 2.32,
+   "#7B3E21": 1.02,
+   "#7C3E21": 1.03,
+   "#7D3E21": 1.04,
+   "#7F8D9A": 2.48,
+   "#808D9B": 2.49,
+   "#808E9B": 2.51,
+   "#818F9C": 2.54,
+   "#82909D": 2.58,
+   "#83919E": 2.61,
+   "#8794A1": 2.72,
+   "#8895A1": 2.75,
+   "#8996A2": 2.79,
+   "#8A401D": 1.14,
+   "#8B898D": 2.43,
+   "#8B97A4": 2.83,
+   "#8E9AA6": 2.94,
+   "#8F411B": 1.18,
+   "#8F9BA7": 2.97,
+   "#8F9CA7": 3.0,
+   "#909CA8": 3.01,
+   "#929EA9": 3.08,
+   "#94A0AB": 3.16,
+   "#97A2AD": 3.24,
+   "#984218": 1.25,
+   "#994319": 1.27,
+   "#99A4AF": 3.32,
+   "#9BA6B0": 3.4,
+   "#9CA6B1": 3.41,
+   "#9CBAC0": 4.09,
+   "#9DA7B2": 3.45,
+   "#9DBBC1": 4.13,
+   "#9EA8B2": 3.49,
+   "#9EA9B3": 3.52,
+   "#9F4416": 1.33,
+   "#9FAAB4": 3.56,
+   "#9FBCC2": 4.19,
+   "#A0ABB5": 3.6,
+   "#A0BDC2": 4.23,
+   "#A1ABB5": 3.61,
+   "#A1BEC3": 4.28,
+   "#A2ACB6": 3.65,
+   "#A2BEC4": 4.29,
+   "#A3ADB7": 3.7,
+   "#A4AEB7": 3.74,
+   "#A64614": 1.41,
+   "#A6B0B9": 3.82,
+   "#A74514": 1.41,
+   "#A7B0BA": 3.83,
+   "#A84513": 1.41,
+   "#A8B1BA": 3.87,
+   "#AA4613": 1.44,
+   "#AAB3BC": 3.96,
+   "#ABC4C9": 4.6,
+   "#ACB5BD": 4.05,
+   "#ADB5BE": 4.06,
+   "#ADB6BF": 4.1,
+   "#AFB8C0": 4.19,
+   "#B0B9C1": 4.23,
+   "#B0C8CC": 4.8,
+   "#B1BAC2": 4.28,
+   "#B1C8CD": 4.82,
+   "#B2BBC3": 4.33,
+   "#B3BBC3": 4.34,
+   "#B4BCC4": 4.38,
+   "#B5480F": 1.56,
+   "#B5BDC5": 4.43,
+   "#B6BEC5": 4.48,
+   "#B7480F": 1.58,
+   "#B8C0C7": 4.57,
+   "#B8CED2": 5.13,
+   "#BAC1C8": 4.63,
+   "#BACFD3": 5.19,
+   "#BBD0D4": 5.25,
+   "#BCC3CA": 4.73,
+   "#BE5925": 1.86,
+   "#BEC5CC": 4.83,
+   "#BED2D5": 5.36,
+   "#BFC6CD": 4.88,
+   "#BFD2D6": 5.38,
+   "#C04A0C": 1.69,
+   "#C0C7CE": 4.93,
+   "#C1C8CE": 4.98,
+   "#C34B0B": 1.74,
+   "#C44B0B": 1.75,
+   "#C4CAD1": 5.1,
+   "#C5CBD1": 5.15,
+   "#C6CCD2": 5.2,
+   "#C7CDD3": 5.25,
+   "#C8CED3": 5.3,
+   "#C9CFD4": 5.36,
+   "#CB4C08": 1.84,
+   "#CBD0D6": 5.43,
+   "#CBD1D6": 5.47,
+   "#CCD2D7": 5.52,
+   "#CD4C08": 1.86,
+   "#CFD4D9": 5.64,
+   "#D0D5DA": 5.7,
+   "#D24D06": 1.93,
+   "#D24E06": 1.94,
+   "#D2D7DC": 5.81,
+   "#D34E06": 1.95,
+   "#D3D8DC": 5.86,
+   "#D3E0E3": 6.23,
+   "#D4D9DD": 5.92,
+   "#D54E05": 1.97,
+   "#D5D9DE": 5.94,
+   "#D5E2E4": 6.35,
+   "#D6DADF": 6.0,
+   "#D6E2E5": 6.36,
+   "#D7E3E5": 6.42,
+   "#D8DCE0": 6.11,
+   "#D9DDE1": 6.17,
+   "#D9E4E7": 6.5,
+   "#DA4F04": 2.05,
+   "#DADEE2": 6.23,
+   "#DAE5E7": 6.55,
+   "#DBDFE3": 6.29,
+   "#DC4F03": 2.07,
+   "#DCE0E4": 6.35,
+   "#DDE7E9": 6.69,
+   "#DEE2E5": 6.46,
+   "#DFE3E6": 6.52,
+   "#DFE9EB": 6.81,
+   "#E05002": 2.13,
+   "#E0E3E7": 6.54,
+   "#E15002": 2.15,
+   "#E1E4E7": 6.6,
+   "#E35001": 2.17,
+   "#E3E6E9": 6.72,
+   "#E45001": 2.18,
+   "#E5E8EA": 6.84,
+   "#E65100": 2.22,
+   "#E65201": 2.23,
+   "#E65202": 2.23,
+   "#E65303": 2.25,
+   "#E65405": 2.26,
+   "#E6E8EB": 6.86,
+   "#E75303": 2.26,
+   "#E75506": 2.29,
+   "#E75607": 2.3,
+   "#E75709": 2.31,
+   "#E7580A": 2.32,
+   "#E7590C": 2.34,
+   "#E75A0D": 2.35,
+   "#E75B0E": 2.37,
+   "#E75B0F": 2.37,
+   "#E7E9EC": 6.92,
+   "#E85D11": 2.41,
+   "#E85E13": 2.42,
+   "#E85F14": 2.44,
+   "#E85F15": 2.44,
+   "#E86016": 2.45,
+   "#E86117": 2.47,
+   "#E86118": 2.47,
+   "#E8EFF0": 7.23,
+   "#E9631A": 2.51,
+   "#E9631B": 2.51,
+   "#E9641C": 2.53,
+   "#E9651D": 2.54,
+   "#E96620": 2.56,
+   "#E96720": 2.58,
+   "#E9EBED": 7.05,
+   "#E9ECEE": 7.1,
+   "#E9F0F1": 7.3,
+   "#EA6A24": 2.64,
+   "#EA6A25": 2.64,
+   "#EA6B26": 2.66,
+   "#EA6C27": 2.68,
+   "#EA6D29": 2.69,
+   "#EA6E2A": 2.71,
+   "#EA702D": 2.75,
+   "#EAEDEF": 7.16,
+   "#EB712F": 2.78,
+   "#EB7535": 2.86,
+   "#EB7636": 2.88,
+   "#EB7737": 2.9,
+   "#EB7738": 2.9,
+   "#EBEDF0": 7.18,
+   "#EC7839": 2.93,
+   "#EC793B": 2.95,
+   "#EC7A3C": 2.97,
+   "#EC7B3D": 2.99,
+   "#EC7C3F": 3.02,
+   "#EC7D40": 3.04,
+   "#ECEEF0": 7.24,
+   "#ED8147": 3.14,
+   "#ED8248": 3.16,
+   "#ED8349": 3.19,
+   "#ED834A": 3.19,
+   "#ED844B": 3.21,
+   "#ED854C": 3.23,
+   "#EDEFF1": 7.31,
+   "#EE864D": 3.27,
+   "#EE8851": 3.32,
+   "#EE8952": 3.34,
+   "#EE8A53": 3.37,
+   "#EE8A54": 3.37,
+   "#EEF0F2": 7.37,
+   "#EF8E5A": 3.48,
+   "#EF905C": 3.53,
+   "#EF905D": 3.54,
+   "#EF915E": 3.56,
+   "#EF925F": 3.59,
+   "#EF9360": 3.61,
+   "#EFF1F2": 7.43,
+   "#F09361": 3.63,
+   "#F09462": 3.66,
+   "#F09563": 3.68,
+   "#F09564": 3.68,
+   "#F09665": 3.71,
+   "#F09766": 3.74,
+   "#F09767": 3.74,
+   "#F09868": 3.77,
+   "#F0F2F3": 7.5,
+   "#F19C6E": 3.9,
+   "#F19D6F": 3.93,
+   "#F19D70": 3.93,
+   "#F19E71": 3.96,
+   "#F19F72": 3.99,
+   "#F19F73": 3.99,
+   "#F1F2F4": 7.52,
+   "#F1F5F6": 7.67,
+   "#F2A277": 4.09,
+   "#F2A378": 4.12,
+   "#F2A479": 4.15,
+   "#F2A47A": 4.16,
+   "#F2A57B": 4.19,
+   "#F2A67C": 4.22,
+   "#F2A67D": 4.22,
+   "#F2A77E": 4.25,
+   "#F2A87F": 4.28,
+   "#F2F3F5": 7.58,
+   "#F2F6F6": 7.73,
+   "#F3A780": 4.27,
+   "#F3A880": 4.3,
+   "#F3A981": 4.33,
+   "#F3AD87": 4.47,
+   "#F3AE88": 4.5,
+   "#F3AE89": 4.5,
+   "#F3F4F5": 7.65,
+   "#F4AF8A": 4.55,
+   "#F4B08B": 4.58,
+   "#F4B18C": 4.62,
+   "#F4B390": 4.69,
+   "#F4B491": 4.73,
+   "#F4B592": 4.76,
+   "#F4B593": 4.76,
+   "#F4F5F6": 7.71,
+   "#F4F7F8": 7.82,
+   "#F4F8F8": 7.87,
+   "#F5B694": 4.81,
+   "#F5B795": 4.85,
+   "#F5B796": 4.85,
+   "#F5B897": 4.89,
+   "#F5B998": 4.92,
+   "#F5B999": 4.93,
+   "#F5BA9A": 4.96,
+   "#F5BB9B": 5.0,
+   "#F5F6F7": 7.78,
+   "#F6BD9E": 5.09,
+   "#F6BFA1": 5.17,
+   "#F6C0A2": 5.2,
+   "#F6C0A3": 5.21,
+   "#F6C1A4": 5.25,
+   "#F6C2A5": 5.28,
+   "#F6C2A6": 5.29,
+   "#F6F7F8": 7.85,
+   "#F7C5AA": 5.42,
+   "#F7C6AB": 5.46,
+   "#F7C6AC": 5.46,
+   "#F7C7AD": 5.5,
+   "#F7C8AE": 5.54,
+   "#F7C8AF": 5.55,
+   "#F7C9B0": 5.59,
+   "#F7CAB1": 5.63,
+   "#F7CAB2": 5.63,
+   "#F7F8F9": 7.92,
+   "#F7FAFA": 8.02,
+   "#F8CDB5": 5.77,
+   "#F8CDB6": 5.77,
+   "#F8CEB7": 5.82,
+   "#F8CFB8": 5.86,
+   "#F8D1BC": 5.95,
+   "#F8F9FA": 7.99,
+   "#F9D2BD": 6.01,
+   "#F9D5C2": 6.15,
+   "#F9D7C4": 6.23,
+   "#F9D7C5": 6.24,
+   "#F9DDCC": 6.51,
+   "#F9FAFB": 8.06,
+   "#FADBCA": 6.44,
+   "#FADCCB": 6.48,
+   "#FADCCC": 6.49,
+   "#FADDCD": 6.53,
+   "#FADECF": 6.58,
+   "#FADFD0": 6.63,
+   "#FAFBFB": 8.12,
+   "#FBE2D4": 6.79,
+   "#FBE3D6": 6.84,
+   "#FBE4D7": 6.89,
+   "#FBE6DA": 6.99,
+   "#FBE6DB": 6.99,
+   "#FBFCFC": 8.19,
+   "#FBFCFD": 8.2,
+   "#FCE7DC": 7.06,
+   "#FCE8DD": 7.11,
+   "#FCE9DF": 7.16,
+   "#FCEAE0": 7.21,
+   "#FCEBE1": 7.26,
+   "#FCEBE2": 7.27,
+   "#FCECE3": 7.32,
+   "#FCEDE5": 7.37,
+   "#FCFCFD": 8.21,
+   "#FCFDFD": 8.26,
+   "#FDEFE7": 7.49,
+   "#FDF0E9": 7.55,
+   "#FDF1EA": 7.6,
+   "#FDF1EB": 7.6,
+   "#FDF2EC": 7.65,
+   "#FDF3ED": 7.71,
+   "#FDF4EF": 7.76,
+   "#FDFDFE": 8.28,
+   "#FDFEFE": 8.33,
+   "#FEF5F0": 7.83,
+   "#FEF7F3": 7.94,
+   "#FEF7F4": 7.95,
+   "#FEF8F5": 8.0,
+   "#FEF9F6": 8.06,
+   "#FEFAF7": 8.11,
+   "#FEFAF8": 8.12,
+   "#FEFEFE": 8.35,
+   "#FFFCFA": 8.24,
+   "#FFFCFB": 8.25,
+   "#FFFDFC": 8.3,
+   "#FFFEFD": 8.36,
+   "#FFFEFE": 8.36,
+   "#FFFFFF": 8.42
+  }
+ },
+ "per_colour_radial": {
+  "paper": {
+   "px": 70308,
+   "max_r": 205.6,
+   "outside_safe_r156.4": 15258,
+   "outside_visible_r170.7": 7354,
+   "bbox": [
+    121,
+    94,
+    390,
+    418
+   ]
+  },
+  "ink": {
+   "px": 8287,
+   "max_r": 148.9,
+   "outside_safe_r156.4": 0,
+   "outside_visible_r170.7": 0,
+   "bbox": [
+    135,
+    275,
+    308,
+    379
+   ]
+  },
+  "accent": {
+   "px": 7773,
+   "max_r": 112.5,
+   "outside_safe_r156.4": 0,
+   "outside_visible_r170.7": 0,
+   "bbox": [
+    164,
+    166,
+    298,
+    345
+   ]
+  }
+ },
+ "enclosed_bg_regions": 0,
+ "ink_accent_gap_px": 1.0,
+ "ink_adjacent_to_bg_px": 0,
+ "accent_adjacent_to_bg_px": 0,
+ "ic1": {
+  "unique_colours": 478,
+  "components_ge_4px_total": 3,
+  "token_components": {
+   "#FFFFFF": 1,
+   "#102A43": 1,
+   "#E65100": 1
+  },
+  "largest_component_of_non_token_colours_px": 0
+ },
+ "svg_geometry": {
+  "elements": [
+   "svg",
+   "rect",
+   "rect",
+   "path",
+   "polygon",
+   "polygon"
+  ],
+  "has_polyline_or_line": false,
+  "path_d": "M 154.0,336.0 C 166.7,322.0 179.0,293.3 192.0,294.0 C 207.6,294.8 221.7,355.4 240.0,360.0 C 255.1,363.8 273.3,344.0 290.0,336.0",
+  "cubic_segments": 3,
+  "other_commands": [
+   "C",
+   "M"
+  ],
+  "path_points": [
+   [
+    154.0,
+    336.0
+   ],
+   [
+    166.7,
+    322.0
+   ],
+   [
+    179.0,
+    293.3
+   ],
+   [
+    192.0,
+    294.0
+   ],
+   [
+    207.6,
+    294.8
+   ],
+   [
+    221.7,
+    355.4
+   ],
+   [
+    240.0,
+    360.0
+   ],
+   [
+    255.1,
+    363.8
+   ],
+   [
+    273.3,
+    344.0
+   ],
+   [
+    290.0,
+    336.0
+   ]
+  ],
+  "stroke_width": 40.0,
+  "polygons": [
+   [
+    [
+     198.7,
+     165.0
+    ],
+    [
+     289.3,
+     294.4
+    ],
+    [
+     253.3,
+     319.7
+    ],
+    [
+     162.7,
+     190.2
+    ]
+   ],
+   [
+    [
+     287.6,
+     285.9
+    ],
+    [
+     245.8,
+     315.1
+    ],
+    [
+     300.0,
+     348.0
+    ]
+   ]
+  ],
+  "pen_body": {
+   "length_px": 158.0,
+   "width_px": 43.9,
+   "A": [
+    198.7,
+    165.0
+   ],
+   "B": [
+    289.3,
+    294.4
+   ]
+  },
+  "pen_nib": {
+   "tip": [
+    300.0,
+    348.0
+   ],
+   "base_width_px": 51.0,
+   "length_px": 54.7
+  },
+  "pen_total_length_px": 212.7,
+  "max_centreline_r": 129.5,
+  "max_centreline_plus_half_stroke": 149.5,
+  "sheet_rect": {
+   "x": 121,
+   "y": 94,
+   "w": 270,
+   "h": 325,
+   "rx": 12
+  },
+  "sheet_margins_to_visible_square": {
+   "left": 35.7,
+   "right": 36.7,
+   "top": 8.7,
+   "bottom": 8.7
+  }
+ },
+ "pc1": {
+  "ink_or_accent_px_outside_paper": 0,
+  "foreign_colour_px_outside_paper": 0,
+  "ink_exact_px_outside_paper": 0,
+  "ink_px_adjacent_to_bg": 0,
+  "accent_px_adjacent_to_bg": 0,
+  "ink_exact_px_outside_sheet_rect_no_inset": 0,
+  "min_distance_to_sheet_edge_px": {
+   "ink": 14.0,
+   "accent": 43.0
+  },
+  "max_r_px": {
+   "ink_tolerant": 149.1,
+   "accent_tolerant": 113.3,
+   "ink_exact": 148.9,
+   "accent_exact": 112.5
+  },
+  "safe_circle_r": 156.4,
+  "required_max_r_with_4px_margin": 152.4,
+  "margin_to_safe_circle_px": {
+   "ink": 7.3,
+   "accent": 43.1
+  }
+ },
+ "tokens": [
+  "#0B5563",
+  "#FFFFFF",
+  "#102A43",
+  "#E65100",
+  "#E65100"
+ ],
+ "token_contrasts": {
+  "paper_vs_bg": 8.42,
+  "ink_vs_paper": 14.64,
+  "accent_vs_paper": 3.79,
+  "ink_vs_bg": 1.74,
+  "ink_vs_accent": 3.86
+ },
+ "svg_vs_icon_png": {
+  "cairosvg": {
+   "mad": 0.0,
+   "max_abs_diff": 0,
+   "paper": {
+    "exact_px_svg": 70308,
+    "exact_px_png": 70308,
+    "exact_iou": 1.0,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 0,
+    "bbox_svg": [
+     121,
+     94,
+     390,
+     418
+    ],
+    "bbox_png": [
+     121,
+     94,
+     390,
+     418
+    ]
+   },
+   "ink": {
+    "exact_px_svg": 8287,
+    "exact_px_png": 8287,
+    "exact_iou": 1.0,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 0,
+    "bbox_svg": [
+     134,
+     274,
+     309,
+     379
+    ],
+    "bbox_png": [
+     134,
+     274,
+     309,
+     379
+    ]
+   },
+   "accent": {
+    "exact_px_svg": 7773,
+    "exact_px_png": 7773,
+    "exact_iou": 1.0,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 0,
+    "bbox_svg": [
+     163,
+     166,
+     298,
+     346
+    ],
+    "bbox_png": [
+     163,
+     166,
+     298,
+     346
+    ]
+   },
+   "bg": {
+    "exact_px_svg": 174488,
+    "exact_px_png": 174488,
+    "exact_iou": 1.0,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 0,
+    "bbox_svg": [
+     0,
+     0,
+     511,
+     511
+    ],
+    "bbox_png": [
+     0,
+     0,
+     511,
+     511
+    ]
+   },
+   "px_differing_gt24": 0,
+   "differing_bbox": null,
+   "tolerant_bboxes_identical": true
+  },
+  "rsvg": {
+   "mad": 0.005,
+   "max_abs_diff": 77,
+   "paper": {
+    "exact_px_svg": 70308,
+    "exact_px_png": 70308,
+    "exact_iou": 1.0,
+    "tolerant_px_svg_only": 10,
+    "tolerant_px_png_only": 0,
+    "bbox_svg": [
+     121,
+     94,
+     390,
+     418
+    ],
+    "bbox_png": [
+     121,
+     94,
+     390,
+     418
+    ]
+   },
+   "ink": {
+    "exact_px_svg": 8287,
+    "exact_px_png": 8287,
+    "exact_iou": 1.0,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 0,
+    "bbox_svg": [
+     134,
+     274,
+     309,
+     379
+    ],
+    "bbox_png": [
+     134,
+     274,
+     309,
+     379
+    ]
+   },
+   "accent": {
+    "exact_px_svg": 7773,
+    "exact_px_png": 7773,
+    "exact_iou": 1.0,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 0,
+    "bbox_svg": [
+     163,
+     166,
+     298,
+     346
+    ],
+    "bbox_png": [
+     163,
+     166,
+     298,
+     346
+    ]
+   },
+   "bg": {
+    "exact_px_svg": 174486,
+    "exact_px_png": 174488,
+    "exact_iou": 1.0,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 11,
+    "bbox_svg": [
+     0,
+     0,
+     511,
+     511
+    ],
+    "bbox_png": [
+     0,
+     0,
+     511,
+     511
+    ]
+   },
+   "px_differing_gt24": 29,
+   "differing_bbox": [
+    121,
+    94,
+    390,
+    418
+   ],
+   "differing_region": [
+    121,
+    94,
+    390,
+    418
+   ],
+   "tolerant_bboxes_identical": true
+  }
+ },
+ "svg_engine_tolerance": 0.005,
+ "svg_render_cairosvg": {
+  "stroke_bbox": {
+   "bbox": [
+    134,
+    274,
+    309,
+    379
+   ],
+   "width": 176,
+   "height": 106
+  },
+  "stroke_radial": {
+   "px": 8408,
+   "max_r": 149.1,
+   "outside_safe_r156.4": 0,
+   "outside_visible_r170.7": 0,
+   "bbox": [
+    134,
+    274,
+    309,
+    379
+   ]
+  },
+  "pen_radial": {
+   "px": 7891,
+   "max_r": 113.3,
+   "outside_safe_r156.4": 0,
+   "outside_visible_r170.7": 0,
+   "bbox": [
+    163,
+    166,
+    298,
+    346
+   ]
+  },
+  "accent_components_min_area4": 1
+ },
+ "svg_render_rsvg": {
+  "stroke_bbox": {
+   "bbox": [
+    134,
+    274,
+    309,
+    379
+   ],
+   "width": 176,
+   "height": 106
+  },
+  "stroke_radial": {
+   "px": 8408,
+   "max_r": 149.1,
+   "outside_safe_r156.4": 0,
+   "outside_visible_r170.7": 0,
+   "bbox": [
+    134,
+    274,
+    309,
+    379
+   ]
+  },
+  "pen_radial": {
+   "px": 7891,
+   "max_r": 113.3,
+   "outside_safe_r156.4": 0,
+   "outside_visible_r170.7": 0,
+   "bbox": [
+    163,
+    166,
+    298,
+    346
+   ]
+  },
+  "accent_components_min_area4": 1
+ },
+ "fg_bbox": {
+  "icon_png": [
+   121,
+   94,
+   390,
+   418
+  ],
+  "cairosvg": [
+   121,
+   94,
+   390,
+   418
+  ],
+  "rsvg": [
+   121,
+   94,
+   390,
+   418
+  ]
+ },
+ "fg_bbox_identical": true,
+ "downscale_check": {
+  "icon_48.png": {
+   "NEAREST": {
+    "mad": 5.263,
+    "max": 130
+   },
+   "BILINEAR": {
+    "mad": 1.982,
+    "max": 42
+   },
+   "BICUBIC": {
+    "mad": 0.767,
+    "max": 14
+   },
+   "LANCZOS": {
+    "mad": 0.0,
+    "max": 0
+   },
+   "BOX": {
+    "mad": 1.345,
+    "max": 27
+   }
+  },
+  "icon_144.png": {
+   "NEAREST": {
+    "mad": 1.294,
+    "max": 134
+   },
+   "BILINEAR": {
+    "mad": 0.705,
+    "max": 35
+   },
+   "BICUBIC": {
+    "mad": 0.244,
+    "max": 12
+   },
+   "LANCZOS": {
+    "mad": 0.0,
+    "max": 0
+   },
+   "BOX": {
+    "mad": 0.634,
+    "max": 36
+   }
+  }
+ },
+ "pc3": {
+  "sheet_rect": {
+   "x": 121,
+   "y": 94,
+   "w": 270,
+   "h": 325,
+   "rx": 12
+  },
+  "svg_rect_margins_to_visible_square": {
+   "left": 35.7,
+   "right": 36.7,
+   "top": 8.7,
+   "bottom": 8.7
+  },
+  "rendered_paper_bbox": [
+   121,
+   94,
+   390,
+   418
+  ],
+  "rendered_margins_to_visible_square": {
+   "left": 35.67,
+   "right": 36.67,
+   "top": 8.67,
+   "bottom": 8.67
+  },
+  "masks": {
+   "circle": {
+    "stroke_or_pen_px_clipped": 0,
+    "sheet_px_clipped": 7490,
+    "sheet_px_total": 70308
+   },
+   "rounded": {
+    "stroke_or_pen_px_clipped": 0,
+    "sheet_px_clipped": 243,
+    "sheet_px_total": 70308
+   }
+  }
+ },
+ "pc5": {
+  "nib_polygon_base_px": 51.0,
+  "nib_polygon_base_distance_from_tip_px": 63.3,
+  "nib_length_px": 54.7,
+  "nib_width_at_body_junction_px": 44.1,
+  "nib_base_at_48px": 4.13,
+  "body_length_at_48px": 14.81,
+  "pen_total_length_px": 212.7,
+  "body_aspect": 3.6
+ },
+ "a2_4_arch_profile_512": {
+  "stroke_cols": [
+   134,
+   309
+  ],
+  "tops": [
+   [
+    193,
+    275
+   ],
+   [
+    265,
+    329
+   ],
+   [
+    299,
+    319
+   ]
+  ],
+  "valleys": [
+   [
+    248,
+    338
+   ],
+   [
+    288,
+    341
+   ]
+  ],
+  "arches": [
+   {
+    "top_xy": [
+     193,
+     275
+    ],
+    "notch_depth_left_px": null,
+    "notch_depth_right_px": 63,
+    "prominence_px": 63
+   },
+   {
+    "top_xy": [
+     265,
+     329
+    ],
+    "notch_depth_left_px": 9,
+    "notch_depth_right_px": 12,
+    "prominence_px": 12
+   },
+   {
+    "top_xy": [
+     299,
+     319
+    ],
+    "notch_depth_left_px": 22,
+    "notch_depth_right_px": null,
+    "prominence_px": 22
+   }
+  ],
+  "leading_arch_prominence_px": 63,
+  "tallest_other_arch_prominence_px": 22,
+  "leading_over_tallest_other": 2.86
+ },
+ "a2_4_arch_profile_48": {
+  "stroke_cols": [
+   13,
+   28
+  ],
+  "tops": [
+   [
+    17,
+    26
+   ]
+  ],
+  "valleys": [
+   [
+    23,
+    32
+   ]
+  ],
+  "arches": [
+   {
+    "top_xy": [
+     17,
+     26
+    ],
+    "notch_depth_left_px": null,
+    "notch_depth_right_px": 6,
+    "prominence_px": 6
+   }
+  ],
+  "leading_arch_prominence_px": 6,
+  "tallest_other_arch_prominence_px": null,
+  "leading_over_tallest_other": null
+ },
+ "icon48_pass1_function": {
+  "file": "docs/fdroid/concepts/r3/icon_candidates/cand_c/icon_48.png",
+  "sha256": "c099808449d6f6bc41404c6326551e7144ff626be2767e5771bdb3d3a7bf5aef",
+  "mode": "RGB",
+  "size": [
+   48,
+   48
+  ],
+  "bg": "#0B5563",
+  "unique_colours": 228,
+  "anti_aliased": true,
+  "fg_bbox": [
+   10,
+   7,
+   37,
+   40
+  ],
+  "fg_pixels": 936,
+  "fg_pixels_of_2304": 40.6,
+  "origin_check_mad_vs_512_resample": {
+   "NEAREST": {
+    "mad": 5.263,
+    "max": 130
+   },
+   "BILINEAR": {
+    "mad": 1.982,
+    "max": 42
+   },
+   "BICUBIC": {
+    "mad": 0.767,
+    "max": 14
+   },
+   "LANCZOS": {
+    "mad": 0.0,
+    "max": 0
+   },
+   "BOX": {
+    "mad": 1.345,
+    "max": 27
+   }
+  },
+  "pixels_nearest_palette_colour_tol10": {
+   "teal_bg_A": 1371,
+   "navy_bg_B": 7,
+   "white": 532,
+   "amber": 0,
+   "ink_navy": 30,
+   "disc_teal": 0
+  },
+  "features_at_48px": [
+   {
+    "colour": "white",
+    "bbox": [
+     12,
+     9,
+     35,
+     38
+    ],
+    "w": 24,
+    "h": 30,
+    "px": 528
+   },
+   {
+    "colour": "ink_navy",
+    "bbox": [
+     13,
+     27,
+     25,
+     33
+    ],
+    "w": 13,
+    "h": 7,
+    "px": 27
+   }
+  ]
+ },
+ "icon48": {
+  "nearest_palette_pixels": {
+   "bg": 1543,
+   "paper": 632,
+   "ink": 58,
+   "accent": 71
+  },
+  "blended_pixels": 172,
+  "features": [
+   {
+    "colour": "paper",
+    "bbox": [
+     12,
+     9,
+     35,
+     38
+    ],
+    "w": 24,
+    "h": 30,
+    "px": 536
+   },
+   {
+    "colour": "ink",
+    "bbox": [
+     13,
+     26,
+     26,
+     34
+    ],
+    "w": 14,
+    "h": 9,
+    "px": 56
+   },
+   {
+    "colour": "accent",
+    "bbox": [
+     16,
+     16,
+     26,
+     30
+    ],
+    "w": 11,
+    "h": 15,
+    "px": 56
+   }
+  ],
+  "pixelmap": [
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "............????????????????????????............",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPPP?PPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPP?A?PPPPPPPPPPPPPPPP?...........",
+   "...........?PPP?AAAAPPPPPPPPPPPPPPPP?...........",
+   "...........?PPP?AAAA?PPPPPPPPPPPPPPP?...........",
+   "...........?PPPP?AAAA?PPPPPPPPPPPPPP?...........",
+   "...........?PPPPP?AAAA?PPPPPPPPPPPPP?...........",
+   "...........?PPPPP?AAAA?PPPPPPPPPPPPP?...........",
+   "...........?PPPPPP?AAAA?PPPPPPPPPPPP?...........",
+   "...........?PPPPPPP?AAAA?PPPPPPPPPPP?...........",
+   "...........?PPPPPPP?AAAAAPPPPPPPPPPP?...........",
+   "...........?PPPPP??P?AAAA?PPPPPPPPPP?...........",
+   "...........?PPP??II?P?AAAA?PPPPPPPPP?...........",
+   "...........?PPPIIIII?PAAAAA?PPPPPPPP?...........",
+   "...........?PP?IIIIII??AAAA?PPPPPPPP?...........",
+   "...........?P?IIIIIII?P?AAA?PPPPPPPP?...........",
+   "...........??IIII??III?P?AA??PPPPPPP?...........",
+   "...........??III?P?III??.I?AIPPPPPPP?...........",
+   "...........??III?PPIIIIIIII??PPPPPPP?...........",
+   "...........?P??PPPP?IIIIIII?PPPPPPPP?...........",
+   "...........?PPPPPPPP?IIII??PPPPPPPPP?...........",
+   "...........?PPPPPPPPP????PPPPPPPPPPP?...........",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "...........?PPPPPPPPPPPPPPPPPPPPPPPP?...........",
+   "............????????????????????????............",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................"
+  ]
+ },
+ "icon144": {
+  "ink": {
+   "components": 2,
+   "largest_areas": [
+    589,
+    17
+   ],
+   "bbox": [
+    38,
+    78,
+    86,
+    105
+   ]
+  },
+  "accent": {
+   "components": 2,
+   "largest_areas": [
+    578,
+    1
+   ],
+   "bbox": [
+    47,
+    48,
+    83,
+    96
+   ]
+  }
+ },
+ "criteria": {
+  "IC-8_files": true,
+  "IC-1_shapes<=3": true,
+  "PC-1_nothing_off_paper": true,
+  "A2-6_>=4px_safe_margin": true,
+  "IC-2_stroke": true,
+  "IC-3_pen": true,
+  "IC-6_tokens": true,
+  "IC-5_contrast": true,
+  "PC-2_one_geometry_source": true,
+  "PC-3_sheet>=8px_inside_visible_square": true,
+  "IC-4_safe_zone": true,
+  "PC-5_nib_base>=32": true
+ }
+}
