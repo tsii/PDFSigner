@@ -1,0 +1,16 @@
+DejaVu fonts licence note (feature graphic typography)
+-------------------------------------------------------
+The feature graphic uses DejaVu Sans Bold (headline) and DejaVu Sans
+regular (lines 2–3), rendered from the system fonts at
+/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf and
+/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf.
+
+DejaVu fonts are Copyright (c) 2003–2006 Bitstream, Inc. and others,
+licensed under the Bitstream Vera / DejaVu "Fonts Copyright" licence:
+permission is hereby granted, free of charge, to any person obtaining a
+copy of the fonts, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies, subject to the
+conditions in the full licence text (see
+/usr/share/fonts/truetype/dejavu/AUTHORS, LICENCE / DejaVu website:
+https://dejavu-fonts.github.io/License.html). No font files are
+redistributed here — only rasterised text in featureGraphic.png.
