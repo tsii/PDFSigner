@@ -5,6 +5,7 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import de.ii.pdfsigner.BuildConfig
 import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.RenderedTile
@@ -88,6 +89,14 @@ class Fr15SurfaceWitnessTest {
     private fun auditLines(): List<String> =
         ShadowLog.getLogs().filter { it.tag == "FR15TileAudit" }.map { it.msg }
 
+    /**
+     * SF-06 invariant: AppLog is a release no-op, so release builds must emit zero
+     * FR15TileAudit lines; the release branch of every log assertion proves silence.
+     */
+    private fun assertNoAuditLines() {
+        assertTrue("release must not log FR15TileAudit lines", auditLines().isEmpty())
+    }
+
     /** Integer field of an FR15TileAudit line, e.g. `auditValue(line, "pending=") == 0`. */
     private fun auditValue(line: String, field: String): Int =
         line.substringAfter(field, "").substringBefore(' ').substringBefore(",").trim().toIntOrNull() ?: -1
@@ -114,6 +123,10 @@ class Fr15SurfaceWitnessTest {
 
     @Test
     fun `T8 settled viewport emits the FR15TileAudit line with the agreed fields`() {
+        if (!BuildConfig.DEBUG) {
+            assertNoAuditLines()
+            return
+        }
         // One page 500×400pt, viewport 200×200px → fit-width scale clamps to minScale 0.5
         // → 4 visible 256-pt tiles at zoom 1; tile (0,0) is never answered → the
         // viewport never fully settles and the watchdog ticks must emit audit
@@ -135,6 +148,10 @@ class Fr15SurfaceWitnessTest {
 
     @Test
     fun `T8 a fully served settle emits an audit line with pending=0`() {
+        if (!BuildConfig.DEBUG) {
+            assertNoAuditLines()
+            return
+        }
         val source = RecordingSource()
         val box = PdfRect(0f, 0f, 400f, 500f)
         layout(surface(source, listOf(box)), 200, 200)
@@ -541,10 +558,14 @@ class Fr15SurfaceWitnessTest {
         // did not leave a request storm behind.
         source.releaseAll()
         looper().idleFor(2, TimeUnit.SECONDS)
-        assertTrue(
-            "settled audit line must show the visible set fully served",
-            auditLines().any { it.contains("pending=0") },
-        )
+        if (BuildConfig.DEBUG) {
+            assertTrue(
+                "settled audit line must show the visible set fully served",
+                auditLines().any { it.contains("pending=0") },
+            )
+        } else {
+            assertNoAuditLines()
+        }
         val settledRequests = source.counts.values.sum()
         looper().idleFor(3, TimeUnit.SECONDS)
         assertEquals(
@@ -581,8 +602,12 @@ class Fr15SurfaceWitnessTest {
         // The heal is visible in the audit lines (bounded rounds, at least the
         // post-exhaustion one — the pre-fix pipeline tops out at healRounds=1 from the
         // single mid-chain stuck heal and can never reach 2).
-        val maxHealRounds = auditLines().map { it.substringAfter("healRounds=").substringBefore(" ").toInt() }.max()
-        assertTrue("expected healRounds >= 2 in the audit lines, max=$maxHealRounds", maxHealRounds >= 2)
+        if (BuildConfig.DEBUG) {
+            val maxHealRounds = auditLines().map { it.substringAfter("healRounds=").substringBefore(" ").toInt() }.max()
+            assertTrue("expected healRounds >= 2 in the audit lines, max=$maxHealRounds", maxHealRounds >= 2)
+        } else {
+            assertNoAuditLines()
+        }
         // Served ⇒ quiet: no further requests after recovery.
         looper().idleFor(10, TimeUnit.SECONDS)
         assertEquals("heal stops once the tile is served", served, source.counts[key])

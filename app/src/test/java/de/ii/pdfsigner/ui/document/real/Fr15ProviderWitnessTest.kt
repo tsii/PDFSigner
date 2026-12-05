@@ -2,6 +2,7 @@ package de.ii.pdfsigner.ui.document.real
 
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import de.ii.pdfsigner.BuildConfig
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.RenderedTile
 import de.ii.pdfsigner.core.TileRequest
@@ -117,10 +118,22 @@ class Fr15ProviderWitnessTest {
     private fun renderLines(): List<String> =
         ShadowLog.getLogs().filter { it.tag == "FR15TileRender" }.map { it.msg }
 
+    /**
+     * SF-06 invariant: AppLog is a release no-op, so release builds must emit zero
+     * FR15TileRender lines; the release branch of every log assertion proves silence.
+     */
+    private fun assertNoRenderLines() {
+        assertTrue("release must not log FR15TileRender lines", renderLines().isEmpty())
+    }
+
     // ------------------------------------------------------------------ T8: render line contract
 
     @Test
     fun `T8 a render emits exactly one FR15TileRender line with outcome ok`() {
+        if (!BuildConfig.DEBUG) {
+            assertNoRenderLines()
+            return
+        }
         val doc = FakeDoc(a4)
         val src = PdfRendererTileSource(doc, listOf(a4))
         val request = TileRequest(0, 0, 0, 2f)
@@ -140,6 +153,10 @@ class Fr15ProviderWitnessTest {
 
     @Test
     fun `T8 an LRU cache hit emits no render line`() {
+        if (!BuildConfig.DEBUG) {
+            assertNoRenderLines()
+            return
+        }
         val doc = FakeDoc(a4)
         val src = PdfRendererTileSource(doc, listOf(a4))
         val request = TileRequest(0, 0, 0, 1f)
@@ -152,6 +169,10 @@ class Fr15ProviderWitnessTest {
 
     @Test
     fun `T8 the rotate-crop policy skip logs outcome dims`() {
+        if (!BuildConfig.DEBUG) {
+            assertNoRenderLines()
+            return
+        }
         val src = PdfRendererTileSource(
             FakeDoc(a4, dimsOverride = 841 to 595),
             listOf(a4),
@@ -176,10 +197,14 @@ class Fr15ProviderWitnessTest {
         val src = PdfRendererTileSource(doc, listOf(a4))
         val request = TileRequest(0, 0, 0, 2f)
         assertNull("the failing request must deliver null, not hang", awaitTile(src, request))
-        assertTrue(
-            "the Error class must be visible in the diagnostics",
-            renderLines().any { it.contains("outcome=exception:java.lang.OutOfMemoryError") },
-        )
+        if (BuildConfig.DEBUG) {
+            assertTrue(
+                "the Error class must be visible in the diagnostics",
+                renderLines().any { it.contains("outcome=exception:java.lang.OutOfMemoryError") },
+            )
+        } else {
+            assertNoRenderLines()
+        }
         // The render thread SURVIVES: later requests render normally.
         val next = awaitTile(src, TileRequest(0, 0, 1, 2f))
         assertNotNull("thread must still render after an Error", next)
@@ -201,20 +226,28 @@ class Fr15ProviderWitnessTest {
         assertEquals("density-4 pixel width (128pt cell x 4)", 512, tile.widthPx)
         assertEquals("density-4 pixel height (128pt cell x 4)", 512, tile.heightPx)
         assertTrue("the recovered tile carries content", tile.argb.any { it != WHITE })
-        // Log contract (E2E V2.1): blank at zoom 8, then ok at zoom 4 for the same cell.
-        val lines = renderLines()
-        assertEquals("lines: ${lines.joinToString(" || ")}", 2, lines.size)
-        assertTrue(
-            "line 1: <${lines[0]}>",
-            lines[0].startsWith("tile=0:0:0 zoom=8.0 ") && lines[0].contains("outcome=blank"),
-        )
-        assertTrue(
-            "line 2: <${lines[1]}>",
-            lines[1].startsWith("tile=0:0:0 zoom=4.0 ") && lines[1].contains("outcome=ok"),
-        )
+        if (BuildConfig.DEBUG) {
+            // Log contract (E2E V2.1): blank at zoom 8, then ok at zoom 4 for the same cell.
+            val lines = renderLines()
+            assertEquals("lines: ${lines.joinToString(" || ")}", 2, lines.size)
+            assertTrue(
+                "line 1: <${lines[0]}>",
+                lines[0].startsWith("tile=0:0:0 zoom=8.0 ") && lines[0].contains("outcome=blank"),
+            )
+            assertTrue(
+                "line 2: <${lines[1]}>",
+                lines[1].startsWith("tile=0:0:0 zoom=4.0 ") && lines[1].contains("outcome=ok"),
+            )
+        } else {
+            assertNoRenderLines()
+        }
         // The recovered tile is cached: a re-request re-renders nothing.
         assertSame(tile, awaitTile(src, request))
-        assertEquals(2, renderLines().size)
+        if (BuildConfig.DEBUG) {
+            assertEquals(2, renderLines().size)
+        } else {
+            assertNoRenderLines()
+        }
     }
 
     @Test
@@ -227,14 +260,22 @@ class Fr15ProviderWitnessTest {
         assertEquals(request, tile!!.request)
         assertEquals("the original density-8 bitmap (128pt cell x 8)", 1024, tile.widthPx)
         assertTrue(tile.argb.all { it == WHITE })
-        // Blank at 8 AND at the density-4 verification → genuine, logged as such.
-        val lines = renderLines()
-        assertEquals(2, lines.size)
-        assertTrue(lines[0].contains("zoom=8.0") && lines[0].contains("outcome=blank"))
-        assertTrue(lines[1].contains("zoom=4.0") && lines[1].contains("outcome=blank"))
+        if (BuildConfig.DEBUG) {
+            // Blank at 8 AND at the density-4 verification → genuine, logged as such.
+            val lines = renderLines()
+            assertEquals(2, lines.size)
+            assertTrue(lines[0].contains("zoom=8.0") && lines[0].contains("outcome=blank"))
+            assertTrue(lines[1].contains("zoom=4.0") && lines[1].contains("outcome=blank"))
+        } else {
+            assertNoRenderLines()
+        }
         // Cached and never re-rendered (no infinite retry).
         assertSame(tile, awaitTile(src, request))
-        assertEquals(2, renderLines().size)
+        if (BuildConfig.DEBUG) {
+            assertEquals(2, renderLines().size)
+        } else {
+            assertNoRenderLines()
+        }
     }
 
     // ------------------------------------------------------------------ T6/fix 5: dedupe + cancel
@@ -256,10 +297,14 @@ class Fr15ProviderWitnessTest {
         }
         assertTrue("render must start", arrival.await(10, TimeUnit.SECONDS))
         // All five attached while the render is in flight — none re-enqueued.
-        assertTrue(
-            "the render line must show queueDepth=0 (duplicates attached, not queued)",
-            renderLines().isEmpty() || renderLines().none { it.contains("outcome=") },
-        )
+        if (BuildConfig.DEBUG) {
+            assertTrue(
+                "the render line must show queueDepth=0 (duplicates attached, not queued)",
+                renderLines().isEmpty() || renderLines().none { it.contains("outcome=") },
+            )
+        } else {
+            assertNoRenderLines()
+        }
         gate.countDown()
         assertTrue(done.await(10, TimeUnit.SECONDS))
         assertEquals("every duplicate is served", 5, delivered.size)
@@ -302,7 +347,11 @@ class Fr15ProviderWitnessTest {
         assertTrue(done.await(10, TimeUnit.SECONDS))
         assertNull("fully cancelled slot delivers null", tile)
         assertEquals("the render was dropped from the queue entirely", 0, doc.pages.sumOf { it.renders })
-        assertTrue("no render line for dropped work", renderLines().isEmpty())
+        if (BuildConfig.DEBUG) {
+            assertTrue("no render line for dropped work", renderLines().isEmpty())
+        } else {
+            assertNoRenderLines()
+        }
         // The next request renders normally (the slot latch freed the key).
         assertNotNull(awaitTile(src, request))
         assertEquals(1, doc.pages.sumOf { it.renders })
