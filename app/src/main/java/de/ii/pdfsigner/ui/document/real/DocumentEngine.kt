@@ -13,7 +13,6 @@ import de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource
 import de.ii.pdfsigner.pdfbox.UriStreamOpener
 import java.io.File
 import java.io.FileNotFoundException
-import java.io.InputStream
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**

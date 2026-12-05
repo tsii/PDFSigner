@@ -250,6 +250,14 @@ class PdfBoxDocumentSourceTest {
         assertEquals(2, boundary.openDocument(uri).pageCount)
         boundary.close()
 
+        val threePages = TestPdfs.blankPages(
+            floatArrayOf(0f, 0f, 10f, 10f),
+            floatArrayOf(0f, 0f, 10f, 10f),
+            floatArrayOf(0f, 0f, 10f, 10f),
+        )
+        val overReal = sourceWith(uri.value to threePages, limits = DocumentOpenLimits(maxPages = 2))
+        assertFailsWith<DocumentOpenException> { overReal.openDocument(uri) }
+
         var closeCalled = false
         val overCapDocument = object : PDDocument() {
             override fun getNumberOfPages(): Int = 3
