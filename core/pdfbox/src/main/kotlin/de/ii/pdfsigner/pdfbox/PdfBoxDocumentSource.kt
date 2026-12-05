@@ -1,10 +1,12 @@
 package de.ii.pdfsigner.pdfbox
 
+import com.tom_roush.pdfbox.io.MemoryUsageSetting
+import com.tom_roush.pdfbox.pdmodel.PDDocument
 import de.ii.pdfsigner.core.DocumentOpenException
 import de.ii.pdfsigner.core.DocumentSource
 import de.ii.pdfsigner.core.OpenedDocument
 import de.ii.pdfsigner.core.Uri
-import com.tom_roush.pdfbox.pdmodel.PDDocument
+import java.io.File
 import java.io.IOException
 
 /**
@@ -33,15 +35,37 @@ import java.io.IOException
  * [current] (contract: the implementation attaches the PDDocument out-of-band, only the
  * page count is frozen cross-lane).
  *
- * Loading strategy (N2): the stream is read fully into memory and handed to the port;
- * `MemoryUsageSetting.setupMainMemoryOnly()` is the default. Documents accessed via
- * SAF/share are typically form-sized; if T9 export ever needs scratch-file loading for
- * huge documents, swap `PDDocument.load(ByteArray)` for the `MemoryUsageSetting`-backed
- * variant — single call site here.
+ * **Bounded untrusted intake (SF-01 / F-01):** production no longer reads the source
+ * into a byte array. The stream is wrapped in a hard byte-counting boundary and handed
+ * to PDFBox with `MemoryUsageSetting.setupMixed(...)`, using the app-provided scratch
+ * directory when present. Parser and stream failures carry only generic messages; the
+ * original exception remains available as the in-process cause for Missing/Corrupt
+ * classification and debugging. OOM and stack-overflow failures are mapped as well.
  */
-class PdfBoxDocumentSource(
+class PdfBoxDocumentSource internal constructor(
     private val opener: UriStreamOpener,
+    private val scratchDirectory: File?,
+    private val limits: DocumentOpenLimits,
+    private val loader: PdfDocumentLoader,
 ) : DocumentSource {
+
+    /** Backwards-compatible one-stream constructor (also keeps SAM/lambda call sites). */
+    constructor(opener: UriStreamOpener) : this(
+        opener,
+        scratchDirectory = null,
+        limits = DocumentOpenLimits.DEFAULT,
+        loader = PdfBoxDocumentLoader,
+    )
+
+    /**
+     * Production constructor. [scratchDirectory] should be an app-private cache child
+     * (the app uses `cacheDir/pdfbox-scratch`); null leaves PDFBox's own temp-dir default.
+     */
+    constructor(
+        opener: UriStreamOpener,
+        scratchDirectory: File? = null,
+        limits: DocumentOpenLimits = DocumentOpenLimits.DEFAULT,
+    ) : this(opener, scratchDirectory, limits, PdfBoxDocumentLoader)
 
     private var currentDocument: PdfBoxDocument? = null
 
@@ -57,19 +81,42 @@ class PdfBoxDocumentSource(
      * replaces any previously opened document. The returned handle is owned by this source
      * (see [close]).
      *
-     * @throws DocumentOpenException if the URI is unreadable or not a parseable PDF.
+     * @throws DocumentOpenException if the URI is unreadable, exceeds the configured
+     * byte/page policy, or is not a parseable PDF.
      */
     fun openDocument(uri: Uri): PdfBoxDocument {
-        val bytes = try {
-            opener.open(uri).use { it.readBytes() }
+        var parsed: PDDocument? = null
+        val pdf = try {
+            val memoryUsage = memoryUsage()
+            opener.open(uri).use { raw ->
+                BoundedInputStream(raw, limits.maxDocumentBytes).use { bounded ->
+                    loader.load(bounded, memoryUsage).also { parsed = it }
+                }
+            }
+            val loaded = parsed ?: throw IOException("PDF loader returned no document")
+            val pageCount = loaded.numberOfPages
+            if (pageCount > limits.maxPages) {
+                runCatching { loaded.close() }
+                parsed = null
+                throw DocumentOpenException("Document exceeds the configured page limit")
+            }
+            loaded
+        } catch (e: DocumentOpenException) {
+            runCatching { parsed?.close() }
+            throw e
         } catch (e: IOException) {
-            throw DocumentOpenException("Cannot read document at ${uri.value}", e)
+            runCatching { parsed?.close() }
+            // No URI or parser-controlled message in the user-facing exception (SF-01 C);
+            // the cause remains available for the app's Missing/Corrupt classification.
+            throw DocumentOpenException("Cannot read document", e)
+        } catch (e: OutOfMemoryError) {
+            runCatching { parsed?.close() }
+            throw DocumentOpenException("Document parsing exhausted memory", e)
+        } catch (e: StackOverflowError) {
+            runCatching { parsed?.close() }
+            throw DocumentOpenException("Document parsing exhausted stack", e)
         }
-        val pdf: PDDocument = try {
-            PDDocument.load(bytes)
-        } catch (e: IOException) {
-            throw DocumentOpenException("Document at ${uri.value} is not a readable PDF", e)
-        }
+
         // Defense-in-depth best-effort replacement cleanup (R-F2-DOCLOSE, review loop 1
         // honest re-labelling): production NEVER reaches this close with a stale handle
         // — DocumentEngine.openWithOutcome builds a FRESH PdfBoxDocumentSource per open
@@ -100,5 +147,25 @@ class PdfBoxDocumentSource(
     fun close() {
         currentDocument?.pdf?.close()
         currentDocument = null
+    }
+
+    private fun memoryUsage(): MemoryUsageSetting {
+        val settings = MemoryUsageSetting.setupMixed(
+            limits.pdfBoxMainMemoryBytes,
+            limits.pdfBoxScratchBytes,
+        )
+        val scratch = scratchDirectory
+        if (scratch != null) {
+            ensureScratchDirectory(scratch)
+            settings.setTempDir(scratch)
+        }
+        return settings
+    }
+
+    private fun ensureScratchDirectory(directory: File) {
+        if (directory.isDirectory) return
+        if (directory.exists() || !directory.mkdirs()) {
+            throw IOException("PDF scratch directory is unavailable")
+        }
     }
 }
