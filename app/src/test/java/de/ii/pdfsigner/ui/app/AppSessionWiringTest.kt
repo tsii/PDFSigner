@@ -205,21 +205,25 @@ class AppSessionWiringTest {
 
     @Test
     fun `the save target persists with the session and is restored on cold start (OW-77)`() {
-        val (graph, _) = buildGraph()
-        assertFalse(File(appContext.filesDir, "save_target.txt").isFile)
+        val (graph, uri) = buildGraph()
+        val saveTargetFile = File(appContext.filesDir, "save_target.txt")
+        assertFalse(saveTargetFile.isFile)
 
         // A save happened to a destination (the engine remembers the target).
         graph.saveShare!!.restoreSavedTarget("content://t13/dest/signed.pdf")
         graph.rebuildDocStateForTesting()
-        assertEquals(
-            "content://t13/dest/signed.pdf",
-            File(appContext.filesDir, "save_target.txt").readText(),
-        )
+
+        // SF-02: the persisted value is a versioned DOCUMENT-BOUND record, not a bare
+        // target URI: the old single-URI format must never be written again.
+        val record = org.json.JSONObject(saveTargetFile.readText())
+        assertEquals(1, record.getInt("version"))
+        assertEquals(uri.toString(), record.getString("documentUri"))
+        assertEquals("content://t13/dest/signed.pdf", record.getString("targetUri"))
 
         // Cold restart: the fresh graph reopens and the target is restored into the
         // engine — re-save needs no picker again.
         val reloaded = AppGraph(appContext, DocumentSurface(appContext))
-        reloaded.injectSessionForTesting(buildFreshSession(), Uri.parse("file://" + formPdfPath.toAbsolutePath()), buildFreshPrepared())
+        reloaded.injectSessionForTesting(buildFreshSession(), uri, buildFreshPrepared())
         shadowOf(Looper.getMainLooper()).idle()
         assertTrue("restored engine must have the saved target", reloaded.saveShare!!.hasSavedTarget)
     }

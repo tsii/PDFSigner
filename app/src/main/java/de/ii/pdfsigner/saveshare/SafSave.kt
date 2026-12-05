@@ -51,6 +51,15 @@ class SafSave(private val context: Context) {
     }
 
     /**
+     * SF-02: explicitly drops any in-memory target before a document is opened.
+     * A freshly built engine starts null; this is the guard for the reusable-engine
+     * case so a previous document's target can never authorise a write.
+     */
+    fun clearSavedTarget() {
+        savedTarget = null
+    }
+
+    /**
      * The `ACTION_CREATE_DOCUMENT` intent for the suggested file name — T13 launches
      * it (directly or through `ActivityResultContracts.CreateDocument`).
      */
