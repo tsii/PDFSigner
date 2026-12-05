@@ -79,3 +79,7 @@ Not done in T1 (out of scope): no emulator, no system image, no PDF library.
 - 2026-12-05T09:33:56Z (orchestrator): R3 board pass 1 CHANGES_REQUIRED (Direction A rework basis, binding IC/FG/SS criteria); rework exec-cf8770e8 (Muse) started. SF-06 retry exec-cbb56d19 and SF-01 retry exec-211d56c2 after harness-side aborts with no output (worktrees clean); SF-01 retry instructed to commit incrementally. SF-02/SF-07 live.
 2026-12-05T09:33:54Z SF-01 implementation lane started: attempt ID attempt-2 (retry of aborted exec-812ac923), branch sf-01-pdf-bounds.
 2026-12-05T13:50:18Z SF-01 test environment: copied local.properties (sdk.dir=/opt/android-sdk, gitignored) and extracted pinned PDFBox port assets via tools/pdfbox_port_assets.sh for Robolectric tests.
+- 2026-12-05T14:14:03Z — attempt SF-06B1-20261205T141403Z started: SF-06B1 direct Log migration in AppGraph, DocumentOpener, DocumentEngine, SafSave.
+- 2026-12-05T14:21:14Z — attempt SF-06B1-20261205T141403Z completed: migrated 14 direct Log call sites to AppLog; direct-Log rg clean; :app:compileDebugKotlin PASS; DocumentOpenerTest and DocumentEngineOutcomeTest PASS (engine test FQCN is de.ii.pdfsigner.ui.app.DocumentEngineOutcomeTest).
+
+- 2026-12-05T14:27:27Z — SF-06B2-20261205T142727Z started (bounded AppLog migration lane).
