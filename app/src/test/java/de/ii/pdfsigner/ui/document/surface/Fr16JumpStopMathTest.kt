@@ -131,10 +131,12 @@ class Fr16JumpStopMathTest {
         assertTrue("OverScroller landing error is doc-point-quantised", landingErrorPt <= 0.5f)
         m.scrollTo(0f, landed)
         assertEquals(1, m.currentPage())
-        // One whole document point below the aligned stop is outside the 0.501 pt slack: the
-        // top line is in the gap above and the centre rule owns the readout again.
+        // C2 manual-path re-pin: one whole document point of content pulled DOWN puts the
+        // short page's top below the viewport top. The centre is already on page 3, but the
+        // aligned-stop hold keeps page 2 until its top reaches the viewport; otherwise a
+        // forward sweep would read page 3 here and flip BACK to page 2 at the aligned stop.
         m.scrollTo(0f, mixed.pageTop[1] - 1f)
-        assertEquals(2, m.currentPage())
+        assertEquals(1, m.currentPage())
     }
 
     @Test

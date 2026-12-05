@@ -20,7 +20,8 @@ the signature has been placed)."
   inserted, machine stays Idle — the tap insert stays available; never a guess, never a crash). `insertAt` itself is unchanged.
 - `AppGraph.enterPlacement(signature, autoPlace)`: the commit step only. Production (`placeSavedSignature` / S04c,
   `placeCapturedSignature` / S04 → `beginPlacement`) reads `surface.currentPage` (the page the viewport shows at commit time
-  = the readout's rule = the page a tap in the viewport middle resolves to), enters `SignPlace`, then
+  = the readout's rule: the viewport-centre page with the short-page aligned-stop hold, so it is NOT necessarily the page a
+  tap in the viewport middle resolves to on a wide page), enters `SignPlace`, then
   `activePlacement = placementController.insertAuto(currentPage)` → S04b opens in the existing handles state (drag / pinch /
   corner handles / Delete / Done / Cancel unchanged). `beginPlacementForTesting` is the pre-FR-17 tap-to-insert entry (test seam).
 
@@ -101,3 +102,22 @@ assertions after `placeSavedSignature()` are the ones committed; production file
 (Fr10 + Fr17 classes after the redesign, 7 / 0, minutes before the gate run).
 
 Emulator E2E / APK delivery: not part of this lane (orchestrator step 2/3: spot check on emulator-5560, commit + push + MAIL_v8).
+
+## C2 readout follow-up (2026-12-05, branch `close-c2-impl`)
+
+The board's C2 stance (`reports/BOARD_C2_READOUT_STANCE.md`) found that the old top-edge exception also fed this FR-17
+consumer: on wide pages auto-place could use a page with 0 dp visible, and the readout could run 1–2 pages behind. The
+follow-up keeps the manual-path centre rule except for the short-page aligned-stop hold (see `SurfaceTransform.currentPage`
+KDoc and `reports/UX_FR16.md` P4). FR-17 therefore auto-places on the readout page: the centre page at ordinary rests and
+the jumped page at a short page's aligned stop.
+
+New consumer witnesses in `Fr17AutoPlaceWitnessTest` (custom 6 × A4-landscape geometry on the real AppGraph/session path,
+non-aligned rest 100 pt past page 3's aligned stop, where the old top-edge page was index 2 and the centre/readout page is
+index 3):
+
+- `W-C2-SESSION`: `surface.currentPage` → `graph.page` → `DocState.currentPage` → the persisted `session.pss` all equal the
+  centre/readout page (index 3).
+- `W-C2-AUTO-PLACE`: `placeSavedSignature()` with no tap puts the draft on that same readout page at its FR-17 anchor.
+
+The `AppGraph.enterPlacement` comment now states the same contract; no placement geometry, reveal behaviour or master
+changed.

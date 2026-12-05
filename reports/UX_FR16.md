@@ -126,6 +126,16 @@ plus the horizontal widening — all given to the page.
 - **P3. Slider: hidden by default with the jump row.** Continuous scroll is
   the scrubber now; the overflow Zoom row (§Z5) covers scale. No separate
   slider affordance on the default surface.
+- **P4. Readout page on the manual path (C2 follow-up, 2026-12-05).**
+  The page in the pager label, session state and FR-17 auto-place is the viewport-centre page,
+  with one narrow exception for SHORT pages (`pageHeight + gap < visibleDocH / 2`, e.g. a
+  fit-width landscape page): such a page cannot reach the centre line from its own FR-16
+  aligned stop, so the readout holds it at that stop and does not skip it before the stop.
+  This prevents both an invisible/0-dp page being named and a forward-scroll back-flip. One
+  dp past the stop the centre rule resumes. Portrait A4 and US-Letter-landscape documents,
+  and every document at 200 %, have no short page: their readout is the centre rule exactly
+  (0 % deviation). This is the existing centre-rule convention, not a most-visible-area
+  redesign; the last-page bottom-aligned rest remains OWED-F16-P3-LASTPAGE.
 
 ## 5. Conflict check vs established contracts
 

@@ -21,10 +21,11 @@ import org.robolectric.Shadows.shadowOf
  * routes back through `scrollToPage`; the intent hand-over flips the open state.
  *
  * Jump-clamp note (engine semantics, pinned by T3R's own battery): a jump target the
- * document end clamps at `maxScrollY`; the surface's center-based page observation
- * then reports the page under the viewport CENTER, which for the very last page of a
- * tall document can be one page short. The wiring consumes the engine's pinned
- * semantics unchanged; this is recorded in reports/T13.md (observation, no change).
+ * document end clamps at `maxScrollY`; the surface's readout observation (centre rule plus
+ * the short-page aligned-stop hold) then reports the page under the viewport CENTRE on these
+ * tall fake pages, which for the very last page of a tall document can be one page short.
+ * The wiring consumes the engine's pinned semantics unchanged; this is recorded in
+ * reports/T13.md (observation, no change).
  */
 @RunWith(RobolectricTestRunner::class)
 class AppGraphTest {
@@ -79,7 +80,7 @@ class AppGraphTest {
         graph.jumpToPage(99)
         runJumpAnimation(graph)
         // Out-of-range clamps to the last scrollable position; the reported page is
-        // the engine's center-based observation (see class KDoc note).
+        // the engine's readout observation (see class KDoc note).
         assertTrue(graph.page in 0 until FakeDocumentPages.PAGE_COUNT)
         assertTrue(graph.surface.docScrollY > 0f)
 

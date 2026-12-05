@@ -1167,8 +1167,9 @@ class AppGraph internal constructor(
         editingPlacementOriginal = null
         placementController.use(signature)
         activePlacement = null
-        // The page the viewport shows at commit time — read BEFORE the mode switch;
-        // it is the page a tap in the middle of the viewport would have resolved to.
+        // The readout page at commit time — read BEFORE the mode switch. This is the
+        // centre-line page with the short-page aligned-stop hold (SurfaceTransform.currentPage),
+        // so on a wide page at an aligned stop it is not necessarily the centre tap's page.
         val currentPage = surface.currentPage
         enterMode(AppMode.SignPlace)
         if (autoPlace) {
