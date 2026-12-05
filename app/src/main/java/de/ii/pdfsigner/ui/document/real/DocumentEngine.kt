@@ -3,13 +3,16 @@ package de.ii.pdfsigner.ui.document.real
 import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.provider.OpenableColumns
+import de.ii.pdfsigner.core.DocumentOpenException
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.Uri as CoreUri
+import de.ii.pdfsigner.pdfbox.DocumentOpenLimits
 import de.ii.pdfsigner.pdfbox.PdfBoxDocument
 import de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource
 import de.ii.pdfsigner.pdfbox.UriStreamOpener
+import java.io.File
 import java.io.FileNotFoundException
-import java.io.InputStream
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -20,7 +23,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * hands over: the `content://` / `file://` Uri of an ACTION_VIEW / ACTION_SEND intent.
  * Both engine sides open the SAME document independently (this is by design):
  *  - **geometry + parsing** via [PdfBoxDocumentSource] (pdfbox-android port, T2R): the
- *    SAF stream is read fully into memory (N2 — see PdfBoxDocumentSource KDoc);
+ *    SAF stream is bounded and PDFBox uses a finite mixed memory/scratch budget
+ *    (SF-01 — see PdfBoxDocumentSource KDoc);
  *  - **tile rendering** via the platform `PdfRenderer` (OW-21) on a seekable
  *    [ParcelFileDescriptor] from the SAME Uri.
  *
@@ -41,6 +45,28 @@ object DocumentEngine {
     }
 
     /**
+     * Reads [OpenableColumns.SIZE] only as an early rejection hint. Missing, negative,
+     * malformed, or provider-thrown metadata is treated as unknown; the streaming cap
+     * in [PdfBoxDocumentSource] remains the actual boundary.
+     */
+    private fun queryOpenableSize(context: Context, uri: Uri): Long? = try {
+        context.contentResolver.query(
+            uri,
+            arrayOf(OpenableColumns.SIZE),
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            if (!cursor.moveToFirst()) return@use null
+            val index = cursor.getColumnIndex(OpenableColumns.SIZE)
+            if (index < 0 || cursor.isNull(index)) return@use null
+            cursor.getLong(index).takeIf { it >= 0 }
+        }
+    } catch (_: Exception) {
+        null
+    }
+
+    /**
      * Opens the document at [androidUri] and replaces any open session. Returns the new
      * session, or null when the Uri cannot be opened (caller surfaces an error state;
      * the exception is logged, not silently swallowed).
@@ -55,21 +81,63 @@ object DocumentEngine {
         data object Corrupt : Outcome
     }
 
-    /**
-     * T13 (OW-46 + the masters' error states): the full heavy open — SAF stream read +
-     * pdfbox parse + platform `PdfRenderer` construction — as one call the background
-     * dispatcher runs, with the failure class the open state machine needs (missing vs
-     * corrupt) instead of a null that conflates them.
-     */
-    fun openWithOutcome(context: Context, androidUri: Uri): Outcome {
+    /** Production overload: the shared SF-01 limits and app-private scratch directory. */
+    fun openWithOutcome(context: Context, androidUri: Uri): Outcome =
+        openWithOutcome(context, androidUri, DocumentOpenLimits.DEFAULT)
+
+    /** Test/configuration seam: the same production path with a smaller limit policy. */
+    internal fun openWithOutcome(
+        context: Context,
+        androidUri: Uri,
+        limits: DocumentOpenLimits,
+    ): Outcome {
         val appContext = context.applicationContext
-        val opener = resolverOpener(appContext)
-        val source = PdfBoxDocumentSource(opener)
+        return openBounded(
+            androidUri = androidUri,
+            opener = resolverOpener(appContext),
+            openPfd = { appContext.contentResolver.openFileDescriptor(androidUri, "r") },
+            querySize = { queryOpenableSize(appContext, androidUri) },
+            scratchDirectory = File(appContext.cacheDir, PDFBOX_SCRATCH_DIRECTORY),
+            limits = limits,
+        )
+    }
+
+    /**
+     * T13 (OW-46 + the masters' error states): the full heavy open — bounded SAF stream
+     * read + pdfbox parse + platform `PdfRenderer` construction — as one call the
+     * background dispatcher runs, with the failure class the open state machine needs
+     * (missing vs corrupt) instead of a null that conflates them.
+     *
+     * SF-01: the metadata preflight runs before either content-resolver open, parser and
+     * page limits are enforced before MediaBox enumeration, and all fresh PFD/source
+     * resources are closed on failure. OOM and stack-overflow boundaries map to Corrupt.
+     */
+    private fun openBounded(
+        androidUri: Uri,
+        opener: UriStreamOpener,
+        openPfd: () -> ParcelFileDescriptor?,
+        querySize: () -> Long?,
+        scratchDirectory: File,
+        limits: DocumentOpenLimits,
+    ): Outcome {
+        var source: PdfBoxDocumentSource? = null
+        var pfd: ParcelFileDescriptor? = null
         return try {
+            val declaredSize = querySize()
+            if (declaredSize != null && declaredSize > limits.maxDocumentBytes) {
+                android.util.Log.w(TAG, "document exceeds configured byte limit")
+                return Outcome.Corrupt
+            }
+            source = PdfBoxDocumentSource(opener, scratchDirectory, limits)
             val document: PdfBoxDocument = source.openDocument(CoreUri(androidUri.toString()))
-            val pfd: ParcelFileDescriptor =
-                appContext.contentResolver.openFileDescriptor(androidUri, "r")
-                    ?: throw FileNotFoundException("not seekable: $androidUri")
+            // The source enforces this immediately after PDDocument.load; keep the app
+            // seam defensive so a future source implementation cannot enumerate an
+            // over-cap page tree.
+            if (document.pageCount > limits.maxPages) {
+                throw DocumentOpenException("Document exceeds the configured page limit")
+            }
+            pfd = openPfd()
+                ?: throw FileNotFoundException("not seekable: $androidUri")
             val mediaBoxes = (0 until document.pageCount).map { document.mediaBox(it) }
             val session = RealDocumentSession(document, mediaBoxes, pfd)
             // F2 (R-F2-DOCLOSE loop-1): this close() may re-close a session that
@@ -84,7 +152,8 @@ object DocumentEngine {
             current = session
             Outcome.Opened(session)
         } catch (e: Exception) {
-            source.close()
+            runCatching { pfd?.close() }
+            runCatching { source?.close() }
             android.util.Log.w(TAG, "cannot open document $androidUri: ${e.message}")
             // Classification for the masters' error states: a missing/inaccessible file
             // anywhere in the cause chain (the engine wraps read failures) is Missing;
@@ -93,6 +162,16 @@ object DocumentEngine {
                 it is FileNotFoundException || it is SecurityException
             }
             if (missing) Outcome.Missing else Outcome.Corrupt
+        } catch (e: OutOfMemoryError) {
+            runCatching { pfd?.close() }
+            runCatching { source?.close() }
+            android.util.Log.w(TAG, "document open exhausted memory")
+            Outcome.Corrupt
+        } catch (e: StackOverflowError) {
+            runCatching { pfd?.close() }
+            runCatching { source?.close() }
+            android.util.Log.w(TAG, "document open exhausted stack")
+            Outcome.Corrupt
         }
     }
 
@@ -101,6 +180,8 @@ object DocumentEngine {
         current?.close()
         current = null
     }
+
+    internal const val PDFBOX_SCRATCH_DIRECTORY = "pdfbox-scratch"
 
     private const val TAG = "DocumentEngine"
 }

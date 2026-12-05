@@ -3,6 +3,7 @@ package de.ii.pdfsigner.pdfbox
 import de.ii.pdfsigner.core.DocumentOpenException
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.Uri
+import com.tom_roush.pdfbox.io.MemoryUsageSetting
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
@@ -11,11 +12,14 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileNotFoundException
 import java.io.IOException
+import java.io.InputStream
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
@@ -35,8 +39,22 @@ class PdfBoxDocumentSourceTest {
                 ?: throw FileNotFoundException("no such document: ${uri.value}")
     }
 
-    private fun sourceWith(vararg docs: Pair<String, ByteArray>): PdfBoxDocumentSource =
-        PdfBoxDocumentSource(MapOpener(mutableMapOf(*docs)))
+    private class RecordingLoader(
+        private val result: PDDocument,
+    ) : PdfDocumentLoader {
+        var memoryUsage: MemoryUsageSetting? = null
+            private set
+
+        override fun load(input: InputStream, memoryUsage: MemoryUsageSetting): PDDocument {
+            this.memoryUsage = memoryUsage
+            return result
+        }
+    }
+
+    private fun sourceWith(
+        vararg docs: Pair<String, ByteArray>,
+        limits: DocumentOpenLimits = DocumentOpenLimits.DEFAULT,
+    ): PdfBoxDocumentSource = PdfBoxDocumentSource(MapOpener(mutableMapOf(*docs)), limits = limits)
 
     private val uri = Uri("content://test.provider/documents/doc.pdf")
 
@@ -126,6 +144,162 @@ class PdfBoxDocumentSourceTest {
         assertFailsWith<DocumentOpenException> { source.open(uri) }
         val empty = sourceWith(uri.value to ByteArray(0))
         assertFailsWith<DocumentOpenException> { source.open(uri) }
+    }
+
+    @Test
+    fun `production open limits have the approved values`() {
+        assertEquals(134_217_728L, DocumentOpenLimits.MAX_DOCUMENT_BYTES)
+        assertEquals(1_000, DocumentOpenLimits.MAX_PAGES)
+        assertEquals(32L * 1024L * 1024L, DocumentOpenLimits.PDFBOX_MAIN_MEMORY_BYTES)
+        assertEquals(256L * 1024L * 1024L, DocumentOpenLimits.PDFBOX_SCRATCH_BYTES)
+        assertEquals(DocumentOpenLimits(), DocumentOpenLimits.DEFAULT)
+    }
+
+    @Test
+    fun `scratch directory and mixed memory budget reach the PDFBox loader`() {
+        val scratch = File.createTempFile("sf01-scratch", "").apply {
+            delete()
+            mkdirs()
+            deleteOnExit()
+        }
+        val loader = RecordingLoader(PDDocument())
+        val source = PdfBoxDocumentSource(
+            MapOpener(mutableMapOf(uri.value to TestPdfs.blankPages(floatArrayOf(0f, 0f, 10f, 10f)))),
+            scratch,
+            DocumentOpenLimits.DEFAULT,
+            loader,
+        )
+
+        source.openDocument(uri)
+
+        val settings = assertNotNull(loader.memoryUsage)
+        assertTrue(settings.useMainMemory())
+        assertTrue(settings.useTempFile())
+        assertTrue(settings.isMainMemoryRestricted)
+        assertTrue(settings.isStorageRestricted)
+        assertEquals(DocumentOpenLimits.PDFBOX_MAIN_MEMORY_BYTES, settings.maxMainMemoryBytes)
+        assertEquals(DocumentOpenLimits.PDFBOX_SCRATCH_BYTES, settings.maxStorageBytes)
+        assertEquals(scratch, settings.tempDir)
+        source.close()
+        scratch.delete()
+    }
+
+    @Test
+    fun `bounded stream accepts the exact limit and refuses the next byte`() {
+        val exact = ByteArray(16) { it.toByte() }
+        assertEquals(
+            16,
+            BoundedInputStream(ByteArrayInputStream(exact), 16).use { it.readBytes().size },
+        )
+
+        val oneTooMany = ByteArray(17) { it.toByte() }
+        assertFailsWith<IOException> {
+            BoundedInputStream(ByteArrayInputStream(oneTooMany), 16).use { it.readBytes() }
+        }
+    }
+
+    @Test
+    fun `real PDF parse accepts the exact byte cap and rejects a smaller cap`() {
+        val fixture = TestPdfs.blankPages(floatArrayOf(0f, 0f, 100f, 100f))
+        val exact = sourceWith(
+            uri.value to fixture,
+            limits = DocumentOpenLimits(maxDocumentBytes = fixture.size.toLong()),
+        )
+        assertEquals(1, exact.openDocument(uri).pageCount)
+        exact.close()
+
+        val tooSmall = sourceWith(
+            uri.value to fixture,
+            limits = DocumentOpenLimits(maxDocumentBytes = fixture.size.toLong() - 1),
+        )
+        val ex = assertFailsWith<DocumentOpenException> { tooSmall.openDocument(uri) }
+        assertIs<IOException>(ex.cause)
+    }
+
+    @Test
+    fun `parser resource errors map to DocumentOpenException`() {
+        for (error in listOf(OutOfMemoryError("injected"), StackOverflowError("injected"))) {
+            val openerSource = PdfBoxDocumentSource { throw error }
+            val openerFailure = assertFailsWith<DocumentOpenException> {
+                openerSource.openDocument(uri)
+            }
+            assertEquals(error, openerFailure.cause)
+            assertTrue(!openerFailure.message.orEmpty().contains(uri.value))
+
+            val loader = PdfDocumentLoader { _, _ -> throw error }
+            val loaderSource = PdfBoxDocumentSource(
+                MapOpener(mutableMapOf(uri.value to ByteArray(1))),
+                null,
+                DocumentOpenLimits.DEFAULT,
+                loader,
+            )
+            val loaderFailure = assertFailsWith<DocumentOpenException> {
+                loaderSource.openDocument(uri)
+            }
+            assertEquals(error, loaderFailure.cause)
+        }
+    }
+
+    @Test
+    fun `test-only page cap accepts the boundary and closes an over-cap document`() {
+        val twoPages = TestPdfs.blankPages(
+            floatArrayOf(0f, 0f, 10f, 10f),
+            floatArrayOf(0f, 0f, 10f, 10f),
+        )
+        val boundary = sourceWith(uri.value to twoPages, limits = DocumentOpenLimits(maxPages = 2))
+        assertEquals(2, boundary.openDocument(uri).pageCount)
+        boundary.close()
+
+        val threePages = TestPdfs.blankPages(
+            floatArrayOf(0f, 0f, 10f, 10f),
+            floatArrayOf(0f, 0f, 10f, 10f),
+            floatArrayOf(0f, 0f, 10f, 10f),
+        )
+        val overReal = sourceWith(uri.value to threePages, limits = DocumentOpenLimits(maxPages = 2))
+        assertFailsWith<DocumentOpenException> { overReal.openDocument(uri) }
+
+        var closeCalled = false
+        val overCapDocument = object : PDDocument() {
+            override fun getNumberOfPages(): Int = 3
+            override fun close() {
+                closeCalled = true
+                super.close()
+            }
+        }
+        val loader = RecordingLoader(overCapDocument)
+        val over = PdfBoxDocumentSource(
+            MapOpener(mutableMapOf(uri.value to twoPages)),
+            null,
+            DocumentOpenLimits(maxPages = 2),
+            loader,
+        )
+        assertFailsWith<DocumentOpenException> { over.openDocument(uri) }
+        assertTrue(closeCalled, "the over-cap PDDocument must be closed")
+    }
+
+    @Test
+    fun `the production page cap is enforced without a large fixture`() {
+        val pages = Array(1_001) { floatArrayOf(0f, 0f, 10f, 10f) }
+        val source = sourceWith(uri.value to TestPdfs.blankPages(*pages))
+        assertFailsWith<DocumentOpenException> { source.openDocument(uri) }
+    }
+
+    @Test
+    fun `production open path has no whole-source byte-array load`() {
+        var dir: File? = File(System.getProperty("user.dir") ?: ".").absoluteFile
+        var sourceFile: File? = null
+        while (dir != null && sourceFile == null) {
+            listOf(
+                File(dir, "core/pdfbox/src/main/kotlin/de/ii/pdfsigner/pdfbox/PdfBoxDocumentSource.kt"),
+                File(dir, "src/main/kotlin/de/ii/pdfsigner/pdfbox/PdfBoxDocumentSource.kt"),
+            ).firstOrNull { it.isFile }?.let { sourceFile = it }
+            dir = dir.parentFile
+        }
+        val text = assertNotNull(sourceFile).readText()
+        assertFalse(text.contains(".readBytes()"))
+        assertFalse(text.contains("PDDocument.load("))
+        assertContains(text, "MemoryUsageSetting.setupMixed")
+        assertContains(text, "BoundedInputStream")
     }
 
     @Test

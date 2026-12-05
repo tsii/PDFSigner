@@ -39,6 +39,7 @@ import de.ii.pdfsigner.ui.document.DocumentSurface
 import de.ii.pdfsigner.ui.document.freetext.FreeTextDragInput
 import de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry
 import de.ii.pdfsigner.ui.document.freetext.FreeTextFrameGeometry.MASTER_TEXT_LINE_RATIO
+import de.ii.pdfsigner.ui.document.real.DocumentEngine
 import de.ii.pdfsigner.ui.document.real.RealDocumentSession
 import de.ii.pdfsigner.ui.document.signature.FileSignatureStore
 import de.ii.pdfsigner.ui.document.signature.SavedSignature
@@ -103,6 +104,9 @@ class AppGraph internal constructor(
     val surface: DocumentSurface,
     /** Open-state observer seam for tests. */
     private val onOpenStateChanged: (OpenState) -> Unit = {},
+    /** Heavy-open seam for tests; production uses DocumentEngine.openWithOutcome. */
+    private val openOutcome: (Context, Uri) -> DocumentEngine.Outcome =
+        DocumentEngine::openWithOutcome,
 ) {
 
     // ------------------------------------------------------------------ UI state
@@ -296,6 +300,14 @@ class AppGraph internal constructor(
     private var pendingRestore: SessionState? = null
 
     /**
+     * SF-01 one-shot restore candidate. It is moved out of [pendingRestore] and the
+     * persisted session is cleared BEFORE the automatic reopen starts, so process death
+     * during that open cannot arm the same hostile document again. It survives only
+     * until the matching open outcome (or the next explicit open/release/failure).
+     */
+    private var restoreInFlight: SessionState? = null
+
+    /**
      * Refuse + inform, never wipe: the message shown when the persisted WIP cannot be
      * consumed (newer schema / corrupt bytes) — the WIP stays on storage untouched.
      */
@@ -321,6 +333,7 @@ class AppGraph internal constructor(
         context = appContext,
         onOpened = ::onOpened,
         onFailed = ::onFailedOpen,
+        open = openOutcome,
         prepare = { session ->
             OpenedDocument(
                 fields = formsEngine.enumerateFields(session.document),
@@ -349,6 +362,13 @@ class AppGraph internal constructor(
     // ------------------------------------------------------------------ open flow
 
     fun openDocument(uri: Uri) {
+        // Any explicit/user-initiated open supersedes an automatic restore candidate.
+        restoreInFlight = null
+        startOpen(uri)
+    }
+
+    /** Shared dispatch after the caller has resolved its restore-candidate policy. */
+    private fun startOpen(uri: Uri) {
         exitAllModes()
         openState = OpenState.Loading
         onOpenStateChanged(openState)
@@ -372,7 +392,13 @@ class AppGraph internal constructor(
      */
     fun restoreOnLaunch(): Boolean {
         val pending = pendingRestore ?: return false
-        openDocument(android.net.Uri.parse(pending.documentUri.value))
+        // One-shot crash-loop disarm (SF-01 D): consume the persisted state and clear
+        // it before any parser work starts. A crash now leaves an empty restore slot;
+        // only a successful matching open re-persists a fresh WIP.
+        pendingRestore = null
+        restoreInFlight = pending
+        sessionStore.clear()
+        startOpen(android.net.Uri.parse(pending.documentUri.value))
         return true
     }
 
@@ -409,11 +435,17 @@ class AppGraph internal constructor(
         enterMode(AppMode.Browse)
         rebuildDocState()
         // Cold-restart WIP: the SAME document uri rehydrates every input (D-F6).
-        val pending = pendingRestore
-        if (pending != null && pending.documentUri.value == uri.toString()) {
-            applyWip(pending.doc)
-        }
+        // SF-01: the automatic restore candidate lives in restoreInFlight; the legacy
+        // staged slot remains for tests and warm re-arms. Both are one-shot and a
+        // mismatched URI discards the candidate without applying any foreign state.
+        val staged = pendingRestore
+        val inFlight = restoreInFlight
         pendingRestore = null
+        restoreInFlight = null
+        when {
+            staged != null && staged.documentUri.value == uri.toString() -> applyWip(staged.doc)
+            inFlight != null && inFlight.documentUri.value == uri.toString() -> applyWip(inFlight.doc)
+        }
         // Take the persistable grant when the hand-over offers one (SAF pickers do;
         // ACTION_VIEW grants are temporary — the try/catch refuses, never guesses).
         try {
@@ -444,6 +476,10 @@ class AppGraph internal constructor(
     internal fun stageRestoreForTesting(state: SessionState) {
         pendingRestore = state
     }
+
+    /** SF-01 test seam: observe the one-shot automatic-restore candidate. */
+    internal val restoreInFlightForTesting: SessionState?
+        get() = restoreInFlight
 
     /**
      * T13 test seam: the save/share engine factory (the Robolectric tier injects a
@@ -492,6 +528,9 @@ class AppGraph internal constructor(
     ) = onOpened(session, uri, prepared)
 
     private fun onFailedOpen(reason: OpenState.Failed.Reason) {
+        // A failed automatic restore must not retry on the next launch. The persisted
+        // one-shot was already cleared before the open; discard the in-memory candidate.
+        restoreInFlight = null
         openState = OpenState.Failed(reason)
         onOpenStateChanged(openState)
     }
@@ -537,6 +576,7 @@ class AppGraph internal constructor(
      */
     fun releaseDocument() {
         exitAllModes()
+        restoreInFlight = null
         session?.close()
         session = null
         surface.detach()
@@ -568,6 +608,7 @@ class AppGraph internal constructor(
         sessionStore.clear()
         saveTargetFile.delete()
         pendingRestore = null
+        restoreInFlight = null
     }
 
     // ------------------------------------------------------------------ export/share (Phase D, D-F5)

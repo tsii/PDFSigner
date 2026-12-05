@@ -210,6 +210,73 @@ class DocumentOpenerTest {
     }
 
     @Test
+    fun `openers that throw resource Errors map to Corrupt`() {
+        for (error in listOf(OutOfMemoryError("injected"), StackOverflowError("injected"))) {
+            val reasons = ArrayList<OpenState.Failed.Reason>()
+            val opener = DocumentOpener<Unit>(
+                context = context,
+                onOpened = { _, _, _ -> },
+                onFailed = { reasons.add(it) },
+                open = { _, _ -> throw error },
+                prepare = { error("prepare must not run when open throws") },
+            )
+            opener.open(Uri.parse("content://test/${error.javaClass.simpleName}.pdf"))
+            assertTrue(awaitOnMain { reasons.isNotEmpty() })
+            assertEquals(listOf(OpenState.Failed.Reason.Corrupt), reasons)
+        }
+    }
+
+    @Test
+    fun `prepare resource Errors map to Corrupt`() {
+        for (error in listOf(OutOfMemoryError("injected"), StackOverflowError("injected"))) {
+            val session = buildFixtureSession()
+            val reasons = ArrayList<OpenState.Failed.Reason>()
+            var delivered = false
+            val opener = DocumentOpener<Unit>(
+                context = context,
+                onOpened = { _, _, _ -> delivered = true },
+                onFailed = { reasons.add(it) },
+                open = { _, _ -> DocumentEngine.Outcome.Opened(session) },
+                prepare = { throw error },
+            )
+            opener.open(Uri.parse("content://test/prepare-${error.javaClass.simpleName}.pdf"))
+            assertTrue(awaitOnMain { reasons.isNotEmpty() })
+            assertEquals(listOf(OpenState.Failed.Reason.Corrupt), reasons)
+            assertFalse("a failed prepare must never deliver a session", delivered)
+        }
+    }
+
+    @Test
+    fun `resource Error from a superseded prepare cannot overwrite the newest outcome`() {
+        val oldSession = buildFixtureSession()
+        val prepareStarted = CountDownLatch(1)
+        val releasePrepare = CountDownLatch(1)
+        val delivered = ArrayList<OpenState.Failed.Reason>()
+        var staleOpened = false
+        val opener = DocumentOpener<Unit>(
+            context = context,
+            onOpened = { _, _, _ -> staleOpened = true },
+            onFailed = { delivered.add(it) },
+            open = { _, uri ->
+                if (uri.toString().endsWith("old.pdf")) DocumentEngine.Outcome.Opened(oldSession)
+                else DocumentEngine.Outcome.Missing
+            },
+            prepare = {
+                prepareStarted.countDown()
+                releasePrepare.await()
+                throw OutOfMemoryError("injected stale prepare")
+            },
+        )
+        opener.open(Uri.parse("content://test/old.pdf"))
+        assertTrue(prepareStarted.await(5, TimeUnit.SECONDS))
+        opener.open(Uri.parse("content://test/new.pdf"))
+        releasePrepare.countDown()
+        assertTrue(awaitOnMain { delivered.isNotEmpty() })
+        assertEquals(listOf(OpenState.Failed.Reason.Missing), delivered)
+        assertFalse("the stale session must not be delivered", staleOpened)
+    }
+
+    @Test
     fun `failure outcome classes route to the failed reasons`() {
         val reasons = ArrayList<OpenState.Failed.Reason>()
         val opener = DocumentOpener<Unit>(
