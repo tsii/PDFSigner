@@ -1,0 +1,1272 @@
+{
+ "generated_utc": "2026-12-05T09:44:26Z",
+ "method": "pass-1 functions from board/measure.py (imported unchanged) + pass-2 additions",
+ "inputs_sha256": {
+  "docs/fdroid/concepts/r3/direction_a_r2/DejaVu_LICENSE_note.txt": "25d433d331b46cf4583ba94697de0dc462162171e8a01cbc3b4c516d43ef4943",
+  "docs/fdroid/concepts/r3/direction_a_r2/concept.md": "96764e667ad42594129a253c74764755b18c1589f749e9c880fadb8227a0a5ba",
+  "docs/fdroid/concepts/r3/direction_a_r2/featureGraphic.png": "e0107e1786eb8654981c722a7d3837a3d68a7bc975e7a820fd20c7de11c1afed",
+  "docs/fdroid/concepts/r3/direction_a_r2/gen.py": "28740265ff69cb27f64a6265c267bb25641a3f12046779ff0e85f2b6c0b8d14a",
+  "docs/fdroid/concepts/r3/direction_a_r2/icon.png": "96833df0ffdca60c8872b64e1d77ed3fec4292e394e70de1f5931315ec2504d3",
+  "docs/fdroid/concepts/r3/direction_a_r2/icon.svg": "1e0c16e28f20124e4c8cd808df51b054c3aab1289cf693bc388a5d8bea5a72e4",
+  "docs/fdroid/concepts/r3/direction_a_r2/icon_144.png": "630bbbca1c30a9bc6329928ef5b0fafe31560ad5986814ffaaa07d1f9461db43",
+  "docs/fdroid/concepts/r3/direction_a_r2/icon_48.png": "0b26d47807ff33b439348108ad89827e078c141c2ae5b09244809a6cd1af1761",
+  "docs/fdroid/concepts/r3/direction_a_r2/screenshot_styleframe.png": "2151ab8211f92831bcfb1142a871c7452bcbf3d392d789f820f16e69bdfd15b3"
+ },
+ "png_inventory": {
+  "icon.png": {
+   "mode": "RGB",
+   "size": [
+    512,
+    512
+   ],
+   "chunks": [
+    {
+     "type": "IHDR",
+     "len": 13
+    },
+    {
+     "type": "IDAT",
+     "len": 3638
+    },
+    {
+     "type": "IEND",
+     "len": 0
+    }
+   ]
+  },
+  "icon_48.png": {
+   "mode": "RGB",
+   "size": [
+    48,
+    48
+   ],
+   "chunks": [
+    {
+     "type": "IHDR",
+     "len": 13
+    },
+    {
+     "type": "IDAT",
+     "len": 1605
+    },
+    {
+     "type": "IEND",
+     "len": 0
+    }
+   ]
+  },
+  "icon_144.png": {
+   "mode": "RGB",
+   "size": [
+    144,
+    144
+   ],
+   "chunks": [
+    {
+     "type": "IHDR",
+     "len": 13
+    },
+    {
+     "type": "IDAT",
+     "len": 5343
+    },
+    {
+     "type": "IEND",
+     "len": 0
+    }
+   ]
+  },
+  "featureGraphic.png": {
+   "mode": "RGB",
+   "size": [
+    1024,
+    500
+   ],
+   "chunks": [
+    {
+     "type": "IHDR",
+     "len": 13
+    },
+    {
+     "type": "IDAT",
+     "len": 31528
+    },
+    {
+     "type": "IEND",
+     "len": 0
+    }
+   ]
+  },
+  "screenshot_styleframe.png": {
+   "mode": "RGB",
+   "size": [
+    864,
+    1920
+   ],
+   "chunks": [
+    {
+     "type": "IHDR",
+     "len": 13
+    },
+    {
+     "type": "IDAT",
+     "len": 65536
+    },
+    {
+     "type": "IDAT",
+     "len": 65536
+    },
+    {
+     "type": "IDAT",
+     "len": 27985
+    },
+    {
+     "type": "IEND",
+     "len": 0
+    }
+   ]
+  }
+ },
+ "icon512": {
+  "file": "docs/fdroid/concepts/r3/direction_a_r2/icon.png",
+  "sha256": "96833df0ffdca60c8872b64e1d77ed3fec4292e394e70de1f5931315ec2504d3",
+  "mode": "RGB",
+  "size": [
+   512,
+   512
+  ],
+  "bg": "#0B5563",
+  "unique_colours": 4,
+  "top_colours": [
+   [
+    "#0B5563",
+    175958
+   ],
+   [
+    "#FFFFFF",
+    66160
+   ],
+   [
+    "#102A43",
+    14363
+   ],
+   [
+    "#E65100",
+    5663
+   ]
+  ],
+  "fg_bbox": [
+   131,
+   85,
+   402,
+   427
+  ],
+  "fg_bbox_pct_of_canvas": [
+   53.1,
+   67.0
+  ],
+  "centre_of_fg_mass": [
+   1.5,
+   0.2
+  ],
+  "max_radius_px": 203.2,
+  "p999_radius_px": 201.1,
+  "safe_zone_radius_px": 156.4,
+  "visible_radius_px": 170.7,
+  "fg_px_outside_safe_zone": 16551,
+  "fg_px_outside_visible_circle": 8397,
+  "fg_px_total": 86186,
+  "corner_radius_of_outer_shape_note": "see colour_components",
+  "colour_components": [
+   {
+    "colour": "#102A43",
+    "pixels": 14363,
+    "components": 1,
+    "component_areas_px": [
+     14363
+    ]
+   },
+   {
+    "colour": "#E65100",
+    "pixels": 5663,
+    "components": 1,
+    "component_areas_px": [
+     5663
+    ]
+   },
+   {
+    "colour": "#FFFFFF",
+    "pixels": 66160,
+    "components": 1,
+    "component_areas_px": [
+     66160
+    ]
+   }
+  ],
+  "contrast_vs_bg": {
+   "#102A43": 1.74,
+   "#E65100": 2.22,
+   "#FFFFFF": 8.42
+  },
+  "per_colour_radial": {
+   "paper": {
+    "px": 66160,
+    "max_r": 203.2,
+    "outside_safe_r156.4": 16551,
+    "outside_visible_r170.7": 8397,
+    "bbox": [
+     131,
+     85,
+     381,
+     427
+    ]
+   },
+   "ink": {
+    "px": 14363,
+    "max_r": 151.5,
+    "outside_safe_r156.4": 0,
+    "outside_visible_r170.7": 0,
+    "bbox": [
+     148,
+     186,
+     402,
+     298
+    ]
+   },
+   "accent": {
+    "px": 5663,
+    "max_r": 129.0,
+    "outside_safe_r156.4": 0,
+    "outside_visible_r170.7": 0,
+    "bbox": [
+     180,
+     293,
+     363,
+     366
+    ]
+   }
+  },
+  "enclosed_bg_regions": {
+   "count": 0,
+   "areas": []
+  },
+  "ink_accent_gap_px": 4,
+  "ink_adjacent_to_bg_px": 58,
+  "accent_adjacent_to_bg_px": 0
+ },
+ "svg_geometry": {
+  "elements": [
+   "svg",
+   "rect",
+   "rect",
+   "path",
+   "polygon",
+   "polygon"
+  ],
+  "has_polyline_or_line": false,
+  "path_d": "M 165,275 C 195,185 250,185 238,245 C 228,295 285,295 295,235 C 305,290 340,280 368,232 C 374,222 382,218 390,220",
+  "cubic_segments": 4,
+  "other_commands": [
+   "C",
+   "M"
+  ],
+  "path_points": [
+   [
+    165.0,
+    275.0
+   ],
+   [
+    195.0,
+    185.0
+   ],
+   [
+    250.0,
+    185.0
+   ],
+   [
+    238.0,
+    245.0
+   ],
+   [
+    228.0,
+    295.0
+   ],
+   [
+    285.0,
+    295.0
+   ],
+   [
+    295.0,
+    235.0
+   ],
+   [
+    305.0,
+    290.0
+   ],
+   [
+    340.0,
+    280.0
+   ],
+   [
+    368.0,
+    232.0
+   ],
+   [
+    374.0,
+    222.0
+   ],
+   [
+    382.0,
+    218.0
+   ],
+   [
+    390.0,
+    220.0
+   ]
+  ],
+  "stroke_width": 34.0,
+  "polygons": [
+   [
+    [
+     189.4,
+     366.4
+    ],
+    [
+     339.4,
+     326.4
+    ],
+    [
+     330.6,
+     293.6
+    ],
+    [
+     180.6,
+     333.6
+    ]
+   ],
+   [
+    [
+     337.4,
+     319.0
+    ],
+    [
+     332.6,
+     301.0
+    ],
+    [
+     364.0,
+     302.3
+    ]
+   ]
+  ],
+  "pen_body": {
+   "length_px": 155.2,
+   "width_px": 34.0,
+   "A": [
+    189.4,
+    366.4
+   ],
+   "B": [
+    339.4,
+    326.4
+   ]
+  },
+  "pen_nib": {
+   "tip": [
+    364.0,
+    302.3
+   ],
+   "base_width_px": 18.6,
+   "length_px": 34.4
+  },
+  "pen_total_length_px": 189.6,
+  "max_centreline_r": 139.1,
+  "max_centreline_plus_half_stroke": 156.1,
+  "sheet_rect": {
+   "x": 131,
+   "y": 85,
+   "w": 250,
+   "h": 342,
+   "rx": 24
+  },
+  "sheet_margins_to_visible_square": {
+   "left": 45.7,
+   "right": 46.7,
+   "top": -0.3,
+   "bottom": 0.7
+  }
+ },
+ "svg_vs_icon_png": {
+  "cairosvg": {
+   "mad": 0.911,
+   "max_abs_diff": 255,
+   "paper": {
+    "exact_px_svg": 65369,
+    "exact_px_png": 66160,
+    "exact_iou": 0.9855,
+    "tolerant_px_svg_only": 196,
+    "tolerant_px_png_only": 692,
+    "bbox_svg": [
+     131,
+     85,
+     380,
+     426
+    ],
+    "bbox_png": [
+     131,
+     85,
+     381,
+     427
+    ]
+   },
+   "ink": {
+    "exact_px_svg": 13490,
+    "exact_px_png": 14363,
+    "exact_iou": 0.9251,
+    "tolerant_px_svg_only": 135,
+    "tolerant_px_png_only": 791,
+    "bbox_svg": [
+     148,
+     187,
+     406,
+     297
+    ],
+    "bbox_png": [
+     148,
+     186,
+     402,
+     298
+    ]
+   },
+   "accent": {
+    "exact_px_svg": 5288,
+    "exact_px_png": 5663,
+    "exact_iou": 0.9338,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 292,
+    "bbox_svg": [
+     181,
+     294,
+     360,
+     365
+    ],
+    "bbox_png": [
+     180,
+     293,
+     363,
+     366
+    ]
+   },
+   "bg": {
+    "exact_px_svg": 176280,
+    "exact_px_png": 175958,
+    "exact_iou": 0.996,
+    "tolerant_px_svg_only": 539,
+    "tolerant_px_png_only": 153,
+    "bbox_svg": [
+     0,
+     0,
+     511,
+     511
+    ],
+    "bbox_png": [
+     0,
+     0,
+     511,
+     511
+    ]
+   },
+   "px_differing_gt24": 1928,
+   "differing_bbox": [
+    131,
+    85,
+    406,
+    427
+   ],
+   "differing_region": [
+    131,
+    85,
+    406,
+    427
+   ]
+  },
+  "rsvg": {
+   "mad": 0.893,
+   "max_abs_diff": 255,
+   "paper": {
+    "exact_px_svg": 65392,
+    "exact_px_png": 66160,
+    "exact_iou": 0.9858,
+    "tolerant_px_svg_only": 196,
+    "tolerant_px_png_only": 666,
+    "bbox_svg": [
+     131,
+     85,
+     380,
+     426
+    ],
+    "bbox_png": [
+     131,
+     85,
+     381,
+     427
+    ]
+   },
+   "ink": {
+    "exact_px_svg": 13490,
+    "exact_px_png": 14363,
+    "exact_iou": 0.9251,
+    "tolerant_px_svg_only": 135,
+    "tolerant_px_png_only": 791,
+    "bbox_svg": [
+     148,
+     187,
+     406,
+     297
+    ],
+    "bbox_png": [
+     148,
+     186,
+     402,
+     298
+    ]
+   },
+   "accent": {
+    "exact_px_svg": 5288,
+    "exact_px_png": 5663,
+    "exact_iou": 0.9338,
+    "tolerant_px_svg_only": 0,
+    "tolerant_px_png_only": 292,
+    "bbox_svg": [
+     181,
+     294,
+     360,
+     365
+    ],
+    "bbox_png": [
+     180,
+     293,
+     363,
+     366
+    ]
+   },
+   "bg": {
+    "exact_px_svg": 176254,
+    "exact_px_png": 175958,
+    "exact_iou": 0.996,
+    "tolerant_px_svg_only": 521,
+    "tolerant_px_png_only": 157,
+    "bbox_svg": [
+     0,
+     0,
+     511,
+     511
+    ],
+    "bbox_png": [
+     0,
+     0,
+     511,
+     511
+    ]
+   },
+   "px_differing_gt24": 1906,
+   "differing_bbox": [
+    131,
+    85,
+    406,
+    427
+   ],
+   "differing_region": [
+    131,
+    85,
+    406,
+    427
+   ]
+  }
+ },
+ "svg_engine_tolerance": 0.019,
+ "svg_render_cairosvg_stroke_bbox": {
+  "bbox": [
+   148,
+   187,
+   406,
+   297
+  ],
+  "width": 259,
+  "height": 111
+ },
+ "svg_render_cairosvg_pen_radial": {
+  "px": 5371,
+  "max_r": 127.6,
+  "outside_safe_r156.4": 0,
+  "outside_visible_r170.7": 0,
+  "bbox": [
+   181,
+   294,
+   360,
+   365
+  ]
+ },
+ "svg_render_cairosvg_stroke_radial": {
+  "px": 13707,
+  "max_r": 155.6,
+  "outside_safe_r156.4": 0,
+  "outside_visible_r170.7": 0,
+  "bbox": [
+   148,
+   187,
+   406,
+   297
+  ]
+ },
+ "svg_render_rsvg_stroke_bbox": {
+  "bbox": [
+   148,
+   187,
+   406,
+   297
+  ],
+  "width": 259,
+  "height": 111
+ },
+ "svg_render_rsvg_pen_radial": {
+  "px": 5371,
+  "max_r": 127.6,
+  "outside_safe_r156.4": 0,
+  "outside_visible_r170.7": 0,
+  "bbox": [
+   181,
+   294,
+   360,
+   365
+  ]
+ },
+ "svg_render_rsvg_stroke_radial": {
+  "px": 13707,
+  "max_r": 155.6,
+  "outside_safe_r156.4": 0,
+  "outside_visible_r170.7": 0,
+  "bbox": [
+   148,
+   187,
+   406,
+   297
+  ]
+ },
+ "downscale_check": {
+  "icon_48.png": {
+   "NEAREST": {
+    "mad": 4.914,
+    "max": 147
+   },
+   "BILINEAR": {
+    "mad": 2.248,
+    "max": 34
+   },
+   "BICUBIC": {
+    "mad": 0.784,
+    "max": 12
+   },
+   "LANCZOS": {
+    "mad": 0.0,
+    "max": 0
+   },
+   "BOX": {
+    "mad": 1.455,
+    "max": 27
+   }
+  },
+  "icon_144.png": {
+   "NEAREST": {
+    "mad": 1.955,
+    "max": 154
+   },
+   "BILINEAR": {
+    "mad": 0.766,
+    "max": 34
+   },
+   "BICUBIC": {
+    "mad": 0.29,
+    "max": 14
+   },
+   "LANCZOS": {
+    "mad": 0.0,
+    "max": 0
+   },
+   "BOX": {
+    "mad": 0.756,
+    "max": 42
+   }
+  }
+ },
+ "icon48_pass1_function": {
+  "file": "docs/fdroid/concepts/r3/direction_a_r2/icon_48.png",
+  "sha256": "0b26d47807ff33b439348108ad89827e078c141c2ae5b09244809a6cd1af1761",
+  "mode": "RGB",
+  "size": [
+   48,
+   48
+  ],
+  "bg": "#0B5563",
+  "unique_colours": 298,
+  "anti_aliased": true,
+  "fg_bbox": [
+   11,
+   7,
+   37,
+   41
+  ],
+  "fg_pixels": 866,
+  "fg_pixels_of_2304": 37.6,
+  "origin_check_mad_vs_512_resample": {
+   "NEAREST": {
+    "mad": 4.914,
+    "max": 147
+   },
+   "BILINEAR": {
+    "mad": 2.248,
+    "max": 34
+   },
+   "BICUBIC": {
+    "mad": 0.784,
+    "max": 12
+   },
+   "LANCZOS": {
+    "mad": 0.0,
+    "max": 0
+   },
+   "BOX": {
+    "mad": 1.455,
+    "max": 27
+   }
+  },
+  "pixels_nearest_palette_colour_tol10": {
+   "teal_bg_A": 1457,
+   "navy_bg_B": 26,
+   "white": 455,
+   "amber": 0,
+   "ink_navy": 59,
+   "disc_teal": 0
+  },
+  "features_at_48px": [
+   {
+    "colour": "white",
+    "bbox": [
+     13,
+     9,
+     34,
+     24
+    ],
+    "w": 22,
+    "h": 16,
+    "px": 239
+   },
+   {
+    "colour": "white",
+    "bbox": [
+     13,
+     22,
+     34,
+     39
+    ],
+    "w": 22,
+    "h": 18,
+    "px": 213
+   },
+   {
+    "colour": "ink_navy",
+    "bbox": [
+     25,
+     19,
+     37,
+     26
+    ],
+    "w": 13,
+    "h": 8,
+    "px": 32
+   },
+   {
+    "colour": "ink_navy",
+    "bbox": [
+     18,
+     19,
+     24,
+     26
+    ],
+    "w": 7,
+    "h": 8,
+    "px": 19
+   },
+   {
+    "colour": "navy_bg_B",
+    "bbox": [
+     21,
+     20,
+     22,
+     24
+    ],
+    "w": 2,
+    "h": 5,
+    "px": 6
+   },
+   {
+    "colour": "ink_navy",
+    "bbox": [
+     16,
+     21,
+     17,
+     23
+    ],
+    "w": 2,
+    "h": 3,
+    "px": 5
+   },
+   {
+    "colour": "navy_bg_B",
+    "bbox": [
+     35,
+     20,
+     36,
+     21
+    ],
+    "w": 2,
+    "h": 2,
+    "px": 3
+   },
+   {
+    "colour": "navy_bg_B",
+    "bbox": [
+     26,
+     24,
+     26,
+     26
+    ],
+    "w": 1,
+    "h": 3,
+    "px": 3
+   },
+   {
+    "colour": "ink_navy",
+    "bbox": [
+     14,
+     24,
+     15,
+     25
+    ],
+    "w": 2,
+    "h": 2,
+    "px": 3
+   },
+   {
+    "colour": "navy_bg_B",
+    "bbox": [
+     29,
+     24,
+     29,
+     25
+    ],
+    "w": 1,
+    "h": 2,
+    "px": 2
+   },
+   {
+    "colour": "navy_bg_B",
+    "bbox": [
+     31,
+     24,
+     31,
+     25
+    ],
+    "w": 1,
+    "h": 2,
+    "px": 2
+   },
+   {
+    "colour": "navy_bg_B",
+    "bbox": [
+     23,
+     25,
+     23,
+     26
+    ],
+    "w": 1,
+    "h": 2,
+    "px": 2
+   },
+   {
+    "colour": "white",
+    "bbox": [
+     27,
+     27,
+     28,
+     27
+    ],
+    "w": 2,
+    "h": 1,
+    "px": 2
+   }
+  ]
+ },
+ "icon48_r2": {
+  "nearest_palette_pixels": {
+   "bg": 1566,
+   "paper": 588,
+   "ink": 99,
+   "accent": 51
+  },
+  "blended_pixels": 163,
+  "features": [
+   {
+    "colour": "paper",
+    "bbox": [
+     13,
+     8,
+     34,
+     39
+    ],
+    "w": 22,
+    "h": 32,
+    "px": 486
+   },
+   {
+    "colour": "ink",
+    "bbox": [
+     14,
+     18,
+     37,
+     27
+    ],
+    "w": 24,
+    "h": 10,
+    "px": 99
+   },
+   {
+    "colour": "accent",
+    "bbox": [
+     18,
+     28,
+     31,
+     33
+    ],
+    "w": 14,
+    "h": 6,
+    "px": 34
+   },
+   {
+    "colour": "paper",
+    "bbox": [
+     24,
+     22,
+     24,
+     23
+    ],
+    "w": 1,
+    "h": 2,
+    "px": 2
+   },
+   {
+    "colour": "paper",
+    "bbox": [
+     27,
+     27,
+     28,
+     27
+    ],
+    "w": 2,
+    "h": 1,
+    "px": 2
+   }
+  ],
+  "pixelmap": [
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "............. PPPPPPPPPPPPPPPPPPPP .............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPP    PPPPPPPPPPPP ............",
+   "............ PPPP  IIII PPPPPPPPPPP ............",
+   "............ PPP IIIIII PPPPPPPPPP II...........",
+   "............ PPP IIIIIIIPP   PPPP IIII..........",
+   "............ PP III  III P II PP IIIII..........",
+   "............ PPIII P IIIP III P IIII............",
+   "............ P III P II.P III   III ............",
+   "............ P II PP II. IIIIIIIII  ............",
+   "............ PIII PP IIIIIIIIIIII P ............",
+   "............ P.IIPPPP IIIII  II. PP ............",
+   "............ P   PPPPP II  PP  PPPP ............",
+   "............ PPPPPPPPPPPPP   AA   P ............",
+   "............ PPPPPPPPP   AAAAAAA PP ............",
+   "............ PPPPP   AAAAAAAAAA PPP ............",
+   "............ PPPP AAAAAAAAA   PPPPP ............",
+   "............ PPPP AAAAA   PPPPPPPPP ............",
+   "............ PPPP A    PPPPPPPPPPPP ............",
+   "............ PPPPP PPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............ PPPPPPPPPPPPPPPPPPPPPP ............",
+   "............. PPPPPPPPPPPPPPPPPPPP  ............",
+   "..............                    ..............",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................"
+  ]
+ },
+ "icon144_r2": {
+  "ink": {
+   "components": 1,
+   "areas": [
+    1031
+   ],
+   "bbox": [
+    42,
+    53,
+    112,
+    83
+   ]
+  },
+  "accent": {
+   "components": 1,
+   "areas": [
+    391
+   ],
+   "bbox": [
+    51,
+    83,
+    100,
+    101
+   ]
+  }
+ },
+ "feature": {
+  "file": "docs/fdroid/concepts/r3/direction_a_r2/featureGraphic.png",
+  "sha256": "e0107e1786eb8654981c722a7d3837a3d68a7bc975e7a820fd20c7de11c1afed",
+  "mode": "RGB",
+  "size": [
+   1024,
+   500
+  ],
+  "bg": "#0B5563",
+  "unique_colours": 1608,
+  "icon_glyph_bbox": [
+   146,
+   149,
+   306,
+   352
+  ],
+  "accent_rule_bbox": [
+   70,
+   392,
+   371,
+   405
+  ],
+  "accent_rule_colour": "#FFB300",
+  "accent_rule_contrast_vs_bg": 4.69,
+  "text_lines": [
+   {
+    "bbox": [
+     429,
+     179,
+     935,
+     258
+    ],
+    "height_px": 80,
+    "dominant_colour": "#FFFFFF",
+    "core_colour_median": "#FFFFFF",
+    "contrast_vs_bg": 8.42
+   },
+   {
+    "bbox": [
+     425,
+     277,
+     837,
+     313
+    ],
+    "height_px": 37,
+    "dominant_colour": "#DCE6EB",
+    "core_colour_median": "#DCE6EB",
+    "contrast_vs_bg": 6.64
+   },
+   {
+    "bbox": [
+     425,
+     331,
+     792,
+     356
+    ],
+    "height_px": 26,
+    "dominant_colour": "#B4C3CD",
+    "core_colour_median": "#B4C3CD",
+    "contrast_vs_bg": 4.66
+   }
+  ],
+  "content_bbox": [
+   70,
+   149,
+   935,
+   405
+  ],
+  "margins_l_r_t_b": [
+   70,
+   88,
+   149,
+   94
+  ],
+  "content_centre_offset_px": [
+   -9.0,
+   27.5
+  ],
+  "icon_square_300_offset_xy": [
+   71,
+   101
+  ],
+  "icon_square_300_bbox": [
+   71,
+   101,
+   370,
+   400
+  ],
+  "icon_mad_in_place": 7.32,
+  "icon_max_abs_diff_in_place": 244,
+  "icon_bg_equals_feature_bg": true,
+  "icon_glyph_height_px": 204,
+  "icon_glyph_height_pct_of_500": 40.8,
+  "icon_square_pct_of_500": 60.0,
+  "lines_after_1080_downscale": [
+   {
+    "bbox_1024": [
+     429,
+     179,
+     935,
+     258
+    ],
+    "core_colour_1080": "#FFFFFF",
+    "contrast_vs_bg_after_1080_downscale": 8.42
+   },
+   {
+    "bbox_1024": [
+     425,
+     277,
+     837,
+     313
+    ],
+    "core_colour_1080": "#D9E4E9",
+    "contrast_vs_bg_after_1080_downscale": 6.51
+   },
+   {
+    "bbox_1024": [
+     425,
+     331,
+     792,
+     356
+    ],
+    "core_colour_1080": "#B3C2CC",
+    "contrast_vs_bg_after_1080_downscale": 4.61
+   }
+  ],
+  "type_size_px": {
+   "headline": 82,
+   "line2": 38,
+   "line3": 34
+  },
+  "type_size_dp_at_360dp": {
+   "headline": 28.8,
+   "line2": 13.4,
+   "line3": 12.0
+  },
+  "right_margin_px": 88,
+  "text_col_x0": 425,
+  "copy_present": {
+   "headline": true,
+   "line2": true,
+   "line3": true
+  },
+  "rule_colour_contrast": {
+   "#FFB300_vs_#0B5563": 4.69
+  },
+  "token_contrasts": {
+   "paper_vs_bg": 8.42,
+   "ink_vs_paper": 14.64,
+   "accent_E65100_vs_paper": 3.79,
+   "accent_E65100_vs_bg": 2.22,
+   "ink_vs_bg": 1.74,
+   "FFB300_vs_paper": 1.79,
+   "L2_vs_bg": 6.64,
+   "L3_vs_bg": 4.66,
+   "white_vs_bg": 8.42
+  }
+ },
+ "styleframe": {
+  "file": "docs/fdroid/concepts/r3/direction_a_r2/screenshot_styleframe.png",
+  "sha256": "2151ab8211f92831bcfb1142a871c7452bcbf3d392d789f820f16e69bdfd15b3",
+  "mode": "RGB",
+  "size": [
+   864,
+   1920
+  ],
+  "source": "reports/t14fr17/e2e/s3_01_after_done.png",
+  "source_sha256": "aeecd9d178182e2d426b241bb44b92350ec775f82499fa620c8acb91275a4cf2",
+  "source_mode": "RGBA",
+  "source_size": [
+   1236,
+   2748
+  ],
+  "scale": 0.69903,
+  "mad_vs_source_resized": {
+   "NEAREST": {
+    "mad": 0.793,
+    "max": 167
+   },
+   "BILINEAR": {
+    "mad": 0.409,
+    "max": 65
+   },
+   "BICUBIC": {
+    "mad": 0.14,
+    "max": 24
+   },
+   "LANCZOS": {
+    "mad": 0.0,
+    "max": 0
+   },
+   "BOX": {
+    "mad": 0.484,
+    "max": 119
+   },
+   "HAMMING": {
+    "mad": 0.272,
+    "max": 45
+   }
+  },
+  "block32_max_mean_abs_diff_lanczos": 0.0,
+  "blocks32_mean_over_2pct_of_blocks": 0.0,
+  "saturated_blue_ink_pixels": 5325,
+  "ink_bbox": [
+   231,
+   847,
+   721,
+   1537
+  ],
+  "source_in_custody_sums": [
+   "aeecd9d178182e2d426b241bb44b92350ec775f82499fa620c8acb91275a4cf2  s3_01_after_done.png"
+  ],
+  "source_hash_matches_custody": true,
+  "identical_to_pass1_A_styleframe": false
+ }
+}
