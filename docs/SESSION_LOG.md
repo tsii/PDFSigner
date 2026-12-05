@@ -113,3 +113,5 @@ Not done in T1 (out of scope): no emulator, no system image, no PDF library.
 2026-12-05T21:27:43Z — C1-EVIDENCE-FINALIZATION-20261205T211504Z DONE: captures 04/05 completed on emulator-5560 (live light→night→light, byte-identical light round trip); evidence and IMPLEMENTATION.md written; standalone ink gate corrected/rerun EXIT=0 (34 tests).
 - 2026-12-05T21:29:48Z BOARD-C1-DARKPAGE-IMPL-A1 start: C1 dark-page implementation acceptance board (fresh my/China-GLM5.4, read-only product code), branch close-c1-impl @ 624d09c; report -> reports/BOARD_C1_DARK_PAGE_IMPL.md
 - 2026-12-05T22:08:05Z BOARD-C1-DARKPAGE-IMPL-A1 end: ACCEPT — AC-1..AC-8 met; P0=0/P1=0/P2=0/P3=1; C1 may merge. Report reports/BOARD_C1_DARK_PAGE_IMPL.md
+D1-SEAM-FIX-20261205T190838Z START 2026-12-05T19:08:38Z D1 seam fix implementation (branch close-d1-fix)
+D1-SEAM-FIX-20261205T190838Z END 2026-12-05T20:34:52Z fix=device-pixel-snapped tile abutments; focused + 4 unfiltered gates PASS; addendum + regression witnesses; no emulator/merge/push
