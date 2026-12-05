@@ -1,0 +1,1 @@
+DejaVu Sans / DejaVu Sans Bold: Copyright (c) 2003 Bitstream, Inc.; DejaVu changes in public domain. Licence: Bitstream Vera licence (free redistribution allowed, including bundled with software). Source: Debian package fonts-dejavu-core, https://dejavu-fonts.github.io/. Full text: /usr/share/doc/fonts-dejavu-core/copyright.

@@ -1,0 +1,1 @@
+R3-BOARD-20261205T084642Z-18337 2026-12-05T08:46:42Z R3 concept selection board (GLM 5.4 fresh) started; read-only except docs/fdroid/concepts/r3/
