@@ -286,11 +286,18 @@ class R1WireWitnessTest {
         )
 
         // OW-73: the staged copy is cleaned after the share resolves.
-        graph.onShareCompleted()
-        assertFalse(
-            "staging cleaned after the share completes",
-            File(File(appContext.cacheDir, de.ii.pdfsigner.saveshare.ShareSender.STAGE_PATH), "form-signed.pdf").exists(),
+        val stageRoot = File(appContext.cacheDir, de.ii.pdfsigner.saveshare.ShareSender.STAGE_PATH)
+        val staged = stageRoot.walkTopDown().filter { it.isFile }.toList()
+        assertEquals("exactly one staged share", 1, staged.size)
+        assertEquals("form-signed.pdf", staged.single().name)
+        assertEquals(
+            "the share uses a random child below the FileProvider root",
+            stageRoot.canonicalFile,
+            staged.single().parentFile!!.parentFile!!.canonicalFile,
         )
+        graph.onShareCompleted()
+        assertFalse("staging cleaned after the share completes", staged.single().exists())
+        assertFalse("the staging root is removed", stageRoot.exists())
     }
 
     // ------------------------------------------------------------- DR-12: the back matrix

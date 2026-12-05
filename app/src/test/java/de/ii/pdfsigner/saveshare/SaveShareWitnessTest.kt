@@ -24,6 +24,7 @@ import de.ii.pdfsigner.export.PdfBoxExporter
 import de.ii.pdfsigner.export.SignatureInkProvider
 import de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -333,22 +334,57 @@ class SaveShareWitnessTest {
         assertTrue("EXTRA_STREAM must be a content grant, was $stream", stream?.scheme == "content")
 
         // Staged exactly inside the FileProvider cache-path scope declared in
-        // res/xml/file_paths.xml (name="share", path="share/").
-        val staged = File(File(context.cacheDir, ShareSender.STAGE_PATH), "form-signed.pdf")
-        assertTrue("staged share file must exist at ${staged.path}", staged.isFile)
+        // res/xml/file_paths.xml (name="share", path="share/"), one random child
+        // below that root rather than at the legacy flat path.
+        val stageRoot = File(context.cacheDir, ShareSender.STAGE_PATH)
+        val stagedFiles = stageRoot.walkTopDown().filter { it.isFile }.toList()
+        assertEquals("exactly one staged share file", 1, stagedFiles.size)
+        val staged = stagedFiles.single()
+        assertEquals("form-signed.pdf", staged.name)
+        assertEquals(
+            "the staged file must be cache/share/<random-child>/<leaf>",
+            stageRoot.canonicalFile,
+            staged.parentFile!!.parentFile!!.canonicalFile,
+        )
+        assertFalse(
+            "the leaf must not be directly at the old cache/share root",
+            staged.parentFile!!.canonicalFile == stageRoot.canonicalFile,
+        )
         assertEquals(SaveShareTestSupport.sha256(payload.bytes), SaveShareTestSupport.sha256(staged.readBytes()))
 
         engine.clearStagedShares()
-        assertTrue("housekeeping must clear the staging dir", !staged.exists())
+        assertFalse("housekeeping must clear the staging tree", stageRoot.exists())
     }
 
     // ------------------------------------------------------------- static wiring audits
 
     /**
+     * Both chooser entry points use StartActivityForResult and invoke the same
+     * result-agnostic cleanup callback: chooser completion and cancellation both
+     * remove active and stale staging trees.
+     */
+    @Test
+    fun `both share chooser entries clean staging on completion and cancellation`() {
+        val source = File(
+            SaveShareTestSupport.worktreeRoot,
+            "app/src/main/java/de/ii/pdfsigner/ui/app/PdfSignerApp.kt",
+        ).readText()
+        val compact = source.replace(Regex("\\s+"), " ")
+        val callback = "rememberLauncherForActivityResult( " +
+            "ActivityResultContracts.StartActivityForResult(), ) { graph.onShareCompleted() }"
+        assertEquals(
+            "S07 and S02 must each clean on every chooser result",
+            2,
+            Regex(Regex.escape(callback)).findAll(compact).count(),
+        )
+    }
+
+    /**
      * FileProvider path validity (static tier witness): `res/xml/file_paths.xml`
      * declares EXACTLY one `<cache-path name="share" path="share/"/>` — the staging
-     * scope [ShareSender] writes into, so every staged share file resolves through
-     * the provider. (The runtime `FileProvider.getUriForFile` resolution needs the
+     * scope [ShareSender] writes into. SF-07 random child directories stay beneath
+     * this same root, so every nested staged file remains covered without an extra
+     * provider scope. (The runtime `FileProvider.getUriForFile` resolution needs the
      * manifest provider entry via PackageManager — emulator tier, T13/T14.)
      */
     @Test

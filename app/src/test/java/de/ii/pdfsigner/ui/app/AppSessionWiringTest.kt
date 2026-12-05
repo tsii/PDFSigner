@@ -69,6 +69,7 @@ class AppSessionWiringTest {
         File(appContext.filesDir, "session.pss").delete()
         File(appContext.filesDir, "save_target.txt").delete()
         File(appContext.filesDir, "signature.sig").delete()
+        File(appContext.cacheDir, "share").deleteRecursively()
     }
 
     private fun buildGraph(): Pair<AppGraph, Uri> {
@@ -231,14 +232,37 @@ class AppSessionWiringTest {
     // ---------------------------------------------------------------- OW-73 staging cleanup
 
     @Test
-    fun `staging cleanup is wired after the share completes (OW-73)`() {
+    fun `staging cleanup is wired after the share completes or is cancelled (OW-73)`() {
         val (graph, _) = buildGraph()
         val stageDir = File(appContext.cacheDir, "share")
-        stageDir.mkdirs()
-        File(stageDir, "leftover.pdf").writeBytes(byteArrayOf(1, 2, 3))
+        val active = File(stageDir, "active-share").apply { mkdirs() }
+        val stale = File(stageDir, "stale-after-process-death").apply { mkdirs() }
+        File(active, "active.pdf").writeBytes(byteArrayOf(1, 2, 3))
+        File(stale, "leftover.pdf").writeBytes(byteArrayOf(4, 5, 6))
 
+        // The activity-result callback ignores its result code: chooser completion and
+        // cancellation both reach this same cleanup entry point.
         graph.onShareCompleted()
-        assertFalse("staged share leftovers must be cleaned", File(stageDir, "leftover.pdf").exists())
+        assertFalse("active staged shares must be cleaned", File(active, "active.pdf").exists())
+        assertFalse("stale staged shares must be cleaned", File(stale, "leftover.pdf").exists())
+        assertFalse("the staging root must be empty after cleanup", stageDir.exists())
+    }
+
+    @Test
+    fun `fresh process graph clears stale nested shares before launch restore (SF-07)`() {
+        val stageDir = File(appContext.cacheDir, "share")
+        val stale = File(stageDir, "previous-process-share").apply { mkdirs() }
+        val staleFile = File(stale, "private.pdf").apply { writeBytes(byteArrayOf(7, 8, 9)) }
+        assertTrue("the process-death fixture must exist before restart", staleFile.isFile)
+
+        // Process death is represented by a fresh process-scoped graph over the same
+        // private cache. AppGraph construction is the app-start seam and runs before
+        // MainActivity hands over an intent or invokes restoreOnLaunch().
+        val freshProcessGraph = AppGraph(appContext, DocumentSurface(appContext))
+
+        assertFalse("app start must remove stale nested shares", staleFile.exists())
+        assertFalse("app start must remove the stale staging root", stageDir.exists())
+        freshProcessGraph.shutdown()
     }
 
     // ---------------------------------------------------------------- S07 export flow (both modes)
