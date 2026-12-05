@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | run_id | closeout-2026-12-04 |
-| phase | CLOSEOUT + F-DROID R3 — FR-1..17 delivered; privacy rewrite complete; R3 marketing concept phase (compliance gate passed) |
+| phase | SECURITY-FIX WAVE + F-DROID R3 — F-01/02/06/07 fixes planned; R3 concept board in flight |
 | state | WAITING_SUBAGENT |
 | next approved step | F1/F2/D1/C1 results -> cherry-pick lane commits onto rewritten main -> reviews/gates; C2 readout fix after F1; marketing revision 2 (bank/authority form + dynamic signature, icon unchanged) -> preview -> commit/push; then COMPLETE + cancel task-niumly |
 | wake armed | task-25akam (*/10 closeout watchdog, Ergo seat via sipgate; replaces task-niumly after the provider-route change) |
