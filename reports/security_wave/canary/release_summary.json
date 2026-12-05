@@ -1,0 +1,169 @@
+{
+  "attempt_id": "wave-b1-canary-20261205T175058Z",
+  "generated_utc": "2026-12-05T17:54:27Z",
+  "device": {
+    "serial": "emulator-5560",
+    "boot_completed": "1",
+    "exclusive": true,
+    "other_devices_touched": false,
+    "force_stop_used": false
+  },
+  "apk_sha256": {
+    "app-release-unsigned.apk": "27920ee6d8169a1c66bb7535c621dd117713e738fe8a6253e7e97a93312d333a",
+    "app-release-canary.apk": "e8c40d6107c98a21354f2fd5c0bdd47458aa4f17aa978682c6d9d00383e6aa74",
+    "app-debug.apk": "1a109ba7b0419337e80430eef6a593bb30bc96f82b2ab71cc3782c17c8804096"
+  },
+  "fixture_sha256": {
+    "Alice-contract.pdf": "2ae5e6d10f61ca85e95cae778fac11e726e1c9418b87ea229866290d0bc13181",
+    "attackerControlledParserToken.pdf": "2b4ff8dc315834346037d7069c5057f95c7525ccc7ca923d7709df292ffbfa37"
+  },
+  "release": {
+    "canaries": {
+      "valid": {
+        "pid": "2603",
+        "log": "release_valid_logcat.txt",
+        "forbidden_literal_counts": {
+          "Alice-contract": 0,
+          "secretField": 0,
+          "attackerControlledParserToken": 0,
+          "FR15TileRender": 0,
+          "FR15TileAudit": 0,
+          "content://": 0,
+          "file://": 0
+        },
+        "forbidden_match_total": 0,
+        "security_assertions": "PASS"
+      },
+      "malformed": {
+        "pid": "2603",
+        "log": "release_malformed_logcat.txt",
+        "forbidden_literal_counts": {
+          "Alice-contract": 0,
+          "secretField": 0,
+          "attackerControlledParserToken": 0,
+          "FR15TileRender": 0,
+          "FR15TileAudit": 0,
+          "content://": 0,
+          "file://": 0
+        },
+        "forbidden_match_total": 0,
+        "security_assertions": "PASS"
+      },
+      "field": {
+        "pid": "2603",
+        "log": "release_field_logcat.txt",
+        "forbidden_literal_counts": {
+          "Alice-contract": 0,
+          "secretField": 0,
+          "attackerControlledParserToken": 0,
+          "FR15TileRender": 0,
+          "FR15TileAudit": 0,
+          "content://": 0,
+          "file://": 0
+        },
+        "forbidden_match_total": 0,
+        "security_assertions": "PASS"
+      }
+    },
+    "forbidden_absent_from_all_release_pid_logs": true,
+    "valid_ui": {
+      "values": [
+        "Back",
+        "Alice-contract.pdf",
+        "Page 1 of 1",
+        "Share",
+        "More options",
+        "Previous page",
+        "Next page",
+        "100%",
+        "Go to page:",
+        "1",
+        "of 1",
+        "Pen",
+        "Text",
+        "Sign"
+      ],
+      "edit_text_nodes": 0,
+      "focused_nodes": 0
+    },
+    "malformed": {
+      "generic_error_ux": true,
+      "ui_values": [
+        "Could not open the document",
+        "The file is not a readable PDF. It may be damaged.",
+        "OK"
+      ],
+      "same_pid_as_other_release_canaries": true,
+      "crash_marker_count": 0,
+      "pass": true
+    },
+    "field_exercise": {
+      "status": "NOT_TRIGGERED_NO_EDITABLE_FIELD",
+      "tap_coordinate": [
+        376,
+        617
+      ],
+      "tap_basis": "PDF Rect [72,650,300,690] mapped from 612x792 page fitted to 1236px width in page view [0,264][1236,2076]",
+      "canary_text_entered": false,
+      "post_tap_ui_values": [
+        "Back",
+        "Alice-contract.pdf",
+        "Page 1 of 1",
+        "Share",
+        "More options",
+        "Previous page",
+        "Next page",
+        "100%",
+        "Go to page:",
+        "1",
+        "of 1",
+        "Pen",
+        "Text",
+        "Sign"
+      ],
+      "post_tap_edit_text_nodes": 0,
+      "post_tap_focused_nodes": 0,
+      "log_assertions": "PASS"
+    }
+  },
+  "debug_control": {
+    "pid": "2788",
+    "log": "debug_valid_logcat.txt",
+    "required_diagnostics": {
+      "FR15TileRender": 12,
+      "FR15TileAudit": 1
+    },
+    "forbidden_literal_counts": {
+      "Alice-contract": 0,
+      "secretField": 0,
+      "attackerControlledParserToken": 0,
+      "content://": 0,
+      "file://": 0
+    },
+    "forbidden_match_total": 0,
+    "pass": true
+  },
+  "third_party": {
+    "observation_file": "third_party_observations.txt",
+    "forbidden_token_matches": 0,
+    "lines_excluded_from_assertions": 0,
+    "note": "Exact PdfBox-Android and pdf_document_jni texts are retained separately; all log lines were asserted."
+  },
+  "release_reinstalled_at_end": {
+    "pass": true,
+    "evidence": "release_reinstall.txt",
+    "utc": "2026-12-05T17:54:00Z/2026-12-05T17:54:01Z"
+  },
+  "artifact_sha256": {
+    "release_valid_logcat.txt": "72610f77e49582f7252938fd689bf18a09701aa87640fa495e22ab2ec0943420",
+    "release_malformed_logcat.txt": "f015168444d196f95cf0d1825836e9502fe73975238d72429c4886a3880e3529",
+    "release_field_logcat.txt": "b71e7d54d173afb842a5134a42ab8be4f6e1301bf906b0d447d49c97824e3a24",
+    "debug_valid_logcat.txt": "8f097bd3099d8a2c97d13e6c8ce0726f29a9d1f0cb76ad6db72f50cc3f7094e6",
+    "release_valid_ui.xml": "410f5c01c41ab1f6281b3e10734b7cb5ff11295f313f0fd5ca99744a748a893a",
+    "release_malformed_ui.xml": "688c34000b333c76beb766a324fadc84ccfa4d460b73fde2f10a73ea5d408264",
+    "release_field_ui.xml": "410f5c01c41ab1f6281b3e10734b7cb5ff11295f313f0fd5ca99744a748a893a",
+    "release_valid.png": "6dc921f4a92dd6240f2514b8c1ba9037f5fc2f865d0df378c2664c93bd162be2",
+    "release_malformed.png": "0e799e96f91457e47372809c8a9b397b08f5a88555423e1112c6b16cab22927b"
+  },
+  "overall_security_pass": true
+}

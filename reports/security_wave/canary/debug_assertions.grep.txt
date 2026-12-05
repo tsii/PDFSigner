@@ -1,0 +1,16 @@
+Debug control forbidden-canary grep evidence (UTC 2026-12-05T17:53:57Z)
+
+$ grep -nF -- Alice-contract reports/security_wave/canary/debug_valid_logcat.txt
+(no matches)
+
+$ grep -nF -- secretField reports/security_wave/canary/debug_valid_logcat.txt
+(no matches)
+
+$ grep -nF -- attackerControlledParserToken reports/security_wave/canary/debug_valid_logcat.txt
+(no matches)
+
+$ grep -nF -- content:// reports/security_wave/canary/debug_valid_logcat.txt
+(no matches)
+
+$ grep -nF -- file:// reports/security_wave/canary/debug_valid_logcat.txt
+(no matches)

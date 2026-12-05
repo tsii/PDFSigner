@@ -1,0 +1,49 @@
+Third-party PDF parser/renderer diagnostics with exact text (not exclusions).
+No assertion-token match occurs in any of these lines.
+
+reports/security_wave/canary/release_valid_logcat.txt:32:12-05 17:51:47.215  2603  2619 D pdf_document_jni: Creating FPDF_DOCUMENT from fd: 94
+reports/security_wave/canary/release_valid_logcat.txt:35:12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/release_valid_logcat.txt:36:12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/release_valid_logcat.txt:37:12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 6 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/release_valid_logcat.txt:38:12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/release_valid_logcat.txt:39:12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/release_valid_logcat.txt:40:12-05 17:51:47.243  2603  2619 W PdfBox-Android: Using fallback font LiberationSans for base font Times-Bold
+reports/security_wave/canary/release_valid_logcat.txt:41:12-05 17:51:47.245  2603  2619 W PdfBox-Android: Using fallback font Roboto-Regular for base font Times-Italic
+reports/security_wave/canary/release_valid_logcat.txt:42:12-05 17:51:47.246  2603  2619 W PdfBox-Android: Using fallback font LiberationSans for base font Times-BoldItalic
+reports/security_wave/canary/release_valid_logcat.txt:43:12-05 17:51:47.248  2603  2619 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-Bold
+reports/security_wave/canary/release_valid_logcat.txt:44:12-05 17:51:47.249  2603  2619 W PdfBox-Android: Using fallback font Roboto-Regular for base font Helvetica-Oblique
+reports/security_wave/canary/release_valid_logcat.txt:45:12-05 17:51:47.250  2603  2619 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-BoldOblique
+reports/security_wave/canary/release_valid_logcat.txt:46:12-05 17:51:47.254  2603  2619 W PdfBox-Android: Using fallback font Roboto-Regular for base font Symbol
+reports/security_wave/canary/release_valid_logcat.txt:47:12-05 17:51:47.254  2603  2619 W PdfBox-Android: Using fallback font Roboto-Regular for base font ZapfDingbats
+reports/security_wave/canary/release_valid_logcat.txt:48:12-05 17:51:47.255  2603  2619 D PdfBox-Android: trying to generate appearance streams for fields as NeedAppearances is true()
+reports/security_wave/canary/release_valid_logcat.txt:49:12-05 17:51:47.258  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/release_valid_logcat.txt:50:12-05 17:51:47.258  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/release_valid_logcat.txt:51:12-05 17:51:47.259  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/release_valid_logcat.txt:52:12-05 17:51:47.259  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/release_field_logcat.txt:6:12-05 17:52:44.900  2603  2619 D pdf_document_jni: Creating FPDF_DOCUMENT from fd: 134
+reports/security_wave/canary/release_field_logcat.txt:7:12-05 17:52:44.903  2603  2619 D pdf_document_jni: Deleting Document: 0x7af976229290
+reports/security_wave/canary/release_field_logcat.txt:8:12-05 17:52:44.904  2603  2619 D pdf_document_jni: Destroyed Document: 0x7af976229290
+reports/security_wave/canary/release_field_logcat.txt:9:12-05 17:52:44.904  2603  2619 D PdfBox-Android: trying to generate appearance streams for fields as NeedAppearances is true()
+reports/security_wave/canary/release_field_logcat.txt:10:12-05 17:52:44.905  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/release_field_logcat.txt:11:12-05 17:52:44.905  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/release_field_logcat.txt:12:12-05 17:52:44.905  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/release_field_logcat.txt:13:12-05 17:52:44.905  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/debug_valid_logcat.txt:33:12-05 17:53:12.288  2788  2850 D pdf_document_jni: Creating FPDF_DOCUMENT from fd: 96
+reports/security_wave/canary/debug_valid_logcat.txt:38:12-05 17:53:12.424  2788  2850 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/debug_valid_logcat.txt:39:12-05 17:53:12.424  2788  2850 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/debug_valid_logcat.txt:40:12-05 17:53:12.424  2788  2850 D PdfBox-Android: Type 6 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/debug_valid_logcat.txt:41:12-05 17:53:12.424  2788  2850 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/debug_valid_logcat.txt:42:12-05 17:53:12.424  2788  2850 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+reports/security_wave/canary/debug_valid_logcat.txt:45:12-05 17:53:12.472  2788  2850 W PdfBox-Android: Using fallback font LiberationSans for base font Times-Bold
+reports/security_wave/canary/debug_valid_logcat.txt:46:12-05 17:53:12.500  2788  2850 W PdfBox-Android: Using fallback font Roboto-Regular for base font Times-Italic
+reports/security_wave/canary/debug_valid_logcat.txt:47:12-05 17:53:12.523  2788  2850 W PdfBox-Android: Using fallback font LiberationSans for base font Times-BoldItalic
+reports/security_wave/canary/debug_valid_logcat.txt:48:12-05 17:53:12.565  2788  2850 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-Bold
+reports/security_wave/canary/debug_valid_logcat.txt:49:12-05 17:53:12.584  2788  2850 W PdfBox-Android: Using fallback font Roboto-Regular for base font Helvetica-Oblique
+reports/security_wave/canary/debug_valid_logcat.txt:50:12-05 17:53:12.602  2788  2850 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-BoldOblique
+reports/security_wave/canary/debug_valid_logcat.txt:54:12-05 17:53:12.716  2788  2850 W PdfBox-Android: Using fallback font Roboto-Regular for base font Symbol
+reports/security_wave/canary/debug_valid_logcat.txt:55:12-05 17:53:12.734  2788  2850 W PdfBox-Android: Using fallback font Roboto-Regular for base font ZapfDingbats
+reports/security_wave/canary/debug_valid_logcat.txt:56:12-05 17:53:12.735  2788  2850 D PdfBox-Android: trying to generate appearance streams for fields as NeedAppearances is true()
+reports/security_wave/canary/debug_valid_logcat.txt:58:12-05 17:53:12.743  2788  2850 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/debug_valid_logcat.txt:59:12-05 17:53:12.744  2788  2850 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/debug_valid_logcat.txt:60:12-05 17:53:12.745  2788  2850 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+reports/security_wave/canary/debug_valid_logcat.txt:61:12-05 17:53:12.745  2788  2850 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that

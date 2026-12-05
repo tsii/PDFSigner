@@ -1,0 +1,1 @@
+field_tap_coordinate=376,617 (mapped from PDF Rect [72,650,300,690] on 612x792 page fitted to 1236px width in page view [0,264][1236,2076])

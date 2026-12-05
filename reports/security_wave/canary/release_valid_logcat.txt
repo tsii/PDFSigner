@@ -1,0 +1,60 @@
+--------- beginning of main
+12-05 17:51:46.985  2603  2603 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10161
+12-05 17:51:46.985  2603  2603 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10161/pid_2603
+12-05 17:51:46.987  2603  2603 I Zygote  : Process 2603 created for de.ii.pdfsigner
+12-05 17:51:46.987  2603  2603 I de.ii.pdfsigner: Using generational CollectorTypeCMC GC.
+12-05 17:51:46.987  2603  2603 W de.ii.pdfsigner: Unexpected CPU variant for x86: x86_64.
+12-05 17:51:46.987  2603  2603 W de.ii.pdfsigner: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-05 17:51:46.989  2603  2603 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-05 17:51:46.993  2603  2603 D CompatChangeReporter: Compat change id reported: 333566037; UID 10161; state: ENABLED
+12-05 17:51:46.994  2603  2603 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-05 17:51:46.994  2603  2603 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-05 17:51:47.149  2603  2603 D nativeloader: Configuring clns-9 for other apk /data/app/~~ASIlbDDhnSrAT6oHSoUMmw==/de.ii.pdfsigner-efYjDsTGomYqVpsgO33Q0A==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~ASIlbDDhnSrAT6oHSoUMmw==/de.ii.pdfsigner-efYjDsTGomYqVpsgO33Q0A==/lib/x86_64:/data/app/~~ASIlbDDhnSrAT6oHSoUMmw==/de.ii.pdfsigner-efYjDsTGomYqVpsgO33Q0A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.ii.pdfsigner
+12-05 17:51:47.151  2603  2603 V GraphicsEnvironment: Currently set values for:
+12-05 17:51:47.151  2603  2603 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-05 17:51:47.151  2603  2603 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-05 17:51:47.151  2603  2603 V GraphicsEnvironment: de.ii.pdfsigner is not listed in per-application setting
+12-05 17:51:47.151  2603  2603 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-05 17:51:47.151  2603  2603 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-05 17:51:47.152  2603  2603 D CompatChangeReporter: Compat change id reported: 407952621; UID 10161; state: ENABLED
+12-05 17:51:47.152  2603  2603 D CompatChangeReporter: Compat change id reported: 419020719; UID 10161; state: ENABLED
+12-05 17:51:47.164  2603  2603 D CompatChangeReporter: Compat change id reported: 458413887; UID 10161; state: ENABLED
+--------- beginning of system
+12-05 17:51:47.165  2603  2616 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-05 17:51:47.171  2603  2603 D DesktopExperienceFlags: Toggle override initialized to: false
+12-05 17:51:47.178  2603  2616 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-05 17:51:47.178  2603  2616 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-05 17:51:47.178  2603  2616 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-05 17:51:47.180  2603  2616 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-05 17:51:47.196  2603  2603 D CompatChangeReporter: Compat change id reported: 418924588; UID 10161; state: ENABLED
+12-05 17:51:47.205  2603  2619 D nativeloader: Load libpdfclient.so using APEX ns com_android_mediaprovider for caller /apex/com.android.mediaprovider/javalib/framework-pdf.jar: ok
+12-05 17:51:47.212  2603  2603 W HWUI    : Unknown dataspace 0
+12-05 17:51:47.215  2603  2619 D pdf_document_jni: Creating FPDF_DOCUMENT from fd: 94
+12-05 17:51:47.216  2603  2603 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@177d625
+12-05 17:51:47.219  2603  2621 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 6 GSUB lookup table is not supported and will be ignored
+12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-05 17:51:47.240  2603  2619 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-05 17:51:47.243  2603  2619 W PdfBox-Android: Using fallback font LiberationSans for base font Times-Bold
+12-05 17:51:47.245  2603  2619 W PdfBox-Android: Using fallback font Roboto-Regular for base font Times-Italic
+12-05 17:51:47.246  2603  2619 W PdfBox-Android: Using fallback font LiberationSans for base font Times-BoldItalic
+12-05 17:51:47.248  2603  2619 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-Bold
+12-05 17:51:47.249  2603  2619 W PdfBox-Android: Using fallback font Roboto-Regular for base font Helvetica-Oblique
+12-05 17:51:47.250  2603  2619 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-BoldOblique
+12-05 17:51:47.254  2603  2619 W PdfBox-Android: Using fallback font Roboto-Regular for base font Symbol
+12-05 17:51:47.254  2603  2619 W PdfBox-Android: Using fallback font Roboto-Regular for base font ZapfDingbats
+12-05 17:51:47.255  2603  2619 D PdfBox-Android: trying to generate appearance streams for fields as NeedAppearances is true()
+12-05 17:51:47.258  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 17:51:47.258  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 17:51:47.259  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 17:51:47.259  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 17:51:47.301  2603  2603 D VRI[MainActivity]: WindowInsets changed: 1236x2748 statusBars:[0,72,0,0] navigationBars:[0,0,0,144] mandatorySystemGestures:[0,72,0,144] 
+12-05 17:51:47.306  2603  2603 I HWUI    : Using FreeType backend (prop=Auto)
+12-05 17:51:47.313  2603  2603 I Surface : Creating surface for consumer unnamed-2603-0 with slotExpansion=1 for 64 slots
+12-05 17:51:47.314  2603  2603 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-05 17:51:47.525  2603  2603 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@9fca424
+12-05 17:51:47.872  2603  2603 D InsetsController: hide(ime())
+12-05 17:51:47.872  2603  2603 I ImeTracker: de.ii.pdfsigner:cfb02201: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 17:51:52.289  2603  2644 D ProfileInstaller: Installing profile for de.ii.pdfsigner

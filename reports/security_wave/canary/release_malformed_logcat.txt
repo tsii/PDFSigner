@@ -1,0 +1,9 @@
+--------- beginning of main
+12-05 17:52:16.621  2603  2603 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@177d625
+12-05 17:52:16.649  2603  2603 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Dialog$$ExternalSyntheticLambda2@d6c8795
+12-05 17:52:16.649  2603  2603 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@ac350aa
+12-05 17:52:16.657  2603  2603 I Surface : Creating surface for consumer unnamed-2603-1 with slotExpansion=1 for 64 slots
+12-05 17:52:16.657  2603  2603 I Surface : Creating surface for consumer VRI[MainActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+--------- beginning of system
+12-05 17:52:16.706  2603  2603 D InsetsController: hide(ime())
+12-05 17:52:16.706  2603  2603 I ImeTracker: de.ii.pdfsigner:d3c0d7b0: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN

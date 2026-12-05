@@ -1,0 +1,1 @@
+UI hierchary dumped to: /data/local/tmp/wave_b1_field_ui.xml

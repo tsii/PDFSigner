@@ -1,0 +1,13 @@
+reports/security_wave/canary/debug_valid_logcat.txt:63:12-05 17:53:12.822  2788  2887 I FR15TileRender: tile=0:0:0 zoom=4.0 px=1024x1024 outcome=ok ms=15 queueDepth=11
+reports/security_wave/canary/debug_valid_logcat.txt:64:12-05 17:53:12.826  2788  2887 I FR15TileRender: tile=0:0:1 zoom=4.0 px=1024x1024 outcome=ok ms=4 queueDepth=10
+reports/security_wave/canary/debug_valid_logcat.txt:65:12-05 17:53:12.830  2788  2887 I FR15TileRender: tile=0:0:2 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=9
+reports/security_wave/canary/debug_valid_logcat.txt:66:12-05 17:53:12.831  2788  2887 I FR15TileRender: tile=0:0:3 zoom=4.0 px=1024x96 outcome=ok ms=0 queueDepth=8
+reports/security_wave/canary/debug_valid_logcat.txt:67:12-05 17:53:12.834  2788  2887 I FR15TileRender: tile=0:1:0 zoom=4.0 px=1024x1024 outcome=ok ms=3 queueDepth=7
+reports/security_wave/canary/debug_valid_logcat.txt:68:12-05 17:53:12.840  2788  2887 I FR15TileRender: tile=0:1:1 zoom=4.0 px=1024x1024 outcome=ok ms=6 queueDepth=6
+reports/security_wave/canary/debug_valid_logcat.txt:69:12-05 17:53:12.845  2788  2887 I FR15TileRender: tile=0:1:2 zoom=4.0 px=1024x1024 outcome=ok ms=4 queueDepth=5
+reports/security_wave/canary/debug_valid_logcat.txt:70:12-05 17:53:12.846  2788  2887 I FR15TileRender: tile=0:1:3 zoom=4.0 px=1024x96 outcome=ok ms=0 queueDepth=4
+reports/security_wave/canary/debug_valid_logcat.txt:71:12-05 17:53:12.850  2788  2887 I FR15TileRender: tile=0:2:0 zoom=4.0 px=400x1024 outcome=ok ms=3 queueDepth=3
+reports/security_wave/canary/debug_valid_logcat.txt:72:12-05 17:53:12.851  2788  2887 I FR15TileRender: tile=0:2:1 zoom=4.0 px=400x1024 outcome=ok ms=1 queueDepth=2
+reports/security_wave/canary/debug_valid_logcat.txt:73:12-05 17:53:12.853  2788  2887 I FR15TileRender: tile=0:2:2 zoom=4.0 px=400x1024 outcome=ok ms=1 queueDepth=1
+reports/security_wave/canary/debug_valid_logcat.txt:74:12-05 17:53:12.853  2788  2887 I FR15TileRender: tile=0:2:3 zoom=4.0 px=400x96 outcome=ok ms=0 queueDepth=0
+reports/security_wave/canary/debug_valid_logcat.txt:75:12-05 17:53:13.231  2788  2788 I FR15TileAudit: gen=2 zoom=4.0 scale=2.02 visible=12 cachedVisible=12 pending=0 healRounds=0 cacheBytes=31021056

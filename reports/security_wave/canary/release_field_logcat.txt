@@ -1,0 +1,14 @@
+--------- beginning of main
+12-05 17:52:44.787  2603  2603 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+--------- beginning of system
+12-05 17:52:44.824  2603  2603 D InsetsController: hide(ime())
+12-05 17:52:44.824  2603  2603 I ImeTracker: de.ii.pdfsigner:9b02eadd: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 17:52:44.900  2603  2619 D pdf_document_jni: Creating FPDF_DOCUMENT from fd: 134
+12-05 17:52:44.903  2603  2619 D pdf_document_jni: Deleting Document: 0x7af976229290
+12-05 17:52:44.904  2603  2619 D pdf_document_jni: Destroyed Document: 0x7af976229290
+12-05 17:52:44.904  2603  2619 D PdfBox-Android: trying to generate appearance streams for fields as NeedAppearances is true()
+12-05 17:52:44.905  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 17:52:44.905  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 17:52:44.905  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 17:52:44.905  2603  2619 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 17:52:44.930  2603  2603 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@9fca424
