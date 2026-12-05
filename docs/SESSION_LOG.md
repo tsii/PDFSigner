@@ -76,3 +76,4 @@ Not done in T1 (out of scope): no emulator, no system image, no PDF library.
 - 2026-12-05T08:55:01Z security-audit attempt 2 done → docs/security/SECURITY_AUDIT_2026-12-04.md (M2 L5 I3)
 - 2026-12-05T09:05:51Z (orchestrator): security fix wave commissioned. F-03 rejected by operator (WON'T FIX, zero-permission policy retained); F-01/F-02/F-06/F-07 in scope; F-04/F-05/F-08/F-09/F-10 excluded. Kimi K3.1 Pro planner exec-3dbc1a48 (read-only) writing docs/PLAN_SECURITY_FIXES_2026-12-04.md; wallclock and implementation to follow. R3 concept board exec-b3798adb running; emulator-5560 boot started.
 2026-12-05T09:33:54Z SF-01 implementation lane started: attempt ID attempt-2 (retry of aborted exec-812ac923), branch sf-01-pdf-bounds.
+2026-12-05T13:50:18Z SF-01 test environment: copied local.properties (sdk.dir=/opt/android-sdk, gitignored) and extracted pinned PDFBox port assets via tools/pdfbox_port_assets.sh for Robolectric tests.
