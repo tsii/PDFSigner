@@ -97,3 +97,4 @@ Not done in T1 (out of scope): no emulator, no system image, no PDF library.
 2026-12-05T17:50:58Z | SECURITY EMULATOR WAVE B1 (release logcat canary) started | attempt=wave-b1-canary-20261205T175058Z | device=emulator-5560
 
 [2026-12-05T17:55:49Z] WAVEB2-20261205T175549Z-1401218 START security emulator Wave B2 save/share/restore + A->B no-overwrite smoke (emulator-5560 only)
+[2026-12-05T18:04:08Z] WAVEB2-20261205T175549Z-1401218 END security emulator Wave B2: F-02 PASS; share PASS; cold restore PASS; release log assertions PASS; report=reports/security_wave/smoke/SAVE_SHARE_RESTORE.md

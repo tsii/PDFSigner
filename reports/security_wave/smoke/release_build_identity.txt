@@ -1,0 +1,12 @@
+timestamp_utc=2026-12-05T18:03:37Z
+$ sha256sum reports/security_wave/canary/app-release-canary.apk
+e8c40d6107c98a21354f2fd5c0bdd47458aa4f17aa978682c6d9d00383e6aa74  reports/security_wave/canary/app-release-canary.apk
+$ adb shell pm path de.ii.pdfsigner
+package:/data/app/~~Elr8hggjTnNQLC0wcAMhfg==/de.ii.pdfsigner-remgV93tQN22SfVP2HgnSg==/base.apk
+$ adb shell sha256sum <installed base.apk>
+e8c40d6107c98a21354f2fd5c0bdd47458aa4f17aa978682c6d9d00383e6aa74  /data/app/~~Elr8hggjTnNQLC0wcAMhfg==/de.ii.pdfsigner-remgV93tQN22SfVP2HgnSg==/base.apk
+$ adb shell dumpsys package de.ii.pdfsigner (version fields)
+    versionCode=1 minSdk=37 targetSdk=37
+    versionName=0.1.0
+    lastUpdateTime=2026-12-05 17:54:00
+      firstInstallTime=2026-12-05 17:51:41

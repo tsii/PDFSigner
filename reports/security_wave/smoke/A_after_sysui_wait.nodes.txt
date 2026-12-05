@@ -1,0 +1,3 @@
+6: text='System UI keeps stopping' desc='' class='android.widget.TextView' clickable=false bounds=[151,1182][1085,1263] center=(618, 1222)
+10: text='App info' desc='' class='android.widget.Button' clickable=true bounds=[79,1308][1157,1452] center=(618, 1380)
+11: text='Close app' desc='' class='android.widget.Button' clickable=true bounds=[79,1452][1157,1596] center=(618, 1524)

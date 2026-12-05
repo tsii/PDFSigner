@@ -1,0 +1,33 @@
+final_check_utc=2026-12-05T18:04:08Z
+boot_completed=1
+app_pid=1589
+reports/security_wave/smoke/share_chooser.png:   PNG image data, 1236 x 2748, 8-bit/color RGBA, non-interlaced
+reports/security_wave/smoke/restore_initial.png: PNG image data, 1236 x 2748, 8-bit/color RGBA, non-interlaced
+57e38bda7e2479878852ce908d174d58d2d166daf2e67302dbae11bb81754caf  reports/security_wave/smoke/A-target.saved.pdf
+57e38bda7e2479878852ce908d174d58d2d166daf2e67302dbae11bb81754caf  reports/security_wave/smoke/A-target.after-B-and-restore.pdf
+769cd2e7c1fd1650048321704a08676b28746925adfece595d07382655ddc9f9  reports/security_wave/smoke/B-target.saved.pdf
+non_absent_log_assertions:
+0
+report:
+ 152 8967 reports/security_wave/smoke/SAVE_SHARE_RESTORE.md
+git status:
+ M docs/SESSION_LOG.md
+?? Screenshot_1796493124.png
+?? reports/REVIEW_SEAT_LOG.md
+?? reports/security_wave/APK_SHA256SUMS.txt
+?? reports/security_wave/CONNECTED_TESTS.md
+?? reports/security_wave/app_connected_results/
+?? reports/security_wave/app_end_utc.txt
+?? reports/security_wave/app_exit_code.txt
+?? reports/security_wave/app_start_utc.txt
+?? reports/security_wave/pdfbox_connected_results/
+?? reports/security_wave/pdfbox_end_utc.txt
+?? reports/security_wave/pdfbox_exit_code.txt
+?? reports/security_wave/pdfbox_start_utc.txt
+?? reports/security_wave/run_connected_full.out
+?? reports/security_wave/run_connected_full.sh
+?? reports/security_wave/smoke/
+?? reports/security_wave/wave_end_utc.txt
+?? reports/security_wave/wave_start_utc.txt
+?? reports/t14fr121314/orch/final_fit.png
+?? reports/t14fr121314/orch/v1_after_fix.png

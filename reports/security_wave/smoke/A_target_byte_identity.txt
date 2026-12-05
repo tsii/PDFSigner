@@ -1,0 +1,8 @@
+timestamp_utc=2026-12-05T18:03:30Z
+/sdcard/Download/A-target.pdf: 1 file pulled, 0 skipped. 9.6 MB/s (3679 bytes in 0.000s)
+$ cmp -s A-target.saved.pdf A-target.after-B-and-restore.pdf
+cmp_exit=0 (0 = byte-identical)
+57e38bda7e2479878852ce908d174d58d2d166daf2e67302dbae11bb81754caf  reports/security_wave/smoke/A-target.saved.pdf
+57e38bda7e2479878852ce908d174d58d2d166daf2e67302dbae11bb81754caf  reports/security_wave/smoke/A-target.after-B-and-restore.pdf
+file=reports/security_wave/smoke/A-target.saved.pdf size=3679
+file=reports/security_wave/smoke/A-target.after-B-and-restore.pdf size=3679

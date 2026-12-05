@@ -1,0 +1,22 @@
+Third-party/platform lines are informational; none contains a forbidden token.
+Counts by tag:
+   4 ApplicationLoaders
+   1 Choreographer
+  10 CompatChangeReporter
+   2 DesktopExperienceFlags
+   2 DisplayManager
+   4 GFXSTREAM
+  12 GraphicsEnvironment
+   7 HWUI
+  11 ImeTracker
+   9 InsetsController
+  47 PdfBox-Android
+   2 ProfileInstaller
+  14 Surface
+   9 VRI[MainActivity]
+   1 ViewRootImpl
+  20 WindowOnBackDispatcher
+   2 Zygote
+   4 libc
+   3 libprocessgroup
+   6 nativeloader

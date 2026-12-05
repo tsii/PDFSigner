@@ -1,0 +1,20 @@
+TOKEN A.pdf
+GREP_EXIT=1
+TOKEN B.pdf
+GREP_EXIT=1
+TOKEN A-target.pdf
+GREP_EXIT=1
+TOKEN B-target.pdf
+GREP_EXIT=1
+TOKEN content://
+GREP_EXIT=1
+TOKEN file://
+GREP_EXIT=1
+TOKEN FR15TileRender
+GREP_EXIT=1
+TOKEN FR15TileAudit
+GREP_EXIT=1
+TOKEN secretField
+GREP_EXIT=1
+TOKEN attackerControlledParserToken
+GREP_EXIT=1

@@ -1,0 +1,62 @@
+--------- beginning of main
+12-05 18:02:43.880  1589  1589 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10161
+12-05 18:02:43.880  1589  1589 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10161/pid_1589
+12-05 18:02:43.882  1589  1589 I Zygote  : Process 1589 created for de.ii.pdfsigner
+12-05 18:02:43.882  1589  1589 I de.ii.pdfsigner: Using generational CollectorTypeCMC GC.
+12-05 18:02:43.883  1589  1589 W de.ii.pdfsigner: Unexpected CPU variant for x86: x86_64.
+12-05 18:02:43.883  1589  1589 W de.ii.pdfsigner: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-05 18:02:43.885  1589  1589 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-05 18:02:43.890  1589  1589 D CompatChangeReporter: Compat change id reported: 333566037; UID 10161; state: ENABLED
+12-05 18:02:43.890  1589  1589 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-05 18:02:43.890  1589  1589 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-05 18:02:46.763  1589  1589 D nativeloader: Configuring clns-9 for other apk /data/app/~~Elr8hggjTnNQLC0wcAMhfg==/de.ii.pdfsigner-remgV93tQN22SfVP2HgnSg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~Elr8hggjTnNQLC0wcAMhfg==/de.ii.pdfsigner-remgV93tQN22SfVP2HgnSg==/lib/x86_64:/data/app/~~Elr8hggjTnNQLC0wcAMhfg==/de.ii.pdfsigner-remgV93tQN22SfVP2HgnSg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.ii.pdfsigner
+12-05 18:02:46.764  1589  1589 V GraphicsEnvironment: Currently set values for:
+12-05 18:02:46.764  1589  1589 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-05 18:02:46.764  1589  1589 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-05 18:02:46.764  1589  1589 V GraphicsEnvironment: de.ii.pdfsigner is not listed in per-application setting
+12-05 18:02:46.764  1589  1589 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-05 18:02:46.765  1589  1589 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-05 18:02:46.765  1589  1589 D CompatChangeReporter: Compat change id reported: 407952621; UID 10161; state: ENABLED
+12-05 18:02:46.765  1589  1589 D CompatChangeReporter: Compat change id reported: 419020719; UID 10161; state: ENABLED
+12-05 18:02:46.770  1589  1589 D CompatChangeReporter: Compat change id reported: 458413887; UID 10161; state: ENABLED
+--------- beginning of system
+12-05 18:02:46.771  1589  1788 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-05 18:02:46.776  1589  1589 D DesktopExperienceFlags: Toggle override initialized to: false
+12-05 18:02:46.784  1589  1788 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-05 18:02:46.784  1589  1788 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-05 18:02:46.785  1589  1788 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-05 18:02:46.786  1589  1788 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-05 18:02:46.904  1589  1589 D CompatChangeReporter: Compat change id reported: 418924588; UID 10161; state: ENABLED
+12-05 18:02:46.910  1589  1589 W HWUI    : Unknown dataspace 0
+12-05 18:02:46.914  1589  1589 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@66f74c3
+12-05 18:02:46.916  1589  1794 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-05 18:02:47.028  1589  1589 D VRI[MainActivity]: WindowInsets changed: 1236x2748 statusBars:[0,72,0,0] navigationBars:[0,0,0,144] mandatorySystemGestures:[0,72,0,144] 
+12-05 18:02:47.034  1589  1589 I HWUI    : Using FreeType backend (prop=Auto)
+12-05 18:02:47.119  1589  1589 I Surface : Creating surface for consumer unnamed-1589-0 with slotExpansion=1 for 64 slots
+12-05 18:02:47.119  1589  1589 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-05 18:02:48.050  1589  1792 D nativeloader: Load libpdfclient.so using APEX ns com_android_mediaprovider for caller /apex/com.android.mediaprovider/javalib/framework-pdf.jar: ok
+12-05 18:02:48.236  1589  1589 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
+12-05 18:02:48.248  1589  1599 I HWUI    : Davey! duration=1466ms; Flags=1, FrameTimelineVsyncId=3959, IntendedVsync=116890638622, Vsync=117023971950, InputEventId=0, HandleInputStart=117027285604, AnimationStart=117027293269, PerformTraversalsStart=117027355575, DrawStart=118163645028, FrameDeadline=116907305288, FrameStartTime=117027225542, FrameInterval=16666666, WorkloadTarget=16666666, AnimationTime=117023971950, SyncQueued=118165447688, SyncStart=118165671388, IssueDrawCommandsStart=118165710040, SwapBuffers=118279301183, FrameCompleted=118357389269, DequeueBufferDuration=2435, QueueBufferDuration=148238, GpuCompleted=118357389269, SwapBuffersCompleted=118347346969, DisplayPresentTime=0, CommandSubmissionCompleted=118279301183, 
+12-05 18:02:48.357  1589  1589 D InsetsController: hide(ime())
+12-05 18:02:48.357  1589  1589 I ImeTracker: de.ii.pdfsigner:d379871c: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 18:02:48.729  1589  1792 D pdf_document_jni: Creating FPDF_DOCUMENT from fd: 94
+12-05 18:02:48.806  1589  1792 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-05 18:02:48.806  1589  1792 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-05 18:02:48.806  1589  1792 D PdfBox-Android: Type 6 GSUB lookup table is not supported and will be ignored
+12-05 18:02:48.806  1589  1792 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-05 18:02:48.806  1589  1792 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-05 18:02:48.820  1589  1792 W PdfBox-Android: Using fallback font LiberationSans for base font Times-Bold
+12-05 18:02:48.822  1589  1792 W PdfBox-Android: Using fallback font Roboto-Regular for base font Times-Italic
+12-05 18:02:48.823  1589  1792 W PdfBox-Android: Using fallback font LiberationSans for base font Times-BoldItalic
+12-05 18:02:48.857  1589  1792 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-Bold
+12-05 18:02:48.858  1589  1792 W PdfBox-Android: Using fallback font Roboto-Regular for base font Helvetica-Oblique
+12-05 18:02:48.859  1589  1792 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-BoldOblique
+12-05 18:02:48.864  1589  1792 W PdfBox-Android: Using fallback font Roboto-Regular for base font Symbol
+12-05 18:02:48.865  1589  1792 W PdfBox-Android: Using fallback font Roboto-Regular for base font ZapfDingbats
+12-05 18:02:48.866  1589  1792 D PdfBox-Android: trying to generate appearance streams for fields as NeedAppearances is true()
+12-05 18:02:48.870  1589  1792 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 18:02:48.870  1589  1792 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 18:02:48.871  1589  1792 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 18:02:48.871  1589  1792 D PdfBox-Android: AcroForm content has already been retrieved with fixes applied - original content changed because of that
+12-05 18:02:48.950  1589  1589 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@cee130c
+12-05 18:02:52.790  1589  1975 D ProfileInstaller: Skipping profile installation for de.ii.pdfsigner

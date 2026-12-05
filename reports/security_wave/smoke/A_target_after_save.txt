@@ -1,0 +1,5 @@
+timestamp_utc=2026-12-05T17:58:41Z
+$ adb shell stat -c path=%n,size_bytes=%s,modified=%y /sdcard/Download/A-target.pdf
+path=/sdcard/Download/A-target.pdf,size_bytes=3679,modified=2026-12-05 17:58:28.536000000 +0000
+$ adb shell sha256sum /sdcard/Download/A-target.pdf
+57e38bda7e2479878852ce908d174d58d2d166daf2e67302dbae11bb81754caf  /sdcard/Download/A-target.pdf
