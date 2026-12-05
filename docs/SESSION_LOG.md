@@ -83,3 +83,5 @@ Not done in T1 (out of scope): no emulator, no system image, no PDF library.
 - 2026-12-05T14:21:14Z — attempt SF-06B1-20261205T141403Z completed: migrated 14 direct Log call sites to AppLog; direct-Log rg clean; :app:compileDebugKotlin PASS; DocumentOpenerTest and DocumentEngineOutcomeTest PASS (engine test FQCN is de.ii.pdfsigner.ui.app.DocumentEngineOutcomeTest).
 
 - 2026-12-05T14:27:27Z — SF-06B2-20261205T142727Z started (bounded AppLog migration lane).
+2026-12-05T15:19:24Z | ATTEMPT SF07-REBASE-REVIEW-20261205T151924 | seat=simple-review(deepseek-v4.1-flash-verda) | branch sf-07-share-cleanup @ wt/close-sf07 | target main 6b15e91 | read-only
+2026-12-05T15:20:31Z — SF-07 rebase review SF07-REBASE-REVIEW-20261205T151924Z completed: PASS_WITH_CHANGES (no P0/P1; P2-1 full debug suite not run on modified R1Wire/SaveShare witnesses; P3 bookkeeping/cosmetic). reports/REVIEW_SF07_REBASE.md
