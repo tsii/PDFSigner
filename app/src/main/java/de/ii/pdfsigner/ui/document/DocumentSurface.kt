@@ -524,7 +524,7 @@ class DocumentSurface @JvmOverloads constructor(
         super.onDetachedFromWindow()
     }
 
-    /** Current page under the viewport center (0-based). */
+    /** Current readout page (0-based): centre rule + short-page aligned-stop hold. */
     val currentPage: Int get() = transform?.currentPage() ?: 0
 
     /** Document-space scroll position (pt) — observation hook for tests/indicator consumers. */
@@ -728,7 +728,8 @@ class DocumentSurface @JvmOverloads constructor(
      * FR-16 next-page peep, the paint pass (see [peepPaint]): the bottom [FullWidthDimensions.PeekHeight]
      * of the viewport (38 dp on the master frame, y 678–716) is dimmed towards the `surface`
      * background ONLY where a page AFTER the current one shows in it — "current" is the page
-     * the readout reports ([SurfaceTransform.currentPage]: the page under the viewport centre),
+     * the readout reports ([SurfaceTransform.currentPage]: the centre page, or a short page
+     * held at its aligned stop),
      * so the peep appears exactly while "Page N" is announced and page N + 1 peeks in. So: at a
      * page-aligned stop the following page's top strip reads at 40 %; the page being read is
      * never dimmed however far it is scrolled (once the centre enters page N + 1, that page is

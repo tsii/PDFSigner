@@ -153,22 +153,45 @@ class SurfaceTransform(val layout: PageLayout) {
      * The surface's current page — the page the readout announces and the peep blends against
      * (quick jump D-F1; `DocumentSurface.onPageChanged`).
      *
-     * The rule is the page under the viewport centre, with ONE exception the FR-16 aligned stop
-     * needs (ACC FR-16 F1, reports/ACC_FR16.md; frozen masters `S02_fullwidth_*`: page
-     * `<rect x='0' y='88' …>` with NOTHING above it and the following page's strip in the bottom
-     * 38 dp): a page too short to reach the centre line even when pinned to the viewport top
-     * (`h + gap < visibleDocH / 2` — e.g. a landscape page at fit-width) is the page being read
-     * for as long as it owns the viewport's top edge. Without it, a jump onto such a page would
-     * land on it and announce its successor. Taller pages are unaffected: pinned to the top they
-     * contain the centre line, so both rules agree at every scroll position (the manual scroll
-     * path keeps its centre-line page flips).
+     * The manual-path rule is the page under the viewport centre. A short page needs an
+     * aligned-stop hold: when `h + gap < visibleDocH / 2` (e.g. a landscape page at fit-width)
+     * its aligned stop cannot put it under the centre line, so without the hold a jump onto it
+     * would announce its successor. The hold has two parts:
+     *
+     * 1. at the aligned stop itself (page top at the viewport top, within the doc-point
+     *    [TOP_EDGE_SLACK_PX] landing tolerance) the short page stays the readout page;
+     * 2. the centre rule must not skip that page BEFORE its aligned stop. Once the centre has
+     *    advanced past a short page whose top is still below the viewport top, that short page
+     *    is reported until its aligned stop. Without this second part the readout would advance
+     *    to the successor and then flip back at the aligned stop (the C2 board's back-flip).
+     *
+     * After the aligned stop the centre rule resumes at once. On tall pages (portrait A4 and
+     * US-Letter landscape at fit-width, and every page at 200 %) `h + gap >= visibleDocH / 2`,
+     * so neither part can fire and the centre rule is exact at every scroll position.
      */
     fun currentPage(): Int {
         val centrePage = layout.pageAtDocY(scrollY + visibleDocH / 2f)
         // The half-POINT slack absorbs the smooth jump's doc-point-rounded landing
         // (OWED-F16-P2-1: scrollToPage/OverScroller round DOCUMENT points, not pixels).
         val topPage = layout.pageAtDocY(scrollY + TOP_EDGE_SLACK_PX)
-        if (topPage < centrePage && layout.pageHeights[topPage] + layout.gapPt < visibleDocH / 2f) return topPage
+        val halfWindow = visibleDocH / 2f
+
+        fun isShort(page: Int): Boolean = layout.pageHeights[page] + layout.gapPt < halfWindow
+
+        // (1) The aligned stop itself. When the page top is a fraction of a point BELOW the
+        // viewport top, the slack has already made it topPage; the hold below covers that case.
+        if (topPage < centrePage && isShort(topPage) &&
+            scrollY >= layout.pageTop[topPage] &&
+            scrollY - layout.pageTop[topPage] <= TOP_EDGE_SLACK_PX
+        ) {
+            return topPage
+        }
+        // (2) Do not skip a short page before its aligned stop. Its top is then below the
+        // viewport top and therefore already visible; the centre can be beyond it only because
+        // the page is too short to reach the centre line from its own aligned stop.
+        for (page in topPage until centrePage) {
+            if (layout.pageTop[page] > scrollY && isShort(page)) return page
+        }
         return centrePage
     }
 
@@ -179,10 +202,10 @@ class SurfaceTransform(val layout: PageLayout) {
      * next page's strip inside the bottom 38 dp band `y 678–716`, painted by
      * `DocumentSurface.drawPeepDim`). ONE geometry for every page: pages shorter than the
      * viewport are no longer centred (ACC FR-16 F1: that rule left the previous page's strip
-     * above the page and a 12 dp peep instead of the 38 dp band); [currentPage] keeps the
-     * readout on such a page. [scrollTo] clamps the result to the bounds: page 0 rests at the
-     * document top, the last page cannot overscroll (it rests with its bottom at the viewport
-     * bottom).
+     * above the page and a 12 dp peep instead of the 38 dp band); [currentPage]'s aligned-stop
+     * hold keeps the readout on such a page. [scrollTo] clamps the result to the bounds: page 0
+     * rests at the document top, the last page cannot overscroll (it rests with its bottom at
+     * the viewport bottom).
      */
     fun scrollTargetForPage(page: Int): Float {
         require(page in 0 until layout.pageCount) { "page $page out of range" }
@@ -259,12 +282,12 @@ class SurfaceTransform(val layout: PageLayout) {
         const val DOUBLE_TAP_PERCENT: Float = 200f
 
         /**
-         * FR-16 aligned stop: how far (DOCUMENT POINTS) a page top may sit ABOVE the viewport
-         * top and still own the viewport's top edge for [currentPage]. The smooth jump is
-         * doc-point-quantised (scrollToPage feeds the OverScroller rounded document coordinates
-         * and lands on an integer doc point), so it lands up to half a POINT short of the exact
-         * page top; the rest is float-noise room for the comparison. Name carried over from the
-         * old pixel interpretation for source compatibility.
+         * FR-16 aligned stop: the DOCUMENT-POINT landing tolerance used by [currentPage]'s
+         * short-page aligned-stop hold. The smooth jump is doc-point-quantised (scrollToPage
+         * feeds the OverScroller rounded document coordinates and lands on an integer doc
+         * point), so it lands up to half a POINT short of the exact page top; the rest is
+         * float-noise room for the comparison. Name carried over from the old pixel
+         * interpretation for source compatibility.
          */
         const val TOP_EDGE_SLACK_PX: Float = 0.501f
     }

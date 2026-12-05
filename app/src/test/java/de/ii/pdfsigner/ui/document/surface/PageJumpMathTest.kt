@@ -49,10 +49,11 @@ class PageJumpMathTest {
         transform.scrollTo(0f, transform.scrollTargetForPage(6))
         assertEquals("page 6's top at the viewport top", layout.pageTop[6], transform.scrollY, 0f)
         assertEquals("the readout's page", 6, transform.currentPage())
-        // It stays the readout's page while it owns the viewport top; page 7 takes over at its own
-        // aligned stop.
+        // C2 manual-path re-pin: half a page of manual scroll is outside the aligned-stop hold,
+        // so the readout follows the viewport centre to page 7 (the old top-edge exception kept
+        // page 6 for its whole band, which made the readout run behind on all-wide documents).
         transform.panBy(0f, -(layout.pageHeights[6] / 2f) * transform.scale)
-        assertEquals("still page 6 while it owns the viewport top", 6, transform.currentPage())
+        assertEquals("manual scroll resumes the centre rule", 7, transform.currentPage())
         transform.scrollTo(0f, transform.scrollTargetForPage(7))
         assertEquals(7, transform.currentPage())
     }

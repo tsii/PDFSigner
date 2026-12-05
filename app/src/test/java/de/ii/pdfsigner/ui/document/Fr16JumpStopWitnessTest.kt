@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.SystemClock
 import android.view.View
+import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
 import de.ii.pdfsigner.pdfbox.PdfBoxDocumentSource
@@ -279,7 +280,40 @@ class Fr16JumpStopWitnessTest {
         assertNear("… down to the last row", body, rgb(bmp, viewportH - 3), 1)
     }
 
-    // ---------------------------------------------------------------- the animated jump
+    // ---------------------------------------------------------------- short pages + animated jump
+
+    @Test
+    fun `immediate and smooth jumps onto a short landscape page keep the readout on it`() {
+        val a4Portrait = PdfRect(0f, 0f, 841.89f, 595.276f)
+        val a4Landscape = PdfRect(0f, 0f, 595.276f, 841.89f)
+        val mixed = DocumentSurface(RuntimeEnvironment.getApplication())
+        mixed.attach(NoTiles(4), listOf(a4Portrait, a4Landscape, a4Portrait, a4Portrait))
+        mixed.measure(
+            View.MeasureSpec.makeMeasureSpec(viewportW, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(viewportH, View.MeasureSpec.EXACTLY),
+        )
+        mixed.layout(0, 0, viewportW, viewportH)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        val t = mixed.surfaceTransform!!
+        assertTrue(
+            "precondition: page 2 is short at fit-width",
+            t.layout.pageHeights[1] + t.layout.gapPt < t.visibleDocH / 2f,
+        )
+
+        mixed.scrollToPage(1, smooth = false)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertEquals("immediate jump", 1, t.currentPage())
+
+        mixed.scrollToPage(1, smooth = true)
+        assertTrue("the jump must start an animation", mixed.isAnimating)
+        var guard = 0
+        while (guard++ < 600) {
+            if (!mixed.stepAnimation()) break
+            SystemClock.sleep(16)
+        }
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertEquals("smooth jump's doc-point-rounded landing", 1, t.currentPage())
+    }
 
     @Test
     fun `the smooth jump lands on the same aligned stop`() {

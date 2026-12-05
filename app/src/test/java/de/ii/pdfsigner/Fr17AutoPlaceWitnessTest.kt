@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import de.ii.pdfsigner.core.InkStroke
 import de.ii.pdfsigner.core.PdfPoint
+import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.SignaturePlacement
 import de.ii.pdfsigner.core.StrokePoint
 import de.ii.pdfsigner.core.Uri as CoreUri
@@ -166,12 +167,28 @@ class Fr17AutoPlaceWitnessTest {
     private val viewportW = 1080
     private val viewportH = 1920
 
-    private fun openDoc(name: String = "form.pdf"): AppGraph {
-        val session = freshSession(name)
+    private fun openDoc(name: String = "form.pdf"): AppGraph =
+        openSession(name, freshSession(name))
+
+    /** C2 consumer witness: the real AppGraph/session path over custom wide-page geometry. */
+    private fun openDocWithMediaBoxes(name: String, mediaBoxes: List<PdfRect>): AppGraph {
+        val document = PdfBoxDocumentSource(opener()).openDocument(CoreUri(uri(name).toString()))
+        return openSession(
+            name,
+            RealDocumentSession(
+                document = document,
+                mediaBoxes = mediaBoxes,
+                pfd = dummyPfd(),
+                tileSourceOverride = NoTiles(mediaBoxes.size),
+            ),
+        )
+    }
+
+    private fun openSession(name: String, session: RealDocumentSession): AppGraph {
         val graph = AppGraph(
             appContext,
             DocumentSurface(appContext).also { surface ->
-                surface.attach(NoTiles(session.pageCount), session.mediaBoxes)
+                surface.attach(NoTiles(session.mediaBoxes.size), session.mediaBoxes)
                 surface.measure(
                     View.MeasureSpec.makeMeasureSpec(viewportW, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(viewportH, View.MeasureSpec.EXACTLY),
@@ -182,6 +199,28 @@ class Fr17AutoPlaceWitnessTest {
         graph.injectSessionForTesting(session, uri(name), freshPrepared(name))
         idleMain()
         return graph
+    }
+
+    /**
+     * C2 R5: a wide-page NON-ALIGNED rest. Page 3's aligned stop is 100 pt above the viewport
+     * top; the old top-edge exception would report page 3 (index 2), while the chosen rule's
+     * centre page is page 4 (index 3). Returns the explicitly computed centre page.
+     */
+    private fun scrollWideToNonAlignedCentrePage(graph: AppGraph): Int {
+        graph.surface.scrollToPage(2, smooth = false)
+        idleMain()
+        val t = graph.surface.surfaceTransform!!
+        graph.surface.panSurfaceBy(0f, -100f * t.scale)
+        idleMain()
+        val centre = t.layout.pageAtDocY(t.scrollY + t.visibleDocH / 2f)
+        assertEquals("precondition: non-aligned wide-page rest", 3, centre)
+        assertEquals(
+            "the old top-edge page is different at this rest",
+            2,
+            t.layout.pageAtDocY(t.scrollY + de.ii.pdfsigner.ui.document.surface.SurfaceTransform.TOP_EDGE_SLACK_PX),
+        )
+        assertEquals("the chosen rule is the centre rule here", centre, t.currentPage())
+        return centre
     }
 
     /** A 60×40 pt L-shaped stroke (the FR-10 witness signature; 64×44 pt natural ink). */
@@ -450,6 +489,35 @@ class Fr17AutoPlaceWitnessTest {
         assertNull(graph.activePlacement)
         assertEquals(listOf(rescaled), graph.signaturePlacements.toList())
         assertEquals(listOf(rescaled), graph.docState!!.signaturePlacements)
+    }
+
+    // ---------------------------------------------------------------- C2 readout consumers
+
+    @Test
+    fun `W-C2-SESSION - persisted DocState currentPage uses the readout rule at a wide non-aligned rest`() {
+        val graph = openDocWithMediaBoxes("multipage.pdf", List(6) { PdfRect(0f, 0f, 595.276f, 841.89f) })
+        val expected = scrollWideToNonAlignedCentrePage(graph)
+        assertEquals("the surface hook feeds the graph's page", expected, graph.page)
+
+        graph.rebuildDocStateForTesting()
+        assertEquals("contract DocState currentPage", expected, graph.docState!!.currentPage)
+        val persisted = de.ii.pdfsigner.session.SessionStoreImpl(
+            AppSessionStorage(sessionFile),
+        ).load()!!.doc.currentPage
+        assertEquals("persisted session currentPage", expected, persisted)
+    }
+
+    @Test
+    fun `W-C2-AUTO-PLACE - FR-17 auto-place uses the readout rule's page at a wide non-aligned rest`() {
+        val graph = openDocWithMediaBoxes("multipage.pdf", List(6) { PdfRect(0f, 0f, 595.276f, 841.89f) })
+        val expected = scrollWideToNonAlignedCentrePage(graph)
+        graph.setSavedSignatureForTesting(sigA)
+        graph.placeSavedSignature()
+
+        val draft = graph.activePlacement
+        assertNotNull("FR-17: the signature is placed without a page tap", draft)
+        assertEquals("auto-place page is the readout rule's page", expected, draft!!.page)
+        assertEquals("at the FR-17 anchor of that page", autoAnchor(graph, expected), draft.position)
     }
 
     // ---------------------------------------------------------------- W-SESSION
