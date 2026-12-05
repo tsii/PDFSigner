@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
+import de.ii.pdfsigner.applog.AppLog
 import de.ii.pdfsigner.core.DocumentOpenException
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.Uri as CoreUri
@@ -125,7 +126,7 @@ object DocumentEngine {
         return try {
             val declaredSize = querySize()
             if (declaredSize != null && declaredSize > limits.maxDocumentBytes) {
-                android.util.Log.w(TAG, "document exceeds configured byte limit")
+                AppLog.w(TAG, "document_exceeds_configured_byte_limit", null)
                 return Outcome.Corrupt
             }
             source = PdfBoxDocumentSource(opener, scratchDirectory, limits)
@@ -154,7 +155,7 @@ object DocumentEngine {
         } catch (e: Exception) {
             runCatching { pfd?.close() }
             runCatching { source?.close() }
-            android.util.Log.w(TAG, "cannot open document $androidUri: ${e.message}")
+            AppLog.w(TAG, "document_open_failed", e)
             // Classification for the masters' error states: a missing/inaccessible file
             // anywhere in the cause chain (the engine wraps read failures) is Missing;
             // anything else (readable but unparseable/unrenderable) is Corrupt.
@@ -165,12 +166,12 @@ object DocumentEngine {
         } catch (e: OutOfMemoryError) {
             runCatching { pfd?.close() }
             runCatching { source?.close() }
-            android.util.Log.w(TAG, "document open exhausted memory")
+            AppLog.w(TAG, "document_open_exhausted_memory", e)
             Outcome.Corrupt
         } catch (e: StackOverflowError) {
             runCatching { pfd?.close() }
             runCatching { source?.close() }
-            android.util.Log.w(TAG, "document open exhausted stack")
+            AppLog.w(TAG, "document_open_exhausted_stack", e)
             Outcome.Corrupt
         }
     }

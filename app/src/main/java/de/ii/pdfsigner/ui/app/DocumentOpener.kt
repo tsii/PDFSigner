@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import de.ii.pdfsigner.applog.AppLog
 import de.ii.pdfsigner.ui.document.real.DocumentEngine
 import de.ii.pdfsigner.ui.document.real.RealDocumentSession
 import java.util.concurrent.Executors
@@ -54,11 +55,11 @@ class DocumentOpener<P>(
             val outcome = try {
                 open(context, uri)
             } catch (e: OutOfMemoryError) {
-                android.util.Log.w(TAG, "document open exhausted memory")
+                AppLog.w(TAG, "document_open_exhausted_memory", e)
                 postFailure(token, OpenState.Failed.Reason.Corrupt)
                 return@execute
             } catch (e: StackOverflowError) {
-                android.util.Log.w(TAG, "document open exhausted stack")
+                AppLog.w(TAG, "document_open_exhausted_stack", e)
                 postFailure(token, OpenState.Failed.Reason.Corrupt)
                 return@execute
             }
@@ -69,15 +70,15 @@ class DocumentOpener<P>(
                     val prepared = try {
                         prepare(outcome.session)
                     } catch (e: Exception) {
-                        android.util.Log.w(TAG, "document preparation failed: ${e.message}")
+                        AppLog.w(TAG, "document_preparation_failed", e)
                         postFailure(token, OpenState.Failed.Reason.Corrupt)
                         return@execute
                     } catch (e: OutOfMemoryError) {
-                        android.util.Log.w(TAG, "document preparation exhausted memory")
+                        AppLog.w(TAG, "document_preparation_exhausted_memory", e)
                         postFailure(token, OpenState.Failed.Reason.Corrupt)
                         return@execute
                     } catch (e: StackOverflowError) {
-                        android.util.Log.w(TAG, "document preparation exhausted stack")
+                        AppLog.w(TAG, "document_preparation_exhausted_stack", e)
                         postFailure(token, OpenState.Failed.Reason.Corrupt)
                         return@execute
                     }

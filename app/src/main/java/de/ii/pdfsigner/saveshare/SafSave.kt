@@ -3,7 +3,7 @@ package de.ii.pdfsigner.saveshare
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
+import de.ii.pdfsigner.applog.AppLog
 import java.io.FileNotFoundException
 import java.io.OutputStream
 
@@ -82,7 +82,7 @@ class SafSave(private val context: Context) {
             // (a non-persistable grant, e.g. a third-party target that opted out).
             // Not swallowed silently: logged here, and reSave fails loudly when the
             // grant has actually lapsed (the honest-loss rule).
-            Log.w(TAG, "persistable permission refused for $target: ${e.message}")
+            AppLog.w(TAG, "persistable_permission_refused", e)
         }
         savedTarget = target
         return target

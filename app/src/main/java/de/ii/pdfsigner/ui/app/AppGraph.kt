@@ -16,6 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.ii.pdfsigner.applog.AppLog
 import de.ii.pdfsigner.core.DocState
 import de.ii.pdfsigner.core.FieldValue
 import de.ii.pdfsigner.core.InkStroke
@@ -427,7 +428,7 @@ class AppGraph internal constructor(
                 try {
                     saveShare?.restoreSavedTarget(saved)
                 } catch (e: Exception) {
-                    android.util.Log.w("AppGraph", "persisted save target unreadable: ${e.message}")
+                    AppLog.w("AppGraph", "persisted_save_target_unreadable", e)
                 }
             }
         }
@@ -710,7 +711,7 @@ class AppGraph internal constructor(
             val payload = try {
                 engine.export(state, mode)
             } catch (e: Exception) {
-                android.util.Log.w("AppGraph", "export failed: ${e.message}")
+                AppLog.w("AppGraph", "export_failed", e)
                 mainHandler.post { exportWarnings = listOf("export_failed:${e.message}") }
                 return@execute
             }
@@ -753,7 +754,7 @@ class AppGraph internal constructor(
             // the refusal is SURFACED to the user through the S07 warning state (the
             // export_failed idiom, same dialog — P2 fix, review exec-0e1b0dfb:
             // previously only logged, an unwritable SAF target left the sheet silent).
-            android.util.Log.w("AppGraph", "save failed: ${e.message}")
+            AppLog.w("AppGraph", "save_failed", e)
             exportWarnings = listOf("save_failed:${e.message}")
         }
     }
@@ -1453,7 +1454,7 @@ class AppGraph internal constructor(
         try {
             formsEngine.fill(document, qualifiedName, value, formTextSizes.retainedSizePt(qualifiedName))
         } catch (e: IllegalArgumentException) {
-            android.util.Log.w("AppGraph", "fill refused for $qualifiedName: ${e.message}")
+            AppLog.w("AppGraph", "fill_refused", e)
             return
         }
         fieldValues = fieldValues + (qualifiedName to value)
