@@ -1,0 +1,1150 @@
+[
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/action_bar_root",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "android:id/content",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/coordinator_layout",
+    "class": "android.view.ViewGroup",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/drawer_layout",
+    "class": "androidx.drawerlayout.widget.DrawerLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,2748]",
+    "center": [
+      618,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.ScrollView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,2748]",
+    "center": [
+      618,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/app_bar",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,540]",
+    "center": [
+      618,
+      306
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/collapsing_toolbar",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,540]",
+    "center": [
+      618,
+      306
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.ScrollView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,540]",
+    "center": [
+      618,
+      306
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/directory_header",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,216][1236,540]",
+    "center": [
+      618,
+      378
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/horizontal_breadcrumb",
+    "class": "androidx.recyclerview.widget.RecyclerView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,216][1236,360]",
+    "center": [
+      618,
+      288
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,216][329,360]",
+    "center": [
+      164,
+      288
+    ]
+  },
+  {
+    "text": "Downloads",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/breadcrumb_text",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,216][329,360]",
+    "center": [
+      164,
+      288
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/header_container",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,360][1164,540]",
+    "center": [
+      618,
+      450
+    ]
+  },
+  {
+    "text": "Files in Downloads",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/header_title",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,360][1020,540]",
+    "center": [
+      546,
+      450
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/sub_menu",
+    "class": "androidx.appcompat.widget.LinearLayoutCompat",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[1020,378][1164,522]",
+    "center": [
+      1092,
+      450
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "List view",
+    "resource_id": "com.android.documentsui:id/sub_menu_list",
+    "class": "android.widget.Button",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[1020,378][1164,522]",
+    "center": [
+      1092,
+      450
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/toolbar",
+    "class": "android.view.ViewGroup",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,216]",
+    "center": [
+      618,
+      144
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "Show roots",
+    "resource_id": "",
+    "class": "android.widget.ImageButton",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][168,216]",
+    "center": [
+      84,
+      144
+    ]
+  },
+  {
+    "text": "Downloads",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[180,103][477,184]",
+    "center": [
+      328,
+      143
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "androidx.appcompat.widget.LinearLayoutCompat",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[948,72][1236,216]",
+    "center": [
+      1092,
+      144
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "New folder",
+    "resource_id": "com.android.documentsui:id/option_menu_create_dir",
+    "class": "android.widget.Button",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[948,72][1092,216]",
+    "center": [
+      1020,
+      144
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "More options",
+    "resource_id": "",
+    "class": "android.widget.ImageView",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[1092,72][1236,216]",
+    "center": [
+      1164,
+      144
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,2748]",
+    "center": [
+      618,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/container_search_fragment",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,2748]",
+    "center": [
+      618,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/container_directory",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,2748]",
+    "center": [
+      618,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,2748]",
+    "center": [
+      618,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/refresh_layout",
+    "class": "android.view.ViewGroup",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,2748]",
+    "center": [
+      618,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/dir_list",
+    "class": "android.widget.GridView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,2748]",
+    "center": [
+      618,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/item_root",
+    "class": "androidx.cardview.widget.CardView",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,552][606,1240]",
+    "center": [
+      339,
+      896
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,552][606,1240]",
+    "center": [
+      339,
+      896
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "androidx.cardview.widget.CardView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,552][606,1240]",
+    "center": [
+      339,
+      896
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.RelativeLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,552][606,1240]",
+    "center": [
+      339,
+      896
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/thumbnail",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,552][606,1086]",
+    "center": [
+      339,
+      819
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_thumb",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,552][606,1086]",
+    "center": [
+      339,
+      819
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_mime_lg",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[279,759][399,879]",
+    "center": [
+      339,
+      819
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/nameplate",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1086][606,1240]",
+    "center": [
+      339,
+      1163
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1086][222,1240]",
+    "center": [
+      147,
+      1163
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_mime_sm",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[108,1118][198,1208]",
+    "center": [
+      153,
+      1163
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.RelativeLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[222,1086][606,1240]",
+    "center": [
+      414,
+      1163
+    ]
+  },
+  {
+    "text": "R3-sample-form.pdf",
+    "content_desc": "",
+    "resource_id": "android:id/title",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[222,1110][570,1167]",
+    "center": [
+      396,
+      1138
+    ]
+  },
+  {
+    "text": "783 kB",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/details",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[222,1167][331,1216]",
+    "center": [
+      276,
+      1191
+    ]
+  },
+  {
+    "text": "6:12 PM",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/date",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[343,1167][475,1216]",
+    "center": [
+      409,
+      1191
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/item_root",
+    "class": "androidx.cardview.widget.CardView",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[630,552][1164,1240]",
+    "center": [
+      897,
+      896
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[630,552][1164,1240]",
+    "center": [
+      897,
+      896
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "androidx.cardview.widget.CardView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[630,552][1164,1240]",
+    "center": [
+      897,
+      896
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.RelativeLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[630,552][1164,1240]",
+    "center": [
+      897,
+      896
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/thumbnail",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[630,552][1164,1086]",
+    "center": [
+      897,
+      819
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_thumb",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[630,552][1164,1086]",
+    "center": [
+      897,
+      819
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_mime_lg",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[837,759][957,879]",
+    "center": [
+      897,
+      819
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/nameplate",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[630,1086][1164,1240]",
+    "center": [
+      897,
+      1163
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[630,1086][780,1240]",
+    "center": [
+      705,
+      1163
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_mime_sm",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[666,1118][756,1208]",
+    "center": [
+      711,
+      1163
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.RelativeLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[780,1086][1164,1240]",
+    "center": [
+      972,
+      1163
+    ]
+  },
+  {
+    "text": "B-target.pdf",
+    "content_desc": "",
+    "resource_id": "android:id/title",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[780,1110][1003,1167]",
+    "center": [
+      891,
+      1138
+    ]
+  },
+  {
+    "text": "3.71 kB",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/details",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[780,1167][899,1216]",
+    "center": [
+      839,
+      1191
+    ]
+  },
+  {
+    "text": "5:59 PM",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/date",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[911,1167][1043,1216]",
+    "center": [
+      977,
+      1191
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/item_root",
+    "class": "androidx.cardview.widget.CardView",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1264][606,1952]",
+    "center": [
+      339,
+      1608
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1264][606,1952]",
+    "center": [
+      339,
+      1608
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "androidx.cardview.widget.CardView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1264][606,1952]",
+    "center": [
+      339,
+      1608
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.RelativeLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1264][606,1952]",
+    "center": [
+      339,
+      1608
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/thumbnail",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1264][606,1798]",
+    "center": [
+      339,
+      1531
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_thumb",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1264][606,1798]",
+    "center": [
+      339,
+      1531
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_mime_lg",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[279,1471][399,1591]",
+    "center": [
+      339,
+      1531
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/nameplate",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1798][606,1952]",
+    "center": [
+      339,
+      1875
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[72,1798][222,1952]",
+    "center": [
+      147,
+      1875
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/icon_mime_sm",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[108,1830][198,1920]",
+    "center": [
+      153,
+      1875
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.RelativeLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[222,1798][606,1952]",
+    "center": [
+      414,
+      1875
+    ]
+  },
+  {
+    "text": "A-target.pdf",
+    "content_desc": "",
+    "resource_id": "android:id/title",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[222,1822][446,1879]",
+    "center": [
+      334,
+      1850
+    ]
+  },
+  {
+    "text": "3.68 kB",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/details",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[222,1879][341,1928]",
+    "center": [
+      281,
+      1903
+    ]
+  },
+  {
+    "text": "5:58 PM",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/date",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[353,1879][485,1928]",
+    "center": [
+      419,
+      1903
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/drawer_edge",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][36,2748]",
+    "center": [
+      18,
+      1410
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/container_save",
+    "class": "android.view.ViewGroup",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,2460][1236,2748]",
+    "center": [
+      618,
+      2604
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,2460][1236,2604]",
+    "center": [
+      618,
+      2532
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[48,2472][168,2592]",
+    "center": [
+      108,
+      2532
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "android:id/icon",
+    "class": "android.widget.ImageView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[48,2472][120,2592]",
+    "center": [
+      84,
+      2532
+    ]
+  },
+  {
+    "text": "R3-sample-signed.pdf",
+    "content_desc": "",
+    "resource_id": "android:id/title",
+    "class": "android.widget.EditText",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[216,2464][918,2600]",
+    "center": [
+      567,
+      2532
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[918,2460][1206,2604]",
+    "center": [
+      1062,
+      2532
+    ]
+  },
+  {
+    "text": "SAVE",
+    "content_desc": "",
+    "resource_id": "android:id/button1",
+    "class": "android.widget.Button",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[930,2460][1194,2604]",
+    "center": [
+      1062,
+      2532
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "android:id/navigationBarBackground",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,2604][1236,2748]",
+    "center": [
+      618,
+      2676
+    ]
+  }
+]

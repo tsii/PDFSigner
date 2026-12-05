@@ -1,0 +1,184 @@
+[
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "android:id/content",
+    "class": "android.view.ViewGroup",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,228][1212,852]",
+    "center": [
+      1016,
+      540
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,228][1212,852]",
+    "center": [
+      1016,
+      540
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,228][1212,852]",
+    "center": [
+      1016,
+      540
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,228][1212,852]",
+    "center": [
+      1016,
+      540
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.ScrollView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,252][1212,828]",
+    "center": [
+      1016,
+      540
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,252][1212,396]",
+    "center": [
+      1016,
+      324
+    ]
+  },
+  {
+    "text": "Open PDF",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[857,298][1056,351]",
+    "center": [
+      956,
+      324
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,396][1212,540]",
+    "center": [
+      1016,
+      468
+    ]
+  },
+  {
+    "text": "Export / Share…",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[857,442][1176,495]",
+    "center": [
+      1016,
+      468
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,540][1212,684]",
+    "center": [
+      1016,
+      612
+    ]
+  },
+  {
+    "text": "Go to page…",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[857,586][1108,639]",
+    "center": [
+      982,
+      612
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[821,684][1212,828]",
+    "center": [
+      1016,
+      756
+    ]
+  },
+  {
+    "text": "About",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[857,730][978,783]",
+    "center": [
+      917,
+      756
+    ]
+  }
+]

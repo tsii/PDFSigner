@@ -1,0 +1,212 @@
+[
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.LinearLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "android:id/content",
+    "class": "android.widget.FrameLayout",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "androidx.compose.ui.platform.ComposeView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,0][1236,2748]",
+    "center": [
+      618,
+      1374
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,72][1236,264]",
+    "center": [
+      618,
+      168
+    ]
+  },
+  {
+    "text": "PDF Signer",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[48,130][1236,207]",
+    "center": [
+      642,
+      168
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "Document illustration",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[468,840][768,1236]",
+    "center": [
+      618,
+      1038
+    ]
+  },
+  {
+    "text": "No document open",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,1320][1236,1397]",
+    "center": [
+      618,
+      1358
+    ]
+  },
+  {
+    "text": "Open a PDF from your files\nor share one into the app.",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,1427][1236,1536]",
+    "center": [
+      618,
+      1481
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.view.View",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[438,1623][798,1767]",
+    "center": [
+      618,
+      1695
+    ]
+  },
+  {
+    "text": "Open PDF",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[519,1669][718,1722]",
+    "center": [
+      618,
+      1695
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.Button",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[438,1623][798,1767]",
+    "center": [
+      618,
+      1695
+    ]
+  },
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "android:id/navigationBarBackground",
+    "class": "android.view.View",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,2604][1236,2748]",
+    "center": [
+      618,
+      2676
+    ]
+  }
+]

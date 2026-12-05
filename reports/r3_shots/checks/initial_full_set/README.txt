@@ -1,0 +1,3 @@
+Preserved first complete R3 capture set (2026-12-05 18:13-18:17 UTC), retained as evidence after the operator-approved stabilization recapture.
+The first set used the initial Cairo-unwrapped fixture. Its visible form render is pixel-identical (MAD 0.0) to the later q/Q-isolated fixture, but its export inherited Cairo's top-down CTM. The later fixture fixes that interoperability issue; the final set is freshly captured and exported from the fixed form.
+The first set also showed the status clock at x=15 in shot 1 and x=51 in later shots. The recapture disables notification icons before the fresh session, keeps that flag through all four shots, resets time before each shot, and restores the flag afterwards.

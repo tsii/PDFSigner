@@ -1,0 +1,23 @@
+{
+  "final": {
+    "1": "afc28bba555189a8c464136d573a87e2a98ce52177920cc681e38663803f2604",
+    "2": "07f77c4658c75c63300ec6ad865b3525d3723078db0cd92257b8464fc1653537",
+    "3": "2c2ff1986394a4b1e53c7668da21040dd87510489d888458841256920c8cd06f",
+    "4": "b1518ef7768ee8d1f119956f073a075f39d9e89b32c5b4eeb09d73e6da89c011"
+  },
+  "re_resize_mad": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+  },
+  "clock_all_ocr_12_00": true,
+  "registered_mask_xor": {
+    "1_form.png_vs_2_pen.png": 0,
+    "1_form.png_vs_3_signed_light.png": 0,
+    "1_form.png_vs_4_signed_dark.png": 12,
+    "2_pen.png_vs_3_signed_light.png": 0,
+    "2_pen.png_vs_4_signed_dark.png": 12,
+    "3_signed_light.png_vs_4_signed_dark.png": 12
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "signature_ink_rgb": [
+    29,
+    78,
+    216
+  ],
+  "signature_ink_pixels_exact": 3003,
+  "signature_ink_bbox_screen": [
+    498,
+    1688,
+    752,
+    1754
+  ],
+  "placement_frame_rgb": [
+    103,
+    80,
+    164
+  ],
+  "placement_frame_bbox_screen": [
+    450,
+    1659,
+    784,
+    1783
+  ],
+  "visible_signature_line_y_screen": 1759.6638655462184,
+  "ink_bottom_gap_to_line_px": 5.663865546218403,
+  "adjustment": "none; FR-17 auto-placement accepted mechanically (ink bottom is immediately above the printed line)",
+  "field_rect_pdf_y_up": [
+    170,
+    122,
+    425,
+    192
+  ],
+  "fr17_auto_anchor_pdf_y_up": 140.33333333333334
+}

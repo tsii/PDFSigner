@@ -1,0 +1,20 @@
+{
+  "render": "reports/r3_shots/export/rendered-signed.png",
+  "signature_blue_rgb": [
+    29,
+    78,
+    216
+  ],
+  "signature_blue_pixels": 2957,
+  "signature_bbox": [
+    481,
+    1429,
+    757,
+    1494
+  ],
+  "render_size": [
+    1240,
+    1755
+  ],
+  "expected_signature_line_y_at_150dpi": 1500.0
+}

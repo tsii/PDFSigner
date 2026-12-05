@@ -1,0 +1,5 @@
+night=Night mode: no
+auto_time=1
+animations=1/1/1
+statusbar_disable_flag=none (restored)
+restored_utc=2026-12-05T18:25:08Z

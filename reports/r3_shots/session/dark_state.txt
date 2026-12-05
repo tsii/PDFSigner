@@ -1,0 +1,2 @@
+night=Night mode: yes
+pid=3950

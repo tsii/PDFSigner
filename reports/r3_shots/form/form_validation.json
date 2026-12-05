@@ -1,0 +1,68 @@
+{
+  "sha256": "a19f992db9940d2bb3ecd413c9ebf85d2f67b1106ce95fa19064b1430c8ab808",
+  "mode": "0o644",
+  "pages": 1,
+  "page_size_points": [
+    595.0,
+    842.0
+  ],
+  "fields": [
+    {
+      "name": "AccountHolder",
+      "FT": "/Tx",
+      "Rect": [
+        50.0,
+        484.0,
+        300.0,
+        520.0
+      ],
+      "Ff": 0,
+      "V": "",
+      "DA": "/DejaVuSans 12 Tf 0 g"
+    },
+    {
+      "name": "IBAN",
+      "FT": "/Tx",
+      "Rect": [
+        50.0,
+        406.0,
+        545.0,
+        442.0
+      ],
+      "Ff": 0,
+      "V": "",
+      "DA": "/DejaVuSans 12 Tf 0 g"
+    },
+    {
+      "name": "Reference",
+      "FT": "/Tx",
+      "Rect": [
+        50.0,
+        328.0,
+        300.0,
+        364.0
+      ],
+      "Ff": 0,
+      "V": "",
+      "DA": "/DejaVuSans 12 Tf 0 g"
+    },
+    {
+      "name": "CustomerSignature",
+      "FT": "/Sig",
+      "Rect": [
+        170.0,
+        122.0,
+        425.0,
+        192.0
+      ],
+      "Ff": 0,
+      "V": null,
+      "DA": "/DejaVuSans 12 Tf 0 g"
+    }
+  ],
+  "content_stream_prefix": "q\n1 0 0 -1 0 842 cm\nq\n1 1 1 rg /a0 gs\n0 ",
+  "content_stream_suffix": "n data only \\267 Page 1 of 1)Tj\nET\nQ\n\nQ\n",
+  "q_Q_isolated": true,
+  "pre_post_qwrap_render_mad": 0.0,
+  "pre_post_qwrap_render_pixel_identical": true
+}
