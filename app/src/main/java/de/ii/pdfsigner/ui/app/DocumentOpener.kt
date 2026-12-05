@@ -51,7 +51,17 @@ class DocumentOpener<P>(
     fun open(uri: Uri) {
         val token = generation.incrementAndGet()
         executor.execute {
-            val outcome = open(context, uri)
+            val outcome = try {
+                open(context, uri)
+            } catch (e: OutOfMemoryError) {
+                android.util.Log.w(TAG, "document open exhausted memory")
+                postFailure(token, OpenState.Failed.Reason.Corrupt)
+                return@execute
+            } catch (e: StackOverflowError) {
+                android.util.Log.w(TAG, "document open exhausted stack")
+                postFailure(token, OpenState.Failed.Reason.Corrupt)
+                return@execute
+            }
             when (outcome) {
                 is DocumentEngine.Outcome.Opened -> {
                     // P2-1 (T13-R1): forms enumeration + field reads + freeTextDefaults
@@ -60,12 +70,15 @@ class DocumentOpener<P>(
                         prepare(outcome.session)
                     } catch (e: Exception) {
                         android.util.Log.w(TAG, "document preparation failed: ${e.message}")
-                        if (token != generation.get()) return@execute // superseded — stay silent
-                        main.post {
-                            if (token == generation.get()) {
-                                onFailed(OpenState.Failed.Reason.Corrupt)
-                            }
-                        }
+                        postFailure(token, OpenState.Failed.Reason.Corrupt)
+                        return@execute
+                    } catch (e: OutOfMemoryError) {
+                        android.util.Log.w(TAG, "document preparation exhausted memory")
+                        postFailure(token, OpenState.Failed.Reason.Corrupt)
+                        return@execute
+                    } catch (e: StackOverflowError) {
+                        android.util.Log.w(TAG, "document preparation exhausted stack")
+                        postFailure(token, OpenState.Failed.Reason.Corrupt)
                         return@execute
                     }
                     // Re-check the token before the main-handler delivery.
@@ -75,13 +88,19 @@ class DocumentOpener<P>(
                         onOpened(outcome.session, uri, prepared)
                     }
                 }
-                DocumentEngine.Outcome.Missing -> main.post {
-                    if (token == generation.get()) onFailed(OpenState.Failed.Reason.Missing)
-                }
-                DocumentEngine.Outcome.Corrupt -> main.post {
-                    if (token == generation.get()) onFailed(OpenState.Failed.Reason.Corrupt)
-                }
+                DocumentEngine.Outcome.Missing ->
+                    postFailure(token, OpenState.Failed.Reason.Missing)
+                DocumentEngine.Outcome.Corrupt ->
+                    postFailure(token, OpenState.Failed.Reason.Corrupt)
             }
+        }
+    }
+
+    /** Token-checked failure delivery: a superseded open can never surface stale state. */
+    private fun postFailure(token: Int, reason: OpenState.Failed.Reason) {
+        if (token != generation.get()) return
+        main.post {
+            if (token == generation.get()) onFailed(reason)
         }
     }
 

@@ -16,6 +16,7 @@ import de.ii.pdfsigner.ui.app.AppGraph
 import de.ii.pdfsigner.ui.app.OpenState
 import de.ii.pdfsigner.ui.app.OpenedDocument
 import de.ii.pdfsigner.ui.document.DocumentSurface
+import de.ii.pdfsigner.ui.document.real.DocumentEngine
 import de.ii.pdfsigner.ui.document.real.RealDocumentSession
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -99,6 +100,16 @@ class RWipRestoreWitnessTest {
     }
 
     private fun idleMain() = shadowOf(Looper.getMainLooper()).idle()
+
+    private fun awaitOpened(graph: AppGraph): Boolean {
+        val deadline = System.currentTimeMillis() + 5_000
+        while (graph.openState !is OpenState.Opened && System.currentTimeMillis() < deadline) {
+            idleMain()
+            Thread.sleep(10)
+        }
+        idleMain()
+        return graph.openState is OpenState.Opened
+    }
 
     private fun sha256(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
@@ -296,5 +307,37 @@ class RWipRestoreWitnessTest {
         assertEquals(uri.toString(), persisted.documentUri.value)
         assertTrue(persisted.doc.freeTexts.isEmpty())
         assertTrue(persisted.doc.inkStrokes.isEmpty())
+    }
+
+    // ------------------------------------- W5: automatic restoreOnLaunch path
+
+    @Test
+    fun `W5 restoreOnLaunch applies the one-shot WIP after disarming storage`() {
+        val (graph, uri) = openDoc(formPdfPath)
+        val ink = stageWip(graph, "automatic restore witness")
+        val textField = graph.fields.first { it.type == de.ii.pdfsigner.forms.FormFieldType.TEXT }
+        graph.applyFieldFill(textField.qualifiedName, de.ii.pdfsigner.core.FieldValue.Text("auto field"))
+
+        // Cold process: restoreOnLaunch consumes/clears the persisted one-shot, then
+        // the injected production-shaped open completes; onOpened applies restoreInFlight.
+        val cold = AppGraph(
+            appContext,
+            DocumentSurface(appContext),
+            openOutcome = { _, _ ->
+                DocumentEngine.Outcome.Opened(freshSession(formPdfPath))
+            },
+        )
+        assertTrue("the persisted WIP arms the automatic restore", cold.restoreOnLaunch())
+        assertTrue("the automatic open must complete", awaitOpened(cold))
+
+        assertEquals(uri.toString(), decodedWip().documentUri.value)
+        assertEquals("auto field", (cold.docState!!.fieldValues[textField.qualifiedName]
+            as de.ii.pdfsigner.core.FieldValue.Text).text)
+        assertEquals(1, cold.freeTexts.size)
+        assertEquals("automatic restore witness", cold.freeTexts.first().item.text)
+        assertEquals(listOf(ink), cold.inkStrokes)
+        // Successful restore immediately persists a fresh live WIP (normal commits do
+        // the same); a future launch may restore this successful state, not the failed one.
+        assertTrue(sessionFile.isFile)
     }
 }
