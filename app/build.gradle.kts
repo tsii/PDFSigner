@@ -163,9 +163,8 @@ dependencies {
 // fail-before evidence, so it runs in the fork instead of polluting the shared-VM
 // battery (the frHarnessTest gate covers both classes).
 //
-// FR-10 fork decision (F2 test-isolation): FR10HandleResizeWitnessTest (test class
-// Fr10HandleResizeWitnessTest) is itself the first member of the repro trio above —
-// it both provokes the empty-composition failure
+// FR-10 fork decision (F2 test-isolation): Fr10HandleResizeWitnessTest is itself the
+// first member of the repro trio above — it both provokes the empty-composition failure
 // in later tests AND fails when scheduled after other Robolectric+Compose tests. It is
 // therefore order-dependent in the shared battery and joins the SAME isolated fork in
 // BOTH variants. It also pollutes Fr78910HarnessTest when both share one JVM, so the
@@ -173,9 +172,10 @@ dependencies {
 // from the shared tasks and included in the harness tasks.
 //
 // Release mirror (F2 test-isolation): testReleaseUnitTest shares the same JVM-static
-// fragility (unfiltered it failed 1-3 tests of this family depending on order), so the
-// release battery gets the same split: testReleaseUnitTest excludes the family and
-// frHarnessReleaseTest runs it in its own fork, wired identically to frHarnessTest.
+// fragility (unfiltered release runs were order-sensitive in this family on pristine
+// e641cda; reports/SF01_PDF_BOUNDS.md), so the release battery gets the same split:
+// testReleaseUnitTest excludes the family and frHarnessReleaseTest runs it in its own
+// fork, wired identically to frHarnessTest.
 afterEvaluate {
     val appTest = tasks.named<Test>("testDebugUnitTest")
     appTest.configure {
@@ -214,4 +214,10 @@ afterEvaluate {
         forkEvery = 1
         mustRunAfter(appReleaseTest)
     }
+
+    // P2-1 (F2 review): keep the isolated harness tasks attached to the normal test
+    // lifecycle so a plain :app:testDebugUnitTest / :app:testReleaseUnitTest can never
+    // silently skip the harness family.
+    appTest.configure { finalizedBy(tasks.named("frHarnessTest")) }
+    appReleaseTest.configure { finalizedBy(tasks.named("frHarnessReleaseTest")) }
 }
