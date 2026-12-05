@@ -2,7 +2,7 @@ package de.ii.pdfsigner.ui.document.real
 
 import android.graphics.Bitmap
 import android.graphics.Matrix
-import android.util.Log
+import de.ii.pdfsigner.applog.AppLog
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.RenderedTile
 import de.ii.pdfsigner.core.TileRequest
@@ -227,7 +227,7 @@ class PdfRendererTileSource(
                 request, pxW, pxH, Fr15TileLog.outcomeException(t),
                 renderMs(startedAt), queueDepth(),
             )
-            Log.w(TAG, "tile render failed for $request: ${t.message}")
+            AppLog.w(TAG, "tile_render_failed", t)
             null
         } ?: return null
         if (request.zoom >= BLANK_DETECT_MIN_ZOOM && tile.argb.all { it == COLOR_WHITE }) {
@@ -293,11 +293,7 @@ class PdfRendererTileSource(
             if (abs(page.widthPt - mb.width) > DIM_TOLERANCE_PT ||
                 abs(page.heightPt - mb.height) > DIM_TOLERANCE_PT
             ) {
-                Log.w(
-                    TAG,
-                    "page ${request.page}: renderer space ${page.widthPt}x${page.heightPt} != " +
-                        "MediaBox ${mb.width}x${mb.height} (rotate/crop not in T3 scope) — tile skipped",
-                )
+                AppLog.d(TAG) { "renderer_space_mismatch page=${request.page} rendererPt=${page.widthPt}x${page.heightPt} mediaBoxPt=${mb.width}x${mb.height}" }
                 Fr15TileLog.render(
                     request, pxW, pxH, Fr15TileLog.OUTCOME_DIMS,
                     renderMs(startedAt), queueDepth(),
@@ -335,7 +331,7 @@ class PdfRendererTileSource(
         Fr15TileLog.render(
             request, pxW, pxH, Fr15TileLog.outcomeException(t), 0, queueDepth(),
         )
-        Log.w(TAG, "render task failed for $request: ${t.message}")
+        AppLog.w(TAG, "render_task_failed", t)
     }
 
     /** Closes the underlying renderer document (MainActivity calls this on session end). */

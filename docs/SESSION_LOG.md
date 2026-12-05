@@ -81,3 +81,5 @@ Not done in T1 (out of scope): no emulator, no system image, no PDF library.
 2026-12-05T13:50:18Z SF-01 test environment: copied local.properties (sdk.dir=/opt/android-sdk, gitignored) and extracted pinned PDFBox port assets via tools/pdfbox_port_assets.sh for Robolectric tests.
 - 2026-12-05T14:14:03Z — attempt SF-06B1-20261205T141403Z started: SF-06B1 direct Log migration in AppGraph, DocumentOpener, DocumentEngine, SafSave.
 - 2026-12-05T14:21:14Z — attempt SF-06B1-20261205T141403Z completed: migrated 14 direct Log call sites to AppLog; direct-Log rg clean; :app:compileDebugKotlin PASS; DocumentOpenerTest and DocumentEngineOutcomeTest PASS (engine test FQCN is de.ii.pdfsigner.ui.app.DocumentEngineOutcomeTest).
+
+- 2026-12-05T14:27:27Z — SF-06B2-20261205T142727Z started (bounded AppLog migration lane).

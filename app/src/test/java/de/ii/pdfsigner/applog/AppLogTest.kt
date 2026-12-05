@@ -54,6 +54,23 @@ class AppLogTest {
     }
 
     @Test
+    fun `lazy info is evaluated in debug and not evaluated or emitted in release`() {
+        var evaluated = false
+        AppLog.i {
+            evaluated = true
+            canary
+        }
+
+        if (BuildConfig.DEBUG) {
+            assertTrue(evaluated)
+            assertTrue(appLogs().any { it.msg.contains(canary) })
+        } else {
+            assertFalse(evaluated)
+            assertTrue(appLogs().isEmpty())
+        }
+    }
+
+    @Test
     fun `plain debug event is gated by variant`() {
         AppLog.i("session_restored")
         val logs = appLogs()

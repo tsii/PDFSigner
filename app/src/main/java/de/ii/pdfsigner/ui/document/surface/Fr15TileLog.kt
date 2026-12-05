@@ -1,6 +1,6 @@
 package de.ii.pdfsigner.ui.document.surface
 
-import android.util.Log
+import de.ii.pdfsigner.applog.AppLog
 import de.ii.pdfsigner.core.TileRequest
 
 /**
@@ -24,7 +24,7 @@ import de.ii.pdfsigner.core.TileRequest
  * and handled; `cachedVisible < visible` with all-`ok` deliveries ⇒ eviction deficit
  * still biting; `queueDepth` large or render lines stopping ⇒ backlog / thread death.
  *
- * Pure formatters (JVM-testable) + thin `Log.i` emitters (Robolectric witnesses via
+ * Pure formatters (JVM-testable) + thin `AppLog.i` emitters (Robolectric witnesses via
  * ShadowLog, T8).
  */
 object Fr15TileLog {
@@ -83,7 +83,7 @@ object Fr15TileLog {
         renderMs: Long,
         queueDepth: Int,
     ) {
-        Log.i(RENDER_TAG, renderLine(request, pxW, pxH, outcome, renderMs, queueDepth))
+        AppLog.i(RENDER_TAG) { renderLine(request, pxW, pxH, outcome, renderMs, queueDepth) }
     }
 
     fun audit(
@@ -96,6 +96,6 @@ object Fr15TileLog {
         healRounds: Int,
         cacheBytes: Long,
     ) {
-        Log.i(AUDIT_TAG, auditLine(gen, zoom, scale, visible, cachedVisible, pending, healRounds, cacheBytes))
+        AppLog.i(AUDIT_TAG) { auditLine(gen, zoom, scale, visible, cachedVisible, pending, healRounds, cacheBytes) }
     }
 }

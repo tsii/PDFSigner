@@ -52,6 +52,11 @@ object AppLog {
         if (BuildConfig.DEBUG) Log.d(tag, detail())
     }
 
+    /** Debug-only lazy info detail; release neither evaluates nor emits it. */
+    fun i(tag: String = DEFAULT_TAG, detail: () -> String) {
+        if (BuildConfig.DEBUG) Log.i(tag, detail())
+    }
+
     private fun withClass(event: String, throwable: Throwable?): String =
         if (throwable == null) event else "$event class=${throwable.javaClass.name}"
 }
