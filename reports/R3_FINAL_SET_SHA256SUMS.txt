@@ -1,6 +1,6 @@
-afc28bba555189a8c464136d573a87e2a98ce52177920cc681e38663803f2604  fastlane/metadata/android/en-US/images/phoneScreenshots/1.png
-07f77c4658c75c63300ec6ad865b3525d3723078db0cd92257b8464fc1653537  fastlane/metadata/android/en-US/images/phoneScreenshots/2.png
-2c2ff1986394a4b1e53c7668da21040dd87510489d888458841256920c8cd06f  fastlane/metadata/android/en-US/images/phoneScreenshots/3.png
-b1518ef7768ee8d1f119956f073a075f39d9e89b32c5b4eeb09d73e6da89c011  fastlane/metadata/android/en-US/images/phoneScreenshots/4.png
+dcfc9161fdfcceba4f2d1c84d3034123282b6d9daa8126ac506be9ce8916b33c  fastlane/metadata/android/en-US/images/phoneScreenshots/1.png
+286d0ed50d694c924596410562ec99ff79655e7a0fe1700f469b3cc19f002d94  fastlane/metadata/android/en-US/images/phoneScreenshots/2.png
+480aab2a3b4e94b16131800e910e27af0321b3e8489bf891abf26a761ccd2e07  fastlane/metadata/android/en-US/images/phoneScreenshots/3.png
+02797f937c758f10a1600a002c38d6f890593168ebf8fbaafae41c4d4d7aaa0f  fastlane/metadata/android/en-US/images/phoneScreenshots/4.png
 8878b6023e33683b90e70cb9eead59eebf6e5fdd38cfa191ffe316310c184b1e  fastlane/metadata/android/en-US/images/icon.png
 ae531b6a0eef43208cc067195f93f26c7fdfc9d945a99473713da6bad20cd0bd  fastlane/metadata/android/en-US/images/featureGraphic.png
