@@ -1,0 +1,54 @@
+Subject: PDF Signer - final release (security hardening, dark page, readout, tile-seam, F-Droid assets)
+From: pdfsigner-build@ii.de
+To: ts@ii.de
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+here is the final PDF Signer release. It supersedes the FR-17 preview
+and contains all delivered FR-1..FR-17 functionality plus the completed
+security-hardening wave, the C1 dark-page fix, the C2 page-readout fix,
+the D1 tile-seam fix, and the accepted F-Droid store assets.
+
+Attached APK:
+
+  file:   PDFSigner-final-2da81c85.apk
+  sha256: 2da81c85bc0a43557c4dbda7c82324aab6e15cf3cee697b6a71e654a9097163b
+  size:   35,453,607 bytes
+
+What changed since the FR-17 preview:
+
+- PDF parsing is bounded (stream/page limits, scratch-file limits,
+  metadata preflight) and corrupt/oversized inputs fail safely.
+- Release logs no longer expose document URIs, field content or parser
+  tokens; debug-only diagnostics remain debug-scoped.
+- Save targets are bound to the exact document URI and writes are
+  atomic; share files use per-share UUID directories with fail-closed
+  cleanup.
+- Dark mode now uses the accepted dark window/placeholder treatment
+  while rendered PDF paper remains white; light mode is unchanged.
+- Page readout keeps the centre-line rule including aligned stops on
+  short pages, with no last-page backflip.
+- Tile abutments are snapped to device pixels, removing the measured
+  one-pixel compositing seam without global blur or overlap.
+- The final R3 store screenshot series was recaptured on this exact
+  APK with real AcroForm input, real touch-drawn signature strokes and
+  a real flattened export. Icon and feature graphic are unchanged.
+
+Emulator validation of this final merged release:
+
+- Full module/app tests, both FR harness variants and debug/release
+  assemblies: BUILD SUCCESSFUL.
+- Connected app suite: 9/9; connected PDFBox suite: 4/4.
+- Final C1 acceptance: AC-1..AC-8 ACCEPT, P0/P1/P2 = 0.
+- Final R3 series acceptance: ACCEPT, P0/P1/P2 = 0.
+- D1 emulator seam proof: seam impulses removed on both axes; no
+  replacement peak, no material softening or clipping.
+- F-Droid metadata validation: EXIT=0; all final store hashes match.
+
+This remains an offline-only app with no INTERNET permission. The
+emulator evidence does not replace testing on your physical device;
+that remains the next step.
+
+Best regards,
+PDF Signer build

@@ -1,0 +1,33 @@
+# ESMTP delivery — 2026-12-06 00:59:18 UTC
+# target: mail.ii.de:25 · mode: SINGLE CONNECTION, SEQUENTIAL
+# attachment: artifacts/redelivery_final/PDFSigner-final-2da81c85.apk 35453607 B
+#   sha256 2da81c85bc0a43557c4dbda7c82324aab6e15cf3cee697b6a71e654a9097163b
+
+# message: 48518410 octets on the wire · Message-ID <179651875836.1913457.10592584774940944719@ii.de>
+
+S: 220 ii.de ESMTP Mailer ready.
+C: EHLO pdfsigner-build.local
+S: 250-smtp.ii.de
+S: 250-PIPELINING
+S: 250-SIZE 524288000
+S: 250-VRFY
+S: 250-ETRN
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-8BITMIME
+S: 250-DSN
+S: 250 CHUNKING
+C: MAIL FROM:<pdfsigner-build@ii.de> BODY=8BITMIME
+S: 250 2.1.0 Ok
+C: RCPT TO:<ts@ii.de>
+S: 250 2.1.5 Ok
+C: DATA
+S: 354 End data with <CR><LF>.<CR><LF>
+C: <message: 48518410 octets>
+C: .
+S: 250 2.0.0 Ok: queued as 267BC83890B
+C: QUIT
+S: 221 2.0.0 Bye
+
+# result: ACCEPTED by the relay
+# queue/final response: 250 2.0.0 Ok: queued as 267BC83890B
