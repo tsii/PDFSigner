@@ -35,3 +35,6 @@ Thumbs.db
 
 # Git worktrees for subagent lanes (harness-managed; never tracked)
 wt/
+
+# Release signing secrets (private keys and passwords — never commit)
+/state/signing/
