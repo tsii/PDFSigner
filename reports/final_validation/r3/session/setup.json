@@ -1,0 +1,16 @@
+{
+  "attempt_id": "C1R3-20261205T231254Z-1819909",
+  "pid": 11563,
+  "apk_sha256_local_and_installed": "2da81c85bc0a43557c4dbda7c82324aab6e15cf3cee697b6a71e654a9097163b",
+  "form_source": "/home/dev/PDFSigner/reports/r3_shots/form/R3-sample-form.pdf",
+  "form_sha256": "a19f992db9940d2bb3ecd413c9ebf85d2f67b1106ce95fa19064b1430c8ab808",
+  "device": "emulator-5560",
+  "display": {
+    "width": 1236,
+    "height": 2748,
+    "density": 480
+  },
+  "status_bar_disable_flag": "notification-icons",
+  "animations": "0/0/0",
+  "night_at_start": "no"
+}

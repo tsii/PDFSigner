@@ -1,0 +1,8 @@
+restore_start_utc=2026-12-05T23:51:50Z
+Night mode: no
+night=Night mode: no
+auto_time=1
+window_animation_scale=1
+transition_animation_scale=1
+animator_duration_scale=1
+restore_done_utc=2026-12-05T23:51:50Z

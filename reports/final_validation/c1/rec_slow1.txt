@@ -1,0 +1,12 @@
+ATTEMPT C1R3-20261205T231254Z-1819909
+PREP cmd package compile --reset de.ii.pdfsigner
+23:33:36.475 REC start; cold start /data/local/tmp/c1_slow.pdf (night=Night mode: yes)
+23:33:37.000 am start -W returned
+  CHROME/WINDOW (no page rect yet): files f0001.png..f0039.png (39 frames)
+  PLACEHOLDER: files f0040.png..f0042.png (3 frames)
+  PAPER: files f0043.png..f0086.png (44 frames)
+  splash/transition: files f0087.png..f0917.png (831 frames)
+frames per phase with detail:
+   f0040.png t=0.650s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0041.png t=0.667s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79
+   f0042.png t=0.683s {'white': 0, 'placeholder': 121023, 'window': 4017, 'outline': 14297, 'forbidden': 0, 'other': 2494} maxchannel=79

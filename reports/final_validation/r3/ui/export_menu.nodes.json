@@ -1,0 +1,16 @@
+[
+  {
+    "text": "Export / Share…",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[857,442][1176,495]",
+    "center": [
+      1016,
+      468
+    ]
+  }
+]

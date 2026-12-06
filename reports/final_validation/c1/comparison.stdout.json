@@ -1,0 +1,327 @@
+{
+  "comparisons": {
+    "01_night_cold_loaded_p1.png": {
+      "different_pixels": 37911,
+      "different_percent": 1.1161692175068187,
+      "mad_rgb": 0.5260212781993848,
+      "max_channel_delta": 236,
+      "bbox_xyxy": [
+        50,
+        19,
+        862,
+        771
+      ],
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 1480,
+          "bbox": [
+            50,
+            19,
+            145,
+            50
+          ]
+        },
+        "page_window": {
+          "different_pixels": 36431,
+          "bbox": [
+            149,
+            350,
+            862,
+            771
+          ]
+        },
+        "dock_nav": {
+          "different_pixels": 0,
+          "bbox": null
+        }
+      }
+    },
+    "02_night_placeholder.png": {
+      "different_pixels": 99668,
+      "different_percent": 2.9344083134306564,
+      "mad_rgb": 0.286505710144791,
+      "max_channel_delta": 237,
+      "bbox_xyxy": [
+        0,
+        0,
+        1235,
+        2747
+      ],
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 47592,
+          "bbox": [
+            0,
+            0,
+            1235,
+            239
+          ]
+        },
+        "page_window": {
+          "different_pixels": 23491,
+          "bbox": [
+            0,
+            240,
+            1235,
+            2075
+          ]
+        },
+        "dock_nav": {
+          "different_pixels": 28585,
+          "bbox": [
+            0,
+            2076,
+            1235,
+            2747
+          ]
+        }
+      }
+    },
+    "03_night_page_boundary_gap_peep.png": {
+      "different_pixels": 48576,
+      "different_percent": 1.4301663345628242,
+      "mad_rgb": 0.7931321828251281,
+      "max_channel_delta": 254,
+      "bbox_xyxy": [
+        0,
+        18,
+        1235,
+        1788
+      ],
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 2118,
+          "bbox": [
+            50,
+            18,
+            1042,
+            53
+          ]
+        },
+        "page_window": {
+          "different_pixels": 46458,
+          "bbox": [
+            0,
+            1220,
+            1235,
+            1788
+          ]
+        },
+        "dock_nav": {
+          "different_pixels": 0,
+          "bbox": null
+        }
+      }
+    },
+    "04_night_live_toggle.png": {
+      "different_pixels": 38528,
+      "different_percent": 1.1343348266229514,
+      "mad_rgb": 0.5449668995319141,
+      "max_channel_delta": 236,
+      "bbox_xyxy": [
+        50,
+        18,
+        1042,
+        771
+      ],
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 2097,
+          "bbox": [
+            50,
+            18,
+            1042,
+            53
+          ]
+        },
+        "page_window": {
+          "different_pixels": 36431,
+          "bbox": [
+            149,
+            350,
+            862,
+            771
+          ]
+        },
+        "dock_nav": {
+          "different_pixels": 0,
+          "bbox": null
+        }
+      }
+    },
+    "05_light_before_toggle_reference.png": {
+      "different_pixels": 38523,
+      "different_percent": 1.1341876174729018,
+      "mad_rgb": 0.5285242263079631,
+      "max_channel_delta": 219,
+      "bbox_xyxy": [
+        50,
+        18,
+        1042,
+        771
+      ],
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 2092,
+          "bbox": [
+            50,
+            18,
+            1042,
+            53
+          ]
+        },
+        "page_window": {
+          "different_pixels": 36431,
+          "bbox": [
+            149,
+            350,
+            862,
+            771
+          ]
+        },
+        "dock_nav": {
+          "different_pixels": 0,
+          "bbox": null
+        }
+      }
+    },
+    "05_light_regression.png": {
+      "different_pixels": 38523,
+      "different_percent": 1.1341876174729018,
+      "mad_rgb": 0.5285242263079631,
+      "max_channel_delta": 219,
+      "bbox_xyxy": [
+        50,
+        18,
+        1042,
+        771
+      ],
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 2092,
+          "bbox": [
+            50,
+            18,
+            1042,
+            53
+          ]
+        },
+        "page_window": {
+          "different_pixels": 36431,
+          "bbox": [
+            149,
+            350,
+            862,
+            771
+          ]
+        },
+        "dock_nav": {
+          "different_pixels": 0,
+          "bbox": null
+        }
+      }
+    },
+    "02_vs_accepted_rec_slow1_f0046": {
+      "different_pixels": 37580,
+      "different_percent": 1.1064239717735287,
+      "mad_rgb": 0.0855593319609515,
+      "max_channel_delta": 237,
+      "bbox_xyxy": [
+        0,
+        5,
+        1235,
+        2747
+      ],
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 20212,
+          "bbox": [
+            0,
+            5,
+            1235,
+            239
+          ]
+        },
+        "page_window": {
+          "different_pixels": 2077,
+          "bbox": [
+            0,
+            240,
+            1233,
+            2075
+          ]
+        },
+        "dock_nav": {
+          "different_pixels": 15291,
+          "bbox": [
+            0,
+            2076,
+            1235,
+            2747
+          ]
+        }
+      }
+    }
+  },
+  "internal": {
+    "04_night_live_toggle_vs_01_night_cold_loaded_p1": {
+      "different_pixels": 0,
+      "different_percent": 0.0,
+      "mad_rgb": 0.0,
+      "max_channel_delta": 0,
+      "bbox_xyxy": null,
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 0,
+          "bbox": null
+        },
+        "page_window": {
+          "different_pixels": 0,
+          "bbox": null
+        },
+        "dock_nav": {
+          "different_pixels": 0,
+          "bbox": null
+        }
+      }
+    },
+    "05_light_regression_vs_05_light_before_toggle_reference": {
+      "different_pixels": 0,
+      "different_percent": 0.0,
+      "mad_rgb": 0.0,
+      "max_channel_delta": 0,
+      "bbox_xyxy": null,
+      "regions": {
+        "status_chrome": {
+          "different_pixels": 0,
+          "bbox": null
+        },
+        "page_window": {
+          "different_pixels": 0,
+          "bbox": null
+        },
+        "dock_nav": {
+          "different_pixels": 0,
+          "bbox": null
+        }
+      }
+    }
+  },
+  "placeholder": {
+    "region": "every pixel x=0..1235,y=240..2075",
+    "max_channel": 79,
+    "forbidden_pixels_within_12": 0,
+    "samples": {
+      "page_618_300": "#29272F",
+      "page_618_600": "#29272F",
+      "page_200_300": "#29272F",
+      "page_1100_1600": "#29272F",
+      "window_618_250": "#131217",
+      "top_outline_618_265": "#48444F",
+      "left_outline_0_1000": "#48444F",
+      "skeleton_x400_y351": "#48444D",
+      "skeleton_x400_y360": "#48444F",
+      "peep_618_2075": "#1B1A1F"
+    }
+  }
+}

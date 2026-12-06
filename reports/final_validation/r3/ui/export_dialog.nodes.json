@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Save",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[570,1527][667,1580]",
+    "center": [
+      618,
+      1553
+    ]
+  },
+  {
+    "text": "Save writes the PDF file. Share opens the share sheet.",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[108,1691][1128,1737]",
+    "center": [
+      618,
+      1714
+    ]
+  }
+]

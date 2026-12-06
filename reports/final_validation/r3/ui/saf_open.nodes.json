@@ -1,0 +1,30 @@
+[
+  {
+    "text": "",
+    "content_desc": "Preview the file R3-sample-form.pdf",
+    "resource_id": "com.android.documentsui:id/preview_icon",
+    "class": "android.widget.FrameLayout",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[462,696][606,840]",
+    "center": [
+      534,
+      768
+    ]
+  },
+  {
+    "text": "R3-sample-form.pdf",
+    "content_desc": "",
+    "resource_id": "android:id/title",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[222,1254][570,1311]",
+    "center": [
+      396,
+      1282
+    ]
+  }
+]

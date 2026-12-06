@@ -1,0 +1,79 @@
+{
+  "generated_utc": "2026-12-05T18:21:14Z",
+  "page_points": [
+    595.0,
+    842.0
+  ],
+  "background": "R3-sample-form-background.pdf",
+  "target": "R3-sample-form.pdf",
+  "fictional_notice": "SAMPLE / FICTIONAL; Example Mutual Aid Society; no real institution, person or address",
+  "invalid_examples": {
+    "IBAN": "DE00 0000 0000 0000 0000 00",
+    "BIC": "DEMO-BIC-INVALID",
+    "form_reference": "DEMO-0001"
+  },
+  "signature_line_pdf_y_up": 122.0,
+  "fr17_auto_anchor_pdf_y_up": 140.33333333333334,
+  "background_graphics_state": "original Cairo stream wrapped in q/Q; appended PDF content starts in standard y-up user space",
+  "fields": [
+    {
+      "name": "AccountHolder",
+      "type": "text",
+      "rect_pdf_y_up": [
+        50.0,
+        484.0,
+        300.0,
+        520.0
+      ],
+      "empty": true,
+      "editable": true
+    },
+    {
+      "name": "IBAN",
+      "type": "text",
+      "rect_pdf_y_up": [
+        50.0,
+        406.0,
+        545.0,
+        442.0
+      ],
+      "empty": true,
+      "editable": true
+    },
+    {
+      "name": "Reference",
+      "type": "text",
+      "rect_pdf_y_up": [
+        50.0,
+        328.0,
+        300.0,
+        364.0
+      ],
+      "empty": true,
+      "editable": true
+    },
+    {
+      "name": "CustomerSignature",
+      "type": "signature",
+      "rect_pdf_y_up": [
+        170.0,
+        122.0,
+        425.0,
+        192.0
+      ],
+      "empty": false,
+      "editable": true
+    }
+  ],
+  "font": {
+    "family": "DejaVu Sans",
+    "regular": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "bold": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "regular_sha256": "abdc775b21b1bc470d50c97e790d276f2054b7504e56e5bd3e64f48d68582322",
+    "embedded_in_acroform": true,
+    "licence": "Bitstream Vera derivative; DejaVu changes public domain; see DejaVu-Fonts-LICENSE.txt",
+    "source": "https://dejavu-fonts.github.io/"
+  },
+  "target_sha256": "a19f992db9940d2bb3ecd413c9ebf85d2f67b1106ce95fa19064b1430c8ab808",
+  "target_mode": "0o644"
+}

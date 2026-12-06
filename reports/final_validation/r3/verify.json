@@ -1,0 +1,933 @@
+{
+  "attempt_id": "C1R3-20261205T231254Z-1819909",
+  "generated_utc": "2026-12-05T23:56:03Z",
+  "device": "emulator-5560",
+  "display": {
+    "width": 1236,
+    "height": 2748,
+    "density": 480
+  },
+  "resize": "PIL.Image.resize((864,1920), Image.Resampling.LANCZOS), direct from 1236x2748 raw",
+  "shots": {
+    "1": {
+      "source": "reports/final_validation/r3/src/1_form.png",
+      "source_px": [
+        1236,
+        2748
+      ],
+      "source_mode": "RGBA",
+      "source_sha256": "e522e0e6cacc375ef603e2165f7c90b6381cb30c0c7ae0acd25a49abb5c28b81",
+      "final": "reports/final_validation/r3/final/1.png",
+      "final_px": [
+        864,
+        1920
+      ],
+      "final_mode": "RGBA",
+      "final_sha256": "dcfc9161fdfcceba4f2d1c84d3034123282b6d9daa8126ac506be9ce8916b33c",
+      "re_resize_mad_vs_source": 0.0,
+      "exif_entries": 0,
+      "png_chunks": [
+        "IHDR",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ],
+      "has_exif_chunk": false,
+      "clock": {
+        "fixed_crop_box": [
+          0,
+          0,
+          180,
+          72
+        ],
+        "fixed_crop_ocr": "12:00",
+        "tight_glyph_crop": "reports/final_validation/r3/checks/clock_glyph_1.png",
+        "tight_glyph_ocr": "17°00",
+        "glyph_origin_in_fixed_crop": [
+          51,
+          20
+        ],
+        "glyph_crop_px": [
+          100,
+          30
+        ]
+      },
+      "ui": {
+        "xml": "reports/final_validation/r3/ui/shot1.xml",
+        "has_100_percent": true,
+        "has_page_1_of_1": true,
+        "has_document_title": true
+      }
+    },
+    "2": {
+      "source": "reports/final_validation/r3/src/2_pen.png",
+      "source_px": [
+        1236,
+        2748
+      ],
+      "source_mode": "RGBA",
+      "source_sha256": "9245afc2610c24b2ef608b33e00ae675791f78679d3069c8d48c8d99a01f23ad",
+      "final": "reports/final_validation/r3/final/2.png",
+      "final_px": [
+        864,
+        1920
+      ],
+      "final_mode": "RGBA",
+      "final_sha256": "286d0ed50d694c924596410562ec99ff79655e7a0fe1700f469b3cc19f002d94",
+      "re_resize_mad_vs_source": 0.0,
+      "exif_entries": 0,
+      "png_chunks": [
+        "IHDR",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ],
+      "has_exif_chunk": false,
+      "clock": {
+        "fixed_crop_box": [
+          0,
+          0,
+          180,
+          72
+        ],
+        "fixed_crop_ocr": "12:00",
+        "tight_glyph_crop": "reports/final_validation/r3/checks/clock_glyph_2.png",
+        "tight_glyph_ocr": "17°00",
+        "glyph_origin_in_fixed_crop": [
+          51,
+          20
+        ],
+        "glyph_crop_px": [
+          100,
+          30
+        ]
+      },
+      "ui": {
+        "xml": "reports/final_validation/r3/ui/shot2.xml",
+        "has_100_percent": false,
+        "has_page_1_of_1": true,
+        "has_document_title": true
+      }
+    },
+    "3": {
+      "source": "reports/final_validation/r3/src/3_signed_light.png",
+      "source_px": [
+        1236,
+        2748
+      ],
+      "source_mode": "RGBA",
+      "source_sha256": "b87606db859ccb5e4d07e1b5eb8d3b48cef87005ca0f3d6eb31acda5fe4b0ace",
+      "final": "reports/final_validation/r3/final/3.png",
+      "final_px": [
+        864,
+        1920
+      ],
+      "final_mode": "RGBA",
+      "final_sha256": "480aab2a3b4e94b16131800e910e27af0321b3e8489bf891abf26a761ccd2e07",
+      "re_resize_mad_vs_source": 0.0,
+      "exif_entries": 0,
+      "png_chunks": [
+        "IHDR",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ],
+      "has_exif_chunk": false,
+      "clock": {
+        "fixed_crop_box": [
+          0,
+          0,
+          180,
+          72
+        ],
+        "fixed_crop_ocr": "12:00",
+        "tight_glyph_crop": "reports/final_validation/r3/checks/clock_glyph_3.png",
+        "tight_glyph_ocr": "17°00",
+        "glyph_origin_in_fixed_crop": [
+          51,
+          20
+        ],
+        "glyph_crop_px": [
+          100,
+          30
+        ]
+      },
+      "ui": {
+        "xml": "reports/final_validation/r3/ui/shot3.xml",
+        "has_100_percent": true,
+        "has_page_1_of_1": true,
+        "has_document_title": true
+      }
+    },
+    "4": {
+      "source": "reports/final_validation/r3/src/4_signed_dark.png",
+      "source_px": [
+        1236,
+        2748
+      ],
+      "source_mode": "RGBA",
+      "source_sha256": "7d7dbc20bb302efe842696d129c16380524465979a26a65d6e44c4012691ba72",
+      "final": "reports/final_validation/r3/final/4.png",
+      "final_px": [
+        864,
+        1920
+      ],
+      "final_mode": "RGBA",
+      "final_sha256": "02797f937c758f10a1600a002c38d6f890593168ebf8fbaafae41c4d4d7aaa0f",
+      "re_resize_mad_vs_source": 0.0,
+      "exif_entries": 0,
+      "png_chunks": [
+        "IHDR",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ],
+      "has_exif_chunk": false,
+      "clock": {
+        "fixed_crop_box": [
+          0,
+          0,
+          180,
+          72
+        ],
+        "fixed_crop_ocr": "12:00",
+        "tight_glyph_crop": "reports/final_validation/r3/checks/clock_glyph_4.png",
+        "tight_glyph_ocr": "17°00",
+        "glyph_origin_in_fixed_crop": [
+          51,
+          20
+        ],
+        "glyph_crop_px": [
+          100,
+          30
+        ]
+      },
+      "ui": {
+        "xml": "reports/final_validation/r3/ui/shot4.xml",
+        "has_100_percent": true,
+        "has_page_1_of_1": true,
+        "has_document_title": true
+      }
+    }
+  },
+  "page_position": {
+    "method": "Sobel-edge normalized cross-correlation of static printed header (x=40..1196,y=264..850); integer shifts -5..+5 px",
+    "reference": "1_form.png",
+    "registration": {
+      "1_form.png": {
+        "best_dx_px": 0,
+        "best_dy_px": 0,
+        "edge_ncc": 1.0,
+        "zero_shift_edge_ncc": 1.0
+      },
+      "2_pen.png": {
+        "best_dx_px": 0,
+        "best_dy_px": 0,
+        "edge_ncc": 0.9999866613987997,
+        "zero_shift_edge_ncc": 0.9999866613987997
+      },
+      "3_signed_light.png": {
+        "best_dx_px": 0,
+        "best_dy_px": 0,
+        "edge_ncc": 1.0,
+        "zero_shift_edge_ncc": 1.0
+      },
+      "4_signed_dark.png": {
+        "best_dx_px": 0,
+        "best_dy_px": 0,
+        "edge_ncc": 1.0,
+        "zero_shift_edge_ncc": 1.0
+      }
+    },
+    "light_static_header_mad": {
+      "1_vs_3": 0.0,
+      "1_vs_4": 0.9674129545563324,
+      "3_vs_4": 0.9674129545563324
+    },
+    "note": "All four static-header edge registrations have best shift (0,0) and NCC >= 0.999986. Shot 2 is scrim-dimmed and has no zoom readout. Shots 1, 3 and 4 expose 100% / Page 1 of 1. The raw 1-vs-4 header MAD is nonzero because this crop includes the merged C1 night page outline at y=264 (light #CAC4D0, night #49454F); this is a theme colour change, not translation or scale drift."
+  },
+  "clock_comparison": {
+    "fixed_crop_raw_mad": {
+      "1_form.png_vs_2_pen.png": 58.75979938271605,
+      "1_form.png_vs_3_signed_light.png": 0.0,
+      "1_form.png_vs_4_signed_dark.png": 174.5886574074074,
+      "2_pen.png_vs_3_signed_light.png": 58.75979938271605,
+      "2_pen.png_vs_4_signed_dark.png": 117.0445987654321,
+      "3_signed_light.png_vs_4_signed_dark.png": 174.5886574074074
+    },
+    "registered_normalized_glyph_mask_xor_pixels": {
+      "1_form.png_vs_2_pen.png": 0,
+      "1_form.png_vs_3_signed_light.png": 0,
+      "1_form.png_vs_4_signed_dark.png": 12,
+      "2_pen.png_vs_3_signed_light.png": 0,
+      "2_pen.png_vs_4_signed_dark.png": 12,
+      "3_signed_light.png_vs_4_signed_dark.png": 12
+    },
+    "normalization": "per-crop 5/95-percentile foreground coverage alpha=0.49; tight 100x30 clock-glyph crop",
+    "all_ocr_12_00": true,
+    "light_registered_glyph_mask_pixel_identical": true,
+    "all_registered_glyph_mask_pixel_identical": false,
+    "strict_raw_pixel_identity": false,
+    "stabilization": "Before the final fresh session, `cmd statusbar send-disable-flag notification-icons` was applied and kept through all four captures; time was reset to 2026-12-05 12:00:00 UTC before each shot. The flag was restored to `none` after capture. All four clock glyphs now share origin x=51,y=20.",
+    "honest_gap": "Clock position is stabilized. Shots 1 and 3 have raw clock-crop MAD 0.0; registered light-shot glyph masks are pixel-identical (0 XOR). The S04 scrim and dark theme still change raw clock-crop colours, and dark differs by 12 normalized mask pixels. Raw rectangles are not pixel-identical across all four themes/states; raw evidence is retained and no cross-theme raw pixel identity is claimed."
+  },
+  "session": {
+    "pm_clear": "Success (fresh R3 session; expressly allowed; no force-stop)",
+    "launch": "am start -W -n de.ii.pdfsigner/.MainActivity (no VIEW intent)",
+    "open_route": "In-app Open PDF -> Android SAF Downloads -> R3-sample-form.pdf",
+    "pid": 11563,
+    "apk_sha256_local_and_installed": "2da81c85bc0a43557c4dbda7c82324aab6e15cf3cee697b6a71e654a9097163b",
+    "release_version": "0.1.0 (versionCode 1, targetSdk 37)",
+    "animations": "0/0/0 during capture; restored to 1/1/1",
+    "night_mode_restored": "no",
+    "auto_time_restored": 1,
+    "form_device_path": "/sdcard/Download/R3-sample-form.pdf",
+    "form_device_sha256": "a19f992db9940d2bb3ecd413c9ebf85d2f67b1106ce95fa19064b1430c8ab808",
+    "status_bar_notification_icons": "disabled with cmd statusbar send-disable-flag notification-icons before the fresh session and through all shots; restored to none afterwards",
+    "previous_full_set": "reports/r3_shots/ was read-only evidence and was not overwritten; this is a new merged-main release capture"
+  },
+  "form": {
+    "generated_utc": "2026-12-05T18:21:14Z",
+    "page_points": [
+      595.0,
+      842.0
+    ],
+    "background": "R3-sample-form-background.pdf",
+    "target": "R3-sample-form.pdf",
+    "fictional_notice": "SAMPLE / FICTIONAL; Example Mutual Aid Society; no real institution, person or address",
+    "invalid_examples": {
+      "IBAN": "DE00 0000 0000 0000 0000 00",
+      "BIC": "DEMO-BIC-INVALID",
+      "form_reference": "DEMO-0001"
+    },
+    "signature_line_pdf_y_up": 122.0,
+    "fr17_auto_anchor_pdf_y_up": 140.33333333333334,
+    "background_graphics_state": "original Cairo stream wrapped in q/Q; appended PDF content starts in standard y-up user space",
+    "fields": [
+      {
+        "name": "AccountHolder",
+        "type": "text",
+        "rect_pdf_y_up": [
+          50.0,
+          484.0,
+          300.0,
+          520.0
+        ],
+        "empty": true,
+        "editable": true
+      },
+      {
+        "name": "IBAN",
+        "type": "text",
+        "rect_pdf_y_up": [
+          50.0,
+          406.0,
+          545.0,
+          442.0
+        ],
+        "empty": true,
+        "editable": true
+      },
+      {
+        "name": "Reference",
+        "type": "text",
+        "rect_pdf_y_up": [
+          50.0,
+          328.0,
+          300.0,
+          364.0
+        ],
+        "empty": true,
+        "editable": true
+      },
+      {
+        "name": "CustomerSignature",
+        "type": "signature",
+        "rect_pdf_y_up": [
+          170.0,
+          122.0,
+          425.0,
+          192.0
+        ],
+        "empty": false,
+        "editable": true
+      }
+    ],
+    "font": {
+      "family": "DejaVu Sans",
+      "regular": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "bold": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "regular_sha256": "abdc775b21b1bc470d50c97e790d276f2054b7504e56e5bd3e64f48d68582322",
+      "embedded_in_acroform": true,
+      "licence": "Bitstream Vera derivative; DejaVu changes public domain; see DejaVu-Fonts-LICENSE.txt",
+      "source": "https://dejavu-fonts.github.io/"
+    },
+    "target_sha256": "a19f992db9940d2bb3ecd413c9ebf85d2f67b1106ce95fa19064b1430c8ab808",
+    "target_mode": "0o644",
+    "validation": {
+      "sha256": "a19f992db9940d2bb3ecd413c9ebf85d2f67b1106ce95fa19064b1430c8ab808",
+      "mode": "0o644",
+      "pages": 1,
+      "page_size_points": [
+        595.0,
+        842.0
+      ],
+      "fields": [
+        {
+          "name": "AccountHolder",
+          "FT": "/Tx",
+          "Rect": [
+            50.0,
+            484.0,
+            300.0,
+            520.0
+          ],
+          "Ff": 0,
+          "V": "",
+          "DA": "/DejaVuSans 12 Tf 0 g"
+        },
+        {
+          "name": "IBAN",
+          "FT": "/Tx",
+          "Rect": [
+            50.0,
+            406.0,
+            545.0,
+            442.0
+          ],
+          "Ff": 0,
+          "V": "",
+          "DA": "/DejaVuSans 12 Tf 0 g"
+        },
+        {
+          "name": "Reference",
+          "FT": "/Tx",
+          "Rect": [
+            50.0,
+            328.0,
+            300.0,
+            364.0
+          ],
+          "Ff": 0,
+          "V": "",
+          "DA": "/DejaVuSans 12 Tf 0 g"
+        },
+        {
+          "name": "CustomerSignature",
+          "FT": "/Sig",
+          "Rect": [
+            170.0,
+            122.0,
+            425.0,
+            192.0
+          ],
+          "Ff": 0,
+          "V": null,
+          "DA": "/DejaVuSans 12 Tf 0 g"
+        }
+      ],
+      "content_stream_prefix": "q\n1 0 0 -1 0 842 cm\nq\n1 1 1 rg /a0 gs\n0 ",
+      "content_stream_suffix": "n data only \\267 Page 1 of 1)Tj\nET\nQ\n\nQ\n",
+      "q_Q_isolated": true,
+      "pre_post_qwrap_render_mad": 0.0,
+      "pre_post_qwrap_render_pixel_identical": true
+    }
+  },
+  "signature": {
+    "created_utc": "2026-12-05T23:49:39Z",
+    "device": "emulator-5560",
+    "canvas_bounds": [
+      72,
+      1094,
+      1164,
+      1634
+    ],
+    "method": "adb shell input motionevent DOWN/MOVE.../UP; one real touch gesture per stroke",
+    "strokes": [
+      {
+        "stroke": 1,
+        "cubic_control_points_canvas_relative": [
+          [
+            120,
+            350
+          ],
+          [
+            260,
+            170
+          ],
+          [
+            720,
+            500
+          ],
+          [
+            990,
+            270
+          ]
+        ],
+        "point_count_including_down_up": 25,
+        "absolute_points": [
+          [
+            192,
+            1444
+          ],
+          [
+            211,
+            1424
+          ],
+          [
+            233,
+            1409
+          ],
+          [
+            259,
+            1398
+          ],
+          [
+            286,
+            1392
+          ],
+          [
+            317,
+            1388
+          ],
+          [
+            349,
+            1388
+          ],
+          [
+            384,
+            1390
+          ],
+          [
+            420,
+            1394
+          ],
+          [
+            458,
+            1400
+          ],
+          [
+            497,
+            1407
+          ],
+          [
+            537,
+            1415
+          ],
+          [
+            578,
+            1423
+          ],
+          [
+            620,
+            1430
+          ],
+          [
+            662,
+            1437
+          ],
+          [
+            705,
+            1443
+          ],
+          [
+            748,
+            1447
+          ],
+          [
+            790,
+            1449
+          ],
+          [
+            832,
+            1448
+          ],
+          [
+            873,
+            1445
+          ],
+          [
+            914,
+            1437
+          ],
+          [
+            953,
+            1426
+          ],
+          [
+            991,
+            1410
+          ],
+          [
+            1027,
+            1390
+          ],
+          [
+            1062,
+            1364
+          ]
+        ]
+      },
+      {
+        "stroke": 2,
+        "cubic_control_points_canvas_relative": [
+          [
+            230,
+            290
+          ],
+          [
+            340,
+            120
+          ],
+          [
+            690,
+            140
+          ],
+          [
+            810,
+            340
+          ]
+        ],
+        "point_count_including_down_up": 25,
+        "absolute_points": [
+          [
+            302,
+            1384
+          ],
+          [
+            317,
+            1364
+          ],
+          [
+            334,
+            1345
+          ],
+          [
+            354,
+            1329
+          ],
+          [
+            375,
+            1315
+          ],
+          [
+            398,
+            1302
+          ],
+          [
+            422,
+            1292
+          ],
+          [
+            448,
+            1283
+          ],
+          [
+            475,
+            1277
+          ],
+          [
+            502,
+            1272
+          ],
+          [
+            531,
+            1270
+          ],
+          [
+            559,
+            1269
+          ],
+          [
+            588,
+            1270
+          ],
+          [
+            617,
+            1273
+          ],
+          [
+            646,
+            1278
+          ],
+          [
+            675,
+            1285
+          ],
+          [
+            703,
+            1294
+          ],
+          [
+            730,
+            1305
+          ],
+          [
+            756,
+            1318
+          ],
+          [
+            781,
+            1333
+          ],
+          [
+            805,
+            1349
+          ],
+          [
+            827,
+            1367
+          ],
+          [
+            847,
+            1388
+          ],
+          [
+            866,
+            1410
+          ],
+          [
+            882,
+            1434
+          ]
+        ]
+      },
+      {
+        "stroke": 3,
+        "cubic_control_points_canvas_relative": [
+          [
+            380,
+            370
+          ],
+          [
+            460,
+            230
+          ],
+          [
+            650,
+            220
+          ],
+          [
+            710,
+            360
+          ]
+        ],
+        "point_count_including_down_up": 25,
+        "absolute_points": [
+          [
+            452,
+            1464
+          ],
+          [
+            463,
+            1447
+          ],
+          [
+            474,
+            1432
+          ],
+          [
+            487,
+            1418
+          ],
+          [
+            500,
+            1405
+          ],
+          [
+            514,
+            1394
+          ],
+          [
+            529,
+            1384
+          ],
+          [
+            544,
+            1375
+          ],
+          [
+            560,
+            1368
+          ],
+          [
+            576,
+            1362
+          ],
+          [
+            592,
+            1358
+          ],
+          [
+            608,
+            1355
+          ],
+          [
+            624,
+            1354
+          ],
+          [
+            641,
+            1354
+          ],
+          [
+            657,
+            1356
+          ],
+          [
+            672,
+            1359
+          ],
+          [
+            688,
+            1363
+          ],
+          [
+            702,
+            1369
+          ],
+          [
+            716,
+            1377
+          ],
+          [
+            730,
+            1386
+          ],
+          [
+            742,
+            1396
+          ],
+          [
+            754,
+            1408
+          ],
+          [
+            764,
+            1422
+          ],
+          [
+            774,
+            1437
+          ],
+          [
+            782,
+            1454
+          ]
+        ]
+      }
+    ],
+    "completed_utc": "2026-12-05T23:49:43Z"
+  },
+  "auto_placement": {
+    "signature_ink_rgb": [
+      29,
+      78,
+      216
+    ],
+    "signature_ink_pixels_exact": 3023,
+    "signature_ink_bbox_screen": [
+      498,
+      1688,
+      752,
+      1754
+    ],
+    "placement_frame_rgb": [
+      103,
+      80,
+      164
+    ],
+    "placement_frame_pixels_exact": 10581,
+    "placement_frame_bbox_screen": [
+      450,
+      1659,
+      784,
+      1783
+    ],
+    "visible_signature_line_y_screen": 1759.6638655462184,
+    "ink_bottom_gap_to_line_px": 5.663865546218403,
+    "adjustment": "none; FR-17 auto-placement accepted mechanically (ink bottom is immediately above the printed line)",
+    "field_rect_pdf_y_up": [
+      170,
+      122,
+      425,
+      192
+    ],
+    "fr17_auto_anchor_pdf_y_up": 140.33333333333334,
+    "shot3_signed_light_ink_pixels": 3288,
+    "shot3_signed_light_ink_bbox": [
+      479,
+      1688,
+      755,
+      1754
+    ],
+    "shot4_signed_dark_ink_pixels": 3288,
+    "shot4_signed_dark_ink_bbox": [
+      479,
+      1688,
+      755,
+      1754
+    ],
+    "placement_frame_search_box": [
+      400,
+      1600,
+      850,
+      1850
+    ]
+  },
+  "export": {
+    "route": "More options -> Export / Share… -> Save -> SAF SAVE",
+    "device_path": "/sdcard/Download/R3-sample-signed-final.pdf",
+    "local_copy": "reports/final_validation/r3/export/R3-sample-signed-final.pdf",
+    "sha256": "8c7ba4dbbdade82f06fd1855bf4548a3cecdb320b8e5a75d7a86e3e8583d4f47",
+    "pdf_inspection": {
+      "pages": 1,
+      "field_names": [],
+      "field_values": {},
+      "page0_annots": 0,
+      "extracted_text": "SAMPLE / FICTIONAL\nExample Mutual Aid Society\nCommunity support request · demonstration form\nDEMONSTRATION ONLY — no real account, person or organisation.\nExample IBAN (invalid): DE00 0000 0000 0000 0000 00\nExample BIC (invalid): DEMO-BIC-INVALID Form reference: DEMO-0001\nAccount details\nAccount holder\nIBAN\nReference\nPlease use the details supplied by the fictional member.\nAuthorisation\nSignature\nSign inside the frame above\nSAMPLE / FICTIONAL · Demonstration data only · Page 1 of 1\nAlex Example"
+    },
+    "evidence_files": [
+      "reports/final_validation/r3/ui/export_dialog.xml",
+      "reports/final_validation/r3/export/export_dialog.png",
+      "reports/final_validation/r3/ui/export_saf.xml",
+      "reports/final_validation/r3/ui/export_filename.xml",
+      "reports/final_validation/r3/export/export_saf.png",
+      "reports/final_validation/r3/export/device_sha256.txt",
+      "reports/final_validation/r3/ui/after_export.xml",
+      "reports/final_validation/r3/export/after_export.png",
+      "reports/final_validation/r3/export/rendered-signed.png",
+      "reports/final_validation/r3/export/export_render_ink.json"
+    ],
+    "render_ink": {
+      "render": "reports/final_validation/r3/export/rendered-signed.png",
+      "signature_blue_rgb": [
+        29,
+        78,
+        216
+      ],
+      "signature_blue_pixels": 2972,
+      "signature_bbox": [
+        481,
+        1429,
+        757,
+        1494
+      ],
+      "render_size": [
+        1240,
+        1755
+      ],
+      "expected_signature_line_y_at_150dpi": 1500.0
+    }
+  }
+}

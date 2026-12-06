@@ -1,0 +1,32 @@
+[
+  {
+    "text": "100%",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[972,2149][1164,2195]",
+    "center": [
+      1068,
+      2172
+    ]
+  }
+]
+[
+  {
+    "text": "Page 1 of 1",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[192,174][375,222]",
+    "center": [
+      283,
+      198
+    ]
+  }
+]

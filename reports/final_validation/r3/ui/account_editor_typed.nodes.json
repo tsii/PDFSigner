@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Alex Example",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[164,975][469,1008]",
+    "center": [
+      316,
+      991
+    ]
+  },
+  {
+    "text": "Alex Example",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.EditText",
+    "clickable": true,
+    "enabled": true,
+    "focused": true,
+    "bounds": "[72,2196][1164,2352]",
+    "center": [
+      618,
+      2274
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "text": "R3-sample-form.pdf",
+    "content_desc": "",
+    "resource_id": "android:id/title",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[222,1110][570,1167]",
+    "center": [
+      396,
+      1138
+    ]
+  },
+  {
+    "text": "R3-sample-signed.pdf",
+    "content_desc": "",
+    "resource_id": "android:id/title",
+    "class": "android.widget.EditText",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[216,2464][918,2600]",
+    "center": [
+      567,
+      2532
+    ]
+  }
+]
+[
+  {
+    "text": "",
+    "content_desc": "",
+    "resource_id": "com.android.documentsui:id/container_save",
+    "class": "android.view.ViewGroup",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[0,2460][1236,2748]",
+    "center": [
+      618,
+      2604
+    ]
+  },
+  {
+    "text": "SAVE",
+    "content_desc": "",
+    "resource_id": "android:id/button1",
+    "class": "android.widget.Button",
+    "clickable": true,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[930,2460][1194,2604]",
+    "center": [
+      1062,
+      2532
+    ]
+  }
+]

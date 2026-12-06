@@ -1,0 +1,25 @@
+23:21:09Z FINAL C1 sequence START (release app-release-final.apk)
+23:21:09Z UIMODE night yes
+23:21:11Z COLD start file:///data/local/tmp/multipage.pdf (night=Night mode: yes)
+23:21:15Z STABLE after 1 polls
+23:21:19Z SHOT 01_night_cold_loaded_p1 (1236, 2748) sha256=14ec83404110b1b4…
+controlled drag: x=618, start=1900, end=1102, dy=798px, 10px MOVEs + final 8px, 1s pre-UP pause
+23:21:25Z DRAG controlled 798px upward to accepted page-boundary geometry
+23:21:27Z STABLE after 1 polls
+23:21:28Z SHOT 03_night_page_boundary_gap_peep (1236, 2748) sha256=b72d49577d03c645…
+23:21:28Z UIMODE night no
+23:21:29Z COLD start file:///data/local/tmp/multipage.pdf (night=Night mode: no)
+23:21:34Z STABLE after 1 polls
+23:21:36Z SHOT 05_light_before_toggle_reference (1236, 2748) sha256=fd51c585049d2c53…
+23:21:36Z LIVE TOGGLE light -> night with document open (no force-stop/pm clear)
+23:21:36Z UIMODE night yes
+23:21:40Z STABLE after 1 polls
+23:21:42Z SHOT 04_night_live_toggle (1236, 2748) sha256=14ec83404110b1b4…
+23:21:42Z LIVE TOGGLE night -> light with same document open (no force-stop/pm clear)
+23:21:42Z UIMODE night no
+23:21:47Z STABLE after 1 polls
+23:21:49Z SHOT 05_light_regression (1236, 2748) sha256=fd51c585049d2c53…
+23:21:49Z FINAL C1 still sequence DONE
+23:21:54Z UIMODE night yes
+23:21:54Z PLACEHOLDER record_cold /data/local/tmp/c1_slow.pdf slow1
+23:33:25Z PLACEHOLDER final record_cold 1.5m c1_slow.pdf; ART compile reset for deterministic cold placeholder window

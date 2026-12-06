@@ -1,0 +1,16 @@
+[
+  {
+    "text": "Done",
+    "content_desc": "",
+    "resource_id": "",
+    "class": "android.widget.TextView",
+    "clickable": false,
+    "enabled": true,
+    "focused": false,
+    "bounds": "[943,2308][1047,2361]",
+    "center": [
+      995,
+      2334
+    ]
+  }
+]
