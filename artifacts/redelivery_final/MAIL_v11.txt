@@ -1,0 +1,32 @@
+Subject: PDF Signer - final release, release-signed (non-debug)
+From: pdfsigner-build@ii.de
+To: ts@ii.de
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+as requested, here is the final PDF Signer version as a non-debug
+release build signed with a dedicated release key (not the Android
+debug certificate).
+
+  file:        PDFSigner-final-release-c1fc6a35.apk
+  sha256:      c1fc6a35870601879d9d77a97fab4c863174a27e2543ac34ce17e64d03eed090
+  size:        35457703 bytes
+  certificate: SHA-256 8d0892b32197a408f4529688ee293612d14d6593f1e5d3f4ccbbd9d8532959e2
+  signer:      CN=PDF Signer Release, O=PDF Signer, C=DE
+
+The application code and final validated content are unchanged from
+the final delivery; this delivery replaces the debug-certificate
+signature with the dedicated release signature. The APK is a release
+build: android:debuggable is not set (false by platform default),
+zip alignment verification passes and apksigner verification succeeds.
+
+IMPORTANT INSTALL NOTE: earlier candidates, including the previous
+final attachment, were signed with the Android debug certificate.
+Android will not install this release-signed APK as an in-place update
+over those builds. Please uninstall the previous PDF Signer build
+first; this clears its local app data. Future releases will use this
+same dedicated release key.
+
+Best regards,
+PDF Signer build
