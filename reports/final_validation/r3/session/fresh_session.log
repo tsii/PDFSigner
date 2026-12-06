@@ -1,0 +1,12 @@
+attempt=C1R3-20261205T231254Z-1819909
+fresh_session_start_utc=2026-12-05T23:47:33Z
+reports/r3_shots/form/R3-sample-form.pdf: 1 file pushed, 0 skipped. 3.2 MB/s (784486 bytes in 0.233s)
+Success
+Starting: Intent { cmp=de.ii.pdfsigner/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: de.ii.pdfsigner/.MainActivity
+TotalTime: 261
+WaitTime: 262
+Complete
+pid=11563
