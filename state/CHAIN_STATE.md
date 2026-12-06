@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | run_id | closeout-2026-12-04 |
-| phase | CLOSEOUT — security wave + R3 final series COMPLETE/pushed; remaining oweds D1 seam classification, C1 dark-page implementation, C2 readout fix in progress |
-| state | WAITING_SUBAGENT |
-| next approved step | D1 classification -> simple review; C1 visual implementation -> fresh GLM 5.4 AC-1..AC-8 board; C2 rule/witnesses -> simple review + GLM 5.4 R1-R6 re-check -> serial merges/full gates -> final bookkeeping/push |
-| wake armed | task-ov7hxi (*/10 security+R3 watchdog, Ergo seat via sipgate) |
-| recorded_at | 2026-12-05T18:54:51Z (source: clock, date -u) |
-| evidence | main = origin/main = a930da7 (R3 final accepted + integrated; security wave complete; reports/R3_FINAL_BOARD.md verdict P0/P1/P2=0, docs/fdroid/validate.sh EXIT=0); active worktrees close-c1-impl (GLM 5.4 visual), close-c2-impl (Ergo), close-d1-classification (Ergo); Automode ON |
+| phase | COMPLETE — security wave, R3 final series, C1 dark page, C2 readout, D1 tile seam, final merged-release validation |
+| state | COMPLETE |
+| next approved step | none — client real-device validation after APK handover; only deferred post-delivery OW-90/OW-91 remain |
+| wake armed | task-ov7hxi until the final push completes, then cancel |
+| recorded_at | 2026-12-06T00:34:57Z (source: clock, date -u) |
+| evidence | main contains C2 19598aa, C1 23a5a32, D1 47a7b44, final R3 assets 1068224 + acceptance d8b6ff7/b874099; final C1 board ACCEPT and final R3 board ACCEPT on merged-release captures, P0/P1/P2=0; full root/ink/connected gates green; final R3 fastlane validate EXIT=0, store hashes 6/6, custody 78/78; final signed APK sha256 2da81c85bc0a43557c4dbda7c82324aab6e15cf3cee697b6a71e654a9097163b (unsigned a497371f799d16c41d56eef25996a8e6df947bac8ebb7b6c95bc79a0a9326d85); Automode ON |
 
 ## State log
 | UTC (source: clock) | Transition | Note |
@@ -49,3 +49,4 @@
   3. T14R on candidate.
   4. MAIL_v7 (FR-15 root cause + FR-16 + honest limits incl. FR15TileAudit logcat hook) + SMTP + COMPLETE + push; then cancel watchdog task-bule2i.
 - OPERATING RULE (client 23:1x): every long-running command detached; orchestrator stays responsive.
+| 2026-12-06T00:34:57Z | COMPLETE | final bookkeeping: C1/C2/D1 merged and accepted; D1 seam proof reviewed with source-structure-aware closure; final C1/R3 captures re-accepted on merged release (P0/P1/P2=0); fastlane validate green; final push and watchdog cancellation follow |
