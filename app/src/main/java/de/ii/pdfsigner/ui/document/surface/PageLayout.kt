@@ -1,5 +1,6 @@
 package de.ii.pdfsigner.ui.document.surface
 
+import de.ii.pdfsigner.core.PageGeometry
 import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 
@@ -9,15 +10,21 @@ import de.ii.pdfsigner.core.PdfRect
  *
  * The layout defines the surface's **document space (D)** — the single intermediate
  * space all conversion flows through:
- * - units: PDF user-space points (1/72"), same x scale as the page;
+ * - units: raw PDF user-space points (1/72"), same scale as the page;
  * - y axis points **down** (screen-like), page 0's top edge is at `D.y == 0`;
  * - `D.x == 0` is the left edge of the widest page; every page is left-aligned at its
- *   own MediaBox left edge normalized to `D.x = (userX - mediaBox.left)`.
+ *   own visual crop left edge.
  *
- * Per page, conversion between PDF user space (bottom-left origin, y-up — see
- * [PdfPoint]) and document space is a pure translation/flip using the page's
- * MediaBox, so pages with a **non-zero MediaBox origin** (OW-13 inheritance concern)
- * map correctly: `D.x = userX - mb.left`, `D.y = pageTop + (mb.top - userY)`.
+ * Per page, conversion between raw PDF user space (bottom-left origin, y-up — see
+ * [PdfPoint]) and document space goes through the shared [PageGeometry]: document
+ * coordinates are the visual top-left/y-down coordinates of the rotated visible crop.
+ * `docToUser` passes `(docX, docY - pageTop)` straight to [PageGeometry.visualToUser];
+ * `userToDoc` takes [PageGeometry.userToVisual] straight as `(docX, pageTop + Y)`.
+ * Raw persisted/exported coordinates never pass through document space.
+ *
+ * Compatibility: [mediaBoxes] deliberately stays the RAW MediaBox list (existing
+ * callers/tests rely on it). Layout, TileGrid and the renderer consume [visualBoxes]
+ * (normalized y-up visual crop boxes) via [pageGeometries].
  *
  * This class is pure Kotlin (no android.graphics) so the layout math is
  * JVM-unit-testable (T3R witnesses).
@@ -26,22 +33,49 @@ class PageLayout(
     mediaBoxes: List<PdfRect>,
     /** Vertical gap between pages, in user-space points. */
     val gapPt: Float = 16f,
+    /**
+     * Full per-page geometry (production). When null, identity geometries are built from
+     * [mediaBoxes] — the compatibility path for existing fake/unit callers.
+     */
+    pageGeometries: List<PageGeometry>? = null,
 ) {
     init {
         require(mediaBoxes.isNotEmpty()) { "document must have at least one page" }
         require(mediaBoxes.all { it.width > 0f && it.height > 0f }) {
             "degenerate MediaBox in $mediaBoxes"
         }
+        require(pageGeometries == null || pageGeometries.size == mediaBoxes.size) {
+            "geometry (${pageGeometries?.size}) and MediaBox (${mediaBoxes.size}) page counts disagree"
+        }
         require(gapPt >= 0f)
     }
 
+    /** Geometry-first convenience constructor (production shape). */
+    constructor(
+        pageGeometries: List<PageGeometry>,
+        gapPt: Float = 16f,
+    ) : this(
+        mediaBoxes = pageGeometries.map { it.mediaBox },
+        gapPt = gapPt,
+        pageGeometries = pageGeometries,
+    )
+
+    /** RAW MediaBox per page (compatibility semantics — never crop/rotation-normalized). */
     val mediaBoxes: List<PdfRect> = mediaBoxes.toList()
+
+    /** Full per-page geometry; identity for compatibility-constructed layouts. */
+    val pageGeometries: List<PageGeometry> =
+        pageGeometries?.toList() ?: mediaBoxes.map { PageGeometry.identity(it) }
+
+    /** Normalized y-up visual crop boxes — the TileGrid/renderer geometry. */
+    val visualBoxes: List<PdfRect> = this.pageGeometries.map { it.visualBox }
+
     val pageCount: Int get() = mediaBoxes.size
 
     /** Document-space y of each page's top edge; `pageTop[n] .. pageTop[n]+h` spans page n. */
     val pageTop: FloatArray
 
-    /** Height of each page in points (MediaBox height). */
+    /** Height of each page in points (visual crop height; raw MediaBox height for identity). */
     val pageHeights: FloatArray
 
     /** Width of the widest page in points — the horizontal extent of D. */
@@ -54,19 +88,19 @@ class PageLayout(
         pageTop = FloatArray(pageCount)
         pageHeights = FloatArray(pageCount)
         var y = 0f
-        for (i in mediaBoxes.indices) {
+        for (i in visualBoxes.indices) {
             pageTop[i] = y
-            pageHeights[i] = mediaBoxes[i].height
-            y += mediaBoxes[i].height + gapPt
+            pageHeights[i] = visualBoxes[i].height
+            y += visualBoxes[i].height + gapPt
         }
         docHeight = y - gapPt
-        docWidth = mediaBoxes.maxOf { it.width }
+        docWidth = visualBoxes.maxOf { it.width }
     }
 
-    /** Document-space rect of page [page]: left-aligned at D.x = 0, y-down. */
+    /** Document-space rect of page [page]: left-aligned at D.x = 0, y-down, visual crop size. */
     fun docRect(page: Int): DocRect {
-        val mb = mediaBoxes[page]
-        return DocRect(0f, pageTop[page], mb.width, mediaBoxes[page].height)
+        val vb = visualBoxes[page]
+        return DocRect(0f, pageTop[page], vb.width, vb.height)
     }
 
     /** Page index whose band contains document-space y (first page wins at gaps). */
@@ -85,16 +119,21 @@ class PageLayout(
         return if (docX in r.x..(r.x + r.w) && docY in r.y..(r.y + r.h)) page else null
     }
 
-    /** PDF user-space point for a document-space point over [page] (inverse of [userToDoc]). */
-    fun docToUser(page: Int, docX: Float, docY: Float): PdfPoint {
-        val mb = mediaBoxes[page]
-        return PdfPoint(mb.left + docX, mb.top - (docY - pageTop[page]))
-    }
+    /**
+     * Raw PDF user-space point for a document-space point over [page] (inverse of
+     * [userToDoc]). The doc-space offset from the page top-left IS the visual top-left
+     * y-down coordinate, so it goes straight into [PageGeometry.visualToUser].
+     */
+    fun docToUser(page: Int, docX: Float, docY: Float): PdfPoint =
+        pageGeometries[page].visualToUser(PdfPoint(docX, docY - pageTop[page]))
 
-    /** Document-space point for a PDF user-space point on [page]. */
+    /**
+     * Document-space point for a raw PDF user-space point on [page]. [PageGeometry]
+     * returns visual top-left/y-down coordinates, which are exactly doc-space offsets.
+     */
     fun userToDoc(page: Int, p: PdfPoint): Pair<Float, Float> {
-        val mb = mediaBoxes[page]
-        return Pair(p.x - mb.left, pageTop[page] + (mb.top - p.y))
+        val visual = pageGeometries[page].userToVisual(p)
+        return Pair(visual.x, pageTop[page] + visual.y)
     }
 }
 

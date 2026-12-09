@@ -33,6 +33,43 @@ class SessionCodecRoundTripTest {
     }
 
     @Test
+    fun `legacy rotated-page raw placement survives byte-value identical without migration`() {
+        // A pre-fix /Rotate 180 session stored raw user-space coordinates that are the
+        // un-rotated visual mirror. The schema/codec must NOT silently rotate them: the
+        // raw value survives exactly; the fixed app displays it mirrored and the user
+        // must re-place (documented legacy behaviour, not a data migration).
+        val legacyRaw = PdfPoint(411.976f, 300f)
+        val legacy = SessionState(
+            schemaVersion = SESSION_SCHEMA_VERSION,
+            documentUri = Uri("content://legacy/fw4-r180.pdf"),
+            doc = DocState(
+                pageCount = 1,
+                currentPage = 0,
+                fieldValues = emptyMap(),
+                inkStrokes = emptyList(),
+                freeTexts = emptyList(),
+                signaturePlacements = listOf(
+                    SignaturePlacement(
+                        page = 0,
+                        position = legacyRaw,
+                        scale = 1f,
+                        rotationDegrees = 0f,
+                    ),
+                ),
+            ),
+        )
+
+        val stored = codec.serialize(legacy)
+        val restored = codec.deserialize(stored)
+
+        assertEquals(SESSION_SCHEMA_VERSION, stored.schemaVersion)
+        assertEquals(legacy, restored)
+        assertEquals(legacyRaw, restored.doc.signaturePlacements.single().position)
+        assertEquals(411.976f, restored.doc.signaturePlacements.single().position.x, 0f)
+        assertEquals(300f, restored.doc.signaturePlacements.single().position.y, 0f)
+    }
+
+    @Test
     fun `empty fill content round-trips`() {
         val state = SessionState(
             schemaVersion = SESSION_SCHEMA_VERSION,

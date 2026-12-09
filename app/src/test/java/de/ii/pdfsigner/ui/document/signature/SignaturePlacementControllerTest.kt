@@ -2,6 +2,7 @@ package de.ii.pdfsigner.ui.document.signature
 
 import de.ii.pdfsigner.core.DocState
 import de.ii.pdfsigner.core.InkStroke
+import de.ii.pdfsigner.core.PageGeometry
 import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.SignaturePlacement
@@ -148,6 +149,55 @@ class SignaturePlacementControllerTest {
         val c = clampedController()
         c.insertAt(PageHit(1, PdfPoint(100f, 116f)))
         assertEquals(PdfPoint(56f, 116f), c.moveBy(-1000f, 0f).position)
+    }
+
+    // ------------------------------------------------------------------ crop clamp (review P2-3)
+
+    private fun cropClampedController(rotation: Int = 0): SignaturePlacementController {
+        val g = PageGeometry(
+            mediaBox = PdfRect(left = 0f, bottom = 0f, top = 200f, right = 200f),
+            cropBox = PdfRect(left = 40f, bottom = 50f, top = 170f, right = 160f),
+            rotation = rotation,
+        )
+        return SignaturePlacementController(pageGeometry = { g }).apply {
+            use(this@SignaturePlacementControllerTest.signature)
+        }
+    }
+
+    @Test
+    fun dragClampsToEffectiveRawCropBoxInsteadOfMediaBox() {
+        // Crop (40,50)-(160,170) inside MediaBox (0,0)-(200,200). Natural ink bounds
+        // are position ±(6,1), so the flush positions are crop edges, not media edges.
+        fun fresh(): SignaturePlacementController =
+            cropClampedController().apply { insertAt(PageHit(0, PdfPoint(100f, 100f))) }
+        assertEquals(PdfPoint(46f, 100f), fresh().moveBy(-1000f, 0f).position) // crop left 40
+        assertEquals(PdfPoint(154f, 100f), fresh().moveBy(1000f, 0f).position) // crop right 160
+        assertEquals(PdfPoint(100f, 169f), fresh().moveBy(0f, 1000f).position) // crop top 170
+        assertEquals(PdfPoint(100f, 51f), fresh().moveBy(0f, -1000f).position) // crop bottom 50
+    }
+
+    @Test
+    fun tapInTheCroppedOutMarginClampsIntoTheCrop() {
+        val c = cropClampedController()
+        // Raw tap (0,100) is inside MediaBox but outside the CropBox: clamp to crop.
+        assertEquals(PdfPoint(46f, 100f), c.insertAt(PageHit(0, PdfPoint(0f, 100f))).position)
+    }
+
+    @Test
+    fun cropClampIsRawForRotatedPages() {
+        val g = PageGeometry(
+            mediaBox = PdfRect(left = 0f, bottom = 0f, top = 791.968f, right = 611.976f),
+            cropBox = PdfRect(left = 36f, bottom = 48f, top = 719.968f, right = 575.976f),
+            rotation = 90,
+        )
+        val c = SignaturePlacementController(pageGeometry = { g }).apply {
+            use(this@SignaturePlacementControllerTest.signature)
+        }
+        c.insertAt(PageHit(0, PdfPoint(300f, 400f)))
+        val moved = c.moveBy(-1000f, 0f)
+        val bounds = SignatureGeometry.placedBounds(signature.asPlacementInk(), moved)
+        assertEquals(g.cropBox.left, bounds.left, 0.01f)
+        assertTrue(bounds.right <= g.cropBox.right + 0.01f)
     }
 
     @Test

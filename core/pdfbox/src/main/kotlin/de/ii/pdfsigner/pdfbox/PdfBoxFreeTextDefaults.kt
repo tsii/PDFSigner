@@ -20,8 +20,8 @@ import de.ii.pdfsigner.freetext.FreeTextDefaults
  * per open document — `PdfBoxTextRuns` caches per-page extraction, so repeated
  * placements on the same page are cheap.
  *
- * OW-40 caveat (inherited from `PdfBoxTextRuns`): valid for unrotated pages; rotated
- * pages need the T13/T14 surface-transform policy before stage-2 geometry is trusted.
+ * Stage-2 geometry is raw user space from `PdfBoxTextRuns` (CropBox- and `/Rotate`-
+ * aware; the rotated/cropped real-glyph witness pins the mapping).
  */
 fun freeTextDefaults(document: PDDocument): FreeTextDefaults = FreeTextDefaults(
     surrounding = SurroundingTextRuns(PdfBoxTextRuns(document)::runsOn),

@@ -12,10 +12,16 @@ import java.io.IOException
  * and free-text items are baked into the **page content** so the final PDF opens
  * anywhere with nothing left editable.
  *
- * Baking goes through `PDPageContentStream(document, page, AppendMode.APPEND, true)`
- * — the original content is preserved (the page /Contents becomes a stream array) and
- * the drawn operators append on top, per page (T9R-proven pattern; the port's
- * `PDFTextStripper` reads the result, including the AcroForm flatten XObjects).
+ * Baking goes through `PDPageContentStream(document, page, AppendMode.APPEND, true,
+ * true)` — the original content is preserved (the page /Contents becomes a stream
+ * array), the appended stream is compressed, and the graphics context is RESET. The
+ * reset matters: the 4-argument overload's boolean is `compress`, NOT resetContext
+ * (port source, 2.0.27.0); only the 5-argument overload's 5th parameter resets the
+ * context, prepending a `q` stream and starting our appended stream with `Q` so a
+ * malformed original stream (unbalanced `q`, residual `cm`) cannot transform/clip the
+ * appended signature ink. The drawn operators append on top, per page (T9R-proven
+ * pattern; the port's `PDFTextStripper` reads the result, including the AcroForm
+ * flatten XObjects).
  *
  * Rendering details:
  *  - **ink:** one stroke per segment (a PDF stroke has ONE width — the velocity
@@ -58,7 +64,13 @@ internal object PageContentBaker {
             val pageInk = ink.filter { it.page == pageIndex }
             val pageTexts = freeTexts.filter { it.page == pageIndex }
             try {
-                PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true).use { cs ->
+                PDPageContentStream(
+                    document,
+                    page,
+                    PDPageContentStream.AppendMode.APPEND,
+                    true, // compress
+                    true, // resetContext — isolate appended ink from prior CTM/q-stack
+                ).use { cs ->
                     for (stroke in pageInk) {
                         bakeInkStroke(cs, stroke)
                     }

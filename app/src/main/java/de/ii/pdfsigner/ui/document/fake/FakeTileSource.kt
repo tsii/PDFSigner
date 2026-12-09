@@ -1,5 +1,6 @@
 package de.ii.pdfsigner.ui.document.fake
 
+import de.ii.pdfsigner.core.PageGeometry
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.RenderedTile
 import de.ii.pdfsigner.core.TileRequest
@@ -32,10 +33,19 @@ class FakeTileSource(
     override val pageCount: Int = FakeDocumentPages.PAGE_COUNT,
     /** Fixed artificial render latency (ms) — deterministic, no RNG anywhere. */
     private val latencyMs: Long = 5L,
+    /**
+     * Optional full page geometry (rotated/cropped witnesses). Null keeps the historic
+     * identity geometry derived from [FakeDocumentPages.MEDIA_BOXES] — same normalized
+     * visual boxes, same cache keys and same pixels for identity pages.
+     */
+    private val pageGeometries: List<PageGeometry>? = null,
 ) : TileSource {
 
     init {
         require(pageCount in 1..FakeDocumentPages.MEDIA_BOXES.size)
+        require(pageGeometries == null || pageGeometries.size == pageCount) {
+            "geometry (${pageGeometries?.size}) and fake page count ($pageCount) disagree"
+        }
     }
 
     private val executor: ExecutorService =
@@ -94,8 +104,8 @@ class FakeTileSource(
 
     /** Pure pixel synthesis — deterministic for identical requests. */
     fun render(request: TileRequest): RenderedTile {
-        val mb = mediaBox(request.page)
-        val rect = TileGrid.userRect(request, mb)
+        val visualBox = visualBox(request.page)
+        val rect = TileGrid.userRect(request, visualBox)
         val (w, h) = TileGrid.tilePx(rect, request.zoom)
         val argb = IntArray(w * h)
         val rectW = rect.width
@@ -110,14 +120,22 @@ class FakeTileSource(
         return RenderedTile(request, w, h, argb)
     }
 
-    fun mediaBox(page: Int): PdfRect = FakeDocumentPages.MEDIA_BOXES[page]
+    /** RAW MediaBox (compatibility) — visual geometry is [visualBox]. */
+    fun mediaBox(page: Int): PdfRect = geometry(page).mediaBox
+
+    /** Normalized y-up visual box used by TileGrid/pixel synthesis. */
+    fun visualBox(page: Int): PdfRect = geometry(page).visualBox
+
+    /** Full geometry for [page] (identity unless [pageGeometries] was supplied). */
+    fun geometry(page: Int): PageGeometry =
+        pageGeometries?.get(page) ?: PageGeometry.identity(FakeDocumentPages.MEDIA_BOXES[page])
 
     // ------------------------------------------------------------------ pixel function
 
     private fun pixel(ux: Float, uy: Float, request: TileRequest, localX: Int, localY: Int): Int {
-        val mb = mediaBox(request.page)
-        val px = ux - mb.left        // from page left edge
-        val pyFromTop = mb.top - uy  // from page top edge (user space is y-up)
+        val vb = visualBox(request.page)
+        val px = ux - vb.left        // from visual page left edge
+        val pyFromTop = vb.top - uy  // from visual page top edge (visualBox is y-up)
 
         // Per-tile corner marker: encodes (tileX, tileY).
         if (localX < 10 && localY < 10) {
@@ -141,11 +159,11 @@ class FakeTileSource(
         // Large page number (1-based), centred, drawn from a 5×7 font so adjacent
         // tiles carry matching fragments of the same glyph.
         val digits = (request.page + 1).toString()
-        val cellH = minOf(mb.width, mb.height) * 0.5f
+        val cellH = minOf(vb.width, vb.height) * 0.5f
         val cellW = cellH * 5f / 7f
         val totalW = cellW * digits.length
-        val startX = (mb.width - totalW) / 2f
-        val startY = (mb.height - cellH) / 2f
+        val startX = (vb.width - totalW) / 2f
+        val startY = (vb.height - cellH) / 2f
         if (px in startX..(startX + totalW) && pyFromTop in startY..(startY + cellH)) {
             val digitIdx = ((px - startX) / cellW).toInt().coerceAtMost(digits.length - 1)
             val col = (((px - startX) % cellW) / cellW * 5f).toInt().coerceAtMost(4)

@@ -274,9 +274,10 @@ class AppGraph internal constructor(
     // by PlacementFrameOverlay) drives the same machine the pinch path drives — the
     // Robolectric witness composes the production overlay against it.
     internal val placementController = SignaturePlacementController(
-        // OW-61: THE production call site of the page-geometry seam — the MediaBox of
-        // the placement's page over the transform seam (PageLayout.mediaBoxes of the
-        // attached surface's single transform).
+        // OW-61: THE production call site of the page-geometry seam — full PageGeometry
+        // (visual auto-placement anchor) and the RAW MediaBox (ink-bounds clamp) of the
+        // placement's page over the transform seam (the attached surface's PageLayout).
+        pageGeometry = { surface.pageGeometry(it) },
         pageMediaBox = { surface.mediaBoxes.getOrNull(it) },
     )
 
@@ -453,7 +454,7 @@ class AppGraph internal constructor(
                 AppLog.w("AppGraph", "persisted_save_target_unreadable", e)
             }
         }
-        surface.attach(session.tileSource, session.mediaBoxes)
+        surface.attach(session.tileSource, session.mediaBoxes, session.pageGeometries)
         enterMode(AppMode.Browse)
         rebuildDocState()
         // Cold-restart WIP: the SAME document uri rehydrates every input (D-F6).

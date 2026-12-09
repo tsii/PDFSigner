@@ -8,10 +8,16 @@ import kotlin.math.roundToInt
 
 /**
  * Tile grid math: every page is covered by a fixed grid of [TILE_PT]×[TILE_PT]
- * user-space-point tiles; the requested tile zoom is the pixel density (pixels per
- * point) at which the provider renders. The grid is defined in user space, so tiles
- * stitch across tile and page boundaries and pages with non-zero MediaBox origins
- * (OW-13) are handled naturally.
+ * visual-space-point tiles; the requested tile zoom is the pixel density (pixels per
+ * point) at which the provider renders. The grid is defined in the page's NORMALIZED
+ * Y-UP VISUAL BOX (`PageGeometry.visualBox`: origin at the visible rotated crop's
+ * bottom-left, width/height swapped for 90/270), so tiles stitch across tile and page
+ * boundaries and rotated/cropped pages use the same grid as the renderer.
+ *
+ * The [PdfRect] parameter of [userRect]/[visibleTiles] is therefore a visual box, not a
+ * raw MediaBox; raw user-space coordinates never enter tile math. Identity geometry has
+ * the same width/height/top-left grid origin as its raw MediaBox, so existing cache keys
+ * `(page, tileX, tileY, zoom)` are unchanged.
  *
  * Pure Kotlin — JVM-unit-testable (T3R witnesses).
  */
@@ -49,13 +55,16 @@ object TileGrid {
         return ZOOM_LADDER.firstOrNull { it >= scale } ?: ZOOM_LADDER.last()
     }
 
-    /** User-space rect of tile ([r.tileX], [r.tileY]) on page [r.page], clipped to the MediaBox. */
-    fun userRect(r: TileRequest, mediaBox: PdfRect): PdfRect {
+    /**
+     * Visual-space rect of tile ([r.tileX], [r.tileY]) on page [r.page], clipped to the
+     * normalized y-up [visualBox] (see class KDoc).
+     */
+    fun userRect(r: TileRequest, visualBox: PdfRect): PdfRect {
         val tilePt = tilePt(r.zoom)
-        val x0 = mediaBox.left + r.tileX * tilePt
-        val y1 = mediaBox.top - r.tileY * tilePt
-        val x1 = minOf(x0 + tilePt, mediaBox.right)
-        val y0 = maxOf(y1 - tilePt, mediaBox.bottom)
+        val x0 = visualBox.left + r.tileX * tilePt
+        val y1 = visualBox.top - r.tileY * tilePt
+        val x1 = minOf(x0 + tilePt, visualBox.right)
+        val y0 = maxOf(y1 - tilePt, visualBox.bottom)
         return PdfRect(x0, y0, y1, x1)
     }
 
@@ -68,30 +77,30 @@ object TileGrid {
     }
 
     /**
-     * All tile requests whose user-space rects intersect [visibleUserRect] on [page],
-     * with their clipped user-space rects. The surface uses this to populate the
+     * All tile requests whose visual-space rects intersect [visibleVisualRect] on [page],
+     * with their clipped visual-space rects. The surface uses this to populate the
      * viewport (D-F1-multipage) — the intersection makes partial tiles at viewport
-     * edges and MediaBox edges (OW-13) correct.
+     * edges and visual-crop edges correct.
      */
     fun visibleTiles(
         page: Int,
-        mediaBox: PdfRect,
-        visibleUserRect: PdfRect,
+        visualBox: PdfRect,
+        visibleVisualRect: PdfRect,
         zoom: Float,
     ): List<Pair<TileRequest, PdfRect>> {
         val tiles = ArrayList<Pair<TileRequest, PdfRect>>()
         val tilePt = tilePt(zoom)
         // First column/row that can reach the visible rect.
-        val col0 = floorIndex(visibleUserRect.left - mediaBox.left, tilePt)
-        val col1 = ceilIndex(visibleUserRect.right - mediaBox.left, tilePt)
-        val row0 = floorIndex(mediaBox.top - visibleUserRect.top, tilePt)
-        val row1 = ceilIndex(mediaBox.top - visibleUserRect.bottom, tilePt)
+        val col0 = floorIndex(visibleVisualRect.left - visualBox.left, tilePt)
+        val col1 = ceilIndex(visibleVisualRect.right - visualBox.left, tilePt)
+        val row0 = floorIndex(visualBox.top - visibleVisualRect.top, tilePt)
+        val row1 = ceilIndex(visualBox.top - visibleVisualRect.bottom, tilePt)
         for (col in col0..col1) {
             for (row in row0..row1) {
                 val r = TileRequest(page, col, row, zoom)
-                val rect = userRect(r, mediaBox)
-                if (rect.left < visibleUserRect.right && rect.right > visibleUserRect.left &&
-                    rect.bottom < visibleUserRect.top && rect.top > visibleUserRect.bottom
+                val rect = userRect(r, visualBox)
+                if (rect.left < visibleVisualRect.right && rect.right > visibleVisualRect.left &&
+                    rect.bottom < visibleVisualRect.top && rect.top > visibleVisualRect.bottom
                 ) {
                     tiles.add(r to rect)
                 }

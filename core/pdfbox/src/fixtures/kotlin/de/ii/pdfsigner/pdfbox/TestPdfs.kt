@@ -66,6 +66,52 @@ object TestPdfs {
     }
 
     /**
+     * A one-page REAL-GLYPH fixture: one standard-14 Helvetica text-showing operation at
+     * a known RAW user-space baseline ([textX], [textY]) with [fontSize]. The page can
+     * carry a CropBox and `/Rotate`; the glyph coordinates are deliberately independent
+     * of both (they live in raw PDF user space), so the extracted run rect must be the
+     * same raw rect for every rotation/crop variant.
+     *
+     * Object layout: 1 catalog, 2 pages, 3 page, 4 Helv font, 5 content stream.
+     */
+    fun glyphPage(
+        mediaBox: FloatArray = floatArrayOf(0f, 0f, 600f, 800f),
+        cropBox: FloatArray? = null,
+        rotation: Int = 0,
+        text: String = "GLYPH",
+        textX: Float = 150f,
+        textY: Float = 600f,
+        fontSize: Float = 20f,
+    ): ByteArray {
+        require(mediaBox.size == 4 && mediaBox[2] > mediaBox[0] && mediaBox[3] > mediaBox[1]) {
+            "mediaBox must be [llx lly urx ury], was ${mediaBox.toList()}"
+        }
+        require(cropBox == null || (cropBox.size == 4 && cropBox[2] > cropBox[0] && cropBox[3] > cropBox[1])) {
+            "cropBox must be [llx lly urx ury], was ${cropBox?.toList()}"
+        }
+        require(rotation % 90 == 0) { "rotation must be a quadrant, was $rotation" }
+        require(text.all { it.code in 0x20..0x7E }) { "fixture text must be ASCII" }
+        val escaped = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        val pageBoxes = buildString {
+            append("/MediaBox [${mediaBox.joinToString(" ")}]")
+            if (cropBox != null) append(" /CropBox [${cropBox.joinToString(" ")}]")
+            if (rotation != 0) append(" /Rotate $rotation")
+        }
+        val content = "BT /F1 $fontSize Tf 1 0 0 1 $textX $textY Tm ($escaped) Tj ET"
+        return Builder().apply {
+            obj(1, "<< /Type /Catalog /Pages 2 0 R >>")
+            obj(2, "<< /Type /Pages /Count 1 /Kids [3 0 R] >>")
+            obj(
+                3,
+                "<< /Type /Page /Parent 2 0 R $pageBoxes " +
+                    "/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+            )
+            obj(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+            objStream(5, "<< /Length ${content.length} >>", content)
+        }.build()
+    }
+
+    /**
      * A one-page PDF with a classic AcroForm: text field `FullName` and checkbox `Agreed`
      * (the structure Acrobat-era generators write; standard-14 fonts, nothing embedded).
      * Object layout: 1 catalog, 2 pages, 3 page, 4 Helv font, 5 AcroForm,
@@ -83,6 +129,32 @@ object TestPdfs {
             obj(8, "<< /Type /Font /Subtype /Type1 /BaseFont /ZapfDingbats >>")
             obj(9, "<< /T (FullName) /FT /Tx /V () /DA (/Helv 10 Tf 0 g) /Rect [72 700 400 720] /Subtype /Widget /P 3 0 R >>")
             obj(10, "<< /T (Agreed) /FT /Btn /V /Off /DA (/ZaDb 10 Tf 0 g) /Rect [72 650 86 664] /Subtype /Widget /P 3 0 R >>")
+        }.build()
+    }
+
+
+    /**
+     * Page-geometry extraction fixture: inheritable MediaBox/CropBox/Rotate on the
+     * /Pages parent (page 0 inherits them) plus page-level /UserUnit, and a page with
+     * its own values (page 1). Raw MediaBox stays available through the compatibility
+     * API.
+     */
+    fun inheritedPageGeometry(): ByteArray {
+        return Builder().apply {
+            obj(1, "<< /Type /Catalog /Pages 2 0 R >>")
+            obj(
+                2,
+                "<< /Type /Pages /Count 2 " +
+                    "/MediaBox [0 0 600 800] /CropBox [50 60 550 740] /Rotate 90 " +
+                    "/Kids [3 0 R 4 0 R] >>",
+            )
+            // UserUnit is page-level (not inheritable), so page 0 sets it explicitly.
+            obj(3, "<< /Type /Page /Parent 2 0 R /UserUnit 1.5 >>")
+            obj(
+                4,
+                "<< /Type /Page /Parent 2 0 R " +
+                    "/MediaBox [10 20 310 420] /CropBox [20 30 200 400] /Rotate 270 /UserUnit 1 >>",
+            )
         }.build()
     }
 
