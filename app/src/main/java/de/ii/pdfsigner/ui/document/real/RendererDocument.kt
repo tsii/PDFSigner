@@ -11,10 +11,13 @@ import android.graphics.pdf.PdfRenderer
  * [PdfRendererTileSource] JVM/Robolectric-testable against a deterministic fake, while
  * the real implementation below runs on ART only (Robolectric has no PdfRenderer).
  *
- * Space convention (verified against the platform on the multipage fixture, ART
- * witness): a renderer page's coordinate space has its origin at the page's top-left,
- * x to the right, y DOWN, in 1/72" points — i.e. PDF user space flipped vertically and
- * rebased to the MediaBox origin (see [PdfRendererTileSource.tileMatrixValues]).
+ * Space convention (verified against the platform on the multipage fixture and the
+ * fw4 rotated/cropped probe, emulator-5560): a renderer page's coordinate space has
+ * its origin at the visible page's top-left, x to the right, y DOWN, in raw 1/72"
+ * points. Its dimensions are CropBox-derived and `/Rotate`-applied, in RAW units
+ * (`/UserUnit` is NOT applied — reports/signature_geometry_probe.json). It is exactly
+ * the top-left/y-down counterpart of `PageGeometry.visualBox` (see
+ * [PdfRendererTileSource.tileMatrixValues]).
  */
 interface RendererPage : AutoCloseable {
     /** Page width in points (1/72") — top-left origin, y-down space. */

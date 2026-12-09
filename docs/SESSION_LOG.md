@@ -136,3 +136,12 @@ R3-FINAL-BOARD-MERGED-20261205T000702Z END 2026-12-06T00:16:09Z PASS: FINAL R3 S
 - reviewer: COMPLEX PLAN REVIEW seat
 
 - end: 2026-12-09T15:07:31Z UTC — verdict PASS_WITH_CHANGES (P0 0 / P1 0 / P2 5 / P3 2), report reports/REVIEW_SIGNATURE_GEOMETRY_PLAN.md
+
+## 2026-12-09T15:09:32Z — attempt `geomfix-impl-01` — IMPLEMENTATION start (rotated/cropped signature geometry)
+- Worktree `/home/dev/PDFSigner/wt/fix-signature-geometry`, branch `fix-signature-geometry`, base `48e7ace`.
+- Scope: PageGeometry seam + PdfBoxDocument extraction, renderer probe on emulator-5560, integration through sessions/surface/tiles/text, export witnesses, tests + full gates.
+- 2026-12-09T16:20:00Z — attempt `geomfix-impl-01` — IMPLEMENTATION complete (rotated/cropped signature geometry)
+  - Probe: emulator-5560 `PdfRenderer` dims = CropBox-rotated RAW (fw4-crop 539x671, r90 791x611), UserUnit ignored (fw4-userunit stays 611x791); evidence `reports/signature_geometry_probe.json`; visual/tile geometry uses cropRotatedRaw, UserUnit metadata only.
+  - Production: PageGeometry seam + PdfBoxDocument extraction, PageLayout/SurfaceTransform/DocumentSurface/TileGrid/Fake/PdfRendererTileSource/PdfBoxTextRuns visual mapping, signature auto-anchor visual->raw with raw clamp preserved. Export raw coords unchanged; reset-context (5-arg port API) + AP BBox origin fixed (visual editable oracle required it).
+  - Tests: `:core:test` 10, `:pdfbox:test` 52, `:export:test` 18, `:session:test` 44, `:app:testDebugUnitTest` 396, release 396, FR harness debug/release 10+10, connected app 13 (incl. probe + geometry E2E) and pdfbox 4 — all EXIT 0; `:app:assembleDebug`/`:app:assembleRelease` EXIT 0.
+  - E2E: W-4 control + r90/r180/r270/crop/offset-r180/userunit/mixed pages; app vs editable (real /AP) vs flattened blue-mask oracle, save/reopen, asymmetric orientation. Report `reports/FIX_SIGNATURE_GEOMETRY_IMPL.md` (uncommitted).

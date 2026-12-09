@@ -3,6 +3,7 @@ package de.ii.pdfsigner.pdfbox
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.text.TextPosition
+import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.font.TextRun
 
@@ -15,15 +16,15 @@ import de.ii.pdfsigner.font.TextRun
  * `Tj`/`TJ` fragment), with:
  * - an axis-aligned bounding box in **PDF user-space coordinates** (y pointing up, the
  *   binding coordinate contract): the stripper's rotation-adjusted coordinates are
- *   top-down (y grows from the page top), so y is flipped via the page's MediaBox
- *   (`userY = lowerLeftY + height - topDownY`). The box spans the glyph boxes above the
- *   baseline (descent ignored — irrelevant for the nearest-run metric);
+ *   top-down (y grows from the visible page top), so the visual box is mapped back to
+ *   raw user space through the SAME [de.ii.pdfsigner.core.PageGeometry] the surface uses
+ *   (crop offset + `/Rotate` aware). The box spans the glyph boxes above the baseline
+ *   (descent ignored — irrelevant for the nearest-run metric);
  * - the effective font size in pt (`TextPosition.getFontSize`), `> 0` for usable runs;
  * - the typeface family (`PDFont.getName`, e.g. "Helvetica" for the standard-14 faces).
  *
- * *Limitation (documented):* valid for unrotated pages (the common case; the stripper's
- * adjusted coordinates normalize page rotation away). Rotated pages need the T3 surface
- * transform policy — out of T6 scope.
+ * Rotated/cropped pages therefore use the same visual mapping as the surface (the
+ * stripper's adjusted coordinates normalize rotation into the visible page frame).
  *
  * Usage: `val runs = PdfBoxTextRuns(doc)` then `runs.runsOn(page)` as the
  * [de.ii.pdfsigner.font.SurroundingTextRuns] provider. Extraction is lazy and cached
@@ -41,10 +42,8 @@ class PdfBoxTextRuns(private val document: PDDocument) {
     fun runsOn(page: Int): List<TextRun> = cache.getOrPut(page) { extractPage(page) }
 
     private fun extractPage(page: Int): List<TextRun> {
-        val box = document.getPage(page).mediaBox
-        // Top-down y (stripper) -> user-space y (contract): flip at the MediaBox top edge.
-        val pageTopY = box.lowerLeftY + box.height
-        val collector = RunCollector(pageTopY)
+        val geometry = document.getPage(page).toPageGeometry()
+        val collector = RunCollector(geometry)
         collector.startPage = page + 1 // stripper pages are 1-based
         collector.endPage = page + 1
         collector.getText(document)
@@ -52,7 +51,7 @@ class PdfBoxTextRuns(private val document: PDDocument) {
     }
 
     /** Collects one [TextRun] per text-showing operation on the configured page. */
-    private class RunCollector(private val pageTopY: Float) : PDFTextStripper() {
+    private class RunCollector(private val geometry: de.ii.pdfsigner.core.PageGeometry) : PDFTextStripper() {
 
         val collected = mutableListOf<TextRun>()
 
@@ -72,15 +71,23 @@ class PdfBoxTextRuns(private val document: PDDocument) {
                 sizePt = maxOf(sizePt, p.fontSize)
                 if (family == null) family = p.font.name
             }
-            val bottomUser = pageTopY - maxBaselineTopDown
-            val topUser = pageTopY - minBaselineTopDown
+            // Stripper adjusted coordinates are visual top-left/y-down in raw units. Map the
+            // visual glyph box back to raw user space through the shared page geometry;
+            // the axis-aligned bbox of the two mapped corners stays correct for 90/270
+            // swaps and 180 flips.
+            val visualLeft = left
+            val visualRight = right
+            val visualTop = minBaselineTopDown
+            val visualBottom = maxBaselineTopDown
+            val a = geometry.visualToUser(PdfPoint(visualLeft, visualTop))
+            val b = geometry.visualToUser(PdfPoint(visualRight, visualBottom))
             collected += TextRun(
                 text = text,
                 rect = PdfRect(
-                    left = left,
-                    bottom = bottomUser,
-                    right = right,
-                    top = maxOf(topUser, bottomUser), // degenerate glyph box stays ordered
+                    left = minOf(a.x, b.x),
+                    bottom = minOf(a.y, b.y),
+                    right = maxOf(a.x, b.x),
+                    top = maxOf(a.y, b.y),
                 ),
                 sizePt = sizePt,
                 family = family,

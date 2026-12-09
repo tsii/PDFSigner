@@ -6,6 +6,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import de.ii.pdfsigner.applog.AppLog
 import de.ii.pdfsigner.core.DocumentOpenException
+import de.ii.pdfsigner.core.PageGeometry
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.Uri as CoreUri
 import de.ii.pdfsigner.pdfbox.DocumentOpenLimits
@@ -139,8 +140,14 @@ object DocumentEngine {
             }
             pfd = openPfd()
                 ?: throw FileNotFoundException("not seekable: $androidUri")
-            val mediaBoxes = (0 until document.pageCount).map { document.mediaBox(it) }
-            val session = RealDocumentSession(document, mediaBoxes, pfd)
+            val pageGeometries = (0 until document.pageCount).map { document.pageGeometry(it) }
+            val mediaBoxes = pageGeometries.map { it.mediaBox }
+            val session = RealDocumentSession(
+                document = document,
+                mediaBoxes = mediaBoxes,
+                pfd = pfd,
+                pageGeometries = pageGeometries,
+            )
             // F2 (R-F2-DOCLOSE loop-1): this close() may re-close a session that
             // AppGraph.releaseDocument() already closed — release closes `session`
             // but never clears OUR `current`, so the stale reference lands here on
@@ -188,12 +195,13 @@ object DocumentEngine {
 }
 
 /**
- * One open real document for the surface: page count + MediaBoxes (T2R load API) plus
- * the platform-renderer tile source (OW-21). Everything closes together ([close]).
+ * One open real document for the surface: page count + RAW MediaBoxes (T2R compatibility
+ * API) + full [PageGeometry] per page (rotated/cropped visual mapping) plus the
+ * platform-renderer tile source (OW-21). Everything closes together ([close]).
  */
 class RealDocumentSession(
     val document: PdfBoxDocument,
-    /** One MediaBox per page (PDF user space) — consumed by the surface layout (T3R). */
+    /** One RAW MediaBox per page (PDF user space) — compatibility surface (T3R). */
     val mediaBoxes: List<PdfRect>,
     /** Seekable descriptor for the platform renderer; owned here, closed with the session. */
     private val pfd: ParcelFileDescriptor,
@@ -203,13 +211,29 @@ class RealDocumentSession(
      * here so the REAL engine document + geometry drive the wiring tests.
      */
     tileSourceOverride: de.ii.pdfsigner.core.TileSource? = null,
+    /**
+     * Full per-page geometry (production). Null builds identity geometry from
+     * [mediaBoxes] — the compatibility path for existing tests/fixtures.
+     */
+    pageGeometries: List<PageGeometry>? = null,
 ) {
     val pageCount: Int get() = document.pageCount
 
+    /** Full per-page geometry (identity for compatibility-constructed sessions). */
+    val pageGeometries: List<PageGeometry> =
+        pageGeometries ?: mediaBoxes.map { PageGeometry.identity(it) }
+
+    init {
+        require(this.pageGeometries.size == pageCount) {
+            "pageGeometries (${this.pageGeometries.size}) and pageCount ($pageCount) disagree"
+        }
+    }
+
     /** The REAL tile source for this session (created once, with the session's geometry). */
     val tileSource: de.ii.pdfsigner.core.TileSource = tileSourceOverride ?: PdfRendererTileSource(
-        PlatformRendererDocument(pfd),
-        mediaBoxes,
+        document = PlatformRendererDocument(pfd),
+        mediaBoxes = mediaBoxes,
+        pageGeometries = this.pageGeometries,
     )
 
     /**

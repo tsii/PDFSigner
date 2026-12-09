@@ -92,6 +92,36 @@ class PdfBoxDocumentSourceTest {
     }
 
     @Test
+    fun `pageGeometry extracts inherited media crop rotation and user unit`() {
+        val source = sourceWith(uri.value to TestPdfs.inheritedPageGeometry())
+
+        val document = source.openDocument(uri)
+
+        // Page 0 inherits everything from /Pages.
+        val g0 = document.pageGeometry(0)
+        assertEquals(PdfRect(left = 0f, bottom = 0f, top = 800f, right = 600f), g0.mediaBox)
+        assertEquals(PdfRect(left = 50f, bottom = 60f, top = 740f, right = 550f), g0.cropBox)
+        assertEquals(90, g0.rotation)
+        assertEquals(1.5f, g0.userUnit)
+        assertEquals(680f, g0.visualWidth, 1e-4f) // crop height after 90°
+        assertEquals(500f, g0.visualHeight, 1e-4f) // crop width after 90°
+        assertEquals(PdfRect(0f, 0f, 500f, 680f), g0.visualBox)
+
+        // Page 1 overrides every value.
+        val g1 = document.pageGeometry(1)
+        assertEquals(PdfRect(left = 10f, bottom = 20f, top = 420f, right = 310f), g1.mediaBox)
+        assertEquals(PdfRect(left = 20f, bottom = 30f, top = 400f, right = 200f), g1.cropBox)
+        assertEquals(270, g1.rotation)
+        assertEquals(1f, g1.userUnit)
+        assertEquals(370f, g1.visualWidth, 1e-4f)
+        assertEquals(180f, g1.visualHeight, 1e-4f)
+
+        // Compatibility API stays RAW (pre-crop, pre-rotation).
+        assertEquals(PdfRect(left = 0f, bottom = 0f, top = 800f, right = 600f), document.mediaBox(0))
+        assertEquals(PdfRect(left = 10f, bottom = 20f, top = 420f, right = 310f), document.mediaBox(1))
+    }
+
+    @Test
     fun `contract facade open returns the frozen handle`() {
         val source = sourceWith(uri.value to TestPdfs.blankPages(floatArrayOf(0f, 0f, 612f, 792f)))
         val opened = source.open(uri)

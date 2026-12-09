@@ -2,6 +2,7 @@ package de.ii.pdfsigner.pdfbox
 
 import de.ii.pdfsigner.core.DocState
 import de.ii.pdfsigner.core.OpenedDocument
+import de.ii.pdfsigner.core.PageGeometry
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.Uri
 import com.tom_roush.pdfbox.pdmodel.PDDocument
@@ -30,21 +31,27 @@ class PdfBoxDocument internal constructor(
      * coordinates** — units of 1/72 inch, origin bottom-left, y-axis pointing up — matching
      * the binding coordinate contract of [PdfRect] exactly (PDF user space *is* that space;
      * no conversion takes place). PDFBox resolves MediaBox inheritance from parent page
-     * nodes. Values are pre-CropBox and pre-`/Rotate`: if the surface lane (T3) wants the
-     * visible box or a rotated render space, it defines that policy — out of T2 scope.
+     * nodes. Values are pre-CropBox and pre-`/Rotate`: this compatibility API keeps its
+     * original raw semantics; callers that need the visible rotated/cropped space use
+     * [pageGeometry].
      */
     fun mediaBox(pageIndex: Int): PdfRect {
         require(pageIndex in 0 until pageCount) {
             "pageIndex $pageIndex out of range for pageCount $pageCount"
         }
-        val page: PDPage = pdf.getPage(pageIndex)
-        val box = page.mediaBox
-        return PdfRect(
-            left = box.lowerLeftX,
-            bottom = box.lowerLeftY,
-            top = box.upperRightY,
-            right = box.upperRightX,
-        )
+        return pdf.getPage(pageIndex).mediaBox.toPdfRect()
+    }
+
+    /**
+     * The complete page geometry for [pageIndex]: inherited MediaBox, effective inherited
+     * CropBox (intersected with the MediaBox), normalized `/Rotate` and `/UserUnit`.
+     * This is the single extraction seam for the shared visual mapping.
+     */
+    fun pageGeometry(pageIndex: Int): PageGeometry {
+        require(pageIndex in 0 until pageCount) {
+            "pageIndex $pageIndex out of range for pageCount $pageCount"
+        }
+        return pdf.getPage(pageIndex).toPageGeometry()
     }
 
     /** The cross-lane contract handle (uri + pageCount — the frozen surface of this doc). */
@@ -63,3 +70,26 @@ class PdfBoxDocument internal constructor(
         signaturePlacements = emptyList(),
     )
 }
+
+/** Raw PDRectangle -> contract user-space rect (same y-up convention). */
+internal fun com.tom_roush.pdfbox.pdmodel.common.PDRectangle.toPdfRect(): PdfRect =
+    PdfRect(
+        left = lowerLeftX,
+        bottom = lowerLeftY,
+        top = upperRightY,
+        right = upperRightX,
+    )
+
+/**
+ * The single PDFBox -> [PageGeometry] extraction path (also used by text-run
+ * extraction, so both consumers see exactly the same inherited boxes/rotation/UserUnit).
+ * CropBox is inherited by the port's page implementation; PageGeometry applies the
+ * PDF-rule intersection with the MediaBox.
+ */
+internal fun PDPage.toPageGeometry(): PageGeometry =
+    PageGeometry(
+        mediaBox = mediaBox.toPdfRect(),
+        cropBox = cropBox.toPdfRect(),
+        rotation = rotation,
+        userUnit = userUnit,
+    )

@@ -20,6 +20,7 @@ import android.view.View
 import android.widget.OverScroller
 import de.ii.pdfsigner.R
 import de.ii.pdfsigner.core.InkStroke
+import de.ii.pdfsigner.core.PageGeometry
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.TileRequest
 import de.ii.pdfsigner.core.TileSource
@@ -402,9 +403,20 @@ class DocumentSurface @JvmOverloads constructor(
         }
     }
 
-    /** The attached document's MediaBoxes (PDF user space) — empty while detached. */
+    /** The attached document's RAW MediaBoxes (PDF user space) — empty while detached. */
     val mediaBoxes: List<PdfRect>
         get() = pageLayout?.mediaBoxes ?: emptyList()
+
+    /** The attached document's normalized y-up visual boxes (TileGrid/renderer space). */
+    val visualBoxes: List<PdfRect>
+        get() = pageLayout?.visualBoxes ?: emptyList()
+
+    /** Full per-page geometry, or empty while detached. */
+    val pageGeometries: List<PageGeometry>
+        get() = pageLayout?.pageGeometries ?: emptyList()
+
+    /** Geometry of [page], or null when detached/out of range (placement seam). */
+    fun pageGeometry(page: Int): PageGeometry? = pageLayout?.pageGeometries?.getOrNull(page)
 
     /**
      * T13 wiring seam (S04b / field overlays): read access to the ONE transform — the
@@ -527,13 +539,22 @@ class DocumentSurface @JvmOverloads constructor(
     // ------------------------------------------------------------------ public API (T3R)
 
     /**
-     * Attaches a document: tiles come from [source], geometry from [mediaBoxes]
-     * (one MediaBox per page, PDF user space). Until T2R's engine lands the Compose
-     * host attaches the [de.ii.pdfsigner.ui.document.fake.FakeTileSource].
+     * Attaches a document: tiles come from [source], raw geometry from [mediaBoxes]
+     * (one MediaBox per page, PDF user space) and the visual mapping from
+     * [pageGeometries]. The two-argument compatibility form builds identity geometry —
+     * used by the fake/unit callers. Production (AppGraph) always passes the full
+     * geometry extracted by PdfBoxDocument.
      */
-    fun attach(source: TileSource, mediaBoxes: List<PdfRect>) {
+    fun attach(
+        source: TileSource,
+        mediaBoxes: List<PdfRect>,
+        pageGeometries: List<PageGeometry>? = null,
+    ) {
         require(mediaBoxes.size == source.pageCount) {
             "geometry (${mediaBoxes.size}) and source (${source.pageCount}) disagree on page count"
+        }
+        require(pageGeometries == null || pageGeometries.size == source.pageCount) {
+            "pageGeometries (${pageGeometries?.size}) and source (${source.pageCount}) disagree"
         }
         tileSource?.let { cancelPendingRequests(it) } // FR-15 fix 5: supersede leftovers
         documentGeneration++
@@ -542,7 +563,7 @@ class DocumentSurface @JvmOverloads constructor(
         retryCounts.clear()
         fallbackAttempted.clear()
         tileSource = source
-        pageLayout = PageLayout(mediaBoxes)
+        pageLayout = PageLayout(mediaBoxes, pageGeometries = pageGeometries)
         transform = SurfaceTransform(pageLayout!!)
         initialized = false
         restoredStrokes.clear()
@@ -785,11 +806,11 @@ class DocumentSurface @JvmOverloads constructor(
             if (!started && colors.skeletonBars) drawPlaceholderSkeleton(canvas, dr)
             placeholderPaint.color = if (started) colors.tilePlaceholder else colors.placeholderTile
             val paintPendingTiles = placeholderPaint.color ushr 24 != 0
-            val mb = layout.mediaBoxes[page]
-            // Visible part of the page, in user space, for the tile grid — the ONE
-            // shared helper (request and draw can never diverge again).
-            val userVis = visibleUserRect(t, page)
-            for ((request, userRect) in TileGrid.visibleTiles(page, mb, userVis, zoom)) {
+            val visualBox = layout.visualBoxes[page]
+            // Visible part of the page, in normalized y-up visual space, for the tile
+            // grid — the ONE shared helper (request and draw can never diverge again).
+            val visualVis = visibleUserRect(t, page)
+            for ((request, userRect) in TileGrid.visibleTiles(page, visualBox, visualVis, zoom)) {
                 val cached = tileCache.get(request)
                 val dst = docRectOf(page, layout, userRect)
                 if (cached == null) {
@@ -797,7 +818,7 @@ class DocumentSurface @JvmOverloads constructor(
                         canvas.drawRect(dst.left, dst.top, dst.right, dst.bottom, placeholderPaint)
                     }
                 } else {
-                    snapTileAbutmentsToDevicePixels(dst, userRect, mb, t)
+                    snapTileAbutmentsToDevicePixels(dst, userRect, visualBox, t)
                     canvas.drawBitmap(cached.bitmap, null, dst, tilePaint)
                 }
             }
@@ -945,22 +966,22 @@ class DocumentSurface @JvmOverloads constructor(
     private fun snapTileAbutmentsToDevicePixels(
         dst: RectF,
         userRect: PdfRect,
-        mediaBox: PdfRect,
+        visualBox: PdfRect,
         t: SurfaceTransform,
     ) {
         val scale = t.scale
         val scrollPxX = t.scrollX * scale
         val scrollPxY = t.scrollY * scale
-        if (userRect.left > mediaBox.left) {
+        if (userRect.left > visualBox.left) {
             dst.left = snapEdgeToDevicePixel(dst.left, scale, scrollPxX)
         }
-        if (userRect.right < mediaBox.right) {
+        if (userRect.right < visualBox.right) {
             dst.right = snapEdgeToDevicePixel(dst.right, scale, scrollPxX)
         }
-        if (userRect.top < mediaBox.top) {
+        if (userRect.top < visualBox.top) {
             dst.top = snapEdgeToDevicePixel(dst.top, scale, scrollPxY)
         }
-        if (userRect.bottom > mediaBox.bottom) {
+        if (userRect.bottom > visualBox.bottom) {
             dst.bottom = snapEdgeToDevicePixel(dst.bottom, scale, scrollPxY)
         }
     }
@@ -969,13 +990,14 @@ class DocumentSurface @JvmOverloads constructor(
     private fun snapEdgeToDevicePixel(docEdge: Float, scale: Float, scrollPx: Float): Float =
         ((docEdge * scale - scrollPx).roundToInt() + scrollPx) / scale
 
-    /** User-space rect → doc-space destination rect for the scaled tile draw (FR-15 witness-B seam). */
+    /** Visual y-up rect → doc-space destination rect for the scaled tile draw (FR-15 witness-B seam). */
     internal fun docRectOf(page: Int, layout: PageLayout, r: PdfRect): RectF {
         val dr = layout.docRect(page)
-        val left = r.left - layout.mediaBoxes[page].left + dr.x
-        val top = layout.mediaBoxes[page].top - r.top + dr.y
-        val right = r.right - layout.mediaBoxes[page].left + dr.x
-        val bottom = layout.mediaBoxes[page].top - r.bottom + dr.y
+        val vb = layout.visualBoxes[page]
+        val left = r.left - vb.left + dr.x
+        val top = vb.top - r.top + dr.y
+        val right = r.right - vb.left + dr.x
+        val bottom = vb.top - r.bottom + dr.y
         return RectF(left, top, right, bottom)
     }
 
@@ -1467,9 +1489,9 @@ class DocumentSurface @JvmOverloads constructor(
         for (page in 0 until layout.pageCount) {
             val dr = layout.docRect(page)
             if (dr.bottom < visTop || dr.top > visBottom) continue
-            val mb = layout.mediaBoxes[page]
-            val userVis = visibleUserRect(t, page)
-            for ((request, _) in TileGrid.visibleTiles(page, mb, userVis, zoom)) {
+            val visualBox = layout.visualBoxes[page]
+            val visualVis = visibleUserRect(t, page)
+            for ((request, _) in TileGrid.visibleTiles(page, visualBox, visualVis, zoom)) {
                 visibleTiles.add(request)
                 if (tileCache.get(request) != null ||
                     (!recheck && (retryCounts[request] ?: 0) >= MAX_TILE_RETRIES) ||
@@ -1481,23 +1503,25 @@ class DocumentSurface @JvmOverloads constructor(
     }
 
     /**
-     * The intersection of the viewport with page [page], in PDF user space — ONE shared
-     * helper for the REQUEST and the DRAW path so the two can never diverge again.
+     * The intersection of the viewport with page [page], in NORMALIZED Y-UP VISUAL space
+     * (the TileGrid/renderer space) — ONE shared helper for the REQUEST and the DRAW path
+     * so the two can never diverge again. The name is retained for compatibility with
+     * existing witnesses; the returned rect is visual, not raw user space.
      *
      * FR-15 post-merge fix 1 (ruling exec-b2c3c456, root cause of the E2E pre-merge
      * RED): the pre-existing computation in BOTH call sites used
-     * `vTop = dr.bottom - visBottom` — misusing a user-space BOTTOM as a
+     * `vTop = dr.bottom - visBottom` — misusing a visual BOTTOM as a
      * top-relative offset. For any page only PARTIALLY visible (scrolled/pinched) the
-     * requested and drawn tiles covered the WRONG user-space band: the audit showed
+     * requested and drawn tiles covered the WRONG visual band: the audit showed
      * `cachedVisible == visible` with valid bitmaps while the screen showed the wrong
      * region (placeholder/white). Correct: doc-space distances from the page's
      * TOP-LEFT (`visTop - dr.top` / `visBottom - dr.top`), clamped into the page, then
-     * the y-flip (`mb.top - v`). Witness A pins this against [PageLayout.docToUser].
+     * the y-flip (`visualBox.top - v`). Witness A pins this against the visual box.
      */
     internal fun visibleUserRect(t: SurfaceTransform, page: Int): PdfRect {
         val layout = t.layout
         val dr = layout.docRect(page)
-        val mb = layout.mediaBoxes[page]
+        val visualBox = layout.visualBoxes[page]
         val visLeft = t.scrollX
         val visTop = t.scrollY
         val visRight = visLeft + t.visibleDocW
@@ -1507,10 +1531,10 @@ class DocumentSurface @JvmOverloads constructor(
         val vTop = (visTop - dr.top).coerceIn(0f, dr.h)
         val vBottom = (visBottom - dr.top).coerceIn(0f, dr.h)
         return PdfRect(
-            left = mb.left + vLeft,
-            bottom = mb.top - vBottom,
-            top = mb.top - vTop,
-            right = mb.left + vRight,
+            left = visualBox.left + vLeft,
+            bottom = visualBox.top - vBottom,
+            top = visualBox.top - vTop,
+            right = visualBox.left + vRight,
         )
     }
 
@@ -1558,7 +1582,7 @@ class DocumentSurface @JvmOverloads constructor(
                 // the original rect before caching under the REQUESTED key (the draw
                 // path upscales ≤2x). One step, then stop: no 8→4→2→1 chain, no
                 // same-zoom retry loop.
-                val originalRect = TileGrid.userRect(request, t.layout.mediaBoxes[request.page])
+                val originalRect = TileGrid.userRect(request, t.layout.visualBoxes[request.page])
                 val fallbackRequest = coveringFallbackRequest(request.page, originalRect)
                 if (pending.add(fallbackRequest)) {
                     source.requestTile(fallbackRequest) { fallbackTile ->
@@ -1582,13 +1606,13 @@ class DocumentSurface @JvmOverloads constructor(
 
     /** FR-15 post-merge fix 2: the density-4 (256-pt) cell that COVERS [originalRect]. */
     internal fun coveringFallbackRequest(page: Int, originalRect: PdfRect): TileRequest {
-        val mb = transform?.layout?.mediaBoxes?.get(page) ?: mediaBoxes[page]
+        val vb = transform?.layout?.visualBoxes?.get(page) ?: visualBoxes[page]
         // P3-d (delta review): the grid geometry comes from TileGrid (the single
         // geometry owner), not a hard-coded 256 — identical today (tilePt(4) = 256),
         // but it cannot drift if the ladder's dense threshold ever moves.
         val tilePt = TileGrid.tilePt(FALLBACK_TILE_ZOOM)
-        val tileX = ((originalRect.left - mb.left) / tilePt).toInt().coerceAtLeast(0)
-        val tileY = ((mb.top - originalRect.top) / tilePt).toInt().coerceAtLeast(0)
+        val tileX = ((originalRect.left - vb.left) / tilePt).toInt().coerceAtLeast(0)
+        val tileY = ((vb.top - originalRect.top) / tilePt).toInt().coerceAtLeast(0)
         return TileRequest(page, tileX, tileY, FALLBACK_TILE_ZOOM)
     }
 
@@ -1637,16 +1661,16 @@ class DocumentSurface @JvmOverloads constructor(
      * FR-15 post-merge fix 2: crop [bitmap] (which covers the 256-pt cell of
      * [fallbackRequest]) down to the ORIGINAL 128-pt [originalRect] — so the pixels
      * cached under the requested key are exactly the original rect rendered at
-     * density 4. Fraction math in user space (y-up) mapped onto the bitmap (y-down);
-     * coordinates clamped defensively against float drift.
+     * density 4. Fraction math in normalized visual space (y-up) mapped onto the
+     * bitmap (y-down); coordinates clamped defensively against float drift.
      */
     internal fun cropToOriginalRect(
         bitmap: Bitmap,
         fallbackRequest: TileRequest,
         originalRect: PdfRect,
     ): Bitmap {
-        val mb = mediaBoxes[fallbackRequest.page]
-        val cell = TileGrid.userRect(fallbackRequest, mb)
+        val vb = visualBoxes[fallbackRequest.page]
+        val cell = TileGrid.userRect(fallbackRequest, vb)
         val fx0 = ((originalRect.left - cell.left) / cell.width).coerceIn(0f, 1f)
         val fx1 = ((originalRect.right - cell.left) / cell.width).coerceIn(0f, 1f)
         val fy0 = ((cell.top - originalRect.top) / cell.height).coerceIn(0f, 1f)

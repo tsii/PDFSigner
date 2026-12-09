@@ -1,6 +1,7 @@
 package de.ii.pdfsigner.ui.document.signature
 
 import de.ii.pdfsigner.core.DocState
+import de.ii.pdfsigner.core.PageGeometry
 import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.SignaturePlacement
@@ -44,11 +45,18 @@ class SignaturePlacementController(
     /** Upper end of the placement scale band (P2-1) — see class KDoc. */
     private val maxPlacementScale: Float = DEFAULT_MAX_PLACEMENT_SCALE,
     /**
-     * The page geometry seam (P2-1): the MediaBox rect of the page with the given
+     * The page geometry seam (P2-1): the RAW MediaBox rect of the page with the given
      * index (PDF user space), or null when unknown — then no clamp is applied. The
      * wiring/glue hands this in from the transform seam ([PageLayout.mediaBoxes]).
+     * Raw ink-bounds clamping deliberately stays in raw user space.
      */
     private val pageMediaBox: (page: Int) -> PdfRect? = { null },
+    /**
+     * Full page geometry for FR-17 auto-placement: the visible bottom-third anchor is
+     * computed in visual space and converted to raw user space. When null, an identity
+     * geometry is derived from [pageMediaBox] (compatibility path).
+     */
+    private val pageGeometry: (page: Int) -> PageGeometry? = { null },
 ) {
 
     init {
@@ -130,25 +138,27 @@ class SignaturePlacementController(
 
     /**
      * FR-17 (client order 2026-12-04): inserts the saved signature WITHOUT a page tap
-     * — "Place on page" lands it centred in the bottom third of [page]
-     * ([SignatureGeometry.autoPlacementPoint] over that page's MediaBox). The point is
-     * then inserted through the machine's ONE insert path ([insertAt], as the page hit
-     * the user would have given): page, position, `scale = 1.0` (OW-1 natural size),
-     * rotation 0, the placement's OWN ink snapshot stamped now (FR-3), the MediaBox
-     * clamp (P2-1) — so drag, pinch/handle rescale and finalize behave exactly as for a
-     * tapped placement.
+     * — "Place on page" lands it centred in the bottom third of the VISIBLE page
+     * ([SignatureGeometry.autoPlacementPoint] over that page's [PageGeometry], converted
+     * from visual to raw user space). The point is then inserted through the machine's
+     * ONE insert path ([insertAt], as the page hit the user would have given): page,
+     * position, `scale = 1.0` (OW-1 natural size), rotation 0, the placement's OWN ink
+     * snapshot stamped now (FR-3), the raw MediaBox clamp (P2-1) — so drag,
+     * pinch/handle rescale and finalize behave exactly as for a tapped placement.
      *
-     * @return the new active placement, or `null` when the page's MediaBox is unknown
-     *   ([pageMediaBox]): there is no page frame to derive the position from. The
-     *   machine then stays [Phase.Idle] (nothing inserted) and the caller keeps the
-     *   tap-to-insert available — never a guess, never a crash.
+     * @return the new active placement, or `null` when the page's geometry is unknown
+     *   ([pageGeometry]/[pageMediaBox]): there is no page frame to derive the position
+     *   from. The machine then stays [Phase.Idle] (nothing inserted) and the caller
+     *   keeps the tap-to-insert available — never a guess, never a crash.
      * @throws IllegalStateException no signature loaded, or a placement is already active.
      */
     fun insertAuto(page: Int): SignaturePlacement? {
         signature ?: error("no saved signature loaded — nothing to insert")
         check(phase is Phase.Idle) { "a placement is already being placed — finalize or delete first" }
-        val mediaBox = pageMediaBox(page) ?: return null
-        return insertAt(PageHit(page, SignatureGeometry.autoPlacementPoint(mediaBox)))
+        val geometry = pageGeometry(page)
+            ?: pageMediaBox(page)?.let { PageGeometry.identity(it) }
+            ?: return null
+        return insertAt(PageHit(page, SignatureGeometry.autoPlacementPoint(geometry)))
     }
 
     // ------------------------------------------------------------------ move (drag)
@@ -288,13 +298,17 @@ class SignaturePlacementController(
 
     /**
      * P2-1: shifts the placement the minimal amount that keeps its rendered ink bounds
-     * ([SignatureGeometry.placedBounds]) inside the touched page's MediaBox — all four
-     * edges (an ink larger than the page clamps to the nearer violated pair,
-     * left/bottom priority). Without page geometry (no [pageMediaBox] for the page) the
-     * placement passes through unchanged.
+     * ([SignatureGeometry.placedBounds]) inside the touched page's RAW MediaBox — all
+     * four edges (an ink larger than the page clamps to the nearer violated pair,
+     * left/bottom priority). Both the ink bounds and the clamp rect are RAW user space;
+     * this must NOT be switched to visual bounds. Without page geometry (neither
+     * [pageGeometry] nor [pageMediaBox] for the page) the placement passes through
+     * unchanged.
      */
     private fun clampInsidePage(placement: SignaturePlacement): SignaturePlacement {
-        val rect = pageMediaBox(placement.page) ?: return placement
+        val rect = pageGeometry(placement.page)?.mediaBox
+            ?: pageMediaBox(placement.page)
+            ?: return placement
         // FR-3: the clamp bounds derive from the placement's OWN ink snapshot — the
         // live saved signature never participates in a placement's geometry.
         val ink = placement.ink ?: return placement

@@ -1,6 +1,7 @@
 package de.ii.pdfsigner.ui.document.signature
 
 import de.ii.pdfsigner.core.InkStroke
+import de.ii.pdfsigner.core.PageGeometry
 import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.PlacementInk
@@ -67,12 +68,34 @@ object SignatureGeometry {
      * Everything is in the page's own PDF user space, read off its MediaBox
      * ([mediaBox], y-up): a non-zero MediaBox origin is honoured, and the viewport
      * (scroll/zoom) plays no part — the point is page-relative, as the requirement is.
+     * Kept as the exact direct formula (not a visual-space round trip) so identity
+     * geometry stays bit-identical to the pre-geometry behaviour.
      */
     fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint =
         PdfPoint(
             x = mediaBox.left + mediaBox.width / 2f,
             y = mediaBox.bottom + mediaBox.height / 6f,
         )
+
+    /**
+     * FR-17 auto-placement for rotated/cropped pages: the anchor is defined in the
+     * VISIBLE page's top-left/y-down space (horizontal centre, middle of the bottom
+     * third = `visualHeight * 5/6`) and converted back to RAW user space through the
+     * shared [PageGeometry]. The returned raw point is what a tap at that visual
+     * location would produce, so placement/ink/export stay in raw coordinates.
+     */
+    fun autoPlacementPoint(geometry: PageGeometry): PdfPoint {
+        // Identity geometry keeps the exact pre-fix direct formula (bit-identical
+        // sessions/tests); rotated or cropped pages use the visual round trip.
+        if (geometry.rotation == 0 && geometry.cropBox == geometry.mediaBox) {
+            return autoPlacementPoint(geometry.mediaBox)
+        }
+        val visualAnchor = PdfPoint(
+            x = geometry.visualWidth / 2f,
+            y = geometry.visualHeight * 5f / 6f,
+        )
+        return geometry.visualToUser(visualAnchor)
+    }
 
     /**
      * Maps one stroke point of the placement's OWN ink snapshot ([placement.ink])

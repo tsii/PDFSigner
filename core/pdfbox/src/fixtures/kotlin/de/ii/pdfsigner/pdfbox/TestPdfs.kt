@@ -86,6 +86,32 @@ object TestPdfs {
         }.build()
     }
 
+
+    /**
+     * Page-geometry extraction fixture: inheritable MediaBox/CropBox/Rotate on the
+     * /Pages parent (page 0 inherits them) plus page-level /UserUnit, and a page with
+     * its own values (page 1). Raw MediaBox stays available through the compatibility
+     * API.
+     */
+    fun inheritedPageGeometry(): ByteArray {
+        return Builder().apply {
+            obj(1, "<< /Type /Catalog /Pages 2 0 R >>")
+            obj(
+                2,
+                "<< /Type /Pages /Count 2 " +
+                    "/MediaBox [0 0 600 800] /CropBox [50 60 550 740] /Rotate 90 " +
+                    "/Kids [3 0 R 4 0 R] >>",
+            )
+            // UserUnit is page-level (not inheritable), so page 0 sets it explicitly.
+            obj(3, "<< /Type /Page /Parent 2 0 R /UserUnit 1.5 >>")
+            obj(
+                4,
+                "<< /Type /Page /Parent 2 0 R " +
+                    "/MediaBox [10 20 310 420] /CropBox [20 30 200 400] /Rotate 270 /UserUnit 1 >>",
+            )
+        }.build()
+    }
+
     /** Convenience: garbage that is definitely not a PDF (engine must reject it). */
     fun notAPdf(): ByteArray = ByteArrayOutputStream().apply {
         val filler = "This is a text file pretending to be a PDF. ".toByteArray()

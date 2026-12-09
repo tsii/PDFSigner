@@ -192,7 +192,12 @@ internal object RawCosAnnotations {
     ): COSDictionary {
         val stream = PDStream(document, ByteArrayInputStream(content.toByteArray(Charsets.ISO_8859_1)))
         val appearance = PDAppearanceStream(stream.cosObject).apply {
-            setBBox(PDRectangle(minX, minY, maxX - minX, maxY - minY))
+            // The appearance operators are RELATIVE to the annotation /Rect lower-left
+            // (see inkAnnotation/freeTextAnnotation), so the form BBox must start at
+            // (0,0) with the /Rect size. The viewer's appearance matrix maps this BBox
+            // onto the raw /Rect. A BBox carrying the raw minX/minY origin double-applies
+            // that translation and clips the ink/text away from the annotation rectangle.
+            setBBox(PDRectangle(0f, 0f, maxX - minX, maxY - minY))
             cosObject.setItem(COSName.getPDFName("Resources"), resources ?: COSDictionary())
         }
         return COSDictionary().apply {
