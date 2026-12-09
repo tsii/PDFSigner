@@ -1,0 +1,1171 @@
+WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
+
+This Android Gradle plugin (8.13.2) was tested up to compile SDK version 36.1.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compile SDK version 37.2.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compile SDK version 37.2 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=37.2
+to this project's gradle.properties.
+WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
+
+This Android Gradle plugin (8.13.2) was tested up to compile SDK version 36.1.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compile SDK version 37.2.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compile SDK version 37.2 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=37.2
+to this project's gradle.properties.
+> Task :ink:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pdfbox:preBuild UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :forms:preBuild UP-TO-DATE
+> Task :export:preBuild UP-TO-DATE
+> Task :pdfbox:preDebugBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :export:preDebugBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :forms:preDebugBuild UP-TO-DATE
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :font:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :session:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :freetext:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :font:processResources NO-SOURCE
+> Task :session:processResources NO-SOURCE
+> Task :freetext:processResources NO-SOURCE
+> Task :ui:preBuild UP-TO-DATE
+> Task :pdfbox-shims:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:preDebugBuild UP-TO-DATE
+> Task :font:processTestResources NO-SOURCE
+> Task :export:writeDebugAarMetadata
+> Task :forms:writeDebugAarMetadata
+> Task :ui:writeDebugAarMetadata
+> Task :pdfbox:writeDebugAarMetadata
+> Task :freetext:processTestResources NO-SOURCE
+> Task :session:processTestResources NO-SOURCE
+> Task :ui-preview:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui-preview:preBuild UP-TO-DATE
+> Task :ui-preview:preDebugBuild UP-TO-DATE
+> Task :forms:processDebugNavigationResources
+> Task :export:processDebugNavigationResources
+> Task :pdfbox:processDebugNavigationResources
+> Task :app:generateDebugBuildConfig
+> Task :ui:processDebugNavigationResources
+> Task :pdfbox:generateDebugResValues
+> Task :export:generateDebugResValues
+> Task :forms:generateDebugResValues
+> Task :ui:generateDebugResValues
+> Task :pdfbox:generateDebugResources
+> Task :forms:generateDebugResources
+> Task :ui:generateDebugResources
+> Task :export:generateDebugResources
+> Task :forms:packageDebugResources
+> Task :core:processResources NO-SOURCE
+> Task :pdfbox:packageDebugResources
+> Task :export:packageDebugResources
+> Task :forms:extractDebugSupportedLocales
+> Task :pdfbox-shims:compileKotlin
+> Task :forms:extractDeepLinksDebug
+> Task :ui:packageDebugResources
+> Task :core:processTestResources NO-SOURCE
+> Task :ui:extractDebugSupportedLocales
+> Task :ui:extractDeepLinksDebug
+> Task :export:extractDebugSupportedLocales
+> Task :pdfbox-shims:compileJava NO-SOURCE
+> Task :pdfbox-shims:processResources NO-SOURCE
+> Task :pdfbox-shims:classes UP-TO-DATE
+> Task :export:extractDeepLinksDebug
+> Task :pdfbox:extractDebugSupportedLocales
+> Task :pdfbox-shims:jar
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :pdfbox:extractDeepLinksDebug
+> Task :ui:processDebugManifest
+> Task :export:processDebugManifest
+> Task :core:jar
+> Task :pdfbox:processDebugManifest
+> Task :forms:processDebugManifest
+> Task :ui:compileDebugLibraryResources
+> Task :export:compileDebugLibraryResources
+> Task :forms:compileDebugLibraryResources
+> Task :pdfbox:compileDebugLibraryResources
+> Task :pdfbox:parseDebugLocalResources
+> Task :export:parseDebugLocalResources
+> Task :ui:parseDebugLocalResources
+> Task :font:compileKotlin
+> Task :font:compileJava NO-SOURCE
+> Task :font:classes UP-TO-DATE
+> Task :forms:parseDebugLocalResources
+> Task :font:jar
+> Task :session:compileKotlin
+> Task :ui:generateDebugRFile
+> Task :export:generateDebugRFile
+> Task :pdfbox:generateDebugRFile
+> Task :session:compileJava NO-SOURCE
+> Task :session:classes UP-TO-DATE
+> Task :forms:generateDebugRFile
+> Task :export:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :forms:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pdfbox:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :session:jar
+> Task :export:javaPreCompileDebug
+> Task :pdfbox:javaPreCompileDebug
+> Task :forms:javaPreCompileDebug
+> Task :export:preReleaseBuild UP-TO-DATE
+> Task :export:writeReleaseAarMetadata
+> Task :forms:preReleaseBuild UP-TO-DATE
+> Task :pdfbox:preReleaseBuild UP-TO-DATE
+> Task :export:processReleaseNavigationResources
+> Task :pdfbox:processReleaseNavigationResources
+> Task :pdfbox:writeReleaseAarMetadata
+> Task :export:generateReleaseResValues
+> Task :pdfbox:generateReleaseResValues
+> Task :export:generateReleaseResources
+> Task :freetext:compileKotlin
+> Task :pdfbox:generateReleaseResources
+> Task :freetext:compileJava NO-SOURCE
+> Task :freetext:classes UP-TO-DATE
+> Task :forms:processReleaseNavigationResources
+> Task :forms:generateReleaseResValues
+> Task :forms:writeReleaseAarMetadata
+> Task :export:packageReleaseResources
+> Task :freetext:jar
+> Task :export:extractReleaseSupportedLocales
+> Task :pdfbox:packageReleaseResources
+> Task :forms:generateReleaseResources
+> Task :export:extractDeepLinksRelease
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :forms:packageReleaseResources
+> Task :forms:extractReleaseSupportedLocales
+> Task :forms:extractDeepLinksRelease
+> Task :export:processReleaseManifest
+> Task :font:compileTestKotlin
+> Task :pdfbox:extractReleaseSupportedLocales
+> Task :export:compileReleaseLibraryResources
+> Task :pdfbox:extractDeepLinksRelease
+> Task :pdfbox:compileDebugKotlin
+> Task :ui:preReleaseBuild UP-TO-DATE
+> Task :ui:javaPreCompileDebug
+> Task :pdfbox:processReleaseManifest
+> Task :pdfbox:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui:processReleaseNavigationResources
+> Task :ui:generateReleaseResValues
+> Task :ui:generateReleaseResources
+> Task :ui:writeReleaseAarMetadata
+> Task :pdfbox:bundleLibCompileToJarDebug
+> Task :core:test
+> Task :pdfbox:bundleLibRuntimeToJarDebug
+> Task :export:parseReleaseLocalResources
+> Task :font:compileTestJava NO-SOURCE
+> Task :font:testClasses UP-TO-DATE
+> Task :ui:packageReleaseResources
+> Task :ink:compileKotlin
+> Task :ui:extractReleaseSupportedLocales
+> Task :ui:extractDeepLinksRelease
+> Task :pdfbox:processDebugJavaRes
+> Task :export:javaPreCompileRelease
+> Task :ink:compileJava NO-SOURCE
+> Task :ink:processResources NO-SOURCE
+> Task :ink:classes UP-TO-DATE
+> Task :pdfbox:compileReleaseLibraryResources
+> Task :ui:processReleaseManifest
+> Task :ink:jar
+> Task :ui:compileReleaseLibraryResources
+> Task :pdfbox:parseReleaseLocalResources
+> Task :export:generateReleaseRFile
+> Task :forms:processReleaseManifest
+
+> Task :font:test
+
+AcroFormDaParserTest > malformed-number later Tf does not clobber the earlier complete declaration (OW-16) PASSED
+
+AcroFormDaParserTest > an incomplete Tf before a complete one yields to the complete declaration PASSED
+
+AcroFormDaParserTest > stroking colour operators are legal but do not set the fill colour PASSED
+
+AcroFormDaParserTest > wrong colour arity records an issue and keeps no colour PASSED
+
+AcroFormDaParserTest > zero size is grammatically valid and parsed verbatim PASSED
+
+AcroFormDaParserTest > BT ET q Q and other text-state operators are consumed silently PASSED
+
+AcroFormDaParserTest > incomplete later Tf does not clobber the earlier complete declaration (OW-16) PASSED
+
+AcroFormDaParserTest > font-name-only without Tf declares nothing usable PASSED
+
+AcroFormDaParserTest > malformed size operand yields no font and an issue PASSED
+
+AcroFormDaParserTest > empty and blank DAs declare nothing PASSED
+
+AcroFormDaParserTest > Tf without a name operand is rejected PASSED
+
+AcroFormDaParserTest > comments are skipped PASSED
+
+AcroFormDaParserTest > missing size operand keeps the declared name PASSED
+
+AcroFormDaParserTest > valid DA with gray and cmyk fill colours, last colour wins PASSED
+
+AcroFormDaParserTest > negative size is parsed verbatim PASSED
+
+AcroFormDaParserTest > name hex escapes are decoded PASSED
+
+AcroFormDaParserTest > later Tf wins PASSED
+
+AcroFormDaParserTest > valid DA with Tf and rg colour PASSED
+
+AcroFormDaParserTest > malformed garbage DA never throws and records issues PASSED
+
+DeclaredFieldCuesTest > Border array maps to radius and width PASSED
+
+DeclaredFieldCuesTest > Q entry maps to quadding PASSED
+
+DeclaredFieldCuesTest > absent and out-of-range values stay null (lenient) PASSED
+
+DeclaredFieldCuesTest > short Border array yields only the declared components PASSED
+
+DeclaredFontStageTest > zero size (auto-size marker) is unresolved NON_POSITIVE_SIZE PASSED
+
+DeclaredFontStageTest > declared size without a name resolves with a null family (OW-15 guard) PASSED
+
+DeclaredFontStageTest > null fieldRect (free text) does not break stage 1 PASSED
+
+DeclaredFontStageTest > no declaration hands off cleanly with NO_DECLARATION PASSED
+
+DeclaredFontStageTest > declared name without size preserves the family for stage 2 PASSED
+
+DeclaredFontStageTest > declared name and usable size resolve at stage DECLARED PASSED
+
+DeclaredFontStageTest > negative size is unresolved NON_POSITIVE_SIZE PASSED
+
+DeclaredFontStageTest > full path from DA string to stage-1 outcome PASSED
+
+FieldFitHeuristicFallbackTest > no declared family means implementation default face PASSED
+
+FieldFitHeuristicFallbackTest > typical field height 20-24pt yields viewer-like body sizes PASSED
+
+FieldFitHeuristicFallbackTest > no geometry at all defaults to 12pt PASSED
+
+FieldFitHeuristicFallbackTest > size fits 0_7 of the field height PASSED
+
+FieldFitHeuristicFallbackTest > pathological huge field clamps to the 28pt ceiling PASSED
+
+FieldFitHeuristicFallbackTest > degenerate zero-height rect is treated as no geometry PASSED
+
+FieldFitHeuristicFallbackTest > partial declared family travels through the heuristic PASSED
+
+FieldFitHeuristicFallbackTest > pathological tiny field clamps to the 4pt floor PASSED
+
+SurroundingTextRunsTest > metric measures a pure vertical gap PASSED
+
+SurroundingTextRunsTest > partial declared family wins over the run family, size comes from the run PASSED
+
+SurroundingTextRunsTest > metric is symmetric PASSED
+
+SurroundingTextRunsTest > metric is 0 for a rectangle nested inside the other PASSED
+
+SurroundingTextRunsTest > empty page (curved or no text) yields NoUsableRuns and null via the hook PASSED
+
+SurroundingTextRunsTest > nearest run supplies the size, not the first or the biggest PASSED
+
+SurroundingTextRunsTest > equidistant runs resolve deterministically to page order (first wins) PASSED
+
+SurroundingTextRunsTest > metric is the Euclidean diagonal for offset boxes (3-4-5) PASSED
+
+SurroundingTextRunsTest > metric measures a pure horizontal gap PASSED
+
+SurroundingTextRunsTest > metric is 0 for intersecting rectangles PASSED
+
+SurroundingTextRunsTest > metric is 0 for edge-touching rectangles PASSED
+
+SurroundingTextRunsTest > runs with unusable sizes are filtered out PASSED
+
+SurroundingTextRunsTest > overlapping run beats a merely close one PASSED
+
+SurroundingTextRunsTest > without a partial family the nearest run family is used PASSED
+
+SurroundingTextRunsTest > null fieldRect cannot locate runs - stage 3 follows PASSED
+
+SurroundingTextRunsTest > only runs of the field's page are considered PASSED
+
+ThreeStageFontResolverTest > faceMapper maps a DECLARED resource name to the real face (OW-17) PASSED
+
+ThreeStageFontResolverTest > stage-3 production stub throws when stage 2 finds nothing (OW-18) PASSED
+
+ThreeStageFontResolverTest > stage-1 hit returns DECLARED without invoking stage 2 PASSED
+
+ThreeStageFontResolverTest > unresolved stage 1 hands off to stage 2 with the partial family PASSED
+
+ThreeStageFontResolverTest > stage-2 hand-off receives the original context (OW-18) PASSED
+
+ThreeStageFontResolverTest > null family and absent mapper pass through untouched PASSED
+
+ThreeStageFontResolverTest > stage 2 returning null falls through to the heuristic stage PASSED
+
+ThreeStageFontResolverTest > unmapped resource name stays raw (lenient, evidence-preserving) PASSED
+
+ThreeStageFontResolverTest > production stubs throw loudly when stages are not wired PASSED
+
+ThreeStageFontResolverTest > faceMapper maps SURROUNDING_TEXT results too PASSED
+
+> Task :export:preDebugUnitTestBuild UP-TO-DATE
+> Task :ui:parseReleaseLocalResources
+> Task :pdfbox:generateReleaseRFile
+> Task :ui:generateReleaseRFile
+> Task :export:checkDebugUnitTestAarMetadata
+> Task :forms:compileReleaseLibraryResources
+> Task :pdfbox:compileReleaseKotlin
+> Task :forms:parseReleaseLocalResources
+> Task :pdfbox:javaPreCompileRelease
+> Task :pdfbox:compileReleaseJavaWithJavac NO-SOURCE
+> Task :freetext:compileTestKotlin
+> Task :forms:generateReleaseRFile
+> Task :pdfbox:bundleLibCompileToJarRelease
+> Task :pdfbox:bundleLibRuntimeToJarRelease
+> Task :export:generateDebugUnitTestResValues
+> Task :pdfbox:processReleaseJavaRes
+> Task :ui:javaPreCompileRelease
+
+> Task :forms:compileDebugKotlin
+w: file:///home/dev/PDFSigner/core/forms/src/main/kotlin/de/ii/pdfsigner/forms/PdfBoxFormEngine.kt:466:70 Elvis operator (?:) always returns the left operand of non-nullable type 'String'.
+
+> Task :forms:javaPreCompileRelease
+> Task :freetext:compileTestJava NO-SOURCE
+> Task :freetext:testClasses UP-TO-DATE
+> Task :export:mapDebugUnitTestSourceSetPaths
+> Task :export:generateDebugUnitTestResources
+> Task :pdfbox:mergeDebugShaders
+> Task :pdfbox:compileDebugShaders NO-SOURCE
+> Task :pdfbox:generateDebugAssets UP-TO-DATE
+> Task :pdfbox:mergeDebugAssets
+> Task :forms:compileDebugJavaWithJavac NO-SOURCE
+> Task :forms:bundleLibCompileToJarDebug
+> Task :forms:bundleLibRuntimeToJarDebug
+> Task :export:mergeDebugUnitTestResources
+> Task :forms:processDebugJavaRes
+> Task :forms:mergeDebugShaders
+> Task :forms:compileDebugShaders NO-SOURCE
+> Task :forms:generateDebugAssets UP-TO-DATE
+> Task :forms:mergeDebugAssets
+> Task :forms:mergeReleaseShaders
+> Task :forms:compileReleaseShaders NO-SOURCE
+> Task :forms:generateReleaseAssets UP-TO-DATE
+
+> Task :freetext:test
+
+FreeTextDefaultsTest > unmapped family is kept as-is - lenient, evidence-preserving PASSED
+
+FreeTextDefaultsTest > default near an 11pt run is 11pt from stage 2 with run evidence PASSED
+
+FreeTextDefaultsTest > nearest run wins - a tap by the 18pt title defaults to 18pt PASSED
+
+FreeTextDefaultsTest > OW-17 - a resource-name family is mapped through the face mapper PASSED
+
+FreeTextDefaultsTest > zero-size runs are not usable evidence - stage 3 serves PASSED
+
+FreeTextDefaultsTest > no usable runs - stage 3 with the no-geometry 12pt viewer base PASSED
+
+FreeTextDefaultsTest > negative page is rejected - never guessed PASSED
+
+FreeTextEngineTest > resetSize - back to the recorded default without re-resolution PASSED
+
+FreeTextEngineTest > move and resize are order-independent - both yield the same placement PASSED
+
+FreeTextEngineTest > OW-66 - edits preserve the contract item's family even when the wrapper diverges PASSED
+
+FreeTextEngineTest > place - contract-shaped item at the hit, page from the hit, default size PASSED
+
+FreeTextEngineTest > place is pure - a second identical tap yields an equal, independent item PASSED
+
+FreeTextEngineTest > OW-66 - engine-produced placements keep wrapper and item family identical through moves PASSED
+
+FreeTextEngineTest > move - a user size override and its recorded default ride along unchanged PASSED
+
+FreeTextEngineTest > commitText - multi-line text preserved, size and position untouched PASSED
+
+FreeTextEngineTest > move rejects non-finite coordinates - never guessed PASSED
+
+FreeTextEngineTest > resize rejects absurd sizes - never guessed PASSED
+
+FreeTextEngineTest > move is pure - the source placement is never mutated PASSED
+
+FreeTextEngineTest > edits are pure - the source placement is never mutated PASSED
+
+FreeTextEngineTest > move - position only, everything else verbatim PASSED
+
+FreeTextEngineTest > resize - explicit user size re-renders and is recorded as such PASSED
+
+FreeTextPlacementRoundTripTest > adversarial content survives - delimiters, escapes, unicode, evidence pipes PASSED
+
+FreeTextPlacementRoundTripTest > round-trip preserves every field - default in use PASSED
+
+FreeTextPlacementRoundTripTest > round-trip preserves every field - override in use PASSED
+
+FreeTextPlacementRoundTripTest > moved placements round-trip - the move adds no payload gap PASSED
+
+FreeTextPlacementRoundTripTest > the contract item alone carries all T9 export inputs PASSED
+
+FreeTextSessionTest > moved items round-trip into DocState - the session persistence view PASSED
+
+FreeTextSessionTest > the placement to item mapping carries the resolved family - OW-55 seam PASSED
+
+FreeTextSessionTest > placement order is preserved and re-selection targets the right item PASSED
+
+FreeTextSessionTest > edit path - select then edit text and size PASSED
+
+FreeTextSessionTest > select is bounds-checked PASSED
+
+FreeTextSessionTest > unresolved face stays null - stage-3 fallback rides the contract unchanged PASSED
+
+FreeTextSessionTest > remove drops the selected item and clears the selection PASSED
+
+FreeTextSessionTest > moveSelected - drag repositions the selected item, position only PASSED
+
+FreeTextSessionTest > place creates selects and exposes the contract item PASSED
+
+FreeTextSessionTest > contract items land in DocState - the session feeds the document state PASSED
+
+> Task :forms:mergeReleaseAssets
+> Task :forms:preDebugUnitTestBuild UP-TO-DATE
+> Task :forms:checkDebugUnitTestAarMetadata
+
+> Task :forms:compileReleaseKotlin
+w: file:///home/dev/PDFSigner/core/forms/src/main/kotlin/de/ii/pdfsigner/forms/PdfBoxFormEngine.kt:466:70 Elvis operator (?:) always returns the left operand of non-nullable type 'String'.
+
+> Task :pdfbox-shims:compileTestKotlin NO-SOURCE
+> Task :pdfbox-shims:compileTestJava NO-SOURCE
+> Task :pdfbox-shims:processTestResources NO-SOURCE
+> Task :pdfbox-shims:testClasses UP-TO-DATE
+> Task :pdfbox-shims:test NO-SOURCE
+> Task :pdfbox:mergeReleaseShaders
+> Task :pdfbox:compileReleaseShaders NO-SOURCE
+> Task :pdfbox:generateReleaseAssets UP-TO-DATE
+> Task :forms:generateDebugUnitTestResValues
+> Task :forms:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pdfbox:mergeReleaseAssets
+> Task :pdfbox:preDebugUnitTestBuild UP-TO-DATE
+> Task :forms:bundleLibCompileToJarRelease
+> Task :forms:bundleLibRuntimeToJarRelease
+> Task :pdfbox:checkDebugUnitTestAarMetadata
+> Task :pdfbox:generateDebugUnitTestResValues
+> Task :pdfbox:mapDebugUnitTestSourceSetPaths
+> Task :forms:processReleaseJavaRes
+> Task :forms:mapDebugUnitTestSourceSetPaths
+
+> Task :ui:compileDebugKotlin
+w: file:///home/dev/PDFSigner/ui/src/main/kotlin/de/ii/pdfsigner/ui/chrome/PageJumpDialog.kt:86:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+
+> Task :ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui:bundleLibCompileToJarDebug
+> Task :ui:bundleLibRuntimeToJarDebug
+> Task :ui-preview:checkDebugAarMetadata
+> Task :app:checkDebugAarMetadata
+> Task :forms:generateDebugUnitTestResources
+> Task :ui:processDebugJavaRes
+> Task :session:compileTestKotlin
+> Task :pdfbox:generateDebugUnitTestResources
+> Task :session:compileTestJava NO-SOURCE
+> Task :session:testClasses UP-TO-DATE
+
+> Task :ui:compileReleaseKotlin
+w: file:///home/dev/PDFSigner/ui/src/main/kotlin/de/ii/pdfsigner/ui/chrome/PageJumpDialog.kt:86:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+
+> Task :export:compileDebugKotlin
+w: file:///home/dev/PDFSigner/core/export/src/main/kotlin/de/ii/pdfsigner/export/PageContentBaker.kt:97:12 'fun setStrokingColor(p0: Int, p1: Int, p2: Int): Unit' is deprecated. Deprecated in Java.
+
+> Task :ui:preDebugUnitTestBuild UP-TO-DATE
+> Task :pdfbox:mergeDebugUnitTestResources
+> Task :pdfbox:processDebugUnitTestManifest
+> Task :export:processDebugUnitTestManifest
+> Task :export:compileDebugJavaWithJavac NO-SOURCE
+> Task :forms:mergeDebugUnitTestResources
+
+> Task :export:compileReleaseKotlin
+w: file:///home/dev/PDFSigner/core/export/src/main/kotlin/de/ii/pdfsigner/export/PageContentBaker.kt:97:12 'fun setStrokingColor(p0: Int, p1: Int, p2: Int): Unit' is deprecated. Deprecated in Java.
+
+> Task :forms:processDebugUnitTestManifest
+> Task :ui-preview:processDebugNavigationResources
+> Task :export:bundleLibCompileToJarDebug
+> Task :forms:javaPreCompileDebugUnitTest
+> Task :forms:generateDebugUnitTestAssets UP-TO-DATE
+> Task :export:bundleLibRuntimeToJarDebug
+> Task :app:processDebugNavigationResources
+> Task :pdfbox:javaPreCompileDebugUnitTest
+> Task :pdfbox:generateDebugUnitTestAssets UP-TO-DATE
+
+> Task :session:test
+
+ColdRestartTest > restarted WIP is editable again - clear works through the new instance PASSED
+
+ColdRestartTest > save with store A, load with a fresh store B - full WIP survives PASSED
+
+LoadResultSemanticsTest > nothing persisted - Empty PASSED
+
+LoadResultSemanticsTest > newer-than-known version - UnreadableVersion, not Empty and not Loaded PASSED
+
+LoadResultSemanticsTest > save writes the SESSION_SCHEMA_VERSION constant into the envelope PASSED
+
+LoadResultSemanticsTest > legacy contract bridge load() - null for Empty and UnreadableVersion, state for Loaded PASSED
+
+LoadResultSemanticsTest > save then load - Loaded with the exact state PASSED
+
+LoadResultSemanticsTest > clear - forgets the WIP, safe when empty PASSED
+
+LoadResultSemanticsTest > truncated envelope - refused PASSED
+
+LoadResultSemanticsTest > corrupt persisted bytes - refused via SessionFormatException, WIP not wiped PASSED
+
+LoadResultSemanticsTest > save refuses a state whose version does not match the store version PASSED
+
+MigrationChainTest > hook not responsible for the current bump declines and the right one acts PASSED
+
+MigrationChainTest > incomplete chain (no step for a needed bump) is refused PASSED
+
+MigrationChainTest > chain n to n+2 via two steps - both hooks run in order PASSED
+
+MigrationChainTest > out-of-order step (returns fromVersion+2) is refused PASSED
+
+MigrationChainTest > newer-than-known version is refused without running any migration hook PASSED
+
+MigrationChainTest > a refused load leaves the persisted bytes untouched PASSED
+
+MigrationChainTest > declining hook that mutates the payload is refused PASSED
+
+PssCodecFamilyTest > legacy payload loads through the store and a re-save upgrades the format PASSED
+
+PssCodecFamilyTest > payload with an unknown newer format version is refused - never guessed PASSED
+
+PssCodecFamilyTest > family round-trips - resolved face and unresolved null both survive PASSED
+
+PssCodecFamilyTest > legacy pre-family payload decodes with family null - the existing fallback PASSED
+
+PssCodecFamilyTest > payload starts with the codec-internal marker and version - envelope version stays 1 PASSED
+
+PssCodecPlacementInkTest > the payload carries marker + version 3 and the envelope version stays 1 PASSED
+
+PssCodecPlacementInkTest > legacy v1 payload decodes geometry-only placements with ink null PASSED
+
+PssCodecPlacementInkTest > v3 round-trips placements with their own ink snapshots PASSED
+
+PssCodecPlacementInkTest > legacy load re-saves lazily in v3 - placement preserved, still ink-less PASSED
+
+PssCodecPlacementInkTest > unknown newer payload version is refused - never guessed PASSED
+
+PssCodecPlacementInkTest > unknown placement ink tag is refused PASSED
+
+PssCodecPlacementInkTest > placement ink natural bounds disagreeing with the stroke geometry are refused PASSED
+
+PssCodecPlacementInkTest > v2 payload decodes geometry-only placements with ink null PASSED
+
+PssCodecPlacementInkTest > v3 round-trips an ink-less placement honestly (tag 0, preserved) PASSED
+
+PssCodecPlacementInkTest > non-finite placement ink coordinates are refused on decode PASSED
+
+ReaderHardeningTest > round trip stays green after the hardening (no false refusals) PASSED
+
+ReaderHardeningTest > OW-48 - negative string length fails as SessionFormatException PASSED
+
+ReaderHardeningTest > OW-49 - a count exceeding the remaining bytes is refused (no OOM preallocation) PASSED
+
+SessionCodecRoundTripTest > arbitrary text round-trips - unicode, emoji, newlines, empty string PASSED
+
+SessionCodecRoundTripTest > full DocState round-trips exactly - every FieldValue variant, strokes, texts, placements PASSED
+
+SessionCodecRoundTripTest > trailing garbage is refused PASSED
+
+SessionCodecRoundTripTest > legacy rotated-page raw placement survives byte-value identical without migration PASSED
+
+SessionCodecRoundTripTest > serialization is deterministic - same state, same bytes PASSED
+
+SessionCodecRoundTripTest > floats round-trip bit-exactly - raw bits witness PASSED
+
+SessionCodecRoundTripTest > truncated payload is refused PASSED
+
+SessionCodecRoundTripTest > empty fill content round-trips PASSED
+
+> Task :export:processDebugJavaRes
+> Task :export:compileReleaseJavaWithJavac NO-SOURCE
+> Task :export:bundleLibCompileToJarRelease
+> Task :ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :ui:bundleLibCompileToJarRelease
+> Task :ui-preview:compileDebugNavigationResources
+> Task :app:compileDebugNavigationResources
+> Task :export:bundleLibRuntimeToJarRelease
+> Task :ui:bundleLibRuntimeToJarRelease
+> Task :app:generateDebugResValues
+> Task :app:mapDebugSourceSetPaths
+> Task :ui:processReleaseJavaRes
+> Task :ui:javaPreCompileDebugUnitTest
+> Task :ui:preReleaseUnitTestBuild UP-TO-DATE
+> Task :export:processReleaseJavaRes
+> Task :app:extractDebugSupportedLocales
+> Task :ui:generateReleaseUnitTestStubRFile
+> Task :ui:generateDebugUnitTestStubRFile
+> Task :app:generateDebugResources
+> Task :export:javaPreCompileDebugUnitTest
+> Task :export:generateDebugUnitTestAssets UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :forms:mergeDebugUnitTestAssets
+> Task :forms:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:generateDebugLocaleConfig
+> Task :app:extractDeepLinksDebug
+> Task :forms:checkReleaseUnitTestAarMetadata
+> Task :pdfbox:mergeDebugUnitTestAssets
+> Task :pdfbox:preReleaseUnitTestBuild UP-TO-DATE
+> Task :export:mergeDebugShaders
+> Task :export:compileDebugShaders NO-SOURCE
+> Task :export:generateDebugAssets UP-TO-DATE
+> Task :forms:generateReleaseUnitTestResValues
+> Task :pdfbox:checkReleaseUnitTestAarMetadata
+> Task :export:mergeDebugAssets
+> Task :pdfbox:generateReleaseUnitTestResValues
+> Task :pdfbox:mapReleaseUnitTestSourceSetPaths
+> Task :pdfbox:generateReleaseUnitTestResources
+> Task :forms:mapReleaseUnitTestSourceSetPaths
+> Task :forms:generateReleaseUnitTestResources
+> Task :pdfbox:mergeReleaseUnitTestResources
+> Task :pdfbox:processReleaseUnitTestManifest
+> Task :export:mergeDebugUnitTestAssets
+> Task :export:preReleaseUnitTestBuild UP-TO-DATE
+> Task :export:checkReleaseUnitTestAarMetadata
+> Task :export:generateReleaseUnitTestResValues
+> Task :export:mapReleaseUnitTestSourceSetPaths
+> Task :export:generateReleaseUnitTestResources
+> Task :forms:mergeReleaseUnitTestResources
+> Task :forms:processReleaseUnitTestManifest
+> Task :export:mergeReleaseUnitTestResources
+
+> Task :ui:compileDebugUnitTestKotlin
+w: file:///home/dev/PDFSigner/ui/src/test/kotlin/de/ii/pdfsigner/ui/amendment/FrAmendmentWitnessTest.kt:89:19 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClassLoader?'.
+
+> Task :export:processReleaseUnitTestManifest
+> Task :forms:javaPreCompileReleaseUnitTest
+> Task :forms:generateReleaseUnitTestAssets UP-TO-DATE
+> Task :forms:mergeReleaseUnitTestAssets
+> Task :export:javaPreCompileReleaseUnitTest
+> Task :export:generateReleaseUnitTestAssets UP-TO-DATE
+> Task :export:mergeReleaseShaders
+> Task :export:compileReleaseShaders NO-SOURCE
+> Task :export:generateReleaseAssets UP-TO-DATE
+> Task :export:mergeReleaseAssets
+> Task :pdfbox:processReleaseUnitTestResources
+> Task :forms:processReleaseUnitTestResources
+> Task :export:processReleaseUnitTestResources
+> Task :pdfbox:processDebugUnitTestResources
+> Task :export:processDebugUnitTestResources
+> Task :forms:processDebugUnitTestResources
+> Task :export:mergeReleaseUnitTestAssets
+> Task :ui:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :ui-preview:generateDebugResValues
+> Task :ui-preview:mapDebugSourceSetPaths
+> Task :ui-preview:generateDebugResources
+> Task :ui:processDebugUnitTestJavaRes
+
+> Task :forms:compileReleaseUnitTestKotlin
+w: file:///home/dev/PDFSigner/core/pdfbox/src/fixtures/kotlin/de/ii/pdfsigner/pdfbox/T0aFixtures.kt:24:17 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+
+> Task :forms:compileDebugUnitTestKotlin
+w: file:///home/dev/PDFSigner/core/pdfbox/src/fixtures/kotlin/de/ii/pdfsigner/pdfbox/T0aFixtures.kt:24:17 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+
+> Task :forms:compileDebugUnitTestJavaWithJavac NO-SOURCE
+
+> Task :export:compileDebugUnitTestKotlin
+w: file:///home/dev/PDFSigner/core/export/src/test/kotlin/de/ii/pdfsigner/export/EditableExportWitnessTest.kt:98:37 Unnecessary non-null assertion (!!) on a non-null receiver of type 'PDAcroForm'.
+w: file:///home/dev/PDFSigner/core/export/src/test/kotlin/de/ii/pdfsigner/export/FlattenedExportWitnessTest.kt:198:28 Unnecessary non-null assertion (!!) on a non-null receiver of type 'PDAcroForm'.
+w: file:///home/dev/PDFSigner/core/export/src/test/kotlin/de/ii/pdfsigner/export/FlattenedExportWitnessTest.kt:251:31 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/dev/PDFSigner/core/pdfbox/src/fixtures/kotlin/de/ii/pdfsigner/pdfbox/T0aFixtures.kt:24:17 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+
+> Task :pdfbox:compileReleaseUnitTestKotlin
+w: file:///home/dev/PDFSigner/core/pdfbox/src/fixtures/kotlin/de/ii/pdfsigner/pdfbox/T0aFixtures.kt:24:17 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+w: file:///home/dev/PDFSigner/core/pdfbox/src/test/kotlin/de/ii/pdfsigner/pdfbox/FontResolutionChainTest.kt:97:21 No cast needed.
+w: file:///home/dev/PDFSigner/core/pdfbox/src/test/kotlin/de/ii/pdfsigner/pdfbox/NoAwtSmokeTest.kt:83:9 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ProtectionDomain?'.
+w: file:///home/dev/PDFSigner/core/pdfbox/src/test/kotlin/de/ii/pdfsigner/pdfbox/StubDocStateExporter.kt:234:24 'fun setStrokingColor(p0: Int, p1: Int, p2: Int): Unit' is deprecated. Deprecated in Java.
+
+> Task :pdfbox:compileDebugUnitTestKotlin
+w: file:///home/dev/PDFSigner/core/pdfbox/src/fixtures/kotlin/de/ii/pdfsigner/pdfbox/T0aFixtures.kt:24:17 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+w: file:///home/dev/PDFSigner/core/pdfbox/src/test/kotlin/de/ii/pdfsigner/pdfbox/FontResolutionChainTest.kt:97:21 No cast needed.
+w: file:///home/dev/PDFSigner/core/pdfbox/src/test/kotlin/de/ii/pdfsigner/pdfbox/NoAwtSmokeTest.kt:83:9 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ProtectionDomain?'.
+w: file:///home/dev/PDFSigner/core/pdfbox/src/test/kotlin/de/ii/pdfsigner/pdfbox/StubDocStateExporter.kt:234:24 'fun setStrokingColor(p0: Int, p1: Int, p2: Int): Unit' is deprecated. Deprecated in Java.
+
+> Task :forms:packageDebugUnitTestForUnitTest
+> Task :export:packageDebugUnitTestForUnitTest
+> Task :export:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :pdfbox:packageDebugUnitTestForUnitTest
+> Task :pdfbox:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :export:generateDebugUnitTestConfig
+> Task :pdfbox:generateDebugUnitTestConfig
+> Task :forms:generateDebugUnitTestConfig
+> Task :forms:processDebugUnitTestJavaRes
+> Task :pdfbox:processDebugUnitTestJavaRes
+> Task :export:processDebugUnitTestJavaRes
+> Task :app:mergeDebugResources
+> Task :ui-preview:mergeDebugResources
+> Task :ui:testDebugUnitTest
+> Task :forms:testDebugUnitTest
+> Task :forms:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :export:testDebugUnitTest
+> Task :pdfbox:testDebugUnitTest
+> Task :forms:packageReleaseUnitTestForUnitTest
+> Task :forms:generateReleaseUnitTestConfig
+> Task :forms:processReleaseUnitTestJavaRes
+> Task :ui-preview:packageDebugResources
+> Task :app:packageDebugResources
+> Task :ui-preview:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
+> Task :ui-preview:createDebugCompatibleScreenManifests
+> Task :ui-preview:extractDeepLinksDebug
+> Task :export:packageReleaseUnitTestForUnitTest
+> Task :export:generateReleaseUnitTestConfig
+> Task :export:mergeDebugJniLibFolders
+> Task :export:mergeDebugNativeLibs NO-SOURCE
+> Task :export:bundleLibRuntimeToDirDebug
+> Task :ui-preview:processDebugMainManifest
+> Task :export:copyDebugJniLibsProjectOnly
+> Task :app:processDebugMainManifest
+> Task :ui-preview:processDebugManifest
+> Task :pdfbox:generateReleaseUnitTestAssets UP-TO-DATE
+> Task :export:mergeReleaseJniLibFolders
+> Task :pdfbox:javaPreCompileReleaseUnitTest
+> Task :export:mergeReleaseNativeLibs NO-SOURCE
+> Task :export:copyReleaseJniLibsProjectOnly
+
+> Task :export:compileReleaseUnitTestKotlin
+w: file:///home/dev/PDFSigner/core/export/src/test/kotlin/de/ii/pdfsigner/export/EditableExportWitnessTest.kt:98:37 Unnecessary non-null assertion (!!) on a non-null receiver of type 'PDAcroForm'.
+w: file:///home/dev/PDFSigner/core/export/src/test/kotlin/de/ii/pdfsigner/export/FlattenedExportWitnessTest.kt:198:28 Unnecessary non-null assertion (!!) on a non-null receiver of type 'PDAcroForm'.
+w: file:///home/dev/PDFSigner/core/export/src/test/kotlin/de/ii/pdfsigner/export/FlattenedExportWitnessTest.kt:251:31 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/dev/PDFSigner/core/pdfbox/src/fixtures/kotlin/de/ii/pdfsigner/pdfbox/T0aFixtures.kt:24:17 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+
+> Task :app:processDebugManifest
+> Task :export:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :ui-preview:processDebugManifestForPackage
+> Task :ui-preview:javaPreCompileDebug
+> Task :export:bundleLibRuntimeToDirRelease
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :export:processReleaseUnitTestJavaRes
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:buildKotlinToolingMetadata
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:generateReleaseBuildConfig
+> Task :pdfbox:mergeReleaseUnitTestAssets
+> Task :pdfbox:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseNavigationResources
+> Task :pdfbox:packageReleaseUnitTestForUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:compileReleaseNavigationResources
+> Task :ui-preview:preDebugUnitTestBuild UP-TO-DATE
+> Task :pdfbox:generateReleaseUnitTestConfig
+> Task :ui-preview:javaPreCompileDebugUnitTest
+> Task :ui-preview:buildKotlinToolingMetadata
+> Task :ui-preview:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata
+> Task :pdfbox:processReleaseUnitTestJavaRes
+> Task :ui-preview:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :ui-preview:processReleaseNavigationResources
+> Task :ui-preview:compileReleaseNavigationResources
+> Task :app:mapReleaseSourceSetPaths
+> Task :ui-preview:generateReleaseResValues
+> Task :ui-preview:mapReleaseSourceSetPaths
+> Task :ui-preview:generateReleaseResources
+> Task :app:extractReleaseSupportedLocales
+> Task :app:generateReleaseLocaleConfig
+> Task :app:generateReleaseResources
+> Task :forms:testReleaseUnitTest
+> Task :forms:test
+> Task :ui:javaPreCompileReleaseUnitTest
+> Task :ui:mergeDebugShaders
+> Task :ui:compileDebugShaders NO-SOURCE
+> Task :ui:generateDebugAssets UP-TO-DATE
+> Task :ui:mergeDebugAssets
+> Task :export:testReleaseUnitTest
+> Task :export:test
+> Task :forms:bundleLibRuntimeToDirDebug
+> Task :ui-preview:processDebugResources
+> Task :app:processDebugResources
+> Task :export:prepareReleaseArtProfile
+> Task :forms:mergeDebugJniLibFolders
+> Task :forms:mergeDebugNativeLibs NO-SOURCE
+> Task :ui:mergeDebugJniLibFolders
+> Task :ui:mergeDebugNativeLibs NO-SOURCE
+> Task :forms:copyDebugJniLibsProjectOnly
+> Task :ui:copyDebugJniLibsProjectOnly
+> Task :export:createFullJarRelease
+> Task :ui:mergeReleaseJniLibFolders
+> Task :ui:mergeReleaseNativeLibs NO-SOURCE
+> Task :ui:copyReleaseJniLibsProjectOnly
+> Task :forms:mergeReleaseJniLibFolders
+> Task :forms:mergeReleaseNativeLibs NO-SOURCE
+> Task :forms:copyReleaseJniLibsProjectOnly
+> Task :export:extractProguardFiles
+> Task :forms:prepareReleaseArtProfile
+> Task :forms:bundleLibRuntimeToDirRelease
+> Task :ui:prepareReleaseArtProfile
+> Task :pdfbox:testReleaseUnitTest
+> Task :pdfbox:test
+> Task :ui:mergeReleaseShaders
+> Task :ui:compileReleaseShaders NO-SOURCE
+> Task :ui:generateReleaseAssets UP-TO-DATE
+> Task :ui:mergeReleaseAssets
+> Task :ui:bundleLibRuntimeToDirDebug
+> Task :forms:createFullJarRelease
+> Task :pdfbox:bundleLibRuntimeToDirDebug
+> Task :forms:extractProguardFiles
+> Task :ui:bundleLibRuntimeToDirRelease
+> Task :export:prepareLintJarForPublish
+> Task :ui-preview:mergeReleaseResources
+> Task :pdfbox:mergeDebugJniLibFolders
+> Task :forms:prepareLintJarForPublish
+> Task :pdfbox:mergeDebugNativeLibs NO-SOURCE
+> Task :forms:checkReleaseAarMetadata
+> Task :forms:stripReleaseDebugSymbols NO-SOURCE
+> Task :forms:copyReleaseJniLibsProjectAndLocalJars
+> Task :forms:extractDeepLinksForAarRelease
+> Task :pdfbox:copyDebugJniLibsProjectOnly
+> Task :pdfbox:mergeReleaseJniLibFolders
+> Task :pdfbox:mergeReleaseNativeLibs NO-SOURCE
+> Task :ui:createFullJarRelease
+> Task :pdfbox:copyReleaseJniLibsProjectOnly
+> Task :export:checkReleaseAarMetadata
+> Task :export:stripReleaseDebugSymbols NO-SOURCE
+> Task :ui:extractProguardFiles
+> Task :forms:extractReleaseAnnotations
+> Task :pdfbox:bundleLibRuntimeToDirRelease
+> Task :export:extractDeepLinksForAarRelease
+> Task :export:copyReleaseJniLibsProjectAndLocalJars
+> Task :pdfbox:prepareReleaseArtProfile
+> Task :app:mergeReleaseResources
+> Task :forms:mergeReleaseGeneratedProguardFiles
+> Task :forms:mergeReleaseConsumerProguardFiles
+> Task :export:extractReleaseAnnotations
+> Task :pdfbox:createFullJarRelease
+> Task :export:mergeReleaseGeneratedProguardFiles
+> Task :pdfbox:extractProguardFiles
+> Task :forms:writeReleaseLintModelMetadata
+> Task :ui-preview:packageReleaseResources
+> Task :export:mergeReleaseConsumerProguardFiles
+> Task :ui-preview:createReleaseCompatibleScreenManifests
+> Task :ui-preview:extractDeepLinksRelease
+> Task :ui:generateReleaseLintModel
+> Task :ui:prepareLintJarForPublish
+> Task :pdfbox:generateReleaseLintModel
+> Task :pdfbox:prepareLintJarForPublish
+> Task :ui-preview:parseReleaseLocalResources
+> Task :forms:generateReleaseLintModel
+> Task :pdfbox:checkReleaseAarMetadata
+> Task :pdfbox:stripReleaseDebugSymbols NO-SOURCE
+> Task :pdfbox:copyReleaseJniLibsProjectAndLocalJars
+> Task :export:generateReleaseLintModel
+> Task :pdfbox:extractDeepLinksForAarRelease
+> Task :pdfbox:extractReleaseAnnotations
+> Task :pdfbox:mergeReleaseGeneratedProguardFiles
+> Task :pdfbox:mergeReleaseConsumerProguardFiles
+
+> Task :ui:compileReleaseUnitTestKotlin
+w: file:///home/dev/PDFSigner/ui/src/test/kotlin/de/ii/pdfsigner/ui/amendment/FrAmendmentWitnessTest.kt:89:19 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClassLoader?'.
+
+> Task :ui-preview:processReleaseMainManifest
+> Task :ui-preview:processReleaseManifest
+> Task :ui:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :ui:checkReleaseAarMetadata
+> Task :pdfbox:mergeReleaseJavaResource
+> Task :export:mergeReleaseJavaResource
+> Task :forms:mergeReleaseJavaResource
+> Task :pdfbox:writeReleaseLintModelMetadata
+> Task :ui:processReleaseUnitTestJavaRes
+> Task :ui-preview:javaPreCompileRelease
+> Task :ui-preview:processReleaseManifestForPackage
+> Task :forms:syncReleaseLibJars
+> Task :pdfbox:syncReleaseLibJars
+> Task :export:syncReleaseLibJars
+> Task :export:bundleReleaseLocalLintAar
+> Task :forms:bundleReleaseLocalLintAar
+> Task :ui-preview:preReleaseUnitTestBuild UP-TO-DATE
+> Task :ui-preview:javaPreCompileReleaseUnitTest
+> Task :forms:generateReleaseLintVitalModel
+> Task :export:writeReleaseLintModelMetadata
+> Task :export:generateReleaseLintVitalModel
+> Task :pdfbox:bundleReleaseLocalLintAar
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :ui-preview:compileDebugKotlin
+> Task :app:processReleaseManifest
+> Task :ui-preview:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:processReleaseManifestForPackage
+> Task :ui-preview:bundleDebugClassesToRuntimeJar
+> Task :ui-preview:bundleDebugClassesToCompileJar
+> Task :ui-preview:compileDebugUnitTestKotlin NO-SOURCE
+> Task :ui-preview:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :ui-preview:processDebugJavaRes
+> Task :ui-preview:processDebugUnitTestJavaRes NO-SOURCE
+> Task :ui-preview:testDebugUnitTest NO-SOURCE
+> Task :pdfbox:generateReleaseLintVitalModel
+> Task :export:lintVitalAnalyzeRelease
+> Task :pdfbox:lintVitalAnalyzeRelease
+> Task :forms:lintVitalAnalyzeRelease
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileRelease
+> Task :app:javaPreCompileReleaseUnitTest
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :ui-preview:processReleaseResources
+> Task :app:processReleaseResources
+
+> Task :app:compileDebugKotlin
+w: file:///home/dev/PDFSigner/app/src/main/java/de/ii/pdfsigner/ui/document/DocumentSurface.kt:1310:9 'fun invalidate(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/main/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometry.kt:101:20 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+
+> Task :ui-preview:compileReleaseKotlin
+> Task :ui-preview:compileReleaseJavaWithJavac NO-SOURCE
+> Task :ui-preview:processReleaseJavaRes
+> Task :ui-preview:bundleReleaseClassesToCompileJar
+> Task :ui-preview:bundleReleaseClassesToRuntimeJar
+> Task :ui-preview:compileReleaseUnitTestKotlin NO-SOURCE
+> Task :ui-preview:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :ui-preview:processReleaseUnitTestJavaRes NO-SOURCE
+> Task :ui-preview:testReleaseUnitTest NO-SOURCE
+> Task :ui-preview:test UP-TO-DATE
+> Task :app:compressDebugAssets
+> Task :app:compileDebugJavaWithJavac
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:processDebugJavaRes
+> Task :ui:testReleaseUnitTest
+> Task :ui:test
+> Task :ui:stripReleaseDebugSymbols NO-SOURCE
+> Task :ui:copyReleaseJniLibsProjectAndLocalJars
+> Task :ui:extractDeepLinksForAarRelease
+> Task :ui:extractReleaseAnnotations
+> Task :ui:mergeReleaseGeneratedProguardFiles
+> Task :ui:mergeReleaseConsumerProguardFiles
+> Task :ui:mergeReleaseJavaResource
+> Task :ui:syncReleaseLibJars
+> Task :ui:bundleReleaseLocalLintAar
+> Task :ui:writeReleaseLintModelMetadata
+> Task :ui:generateReleaseLintVitalModel
+> Task :app:desugarDebugFileDependencies
+
+> Task :app:dexBuilderDebug
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:compileReleaseKotlin
+w: file:///home/dev/PDFSigner/app/src/main/java/de/ii/pdfsigner/ui/document/DocumentSurface.kt:1310:9 'fun invalidate(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/main/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometry.kt:101:20 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+
+> Task :ui:lintVitalAnalyzeRelease
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:processReleaseJavaRes
+> Task :app:mergeDebugJniLibFolders
+
+> Task :app:compileDebugUnitTestKotlin
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/FR10HandleResizeWitnessTest.kt:480:40 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/Fr17AutoPlaceWitnessTest.kt:244:27 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:208:13 'static fun assertEquals(p0: String!, p1: Array<(out) Any!>!, p2: Array<(out) Any!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:220:9 'static fun assertEquals(p0: Array<(out) Any!>!, p1: Array<(out) Any!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:233:9 'static fun assertEquals(p0: Array<(out) Any!>!, p1: Array<(out) Any!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:270:34 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:279:72 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SaveSharePayload'.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:282:29 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SaveSharePayload'.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/RExportWitnessTest.kt:318:34 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/RExportWitnessTest.kt:369:29 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/saveshare/SaveShareWitnessTest.kt:333:29 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/saveshare/ShareStagingIsolationTest.kt:76:25 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/saveshare/ShareStagingIsolationTest.kt:77:26 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/app/AppInteractionModesTest.kt:342:40 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/app/DockPagerTintWitnessTest.kt:322:66 'constructor(p0: AssetManager!, p1: DisplayMetrics!, p2: Configuration!): Resources' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/app/DocumentOpenerTest.kt:150:91 Unnecessary non-null assertion (!!) on a non-null receiver of type 'OpenedDocument'.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:176:36 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:185:63 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:186:65 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:192:35 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:207:44 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignaturePlacementControllerTest.kt:222:40 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/surface/RotatedPageGeometryWitnessTest.kt:210:43 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+
+> Task :app:mergeDebugNativeLibs
+> Task :app:checkDebugDuplicateClasses
+> Task :app:validateSigningDebug
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+
+> Task :app:compileReleaseUnitTestKotlin
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/FR10HandleResizeWitnessTest.kt:480:40 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/Fr17AutoPlaceWitnessTest.kt:244:27 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:208:13 'static fun assertEquals(p0: String!, p1: Array<(out) Any!>!, p2: Array<(out) Any!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:220:9 'static fun assertEquals(p0: Array<(out) Any!>!, p1: Array<(out) Any!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:233:9 'static fun assertEquals(p0: Array<(out) Any!>!, p1: Array<(out) Any!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:270:34 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:279:72 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SaveSharePayload'.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/R1WireWitnessTest.kt:282:29 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SaveSharePayload'.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/RExportWitnessTest.kt:318:34 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/RExportWitnessTest.kt:369:29 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/saveshare/SaveShareWitnessTest.kt:333:29 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/saveshare/ShareStagingIsolationTest.kt:76:25 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/saveshare/ShareStagingIsolationTest.kt:77:26 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/app/AppInteractionModesTest.kt:342:40 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/app/DockPagerTintWitnessTest.kt:322:66 'constructor(p0: AssetManager!, p1: DisplayMetrics!, p2: Configuration!): Resources' is deprecated. Deprecated in Java.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/app/DocumentOpenerTest.kt:150:91 Unnecessary non-null assertion (!!) on a non-null receiver of type 'OpenedDocument'.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:176:36 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:185:63 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:186:65 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:192:35 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignatureGeometryTest.kt:207:44 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/signature/SignaturePlacementControllerTest.kt:222:40 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+w: file:///home/dev/PDFSigner/app/src/test/java/de/ii/pdfsigner/ui/document/surface/RotatedPageGeometryWitnessTest.kt:210:43 'fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint' is deprecated. Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) for rotated/cropped pages.
+
+> Task :app:mergeDebugJavaResource
+> Task :app:testDebugUnitTest
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes
+> Task :app:testReleaseUnitTest
+> Task :app:test
+> Task :app:frHarnessTest
+System.logW: A resource failed to call close. 
+> Task :app:frHarnessReleaseTest
+
+> Task :app:mergeLibDexDebug
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:mergeProjectDexDebug
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:writeDebugAppMetadata
+
+> Task :app:mergeLibDexDebug
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:mergeExtDexDebug
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:stripReleaseDebugSymbols
+> Task :app:checkReleaseDuplicateClasses
+
+> Task :app:dexBuilderRelease
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:desugarReleaseFileDependencies
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseArtProfile
+
+> Task :app:mergeExtDexRelease
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:mergeReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:extractProguardFiles
+> Task :app:compressReleaseAssets
+> Task :app:generateReleaseLintVitalReportModel
+
+> Task :app:mergeDexRelease
+WARNING: D8: An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier
+
+> Task :app:collectReleaseDependencies
+> Task :app:mergeReleaseJavaResource
+> Task :app:compileReleaseArtProfile
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+[Incubating] Problems report is available at: file:///home/dev/PDFSigner/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 9m 43s
+501 actionable tasks: 501 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html

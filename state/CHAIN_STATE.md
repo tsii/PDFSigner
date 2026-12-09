@@ -8,7 +8,7 @@
 | next approved step | none — client real-device validation after APK handover; only deferred post-delivery OW-90/OW-91 remain |
 | wake armed | none — task-ov7hxi cancelled after the successful final push |
 | recorded_at | 2026-12-06T00:35:45Z (source: clock, date -u) |
-| evidence | main contains C2 19598aa, C1 23a5a32, D1 47a7b44, final R3 assets 1068224 + acceptance d8b6ff7/b874099; final C1 board ACCEPT and final R3 board ACCEPT on merged-release captures, P0/P1/P2=0; full root/ink/connected gates green; final R3 fastlane validate EXIT=0, store hashes 6/6, custody 78/78; final signed APK sha256 2da81c85bc0a43557c4dbda7c82324aab6e15cf3cee697b6a71e654a9097163b (unsigned a497371f799d16c41d56eef25996a8e6df947bac8ebb7b6c95bc79a0a9326d85); Automode ON |
+| evidence | main contains C2 19598aa, C1 23a5a32, D1 47a7b44, final R3 assets 1068224 + acceptance d8b6ff7/b874099; final C1 board ACCEPT and final R3 board ACCEPT on merged-release captures, P0/P1/P2=0; full root/ink/connected gates green; final R3 fastlane validate EXIT=0, store hashes 6/6, custody 78/78; final signed APK sha256 82300cac330b760ba7377db6fcd6ef9805a5eca9c458b4a042ea085fde03152d (rotated/cropped signature geometry fix 35e94b1+09be82e, merged 9f98cc2/5a17fcb; SMTP queue AB79A8387CF); Automode ON |
 
 ## State log
 | UTC (source: clock) | Transition | Note |
@@ -51,3 +51,4 @@
 - OPERATING RULE (client 23:1x): every long-running command detached; orchestrator stays responsive.
 | 2026-12-06T00:34:57Z | COMPLETE | final bookkeeping: C1/C2/D1 merged and accepted; D1 seam proof reviewed with source-structure-aware closure; final C1/R3 captures re-accepted on merged release (P0/P1/P2=0); fastlane validate green; final push and watchdog cancellation follow |
 | 2026-12-06T00:35:45Z | WATCHDOG_STOPPED | origin/main updated a930da7..2bcc86e; scheduled task task-ov7hxi deleted; chain COMPLETE |
+| 2026-12-09T18:05:16Z | DELIVERED | rotated/cropped-page signature geometry fix merged; root/connected gates green; visual board ACCEPT 12/12; release-signed APK sha256 82300cac330b760ba7377db6fcd6ef9805a5eca9c458b4a042ea085fde03152d sent via SMTP queue AB79A8387CF |

@@ -1,0 +1,58 @@
+Subject: PDF Signer - final release with rotated/cropped-page signature fix
+From: pdfsigner-build@ii.de
+To: ts@ii.de
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+here is the updated final PDF Signer release. It fixes the intermittent
+misplaced/mirrored signature layers in flattened exports.
+
+Root cause: the app interpreted taps in the renderer's rotated/cropped
+visual page space but stored them as unrotated raw MediaBox coordinates.
+The exporter then wrote those coordinates directly, so a conforming PDF
+viewer applied the page rotation a second time. Pages with /Rotate 180
+showed the signature in the opposite area; W-4 pages with /Rotate 0 and
+identical MediaBox/CropBox were unaffected.
+
+What is fixed:
+
+- One shared PageGeometry maps visual taps to raw PDF user space for
+  page rotation (0/90/180/270), CropBox offsets and mixed page sizes.
+- Pen ink, free text, signature placement, editable export and flattened
+  export all use the same mapping. No export-only rotation is applied.
+- Android PdfRenderer was probed on API 34 and 37: it reports
+  CropBox-derived, rotation-applied raw dimensions and ignores UserUnit.
+  A defensive fallback covers MediaBox-derived renderer dimensions.
+- The PDFBox append path now really enables reset-context, and editable
+  annotation appearance BBoxes use the correct origin.
+
+Validation:
+
+- W-4 control plus /Rotate 90/180/270, CropBox, offset-CropBox, UserUnit
+  and mixed-page fixtures pass in both export modes.
+- Full JVM/module tests, debug/release app tests, both FR harness
+  variants and debug/release assemblies: BUILD SUCCESSFUL.
+- Connected app suite 13/13 and PDFBox suite 4/4 on emulator-5560.
+- Complex code review: PASS (P0/P1/P2 = 0). Visual acceptance: all 12
+  cases viewed side by side, ACCEPT (P0/P1/P2 = 0).
+
+APK:
+
+  file:        PDFSigner-final-82300cac.apk
+  sha256:      82300cac330b760ba7377db6fcd6ef9805a5eca9c458b4a042ea085fde03152d
+  size:        35,474,087 bytes
+  certificate: SHA-256 8d0892b32197a408f4529688ee293612d14d6593f1e5d3f4ccbbd9d8532959e2
+
+This APK is signed with the same dedicated release key as the previous
+non-debug version, so it installs as an update over that version. It
+will not install over the older debug-certificate-signed candidates.
+
+Please re-place signatures on rotated pages in old sessions: their raw
+coordinates were stored with the old mirrored mapping and are not
+migrated silently. Identity-geometry sessions are unaffected. Already
+exported bad PDFs cannot be repaired reliably; re-export them from the
+original document/session.
+
+Best regards,
+PDF Signer build
