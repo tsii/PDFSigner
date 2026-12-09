@@ -1,7 +1,8 @@
 # Fix plan: signature/export page geometry
 
-**Status:** implementation-ready diagnosis; no product code changed  
+**Status:** implementation-ready after complex plan review amendments (PASS_WITH_CHANGES, P0/P1=0, P2=5); no product code changed  
 **Debugger attempt:** `debug-signature-geometry-20261209T145041Z-18510`  
+**Plan review:** `reports/REVIEW_SIGNATURE_GEOMETRY_PLAN.md` (PASS_WITH_CHANGES; amendments folded in)  
 **Scope:** intermittent visual displacement/mirroring of placed signatures, pen ink, and free text in exported PDFs.
 
 ## 1. Verdict and evidence
@@ -94,9 +95,9 @@ Multiply visual coordinates by UserUnit at the renderer/document-space boundary;
 1. `PdfBoxDocument` exposes `pageGeometry(pageIndex)` using PDFBox-resolved inherited values. Keep `mediaBox` as a delegating compatibility API if needed.
 2. `RealDocumentSession` carries `List<PageGeometry>` instead of only MediaBoxes.
 3. `DocumentSurface.attach` and `PageLayout` consume that list. Document-space page rects use visual dimensions; `docToUser` and `userToDoc` call the shared transforms. Pen strokes, free-text taps, signature placement, overlays, hit-testing, and page jumps then inherit the same mapping.
-4. `TileGrid` may remain generic, but it must operate on each geometry's normalized display box, not raw MediaBox. `PdfRendererTileSource` compares renderer dimensions to **visual CropBox dimensions**, and its tile matrix maps normalized display space directly. This removes both the 180-degree blind spot and the crop offset error.
+4. `TileGrid` may remain generic, but it must operate on each geometry's normalized **visual box in y-up PDF-style coordinates** (origin at the visible page's bottom-left; width/height swapped for 90/270), not the raw MediaBox and not `PageLayout`'s y-down document space. `PageLayout` remains the only y-down document-space owner. Cache keys keep their existing `(page,tileX,tileY,zoom)` form; tile indices are computed against the visual box. `PdfRendererTileSource` compares renderer dimensions to the visual page dimensions, and its tile matrix maps the normalized y-up visual box directly to the renderer's y-down display space. This removes both the 180-degree blind spot and the crop offset error. **Before rewriting the dimension guard, an emulator-5560 probe must establish whether Android `PdfRenderer` reports CropBox- or MediaBox-derived dimensions for the crop fixtures; the guard and fixture expectations follow that measured behaviour.**
 5. Signature auto-placement and bounds clamping use visible CropBox/visual bounds and convert through `PageGeometry`; do not clamp a visual placement against an unrelated raw MediaBox. Existing placement scale/rotation math remains in raw user space.
-6. `PageContentBaker` and `RawCosAnnotations` continue consuming raw coordinates unchanged. Change `PDPageContentStream` construction to the append overload with `resetContext=true` (and verify the port's exact overload) so appended flattened graphics state is isolated. Do not add rotation to either exporter.
+6. `PageContentBaker` and `RawCosAnnotations` continue consuming raw coordinates unchanged. The flattened path already uses `PDPageContentStream(document, page, AppendMode.APPEND, true)` (reset context); this is **not** a production change. Keep a malformed `q/Q`/residual-`cm` witness only if the port's parser supports it; do not add rotation to either exporter.
 7. Keep a compatibility `PageLayout(List<PdfRect>)` factory that constructs identity geometries for existing fake/unit callers if that minimizes churn; production must use full geometry.
 
 This gives display, placement, pen, free text, signature, editable export, and flattened export one reversible coordinate contract, with no export-only correction that could double-rotate ink.
@@ -108,12 +109,15 @@ This gives display, placement, pen, free text, signature, editable export, and f
 - **Add** `core/core/src/main/kotlin/de/ii/pdfsigner/core/PageGeometry.kt` — boxes, rotation, UserUnit, reversible formulas, visual dimensions.
 - `core/pdfbox/src/main/kotlin/de/ii/pdfsigner/pdfbox/PdfBoxDocument.kt` — extract inherited page geometry.
 - `app/src/main/java/de/ii/pdfsigner/ui/document/real/DocumentEngine.kt` — load/carry geometry (currently raw boxes at lines 142-143 and session declaration around 194-197).
-- `app/src/main/java/de/ii/pdfsigner/ui/document/DocumentSurface.kt` — attach full geometry (current construction at line 545).
+- `app/src/main/java/de/ii/pdfsigner/ui/document/DocumentSurface.kt` — attach full geometry (current construction at line 545); update every direct `layout.mediaBoxes`/`docRect` site (including the overlay rect mapping at 974-978) to the normalized visual geometry.
+- `app/src/main/java/de/ii/pdfsigner/ui/document/surface/SurfaceTransform.kt` — the single tap/overlay conversion seam; route through `PageGeometry` and add rotated/cropped round-trip witnesses.
+- `app/src/main/java/de/ii/pdfsigner/ui/document/fake/FakeTileSource.kt` — consume normalized visual boxes while preserving identity-geometry cache keys.
+- `core/pdfbox/src/main/kotlin/de/ii/pdfsigner/pdfbox/PdfBoxTextRuns.kt` — use the same visual page geometry for text-run extraction.
 - `app/src/main/java/de/ii/pdfsigner/ui/document/surface/PageLayout.kt` — visual document space plus shared forward/inverse transforms.
 - `app/src/main/java/de/ii/pdfsigner/ui/document/surface/TileGrid.kt` — rename/generalize MediaBox assumptions to normalized display geometry without changing cache semantics.
 - `app/src/main/java/de/ii/pdfsigner/ui/document/real/PdfRendererTileSource.kt` — visual dimension guard and matrix.
 - `app/src/main/java/de/ii/pdfsigner/ui/document/signature/SignaturePlacementController.kt` and, only if required by its current helper signature, `SignatureGeometry.kt` — crop/visual clamp and auto-placement.
-- `core/export/src/main/kotlin/de/ii/pdfsigner/export/PageContentBaker.kt` — graphics-state reset/isolation only.
+- `core/export/src/main/kotlin/de/ii/pdfsigner/export/PageContentBaker.kt` — no production change (reset-context is already `true`); malformed-content witness only if supported.
 - `RawCosAnnotations.kt`, `PdfBoxExporter.kt`, `SignatureInkProvider.kt`: **no coordinate change**; add comments/tests pinning raw-user-space semantics.
 
 ### JVM tests
@@ -141,7 +145,7 @@ Add rotated/cropped assets under `app/src/androidTest/assets/` and an E2E that o
 
 ## 6. Sessions, delivered APK, and old exports
 
-- **No session schema or coordinate migration:** saved positions and ink snapshots are already defined as raw PDF user space. The fix changes how new visual interactions derive those coordinates and how saved raw coordinates are displayed. Existing `.pss` payloads must load unchanged.
+- **Session schema stays compatible; legacy rotated-page placements need re-placement.** Saved positions and ink snapshots remain raw PDF user space and load byte/value-identically, with no schema migration. However, on rotated/cropped pages the old app stored the un-rotated visual mirror; after the fix those legacy raw coordinates will display at the mirrored location (matching their already-wrong export). Identity-geometry sessions are unaffected. Add a legacy-180 witness that documents this honestly; do not silently rotate stored coordinates. Users must re-place signatures/ink on affected rotated pages.
 - The delivered APK can be replaced by a normal signed update using the existing offline release-signing process; stored sessions/placements survive. Do not rotate saved placements during upgrade.
 - Already exported bad PDFs are immutable artefacts. Do not heuristically rewrite them or attempt to identify mirrored signature operators. Reopen the original source/session in the fixed app and export again. If only the bad flattened PDF remains, manual replacement is required; its original placement intent is not reliably recoverable.
 - Add a short changeset note: rotated/cropped-page placement fixed; no user action needed for saved sessions, but previously affected exports must be regenerated.

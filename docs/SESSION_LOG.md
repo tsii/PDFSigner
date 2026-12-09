@@ -130,3 +130,9 @@ R3-FINAL-BOARD-MERGED-20261205T000702Z END 2026-12-06T00:16:09Z PASS: FINAL R3 S
 - 2026-12-06T01:05:19Z FINAL NON-DEBUG SMTP DELIVERY: queue 0983F83890B, recipient ts@ii.de, release-signed PDFSigner-final-release-c1fc6a35.apk sha256 c1fc6a35870601879d9d77a97fab4c863174a27e2543ac34ce17e64d03eed090, cert sha256 8d0892b32197a408f4529688ee293612d14d6593f1e5d3f4ccbbd9d8532959e2; transcript artifacts/redelivery_final/ESMTP_SEND_v11.log.
 2026-12-09T14:50:41Z | debug-signature-geometry-20261209T145041Z-18510 | START debugger signature export geometry (Kimi K3.1 Pro)
 2026-12-09T14:54:13Z | debug-signature-geometry-20261209T145041Z-18510 | END plan=docs/PLAN_FIX_SIGNATURE_EXPORT_GEOMETRY.md verdict=shared PageGeometry seam; BNZ /Rotate 180 attribution 95%, code defect 99%; synthetic fixtures + JVM/emulator oracles; no product code changed
+
+## COMPLEX PLAN REVIEW — signature/export geometry fix
+- start: 2026-12-09T14:54:34Z UTC
+- reviewer: COMPLEX PLAN REVIEW seat
+
+- end: 2026-12-09T15:07:31Z UTC — verdict PASS_WITH_CHANGES (P0 0 / P1 0 / P2 5 / P3 2), report reports/REVIEW_SIGNATURE_GEOMETRY_PLAN.md
