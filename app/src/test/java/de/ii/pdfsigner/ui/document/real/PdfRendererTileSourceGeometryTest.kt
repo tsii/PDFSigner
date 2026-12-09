@@ -19,11 +19,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 /**
- * Rotated/cropped tile-source witnesses. The fake's renderer space models the MEASURED
- * emulator-5560 behaviour: page dimensions are CropBox-derived, rotation-applied and in
- * RAW units (UserUnit ignored); the page's top-left/y-down space is the geometry's
- * visual space. Pixels are sampled from raw user space, so a correct matrix must map the
- * normalized y-up visual tile into that renderer space.
+ * Rotated/cropped tile-source witnesses for BOTH renderer-dimension hypotheses:
+ *  - CropBox-derived dims (MEASURED on emulator-5560 / Android 17, UserUnit ignored);
+ *  - MediaBox-derived dims (defensive cross-version fallback, review P2-1).
+ * The fake samples pixels from raw user space through the corresponding renderer frame;
+ * a correct matrix must map the normalized y-up crop tile into that frame, and a dims
+ * match for neither hypothesis must safe-fail to null.
  */
 @RunWith(RobolectricTestRunner::class)
 class PdfRendererTileSourceGeometryTest {
@@ -41,7 +42,17 @@ class PdfRendererTileSourceGeometryTest {
         override val widthPt: Int,
         override val heightPt: Int,
         private val geometry: PageGeometry,
+        mediaSpace: Boolean = false,
     ) : RendererPage {
+        // A MediaBox-hypothesis renderer page is the rotated full-media frame; a
+        // CropBox-hypothesis page is the rotated crop frame.
+        private val sampleGeometry: PageGeometry =
+            if (mediaSpace) {
+                PageGeometry(geometry.mediaBox, geometry.mediaBox, geometry.rotation, geometry.userUnit)
+            } else {
+                geometry
+            }
+
         override fun render(bitmap: Bitmap, matrix: Matrix) {
             val v = FloatArray(9)
             matrix.getValues(v)
@@ -54,7 +65,7 @@ class PdfRendererTileSourceGeometryTest {
                     val rx = (x - v[Matrix.MTRANS_X]) / v[Matrix.MSCALE_X]
                     val ry = (y - v[Matrix.MTRANS_Y]) / v[Matrix.MSCALE_Y]
                     val inside = rx >= 0f && rx <= widthPt.toFloat() && ry >= 0f && ry <= heightPt.toFloat()
-                    val raw = geometry.visualToUser(PdfPoint(rx, ry))
+                    val raw = sampleGeometry.visualToUser(PdfPoint(rx, ry))
                     px[y * w + x] = if (inside) pixelAt(raw.x, raw.y) else 0
                 }
             }
@@ -69,10 +80,16 @@ class PdfRendererTileSourceGeometryTest {
         private val dims: List<Pair<Int, Int>> = geometries.map {
             it.visualWidth.toInt() to it.visualHeight.toInt()
         },
+        private val mediaSpace: Boolean = false,
     ) : RendererDocument {
         override val pageCount: Int get() = geometries.size
         override fun openPage(pageIndex: Int): RendererPage =
-            FakeRendererPage(dims[pageIndex].first, dims[pageIndex].second, geometries[pageIndex])
+            FakeRendererPage(
+                dims[pageIndex].first,
+                dims[pageIndex].second,
+                geometries[pageIndex],
+                mediaSpace,
+            )
         override fun close() {}
     }
 
@@ -87,10 +104,20 @@ class PdfRendererTileSourceGeometryTest {
         return delivered
     }
 
-    private fun source(geometry: PageGeometry, dims: Pair<Int, Int>? = null): PdfRendererTileSource {
+    private fun source(
+        geometry: PageGeometry,
+        dims: Pair<Int, Int>? = null,
+        mediaSpace: Boolean = false,
+    ): PdfRendererTileSource {
+        val defaultDims = if (mediaSpace) {
+            geometry.mediaVisualWidth.toInt() to geometry.mediaVisualHeight.toInt()
+        } else {
+            geometry.visualWidth.toInt() to geometry.visualHeight.toInt()
+        }
         val doc = FakeRendererDocument(
             listOf(geometry),
-            dims?.let { listOf(it) } ?: listOf(geometry.visualWidth.toInt() to geometry.visualHeight.toInt()),
+            dims?.let { listOf(it) } ?: listOf(defaultDims),
+            mediaSpace,
         )
         return PdfRendererTileSource(doc, listOf(geometry.mediaBox), listOf(geometry))
     }
@@ -137,12 +164,55 @@ class PdfRendererTileSourceGeometryTest {
     }
 
     @Test
-    fun `media-box-sized renderer page for a cropped PDF is a genuine mismatch`() {
+    fun `media-box-derived renderer dims use the fallback matrix and still render`() {
+        for (rotation in listOf(0, 90, 180, 270)) {
+            val g = PageGeometry(media, crop, rotation)
+            val src = source(g, mediaSpace = true)
+            val request = TileRequest(0, 0, 0, 2f)
+            val tile = awaitTile(src, request)
+            assertNotNull("rotation $rotation media-space renderer must not blank", tile)
+            val rect = TileGrid.userRect(request, g.visualBox)
+            // First bitmap pixel must still sample the crop's visual top-left, not the
+            // MediaBox origin: the fallback matrix translates the crop inside media.
+            val rawTopLeft = g.visualToUser(PdfPoint(rect.left, g.visualHeight - rect.top))
+            assertEquals(
+                "rotation $rotation fallback first pixel",
+                pixelAt(rawTopLeft.x, rawTopLeft.y),
+                tile!!.argb[0],
+            )
+        }
+    }
+
+    @Test
+    fun `renderer dims matching neither crop nor media are refused`() {
         val g = PageGeometry(media, crop, 0)
-        // The measured platform reports CROP dims (539x671). A MediaBox-sized page
-        // (611x791) is a different space and must be refused, not mis-mapped.
-        val src = source(g, dims = media.width.toInt() to media.height.toInt())
+        val src = source(g, dims = 123 to 456)
         assertNull(awaitTile(src, TileRequest(0, 0, 0, 2f)))
+    }
+
+    @Test
+    fun `media-space fallback matrix maps crop tile into rotated media frame`() {
+        for (rotation in listOf(0, 90, 180, 270)) {
+            val g = PageGeometry(media, crop, rotation)
+            val zoom = 2f
+            val rect = TileGrid.userRect(TileRequest(0, 1, 1, zoom), g.visualBox)
+            val m = Matrix().apply {
+                setValues(PdfRendererTileSource.mediaSpaceTileMatrixValues(g, rect, zoom))
+            }
+            // Crop visual top-left/bottom-right in renderer media top-left/y-down space.
+            val cropTopLeftMedia = g.visualToMediaVisual(PdfPoint(rect.left, rect.top))
+            val cropBottomRightMedia = g.visualToMediaVisual(PdfPoint(rect.right, rect.bottom))
+            val pts = floatArrayOf(
+                cropTopLeftMedia.x, g.mediaVisualHeight - cropTopLeftMedia.y,
+                cropBottomRightMedia.x, g.mediaVisualHeight - cropBottomRightMedia.y,
+            )
+            m.mapPoints(pts)
+            val (w, h) = TileGrid.tilePx(rect, zoom)
+            assertEquals(0f, pts[0], 0.01f)
+            assertEquals(0f, pts[1], 0.01f)
+            assertEquals(w.toFloat(), pts[2], 1.01f)
+            assertEquals(h.toFloat(), pts[3], 1.01f)
+        }
     }
 
     @Test

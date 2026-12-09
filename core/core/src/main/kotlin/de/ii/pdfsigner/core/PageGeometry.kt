@@ -79,6 +79,43 @@ class PageGeometry(
         right = visualWidth,
     )
 
+    /** MediaBox width after rotation, in raw user-space units (renderer fallback space). */
+    val mediaVisualWidth: Float =
+        if (rotation == 90 || rotation == 270) mediaBox.height else mediaBox.width
+
+    /** MediaBox height after rotation, in raw user-space units (renderer fallback space). */
+    val mediaVisualHeight: Float =
+        if (rotation == 90 || rotation == 270) mediaBox.width else mediaBox.height
+
+    /**
+     * Normalized y-up MediaBox visual box (rotation applied), used by the renderer's
+     * MediaBox-space fallback on platforms that ignore CropBox for page dimensions.
+     */
+    val mediaVisualBox: PdfRect = PdfRect(
+        left = 0f,
+        bottom = 0f,
+        top = mediaVisualHeight,
+        right = mediaVisualWidth,
+    )
+
+    /** Same rotation/UserUnit, crop = media: the MediaBox-space frame. */
+    private val mediaFrame: PageGeometry by lazy {
+        PageGeometry(mediaBox = mediaBox, cropBox = mediaBox, rotation = rotation, userUnit = userUnit)
+    }
+
+    /**
+     * Maps a point in the normalized **y-up** crop [visualBox] into the normalized
+     * **y-up** [mediaVisualBox]. Rotation is identical in both frames, so this is a
+     * pure translation; it is the basis of the renderer's MediaBox-space fallback
+     * matrix on platforms that report MediaBox-derived page dimensions.
+     */
+    fun visualToMediaVisual(p: PdfPoint): PdfPoint {
+        val cropTopDown = PdfPoint(p.x, visualHeight - p.y)
+        val raw = visualToUser(cropTopDown)
+        val mediaTopDown = mediaFrame.userToVisual(raw)
+        return PdfPoint(mediaTopDown.x, mediaVisualHeight - mediaTopDown.y)
+    }
+
     /**
      * Raw user-space point -> visual point measured from the visible page's **top-left,
      * y-down** (the plan table, raw units).

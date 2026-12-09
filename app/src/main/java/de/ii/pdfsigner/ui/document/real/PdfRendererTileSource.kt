@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Matrix
 import de.ii.pdfsigner.applog.AppLog
 import de.ii.pdfsigner.core.PageGeometry
+import de.ii.pdfsigner.core.PdfPoint
 import de.ii.pdfsigner.core.PdfRect
 import de.ii.pdfsigner.core.RenderedTile
 import de.ii.pdfsigner.core.TileRequest
@@ -40,13 +41,20 @@ import java.util.concurrent.TimeUnit
  * one native render per tile).
  *
  * Render-space policy (emulator-5560 probe, reports/signature_geometry_probe.json):
- * [PdfRenderer] reports CropBox-derived, `/Rotate`-applied dimensions in RAW units and
- * ignores `/UserUnit` (a UserUnit 1.5 page still reports 611x791 for a 611.976x791.968
- * MediaBox). Every render therefore cross-checks the platform page dimensions against
- * the geometry's crop-rotated RAW visual size; the tile matrix maps the normalized y-up
- * visual box directly into the renderer's top-left/y-down display space. Rotated and
- * cropped pages are supported; a genuine mismatch still delivers null with a logged
- * reason instead of mis-mapped pixels.
+ * Android 17 [PdfRenderer] reports CropBox-derived, `/Rotate`-applied dimensions in RAW
+ * units and ignores `/UserUnit` (a UserUnit 1.5 page still reports 611x791 for a
+ * 611.976x791.968 MediaBox). Other platform versions may report MediaBox-derived dims
+ * instead. Each render therefore classifies the renderer space by measurement:
+ *  - crop match: dims equal the crop-rotated raw visual size -> direct visual matrix;
+ *  - media match: dims equal the media-rotated raw size -> defensive MediaBox-space
+ *    fallback matrix derived from [PageGeometry] + a warning (crop content is still
+ *    rendered, not blanked);
+ *  - neither: the page is delivered as null with a logged reason (safe fail).
+ * The crop path is preferred when both dimensions coincide (e.g. CropBox==MediaBox).
+ * A CropBox with the same size as the MediaBox but a different origin is inherently
+ * ambiguous from dimensions alone; the crop path is used there, matching the measured
+ * Android 17 and Android 34 behavior. `/UserUnit`-scaled renderer dimensions are not a
+ * supported space on the probed platform and fall into the safe-null case.
  */
 class PdfRendererTileSource(
     private val document: RendererDocument,
@@ -314,25 +322,42 @@ class PdfRendererTileSource(
         val geometry = pageGeometries[request.page]
         val visualBox = visualBoxes[request.page]
         document.openPage(request.page).use { page ->
-            // Measured platform behaviour: PdfRenderer page dimensions are CropBox-derived,
-            // rotation-applied and RAW (UserUnit ignored). Compare against the same raw
-            // crop-rotated visual size; a mismatch means a genuinely different page space.
-            if (abs(page.widthPt - geometry.visualWidth) > DIM_TOLERANCE_PT ||
-                abs(page.heightPt - geometry.visualHeight) > DIM_TOLERANCE_PT
-            ) {
-                AppLog.d(TAG) { "renderer_space_mismatch page=${request.page} rendererPt=${page.widthPt}x${page.heightPt} visualRawPt=${geometry.visualWidth}x${geometry.visualHeight}" }
-                Fr15TileLog.render(
-                    request, pxW, pxH, Fr15TileLog.OUTCOME_DIMS,
-                    renderMs(startedAt), queueDepth(),
-                )
-                return null
+            val cropMatches =
+                abs(page.widthPt - geometry.visualWidth) <= DIM_TOLERANCE_PT &&
+                    abs(page.heightPt - geometry.visualHeight) <= DIM_TOLERANCE_PT
+            val mediaMatches =
+                abs(page.widthPt - geometry.mediaVisualWidth) <= DIM_TOLERANCE_PT &&
+                    abs(page.heightPt - geometry.mediaVisualHeight) <= DIM_TOLERANCE_PT
+            val matrixValues = when {
+                // Android 17 path: renderer space is the rotated CropBox.
+                cropMatches -> tileMatrixValues(visualBox, rect, request.zoom)
+                // Cross-version fallback: renderer reports MediaBox-derived dimensions.
+                // Map the crop tile into the rotated MediaBox frame instead of blanking.
+                mediaMatches -> {
+                    AppLog.w(TAG, "renderer_media_space_fallback")
+                    AppLog.d(TAG) {
+                        "renderer_media_space_fallback page=${request.page} " +
+                            "rendererPt=${page.widthPt}x${page.heightPt} " +
+                            "cropRawPt=${geometry.visualWidth}x${geometry.visualHeight} " +
+                            "mediaRawPt=${geometry.mediaVisualWidth}x${geometry.mediaVisualHeight}"
+                    }
+                    mediaSpaceTileMatrixValues(geometry, rect, request.zoom)
+                }
+                else -> {
+                    AppLog.d(TAG) { "renderer_space_mismatch page=${request.page} rendererPt=${page.widthPt}x${page.heightPt} visualRawPt=${geometry.visualWidth}x${geometry.visualHeight} mediaRawPt=${geometry.mediaVisualWidth}x${geometry.mediaVisualHeight}" }
+                    Fr15TileLog.render(
+                        request, pxW, pxH, Fr15TileLog.OUTCOME_DIMS,
+                        renderMs(startedAt), queueDepth(),
+                    )
+                    return null
+                }
             }
             val bitmap = Bitmap.createBitmap(pxW, pxH, Bitmap.Config.ARGB_8888)
             // PDF page background is conventionally white and the platform renderer leaves
             // uncovered areas transparent — prime the tile with white (the surface draws
             // white page sheets under the tiles, so this matches the display exactly).
             bitmap.eraseColor(android.graphics.Color.WHITE)
-            page.render(bitmap, Matrix().apply { setValues(tileMatrixValues(visualBox, rect, request.zoom)) })
+            page.render(bitmap, Matrix().apply { setValues(matrixValues) })
             val argb = IntArray(pxW * pxH)
             bitmap.getPixels(argb, 0, pxW, 0, 0, pxW, pxH)
             return RenderedTile(request, pxW, pxH, argb)
@@ -412,6 +437,34 @@ class PdfRendererTileSource(
                 0f, zoom, -topPx,    // skewY, scaleY, translateY
                 0f, 0f, 1f,          // perspective (identity)
             )
+        }
+
+        /**
+         * MediaBox-space fallback matrix: the tile [rect] is expressed in the crop's
+         * normalized y-up visual box; map its corners into the rotated MediaBox visual
+         * frame via [PageGeometry.visualToMediaVisual] and apply the same y-flip/scale
+         * as the crop path. Used when the platform renderer reports MediaBox-derived
+         * page dimensions (older Android versions).
+         */
+        fun mediaSpaceTileMatrixValues(
+            geometry: PageGeometry,
+            rect: PdfRect,
+            zoom: Float,
+        ): FloatArray {
+            require(zoom > 0f)
+            val corners = listOf(
+                PdfPoint(rect.left, rect.bottom),
+                PdfPoint(rect.right, rect.bottom),
+                PdfPoint(rect.right, rect.top),
+                PdfPoint(rect.left, rect.top),
+            ).map { geometry.visualToMediaVisual(it) }
+            val mediaRect = PdfRect(
+                left = corners.minOf { it.x },
+                bottom = corners.minOf { it.y },
+                top = corners.maxOf { it.y },
+                right = corners.maxOf { it.x },
+            )
+            return tileMatrixValues(geometry.mediaVisualBox, mediaRect, zoom)
         }
     }
 }

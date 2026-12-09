@@ -55,8 +55,9 @@ data class FreeTextDefaultResolution(
  * `family` is offered to the optional [faceMapper] (resource name → real face); an
  * unmapped name is kept as-is (lenient, evidence-preserving).
  *
- * **OW-40 caveat (inherited):** stage-2 geometry is valid for unrotated pages
- * (see `PdfBoxTextRuns`); rotated pages need the surface-transform policy — T13/T14.
+ * **Stage-2 geometry:** raw user space supplied by the engine's run provider
+ * (`PdfBoxTextRuns` is CropBox- and `/Rotate`-aware; the rotated/cropped real-glyph
+ * witness pins the mapping).
  */
 class FreeTextDefaults(
     private val surrounding: SurroundingTextRuns,

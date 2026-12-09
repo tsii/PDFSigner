@@ -1,0 +1,1904 @@
+{
+  "probe": "signature-geometry-renderer-space",
+  "device": "Android SDK built for x86_64",
+  "sdk": 34,
+  "utc": "2026-12-09T16:57:10.151558Z",
+  "files": [
+    {
+      "asset": "fw4.pdf",
+      "pageCount": 5,
+      "rendererPageCount": 5,
+      "pages": [
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        }
+      ]
+    },
+    {
+      "asset": "fw4-r90.pdf",
+      "pageCount": 5,
+      "rendererPageCount": 5,
+      "pages": [
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 90,
+          "userUnit": 1,
+          "rendererWidthPt": 791,
+          "rendererHeightPt": 611,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "mediaRotatedUserUnit": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "cropRotatedRaw": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "cropRotatedUserUnit": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        }
+      ]
+    },
+    {
+      "asset": "fw4-r180.pdf",
+      "pageCount": 5,
+      "rendererPageCount": 5,
+      "pages": [
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 180,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        }
+      ]
+    },
+    {
+      "asset": "fw4-r270.pdf",
+      "pageCount": 5,
+      "rendererPageCount": 5,
+      "pages": [
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 270,
+          "userUnit": 1,
+          "rendererWidthPt": 791,
+          "rendererHeightPt": 611,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "mediaRotatedUserUnit": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "cropRotatedRaw": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "cropRotatedUserUnit": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        }
+      ]
+    },
+    {
+      "asset": "fw4-crop.pdf",
+      "pageCount": 5,
+      "rendererPageCount": 5,
+      "pages": [
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 36,
+            "bottom": 48,
+            "right": 575.9760131835938,
+            "top": 719.968017578125,
+            "width": 539.9760131835938,
+            "height": 671.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 539,
+          "rendererHeightPt": 671,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 539.9760131835938,
+              "h": 671.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 539.9760131835938,
+              "h": 671.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": false,
+            "mediaUserUnit": false,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        }
+      ]
+    },
+    {
+      "asset": "fw4-offset-r180.pdf",
+      "pageCount": 5,
+      "rendererPageCount": 5,
+      "pages": [
+        {
+          "mediaBox": {
+            "left": 36,
+            "bottom": 24,
+            "right": 647.9760131835938,
+            "top": 815.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 72,
+            "bottom": 72,
+            "right": 611.9760131835938,
+            "top": 767.968017578125,
+            "width": 539.9760131835938,
+            "height": 695.968017578125
+          },
+          "rotation": 180,
+          "userUnit": 1,
+          "rendererWidthPt": 539,
+          "rendererHeightPt": 695,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 539.9760131835938,
+              "h": 695.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 539.9760131835938,
+              "h": 695.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": false,
+            "mediaUserUnit": false,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        }
+      ]
+    },
+    {
+      "asset": "fw4-mixed-geometry.pdf",
+      "pageCount": 5,
+      "rendererPageCount": 5,
+      "pages": [
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 30,
+            "bottom": 40,
+            "right": 580,
+            "top": 750,
+            "width": 550,
+            "height": 710
+          },
+          "rotation": 90,
+          "userUnit": 1,
+          "rendererWidthPt": 710,
+          "rendererHeightPt": 550,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "mediaRotatedUserUnit": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "cropRotatedRaw": {
+              "w": 710,
+              "h": 550
+            },
+            "cropRotatedUserUnit": {
+              "w": 710,
+              "h": 550
+            }
+          },
+          "matches": {
+            "mediaRaw": false,
+            "mediaUserUnit": false,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 180,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 10,
+            "bottom": 20,
+            "right": 621.9760131835938,
+            "top": 811.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 20,
+            "bottom": 30,
+            "right": 600,
+            "top": 780,
+            "width": 580,
+            "height": 750
+          },
+          "rotation": 270,
+          "userUnit": 1,
+          "rendererWidthPt": 750,
+          "rendererHeightPt": 580,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "mediaRotatedUserUnit": {
+              "w": 791.968017578125,
+              "h": 611.9760131835938
+            },
+            "cropRotatedRaw": {
+              "w": 750,
+              "h": 580
+            },
+            "cropRotatedUserUnit": {
+              "w": 750,
+              "h": 580
+            }
+          },
+          "matches": {
+            "mediaRaw": false,
+            "mediaUserUnit": false,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1.5,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 917.9639892578125,
+              "h": 1187.9520263671875
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 917.9639892578125,
+              "h": 1187.9520263671875
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": false,
+            "cropRaw": true,
+            "cropUserUnit": false
+          }
+        }
+      ]
+    },
+    {
+      "asset": "fw4-userunit.pdf",
+      "pageCount": 5,
+      "rendererPageCount": 5,
+      "pages": [
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1.5,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 917.9639892578125,
+              "h": 1187.9520263671875
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 917.9639892578125,
+              "h": 1187.9520263671875
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": false,
+            "cropRaw": true,
+            "cropUserUnit": false
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        },
+        {
+          "mediaBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "cropBox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 611.9760131835938,
+            "top": 791.968017578125,
+            "width": 611.9760131835938,
+            "height": 791.968017578125
+          },
+          "rotation": 0,
+          "userUnit": 1,
+          "rendererWidthPt": 611,
+          "rendererHeightPt": 791,
+          "hypotheses": {
+            "mediaRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "mediaRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedRaw": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            },
+            "cropRotatedUserUnit": {
+              "w": 611.9760131835938,
+              "h": 791.968017578125
+            }
+          },
+          "matches": {
+            "mediaRaw": true,
+            "mediaUserUnit": true,
+            "cropRaw": true,
+            "cropUserUnit": true
+          }
+        }
+      ]
+    }
+  ]
+}

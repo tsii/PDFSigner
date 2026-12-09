@@ -167,7 +167,7 @@ class RotatedPageGeometryWitnessTest {
     }
 
     @Test
-    fun `auto insert uses geometry and raw clamp stays on raw MediaBox`() {
+    fun `auto insert uses geometry and raw clamp stays on effective raw CropBox`() {
         val g = geometry(180)
         val sig = SavedSignature.capture(
             listOf(
@@ -185,12 +185,18 @@ class RotatedPageGeometryWitnessTest {
         ).apply { use(sig) }
         val placement = controller.insertAuto(0)!!
         assertPoint(SignatureGeometry.autoPlacementPoint(g), placement.position)
-        // Raw clamp contract: the placement's raw ink bounds remain inside raw MediaBox.
+        // Raw clamp contract: the placement's raw ink bounds remain inside the effective
+        // raw CropBox (not merely the MediaBox).
         val rawBounds = SignatureGeometry.placedBounds(sig.asPlacementInk(), placement)
-        assertTrue(rawBounds.left >= g.mediaBox.left - 0.01f)
-        assertTrue(rawBounds.right <= g.mediaBox.right + 0.01f)
-        assertTrue(rawBounds.bottom >= g.mediaBox.bottom - 0.01f)
-        assertTrue(rawBounds.top <= g.mediaBox.top + 0.01f)
+        assertTrue(rawBounds.left >= g.cropBox.left - 0.01f)
+        assertTrue(rawBounds.right <= g.cropBox.right + 0.01f)
+        assertTrue(rawBounds.bottom >= g.cropBox.bottom - 0.01f)
+        assertTrue(rawBounds.top <= g.cropBox.top + 0.01f)
+        // A manual drag cannot park ink in the cropped-out MediaBox margin.
+        val dragged = controller.moveBy(1000f, 0f)
+        val draggedBounds = SignatureGeometry.placedBounds(sig.asPlacementInk(), dragged)
+        assertEquals(g.cropBox.right, draggedBounds.right, 0.01f)
+        assertTrue(draggedBounds.right <= g.mediaBox.right + 0.01f)
     }
 
     // ------------------------------------------------------------------ legacy sessions

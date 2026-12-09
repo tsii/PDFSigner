@@ -145,3 +145,13 @@ R3-FINAL-BOARD-MERGED-20261205T000702Z END 2026-12-06T00:16:09Z PASS: FINAL R3 S
   - Production: PageGeometry seam + PdfBoxDocument extraction, PageLayout/SurfaceTransform/DocumentSurface/TileGrid/Fake/PdfRendererTileSource/PdfBoxTextRuns visual mapping, signature auto-anchor visual->raw with raw clamp preserved. Export raw coords unchanged; reset-context (5-arg port API) + AP BBox origin fixed (visual editable oracle required it).
   - Tests: `:core:test` 10, `:pdfbox:test` 52, `:export:test` 18, `:session:test` 44, `:app:testDebugUnitTest` 396, release 396, FR harness debug/release 10+10, connected app 13 (incl. probe + geometry E2E) and pdfbox 4 — all EXIT 0; `:app:assembleDebug`/`:app:assembleRelease` EXIT 0.
   - E2E: W-4 control + r90/r180/r270/crop/offset-r180/userunit/mixed pages; app vs editable (real /AP) vs flattened blue-mask oracle, save/reopen, asymmetric orientation. Report `reports/FIX_SIGNATURE_GEOMETRY_IMPL.md` (uncommitted).
+
+## 35e94b1 REVIEW (Signature Geometry Impl, narrow retry)
+- Start: 2026-12-09T16:35:55Z
+- End: 2026-12-09T16:38:41Z
+
+## geomfix-followup-01 — 2026-12-09T16:44:18Z — START (follow-up P2 fixes: renderer MediaBox fallback, PdfBoxTextRuns glyph witness, CropBox clamp)
+- 2026-12-09T17:05:00Z — attempt `geomfix-impl-01` — FOLLOW-UP P2/P3 fixes complete
+  - P2-1 renderer portability: per-page crop/media dimension hypothesis; MediaBox-derived renderers now use a PageGeometry-derived media-space fallback matrix + warning (JVM tests for both hypotheses); Android 17 crop path unchanged. API 34 AVD probe (`reports/signature_geometry_probe_api34.json`) also reports crop-derived raw dims; older media-derived behavior remains JVM-simulated.
+  - P2-2 real-glyph `PdfBoxTextRuns` witness (`PdfBoxTextRunsGeometryTest`): stripper adjusted coords are CropBox-relative top-left/y-down in the UNROTATED frame; extraction now maps through a rotation-0 crop frame, raw rect invariant across 0/90/180/270.
+  - P2-3 signature placement clamp now uses effective raw CropBox (legacy MediaBox-only fallback), export remains raw; P3-1 raw autoPlacementPoint deprecated with warning; P3-2 E2E overlay evidence boundary documented.

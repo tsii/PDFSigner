@@ -70,7 +70,17 @@ object SignatureGeometry {
      * (scroll/zoom) plays no part — the point is page-relative, as the requirement is.
      * Kept as the exact direct formula (not a visual-space round trip) so identity
      * geometry stays bit-identical to the pre-geometry behaviour.
+     *
+     * **Compatibility-only raw overload (review P3-1):** this formula ignores CropBox
+     * and `/Rotate`. New production code must use [autoPlacementPoint] with the page's
+     * [PageGeometry]; passing a raw MediaBox for a rotated/cropped page silently
+     * reproduces the pre-fix (wrong-visual-position) anchor.
      */
+    @Deprecated(
+        message = "Raw MediaBox overload is identity-only. Use autoPlacementPoint(PageGeometry) " +
+            "for rotated/cropped pages.",
+        level = DeprecationLevel.WARNING,
+    )
     fun autoPlacementPoint(mediaBox: PdfRect): PdfPoint =
         PdfPoint(
             x = mediaBox.left + mediaBox.width / 2f,

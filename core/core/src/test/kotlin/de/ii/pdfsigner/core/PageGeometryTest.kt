@@ -141,6 +141,44 @@ class PageGeometryTest {
     }
 
     @Test
+    fun `media visual fallback frame maps crop visual points into media visual space`() {
+        for (rotation in listOf(0, 90, 180, 270)) {
+            val g = geometry(rotation)
+            assertEquals(
+                if (rotation == 90 || rotation == 270) media.height else media.width,
+                g.mediaVisualWidth,
+                1e-4f,
+            )
+            assertEquals(
+                if (rotation == 90 || rotation == 270) media.width else media.height,
+                g.mediaVisualHeight,
+                1e-4f,
+            )
+            // Rotation is identical in both frames, so the crop->media visual map is a
+            // translation: differences are constant for every crop visual point.
+            val origin = g.visualToMediaVisual(PdfPoint(0f, 0f))
+            for (p in listOf(
+                PdfPoint(0f, 0f),
+                PdfPoint(g.visualWidth, 0f),
+                PdfPoint(0f, g.visualHeight),
+                PdfPoint(g.visualWidth, g.visualHeight),
+                PdfPoint(123f, 234f),
+            )) {
+                val mapped = g.visualToMediaVisual(p)
+                assertEquals(origin.x + p.x, mapped.x, 1e-3f)
+                assertEquals(origin.y + p.y, mapped.y, 1e-3f)
+            }
+            // And the mapped crop box stays inside the media visual box.
+            assertTrue(origin.x >= 0f && origin.y >= 0f)
+            assertTrue(origin.x + g.visualWidth <= g.mediaVisualWidth + 1e-3f)
+            assertTrue(origin.y + g.visualHeight <= g.mediaVisualHeight + 1e-3f)
+        }
+        // Rotation 0: crop bottom-left (36,48) is the same point in media y-up space.
+        val g0 = geometry(0)
+        assertPoint(36f, 48f, g0.visualToMediaVisual(PdfPoint(0f, 0f)))
+    }
+
+    @Test
     fun `user unit is metadata and does not alter raw visual geometry (renderer fallback)`() {
         val g = geometry(90, userUnit = 1.5f)
         assertEquals(1.5f, g.userUnit)

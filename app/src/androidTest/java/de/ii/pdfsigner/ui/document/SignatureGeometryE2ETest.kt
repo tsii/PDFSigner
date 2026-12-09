@@ -53,6 +53,12 @@ import org.junit.runner.RunWith
  * path before the blue masks are compared (location, bounds, asymmetric orientation).
  * W-4 (fw4.pdf, /Rotate 0, MediaBox==CropBox) is the good control; mixed pages prove
  * per-page routing.
+ *
+ * **Evidence boundary (review P3-2):** [drawAppSignature] is a geometry
+ * re-implementation of the app overlay (the same `userToVisual` mapping + averaged
+ * widths), NOT the production overlay/instrumentation path. The oracle proves
+ * export-vs-geometry agreement; it is not evidence that the production overlay itself
+ * renders correctly.
  */
 @RunWith(AndroidJUnit4::class)
 class SignatureGeometryE2ETest {
